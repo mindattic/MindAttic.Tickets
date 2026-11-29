@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "MindAttic Tickets",
+  "kind": "app",
+  "tagline": "Every repo's tickets in one store, one CLI, one window.",
+  "summary": "Tickets is the ticket engine for a multi-repo workspace: a .NET library, the `tickets` CLI and the Tickets Desktop app that keep every repo's tickets, links, milestones and history in one database, with the rules enforced by the tool instead of remembered by people or agents.",
+  "pitchTitle": "A ticket log that travels with the code",
+  "pitch": [
+    "When dozens of repos and several AI agents are all filing and closing work, a ticket system has to be strict. Tickets gives every change a stable ID like `M.TIX-T7` that belongs to its repo, keeps every row append-only, and refuses anything that breaks the rules: a reused ID, a reworded committed row, a link that would form a cycle.",
+    "Everything lives in one database, a local SQL Server instance with a complete SQLite copy committed alongside, or SQLite alone. On SQL Server, tickets, approvals, priorities and links are system-versioned, so every save is kept and any ticket can be stepped back through its versions.",
+    "Planning is a tree. Tickets nest by `part-of` links from milestone to epic, feature, story and task, `requires` links say what waits on what, and the queue ranks itself: explicit priority first, then how much other work a ticket unblocks, then the smallest estimate.",
+    "Tickets Desktop puts the same store in a WPF window: repos with their git state, the queue in the order agents will take it, a dependency graph, stats, a command palette, and approve, reject and reorder before any agent picks the work up."
+  ],
+  "audience": [
+    { "title": "Developers with many repositories", "text": "Answer \"what's still open?\" or \"what got fixed this week?\" across every repo with one command." },
+    { "title": "Teams running AI coding agents", "text": "Agents claim, work and close tickets through the CLI, and nothing reaches them until a person approves it." },
+    { "title": "People who plan in milestones", "text": "Build milestone, epic, feature and task trees with acceptance checks and a scope lock that records every addition." }
+  ],
+  "features": [
+    { "title": "Rules the tool enforces", "text": "`ticket new` takes the next free ID, rows are append-only, project codes stay unique, and `ticket verify` fails if a committed row was deleted or reworded." },
+    { "title": "A real dependency graph", "text": "Link tickets across repos with `requires`, `part-of`, `duplicates` and more. Cycles are refused with their path named, and `ticket graph` exports to Graphviz or Mermaid." },
+    { "title": "A self-ranking queue", "text": "Every open ticket gets a graph weight from what it unblocks, so the queue runs priority, then impact, then smallest estimate, with a one-line reason for each." },
+    { "title": "Milestones with evidence", "text": "Milestones carry build, exists, harness and signoff checks. Once active their scope locks, and new work waits for an owner's approval." },
+    { "title": "Every version kept", "text": "On SQL Server, tickets and links are system-versioned temporal tables. `ticket show --versions` lists every save; the Desktop steps through them with arrow keys." },
+    { "title": "A query language", "text": "`repo:`, `type:`, `status:`, `label:`, `approval:` and free text, with alternatives, negation and wildcards. Save named filters and export to CSV or Markdown." },
+    { "title": "Approval before work", "text": "Approve, reject, reorder, assign, block and reserve tokens for tickets before an agent picks them up, from the CLI or the Desktop." },
+    { "title": "Tickets Desktop", "text": "Repos, Queue, Audit, Graph and Stats views, a Ctrl+K command palette, a dependency view that outlines what is holding work up, and live worker links into the Orchestrator." },
+    { "title": "Workspace jobs", "text": "`repos status` shows uncommitted, unpushed and stashed work in every repo; `repos prune` removes archived repos safely, never deleting work that exists only locally." }
+  ],
+  "stepsTitle": "How a ticket moves",
+  "steps": [
+    { "title": "File it", "text": "`tickets ticket new` appends a row with the next free ID, warns of look-alike open tickets, and can start from a type template." },
+    { "title": "Place it", "text": "Link it `part-of` an epic or milestone and `requires` its prerequisites; the queue ranks it from there." },
+    { "title": "Approve it", "text": "Fixes go straight to the queue; features and chores wait until a person approves them." },
+    { "title": "Close it", "text": "The commit names the ticket, `tickets ticket close` records the ref, and a parent closes itself when its last child does." }
+  ],
+  "quickstart": {
+    "title": "Build and list every ticket",
+    "text": "Needs the .NET 10 SDK and `git` on PATH.",
+    "lang": "shell",
+    "code": "git clone https://github.com/mindattic/MindAttic.Tickets.git\ncd MindAttic.Tickets\ndotnet build MindAttic.Tickets.slnx\ndotnet run --project src/MindAttic.Tickets.Cli -- ticket list"
+  },
+  "stack": ["C#", ".NET 10", "WPF", "SQL Server", "SQLite", "Spectre.Console"],
+  "ecosystem": {
+    "text": [
+      "Tickets owns the work; MindAttic.Orchestrator runs it. The Orchestrator reads the queue, claims tickets for its agents and records who is working what, while approvals, priorities and history stay here.",
+      "Every commit in the workspace names a ticket from this store, enforced by the commit hook in MindAttic.Agency. Tickets Desktop is built on MindAttic.Components and reads its GitHub token from MindAttic.Vault."
+    ],
+    "related": [
+      { "name": "MindAttic.Orchestrator", "text": "Claims and runs the queued tickets" },
+      { "name": "MindAttic.Agency", "text": "The commit hook that requires a ticket ID" },
+      { "name": "MindAttic.Components", "text": "Shared WPF controls the Desktop uses" },
+      { "name": "MindAttic.Vault", "text": "Settings and the GitHub token" }
+    ]
+  },
+  "status": {
+    "stage": "In daily use",
+    "headline": "Working toward 7.0: the planning tree",
+    "text": "The CLI covers tickets, links, history, levels, splitting, milestones with scope lock and checks, and the SQL Server store with a tracked file copy. Release 7.0 makes the ticket tree the only planning model, shows it in Tickets Desktop with rollups, and refreshes changed rows instead of reloading thousands of tickets.",
+    "milestone": "MindAttic.Tickets 7.0: the planning tree."
+  },
+  "callToAction": "Put every repo's work in one place"
+}
