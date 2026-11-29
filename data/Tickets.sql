@@ -8321,7 +8321,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2213', 'GridGame.Unity', 2213, '2026-11-29', 'feature', 'closed', 'Write the Merchant''s scenes: finding the Commander at the wake, joining, and optional learn-only Talk topics, as seeds and Prose drafts', '690a7b4c', 2212, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2214', 'GridGame.Unity', 2214, '2026-11-29', 'feature', 'closed', 'Write the Blacksmith''s scenes: a meeting that follows believably from the Merchant''s, joining, and optional Talk topics, as seeds and Prose drafts', '995e4044', 2213, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2215', 'GridGame.Unity', 2215, '2026-11-29', 'feature', 'closed', 'Write the Alchemist''s and Manasmith''s meetings, joins and optional Talk topics, each tied believably to the council so far', '40c2178e', 2214, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2216', 'GridGame.Unity', 2216, '2026-11-29', 'feature', 'open', 'Write the Enchantress''s (and, per the cast bible, the Innkeeper''s) meetings, joins and optional Talk topics', '—', 2215, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2216', 'GridGame.Unity', 2216, '2026-11-29', 'feature', 'closed', 'Write the Enchantress''s (and, per the cast bible, the Innkeeper''s) meetings, joins and optional Talk topics', 'ce24ae14', 2215, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2217', 'GridGame.Unity', 2217, '2026-11-29', 'feature', 'open', 'Write a short war-council scene after each region''s Guardian falls and its Ward-Engine wakes: the advisors argue what the engines are for; vague, short, skippable', '—', 2216, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2218', 'GridGame.Unity', 2218, '2026-11-29', 'chore', 'open', 'OWNER: review and publish the advisor and war-council scene drafts in Prose', '—', 2217, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2219', 'GridGame.Unity', 2219, '2026-11-29', 'feature', 'open', 'Every vendor uses one standard FF-style Buy / Sell / Talk / Exit menu over their full portrait, and conversations show portrait tiles instead of whole figures', '—', 2218, NULL);
@@ -8350,7 +8350,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2242', 'GridGame.Unity', 2242, '2026-11-29', 'chore', 'closed', 'Rename GridGame.Core.asmdef and the GridGame.Core.* namespaces (Battle, Bot, Content, Rules, World) to Convergence.Core.*, with every using and reference', 'a21a3401', 2241, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2243', 'GridGame.Unity', 2243, '2026-11-29', 'chore', 'closed', 'Rename GridGame.Meta.asmdef and namespace GridGame.Meta to Convergence.Meta, with every using and reference', '38744926', 2242, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2244', 'GridGame.Unity', 2244, '2026-11-29', 'chore', 'closed', 'Rename GridGame.App.asmdef and namespaces GridGame.App, .Automation, .Dev to Convergence.App.*, keeping the GG_IAP versionDefines', '4b32a6fb', 2243, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2245', 'GridGame.Unity', 2245, '2026-11-29', 'chore', 'open', 'Rename GridGame.App.Tests.EditMode.asmdef and the GridGame.Tests / GridGame.App.Tests namespaces to Convergence.*', '—', 2244, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2245', 'GridGame.Unity', 2245, '2026-11-29', 'chore', 'closed', 'Rename GridGame.App.Tests.EditMode.asmdef and the GridGame.Tests / GridGame.App.Tests namespaces to Convergence.*', 'c62e5304', 2244, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2246', 'GridGame.Unity', 2246, '2026-11-29', 'chore', 'open', 'Rename GridGame.Editor.asmdef, namespace GridGame.EditorTools and the GridGameBuild class to Convergence.*, updating every -executeMethod caller in tools', '—', 2245, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2247', 'GridGame.Unity', 2247, '2026-11-29', 'chore', 'open', 'The product is named Convergence on every platform and no save, profile or pref is lost by the change', '—', 2246, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2248', 'GridGame.Unity', 2248, '2026-11-29', 'feature', 'open', 'Add a one-time migration that copies Windows saves and prefs from LocalLow/MindAttic/GridGame and HKCU/Software/MindAttic/GridGame to the Convergence location when productName changes', '—', 2247, NULL);
@@ -8372,6 +8372,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2264', 'GridGame.Unity', 2264, '2026-11-29', 'chore', 'closed', 'README.md becomes the standard short pointer to the repo''s MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355)', '—', 2263, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2265', 'GridGame.Unity', 2265, '2026-11-29', 'chore', 'closed', 'Commit the stranded overnight Prose apply (253 published texts in Text/*.json and applied.jsonl)', 'e3e357b5', 2264, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2266', 'GridGame.Unity', 2266, '2026-11-29', 'fix', 'closed', 'Stale references after the vendor menu and tile dialogue: tools/playthrough_sim.py clicks the removed tab-buy; tools/check_assets.py cites the removed DialogueScreen.FigureHeight', '9df8c173', 2265, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2267', 'GridGame.Unity', 2267, '2026-11-29', 'feature', 'open', 'Council beat for the last engine (Morrow''s Shadow, morrowsshadow-03): a StageCleared beat after the final battle plays only before a later launch, so the fifteenth engine''s council needs a home in the finale (the final scene where each reading speaks, STORY_OUTLINE ch final); the Moors'' engine is already prologue_stone_wakes', '—', 2266, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('HCM-T1', 'Hardware.ChiMesh', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('HCM-T2', 'Hardware.ChiMesh', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('HCM-T3', 'Hardware.ChiMesh', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: generic bughunt sweep; defects found during the hardware build are filed as fix tasks', 2, NULL);
@@ -160758,6 +160759,27 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162070, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162071, 'GG-T2215', '2026-11-29T22:39:39Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162072, 'GG-T2215', '2026-11-29T22:39:39Z', 'ref', '—', '40c2178e');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162073, 'GG-T2216', '2026-11-29T22:40:26Z', 'working', NULL, 'ryandebraal@mindattic.com (014FAidGrfWjo4LyApRG5YfF)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162074, 'GG-T2216', '2026-11-29T22:41:31Z', 'working', 'ryandebraal@mindattic.com (014FAidGrfWjo4LyApRG5YfF)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162075, 'GG-T2245', '2026-11-29T22:41:31Z', 'working', 'ryandebraal@mindattic.com', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162076, 'M.SCHD-T96', '2026-11-29T22:41:32Z', 'working', '01397852-bd22-4e7e-9052-5191821bc245', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162077, 'US-T1002', '2026-11-29T22:41:32Z', 'working', '0a18e7fa-6510-433f-b950-65c58e3a94f3', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162078, 'US-T1003', '2026-11-29T22:41:32Z', 'working', '0a18e7fa-6510-433f-b950-65c58e3a94f3', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162079, 'GG-T2245', '2026-11-29T22:42:42Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162080, 'GG-T2245', '2026-11-29T22:42:42Z', 'ref', '—', 'c62e5304');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162081, 'GG-T2216', '2026-11-29T22:43:42Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162082, 'GG-T2216', '2026-11-29T22:43:42Z', 'ref', '—', 'ce24ae14');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162083, 'GG-T2246', '2026-11-29T22:43:48Z', 'working', NULL, 'ryandebraal@mindattic.com');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162084, 'GG-T2217', '2026-11-29T22:44:24Z', 'working', NULL, 'ryandebraal@mindattic.com (014FAidGrfWjo4LyApRG5YfF)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162085, 'GG-T2217', '2026-11-29T22:45:52Z', 'working', 'ryandebraal@mindattic.com (014FAidGrfWjo4LyApRG5YfF)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162086, 'GG-T2246', '2026-11-29T22:45:52Z', 'working', 'ryandebraal@mindattic.com', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162087, 'GG-T2217', '2026-11-29T22:48:22Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162088, 'GG-T2217', '2026-11-29T22:48:22Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162089, 'GG-T2267', '2026-11-29T22:48:22Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162090, 'GG-T2267', '2026-11-29T22:48:23Z', 'link', NULL, 'part-of GG-T2217');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162091, 'GG-T2217', '2026-11-29T22:48:23Z', 'link', NULL, 'GG-T2267 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162092, 'GG-T2267', '2026-11-29T22:48:23Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162093, 'GG-T2267', '2026-11-29T22:48:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162094, 'GG-T2267', '2026-11-29T22:48:23Z', 'priority', '0', '680');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -163097,6 +163119,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T2263', 'approved', 610, '2026-11-29T21:06:12Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T2264', 'approved', 0, '2026-11-29T21:15:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T2266', 'approved', 670, '2026-11-29T21:54:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T2267', 'approved', 680, '2026-11-29T22:48:23Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T261', 'approved', 0, '2026-11-05T21:14:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T262', 'approved', 0, '2026-11-05T21:15:00Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T263', 'approved', 0, '2026-11-05T21:15:01Z', NULL);
@@ -169396,8 +169419,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T2068', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-28T07:52:35Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T2105', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-28T07:52:37Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T2110', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-28T07:52:39Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T2216', NULL, 0, 'ryandebraal@mindattic.com', '014FAidGrfWjo4LyApRG5YfF', '2026-11-29T22:40:26Z', '2026-11-29T22:40:26Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T2245', NULL, 0, 'ryandebraal@mindattic.com', NULL, '2026-11-29T22:39:04Z', '2026-11-29T22:39:04Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T277', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:12Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T406', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:20Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T462', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T20:25:05Z');
@@ -169441,7 +169462,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T857', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T03:08:40Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T858', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:50:33Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.SCHD-T22', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:44Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.SCHD-T96', NULL, 0, NULL, '01397852-bd22-4e7e-9052-5191821bc245', '2026-11-29T22:38:14Z', '2026-11-29T22:38:14Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T118', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:59:15Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T147', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:59:15Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T148', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:40:41Z');
@@ -169672,8 +169692,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T6', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:27Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T7', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:27Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('US-T100', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-06T23:10:16Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('US-T1002', NULL, 0, NULL, '0a18e7fa-6510-433f-b950-65c58e3a94f3', '2026-11-29T22:09:17Z', '2026-11-29T22:09:17Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('US-T1003', NULL, 0, NULL, '0a18e7fa-6510-433f-b950-65c58e3a94f3', '2026-11-29T22:14:13Z', '2026-11-29T22:14:13Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('US-T104', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-06T22:16:25Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('US-T117', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-07T07:02:04Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('US-T146', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-06T22:14:40Z');
@@ -208410,7 +208428,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2213', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2214', 'level:task', '2026-11-29T21:02:56Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2215', 'level:task', '2026-11-29T21:03:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2216', 'level:task', '2026-11-29T21:03:09Z');
-INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2217', 'level:task', '2026-11-29T21:03:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2217', 'level:story', '2026-11-29T22:48:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2218', 'level:task', '2026-11-29T21:03:18Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2219', 'level:feature', '2026-11-29T21:03:21Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2220', 'level:story', '2026-11-29T21:03:34Z');
@@ -208460,6 +208478,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2263', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2264', 'level:task', '2026-11-29T21:15:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2265', 'level:task', '2026-11-29T21:50:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2266', 'level:task', '2026-11-29T21:54:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T2267', 'level:task', '2026-11-29T22:48:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T273', 'continuous', '2026-11-22T14:31:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T273', 'level:task', '2026-11-22T05:36:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T276', 'continuous', '2026-11-22T14:31:37Z');
@@ -219400,6 +219419,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T2263', 'GG-T2260', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T2263', 'GG-T2261', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T2264', 'MAT-T355', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T2266', 'GG-T2219', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T2267', 'GG-T2217', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T235', 'GG-T232', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T247', 'GG-T246', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T251', 'GG-T249', 'requires', NULL);
@@ -234817,7 +234837,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 2, 'exists', 'Vault.Desktop Release deploy exists', 'MindAttic.Vault', 'R:\MindAttic\Apps\MindAttic.Vault\Release\MindAttic.Vault.Desktop.Wpf.exe', 'fail', '2026-11-27T10:03:20Z', 'R:\MindAttic\Apps\MindAttic.Vault\Release\MindAttic.Vault.Desktop.Wpf.exe doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 3, 'signoff', 'Owner opens Vault.Desktop from an app cog, edits a key and a setting on the Local profile, the app picks it up; no Azure profile anywhere', 'MindAttic.Vault', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 1, 'build', 'pwsh tools/build.ps1 -Release -Platform Android writes Build/AndroidRelease/GridGame.aab with zero error CS', 'GridGame.Unity', 'Build/AndroidRelease/GridGame.aab', 'pass', '2026-11-29T10:26:40Z', 'GridGame.Unity on main at cfd0228 has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 2, 'exists', 'docs/release/StoreReadiness.md has every Google Play row done or accepted by the owner', 'GridGame.Unity', 'docs/release/StoreReadiness.md', 'pass', '2026-11-29T22:40:44Z', 'docs/release/StoreReadiness.md is in GridGame.Unity on main at 40c2178');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 2, 'exists', 'docs/release/StoreReadiness.md has every Google Play row done or accepted by the owner', 'GridGame.Unity', 'docs/release/StoreReadiness.md', 'pass', '2026-11-29T22:50:10Z', 'docs/release/StoreReadiness.md is in GridGame.Unity on main at b6b699a');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 3, 'signoff', 'Owner installs the production build from Google Play and plays a fresh install from the splash through the drills into the campaign', 'GridGame.Unity', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 4, 'harness', 'The release stability check (GG-T1570), run once on the RC build, records no crash, hang or texture drift in docs/EndlessStability.md', 'GridGame.Unity', 'endless 300 --leakprobe: no crash, hang or drift', 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-28', 1, 'build', 'MindAttic.Authentication.slnx builds clean on main', 'MindAttic.Authentication', 'MindAttic.Authentication.slnx', 'pass', '2026-11-29T22:02:42Z', 'MindAttic.Authentication on main at 6d1c362 builds (its main-line suite passed there)');
@@ -236584,6 +236604,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (15
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (1550, 'MS-27', '2026-11-29T22:38:43Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in GridGame.Unity on main at 4b32a6f)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (1551, 'MS-50', '2026-11-29T22:39:15Z', 'check-result', '#1 pass', '#1 pass (MindAttic.Log on main at c35407e builds (its main-line suite passed there))');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (1552, 'MS-27', '2026-11-29T22:40:44Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in GridGame.Unity on main at 40c2178)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (1553, 'MS-27', '2026-11-29T22:43:32Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in GridGame.Unity on main at ce24ae1)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (1554, 'MS-27', '2026-11-29T22:50:10Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in GridGame.Unity on main at b6b699a)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
