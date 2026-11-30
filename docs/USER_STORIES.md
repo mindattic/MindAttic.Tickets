@@ -608,3 +608,4 @@ updated: 2026-10-12
 | M.TIX-T476 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
 | M.TIX-T477 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T478 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T479 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
