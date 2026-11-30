@@ -8376,6 +8376,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2268', 'GridGame.Unity', 2268, '2026-11-29', 'feature', 'open', 'Final choice and endings: after Morrow''s Shadow III the Commander chooses keep it asleep / cut the lines / let it come; each plays its ending (canon 06-arc); today the game has no final-choice screen or ending code', '—', 2267, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2269', 'GridGame.Unity', 2269, '2026-11-29', 'chore', 'closed', 'Build outputs say Convergence: rename Build/Windows[Release]/GridGame.exe (and GridGame_Data), Build/Android/GridGame[-vulkan].apk, Build/AndroidRelease/GridGame.aab in ConvergenceBuild and every caller (tools/harness.py EXE, process-name matches Name=''GridGame.exe'' / Get-Process GridGame in harness, run.ps1, nightly.ps1; scenario.py, uiaudit.py, polish.py, build.ps1, release.ps1, check_aab.py, play_upload.py, deploy-apk.ps1 incl. GridGame.txt, launch.ps1, make-desktop-shortcut.ps1 + GridGame.lnk, run.bat, C:\Apps\GridGame deploy dir, .claude/commands/deploy.md, .claude/skills/run, docs/RELEASE_BUILD.md, RELEASE_CHECKLIST, RELEASE.md, PLAYTEST, TRAILER, StoreReadiness). Coordinate with GG-T2249 (productName) and the Capture TaskIcon profile (matches GridGame.exe, other repo); keep a GridGame.lnk / old-path fallback one release; list other-repo callers on GG-T2255.', '7add9350', 2268, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2270', 'GridGame.Unity', 2270, '2026-11-29', 'chore', 'closed', 'Soak env vars say Convergence: GRIDGAME_PORT, GRIDGAME_DIFFICULTY, GRIDGAME_TUNE, GRIDGAME_TURN_MODE, GRIDGAME_SOAK_*, GRIDGAME_ABILITY_*, GRIDGAME_ECONOMY_OUT become CONVERGENCE_*; readers are in Tests/Core.Tests (TestKit, soaks/reports), Assets/GridGame/Core/Battle/BattleConfig.cs, Meta/BattleFactory.cs; writers in tools/harness.py, androidcheck.py, polish.py, turn_modes.py; read the old name as a fallback one release.', '4faeda30', 2269, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2271', 'GridGame.Unity', 2271, '2026-11-29', 'chore', 'open', 'Record the owner-delegated decisions for epic GG-T2198: package id, GG prefix kept, Sorrel hosts, canon endings, final-choice screen approved, vendor and tile calls, cast confirmed', '—', 2270, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('HCM-T1', 'Hardware.ChiMesh', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('HCM-T2', 'Hardware.ChiMesh', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('HCM-T3', 'Hardware.ChiMesh', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: generic bughunt sweep; defects found during the hardware build are filed as fix tasks', 2, NULL);
@@ -17552,6 +17553,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1297', 'Prose', 1297, '2026-11-29', 'chore', 'closed', 'README.md becomes the standard short pointer to the repo''s MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355)', '—', 1296, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1298', 'Prose', 1298, '2026-11-29', 'chore', 'closed', 'Export every canon GLMZ book at its current text (no audio) and push the latest versions to the GLMZ wiki (mindattic.com/glmz) via sync-wiki.ps1', 'All 24 GLMZ books at station A (latest export = current text; audio intentionally off); sync-wiki.ps1 glmz exit 0, wiki already holds the latest text in all 5 formats per book', 1297, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1299', 'Prose', 1299, '2026-11-29', 'fix', 'closed', 'Docs wiki: repo front-page footer says ''From README.md'' but pointer repos now source it from docs/overview.md', '—', 1298, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1300', 'Prose', 1300, '2026-11-29', 'feature', 'open', 'Stamp a Last reviewed line into the docs wiki landing page on every actual push (M.SCHD-T96)', 'M.SCHD-T96', 1299, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GW-T1', 'Prose.Wiki.GLMZ', 1, '2026-11-19', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GW-T2', 'Prose.Wiki.GLMZ', 2, '2026-11-21', 'feature', 'closed', 'Every universe gets a wiki: this site repo becomes the template (site.json carries the universe, deploy.py reads it), new-universe-wiki.ps1 scaffolds <UNIVERSE>.Wiki, and docs/prose-and-wiki.md sets who does what between Prose and the wiki', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GW-T3', 'Prose.Wiki.GLMZ', 3, '2026-11-21', 'chore', 'closed', 'Rename the site repo GLMZ.Wiki to Prose.Wiki.GLMZ (the next is Prose.Wiki.SCRY): folder, GitHub repo, ticket registry, the scaffold''s naming and every reference', '—', 2, NULL);
@@ -160992,6 +160994,11 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162293, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162294, 'M.TIX-T477', '2026-11-30T00:56:42Z', 'created', NULL, 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162295, 'M.TIX-T478', '2026-11-30T01:06:54Z', 'created', NULL, 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162296, 'M.TIX-T479', '2026-11-30T01:17:37Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162297, 'M.SCHD-T96', '2026-11-30T01:24:40Z', 'working', NULL, '01397852-bd22-4e7e-9052-5191821bc245');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162298, 'PRS-T1300', '2026-11-30T01:26:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162299, 'PRS-T1300', '2026-11-30T01:26:29Z', 'name', NULL, 'Docs wiki Last reviewed stamp');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162300, 'GG-T2271', '2026-11-30T01:27:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (162301, 'GG-T2271', '2026-11-30T01:27:51Z', 'name', NULL, 'Owner-delegated decisions');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -169681,6 +169688,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T857', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T03:08:40Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T858', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:50:33Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.SCHD-T22', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:44Z');
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.SCHD-T96', NULL, 0, NULL, '01397852-bd22-4e7e-9052-5191821bc245', '2026-11-30T01:24:40Z', '2026-11-30T01:24:40Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T118', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:59:15Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T147', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:59:15Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T148', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:40:41Z');
@@ -175240,6 +175248,27 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33050, '
 In this repo, transition fallbacks to remove later: tools/harness.py EXE_NAMES (accepts a pre-rename Build/Windows/GridGame.exe and matches both process names), tools/run.ps1 ($oldOut C:\Apps\GridGame and Get-Process ''GridGame''), tools/nightly.ps1 Get-Process GridGame, tools/deploy-apk.ps1 GridGame.apk copy, .claude/skills/run fallback to C:\Apps\GridGame\GridGame.exe. On this machine C:\Apps\GridGame and Desktop\GridGame.lnk were left in place (the .lnk still points at run.bat, which now runs the Convergence deploy).');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33051, 'GG-T2254', 'ryand', '2026-11-29T23:23:20Z', 'Landed 7d3462ac (50 docs files). Remaining: docs/USER_STORIES.md (~228 mentions, being edited live by another session, not touched). Deliberately kept: dated reports (docs/research/*, docs/design/ux-review/REVIEW.md, FRESH_PLAYER_RUN, RELEASE_SCOPE), AMENDMENTS dated entries, GridGame2026/GridGame.Studio/GridGame.Unity names, Assets/GridGame paths, code identifiers (GridGameImport, GridGameAndroidSplash, GridGame/ Editor menu, UI/GridGameTheme), GridGame.Nightly job, emulator-suite app entry GridGame, Telemetry/GridGame, Prose universe display name, BIBLE/AMENDMENTS codex front matter project: GridGame, README.md (generated pointer naming the repo). GG-T573 left open: trademark search (owner) and package id GG-T2239 remain.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33052, 'GG-T573', 'ryand', '2026-11-29T23:23:22Z', 'Name chosen (GG-T2195) and docs/app name follow (GG-T2249, GG-T2254). Left open: owner trademark/exact-name store search, package id GG-T2239.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33053, 'M.SCHD-T96', 'ryand', '2026-11-30T01:26:53Z', 'Confirmed the work belongs in the sibling Prose repo, not MindAttic.Scheduler:
+- MindAttic.Scheduler/jobs.json''s "MindAttic.Docs.Wiki.Sync" job (MAT-T352/MAT-T353) runs
+  D:\Projects\MindAttic\Prose\tools\wiki\sync-docs-wiki.ps1 every 5 minutes; there is no
+  C# job class in this repo (it''s a plain scheduled command, not a Scheduler-hosted job
+  type), so there is nothing in MindAttic.Scheduler itself to change.
+- The actual wiki landing page is MindAttic.Docs''s root index.md (md2wiki.py maps a
+  source tree''s index.md -> wiki page "Main Page"). docs/overview.md does not exist in
+  MindAttic.Docs; index.md is generated by tools/build-hub.ps1 and is marked
+  "edit tools/build-hub.ps1 ... not this file directly", so the stamp belongs in the
+  sync script''s transient exported copy, not committed back to MindAttic.Docs.
+
+Blocked here: this implementer session is scoped to the MindAttic.Scheduler checkout and
+the repo-scope hook refuses to edit files outside it; /crossrepo can only be switched on
+by the user''s own prompt, not by a ticket''s instructions, even when the ticket explicitly
+says to cd into the other repo.
+
+Filed PRS-T1300 in Prose with the exact diff location and implementation (stamp
+"Last reviewed: <ISO8601 UTC>" into $tree/index.md in sync-docs-wiki.ps1, right before the
+md2wiki.py call, gated on -not $NoPush, replacing any previous such line). Leaving this
+ticket open rather than closing it, since no code has actually landed yet - M.SCHD-T96
+should close once PRS-T1300 lands and is verified.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -181193,6 +181222,18 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2268', '
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T227', 'Owner 2026-11-03: "no two units or powerups can share the same tile, make sure nothing spawns on a tile thats already occupied and make sure powerups and spawns get moved the same way actors get moved; make sure the several turn circle countdowns on powerups are locked to the powerups floating position right now they don''t align because some of the powerups oscillate up and down"
 
 Symptom: the owner still sees units / powerups sharing a tile. Find the path(s) that place something without the FreeForSpawn/FreeForItem/FootprintOpen gate (BIBLE 1.1.3 table) or that the view draws on a stale tile, fix them, and extend the GG-T129 TileOccupancyTests / board-audit to cover each spawn source. Verify with python tools/harness.py boardaudit N (zero conflicts) and a recorded battle.', '2026-11-03T19:27:36Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2271', 'Owner, 2026-11-29: "change everything and make decisions yourself". Record every open owner decision from epic GG-T2198 as decided, in docs/AMENDMENTS.md (one dated entry) and on each OWNER ticket, then close those tickets.
+
+Decisions:
+- Package id: com.mindattic.convergence (Android and iOS). Play has nothing uploaded, so it costs nothing now (GG-T2239 -> GG-T2250 applies it).
+- Ticket prefix: keep GG. Every commit subject and doc cites GG-T ids; re-keying breaks history for an internal-only label (GG-T2240).
+- Sorrel Ashby (Innkeeper) hosts the council at the inn and is not a member. No Innkeeper vendor page.
+- Endings: the canon set, keep it asleep / cut the lines / let it come. "Keep it asleep" ties to the Somnolith''s name.
+- GG-T2268 final-choice screen: approved, kept small (vendor-menu rows plus tiles, three short ending crawls, credits).
+- Vendor menu calls approved as proposed: services as rows, Blacksmith rows folded, Talk dimmed when there''s nothing new, only the Merchant buys back.
+- Tile calls approved as proposed: Commander on the right, one tile, 200 px, tap opens the full art.
+- Cast names, the three human Guardians (Hierarch, Chronomancer, Holdwright) and the tank-house wake location are confirmed.
+- The coordinated moves (GG-T2255) run now: package id, Assets folder, GridGame.Studio, GitHub, then the local folders after every CLI closes.', '2026-11-30T01:27:51Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T228', 'Owner 2026-11-03: "no two units or powerups can share the same tile, make sure nothing spawns on a tile thats already occupied and make sure powerups and spawns get moved the same way actors get moved; make sure the several turn circle countdowns on powerups are locked to the powerups floating position right now they don''t align because some of the powerups oscillate up and down"
 
 Today (BIBLE 13.3.1) the first hero to enter a pickup''s tile collects it, but an enemy may stand on one. New rule: heroes still collect on entering; any other step / displacement / knockback / 2x2 lane move / snake / spawn that would leave a unit on a pickup shoves the pickup exactly like a MovableTile (ShoveMovable rules, NearestMovableSpot fallback, never onto another item), with an event and a slide animation + sound. Update BIBLE 1.1.3 + 13.3.1 (owner amendment) and AMENDMENTS. Enemy AI that sought pickups (if any) updated.', '2026-11-03T19:27:38Z');
@@ -193916,6 +193957,45 @@ This is a proposal: it is not worked until the owner approves it, and it waits f
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('PRS-T1289', 'factory-start.ps1 and start-prose-hub.ps1 both run on SessionStart, in parallel, not sequentially. factory-start.ps1 only polled /api/health for 6s before declaring FACTORY UNREACHABLE, while start-prose-hub.ps1 (which actually launches Hub.exe, redeploying first if stale) can take longer than that on a cold start or real redeploy - so the factory hook lost the race and reported the Hub down even though it was about to come up. Separately, once /api/health answers, the heavier /api/factory/session/start call can still take over a minute on a cold boot (EF Core query compilation / UniverseGraphService warmup), so its old 20s timeout produced a spurious FACTORY ERROR.
 
 Fix: widen factory-start.ps1''s health poll to 90s (1s interval) and retry the factory/session/start call once at a 60s timeout after an initial 20s attempt, both well inside the hook''s existing 300s SessionStart timeout. Verified by killing Hub.exe and running both hooks in parallel from a cold stop: health became ready at 8s, and the full factory block (not an error) came back at 80s total.', '2026-11-29T04:24:30Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('PRS-T1300', 'Follow-up to M.SCHD-T96 (MindAttic.Scheduler ticket): the MindAttic.Docs.Wiki.Sync job
+(tools/wiki/sync-docs-wiki.ps1, runs every 5 minutes) should stamp a freshness line into
+the wiki''s landing page every time it actually pushes, so mindattic.com/wiki/docs shows
+exactly when it was last refreshed and end-to-end latency (docs edit -> wiki update) can
+be timed by diffing the stamp against the triggering commit''s time.
+
+Blocked on M.SCHD-T96 itself: that ticket''s implementer session is scoped to the
+MindAttic.Scheduler repo checkout and cannot edit files in the sibling Prose checkout
+(/crossrepo requires the user''s own ask, not a ticket''s). Filing this so the change lands
+in the right repo.
+
+Where: D:\Projects\MindAttic\Prose\tools\wiki\sync-docs-wiki.ps1. md2wiki.py (same folder)
+turns the exported tree''s root index.md into the wiki''s "Main Page"
+(md2wiki.py line ~203: Doc("", "index.md", "Main Page", ...)), so that is the landing
+page content to stamp - not docs/overview.md (MindAttic.Docs has no such file; its hub
+front page is index.md, generated by tools/build-hub.ps1 and marked "edit
+tools/build-hub.ps1, not this file directly" - so stamp the sync''s own exported copy,
+not the MindAttic.Docs repo file).
+
+Implementation: in sync-docs-wiki.ps1, right before the "build, scan, push" section
+(before the `$py = @(...)` line that invokes md2wiki.py), and gated on `-not $NoPush`
+(only stamp when this run will actually push; -NoPush is the explicit "build only" mode),
+rewrite $tree/index.md:
+  1. Strip any previous "Last reviewed: <ISO8601 UTC>" line (so a stale one left by an
+     earlier version of this change never lingers).
+  2. Insert a fresh "Last reviewed: <ISO8601 UTC, e.g. 2026-11-29T23:45:00Z>" line near
+     the top of the page (right after the hero `</div>` that opens the hub front page,
+     before the "Rebuilt automatically..." paragraph reads well).
+  3. Use `(Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")` for the
+     timestamp format.
+
+This only touches the sync''s transient exported tree (`$tree`, deleted and rebuilt every
+run) - it must not write back into the MindAttic.Docs repo checkout or its git history.
+
+Acceptance: running sync-docs-wiki.ps1 (not -NoPush, not -WorkTree) with a pending change
+pushes a Main Page whose wikitext contains a "Last reviewed: <timestamp>" line reflecting
+that run''s time, replacing whatever line was there before; a -NoPush dry run does not
+add/change the line (nothing is pushed on that run anyway, so there is nothing to stamp
+with a real push time).', '2026-11-30T01:26:29Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('PRS-T320', 'The Book Node.Status string column (default ''draft'') carries no real signal across 37 GLMZ books -- every book sits at ''draft'' except 3, and nothing meaningfully branches on the other values either. Clear/remove it.
 
 Add two real fields to Node (book-kind rows, but the column lives on the shared Node table):
@@ -203028,6 +203108,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T2264', 'README 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T2265', 'Commit stranded Prose apply', '2026-11-29T21:50:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T2266', 'Fix stale vendor/dialogue refs', '2026-11-29T21:54:54Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T2268', 'Final choice and endings', '2026-11-29T22:56:36Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T2271', 'Owner-delegated decisions', '2026-11-30T01:27:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T318', 'Speed sets re-entry', '2026-11-07T04:31:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T319', 'Recovery tray UI', '2026-11-07T04:31:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T320', 'Bot and recover content', '2026-11-07T04:31:42Z');
@@ -205445,6 +205526,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1295', 'GitHub
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1296', 'Docs wiki categories, purge', '2026-11-29T20:59:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1297', 'README pointer to docs wiki', '2026-11-29T21:17:19Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1298', 'Export all GLMZ books and sync wiki', '2026-11-29T21:59:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1300', 'Docs wiki Last reviewed stamp', '2026-11-30T01:26:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T919', 'Texts status=all hides retired', '2026-11-07T23:22:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T920', 'Import into new universe 404', '2026-11-07T23:22:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T921', 'Leak check skips merged nodes', '2026-11-07T23:39:48Z');
