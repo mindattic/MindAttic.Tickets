@@ -14,6 +14,10 @@ $ tickets ticket list --status open
 ╰────────────────────┴────────────┴────────────┴─────────┴────────┴─────────────────────────────────╯
 ```
 
+## Scope
+
+The whole product, built and still to build, every epic, feature and story with its ticket, is in [docs/SPEC.md](SPEC.md). The current finish line, MS-15 (Tickets 7.0: the planning tree), is in [docs/RELEASE.md](RELEASE.md); MS-92 (Tickets 8.0) finishes the product after it.
+
 ## Why
 
 - Every change and fix gets a ticket with a stable ID that lives in the repo it belongs to, so the history travels with the code.
