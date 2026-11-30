@@ -182,6 +182,11 @@ waves itself, then 8.0 is released.
 - **F M.TIX-T533 Desktop updates live over Relay** (epic M.TIX-T524, MS-92)
   - S M.TIX-T534 Desktop hears changes over Relay: requires M.RLY-T87; related M.RLY-T89. Given Tickets Desktop is open, when any agent closes, files or links a ticket, then the change shows within seconds, delivered over Relay.
 
+### Filed after this spec was written (MAT-T478)
+Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
+- Under **M.TIX-T531** Build waves from the plan
+  - M.TIX-T535 (story) Spec tree section rendered from the plan
+
 ## 5. Non-functional requirements
 - Windows, .NET 10; the solution builds with 0 warnings (TreatWarningsAsErrors, Nullable).
 - The store is append-only: ticket rows are never deleted; only status, ref and the sanctioned, logged corrections change.
@@ -210,3 +215,4 @@ waves itself, then 8.0 is released.
 | 2026-11-30 | Specification written from README, BIBLE, docs, code and the ticket history; built product mirrored as closed epics E1-E6; MS-92 added for the last of the product | MAT-T363 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 9 renamed (every open epic to an outcome; E10 "Tickets 7.0 released" is the closing epic, its "hygiene" bucket wording dropped; F10.4 "Reported defects closed"); new F11.4 Build waves from the plan (M.TIX-T531/T532) so the plan owner, not Agency, computes the waterfall; 8 requires added | MAT-T463 |
 | 2026-11-30 | MAT-T477 owner story for Relay adoption | MAT-T477 |
+| 2026-11-30 | MAT-T478 spec drift repaired: 1 open tickets filed after the spec listed in section 4 | MAT-T478 |
