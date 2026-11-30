@@ -5236,7 +5236,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T25', 'Dissertation.NestedHierarchyAbstraction', 25, '2026-11-30', 'docs', 'closed', 'Chapter 07: MAT-T319, MAT-T360, MAT-T462 measured; incidents and recoveries', '53344b7', 24, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T26', 'Dissertation.NestedHierarchyAbstraction', 26, '2026-11-30', 'docs', 'closed', 'Chapter 08: this manuscript''s tree, waves and sessions against C7', 'eb81cc7', 25, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T27', 'Dissertation.NestedHierarchyAbstraction', 27, '2026-11-30', 'docs', 'closed', 'Chapter 09: limitations, threats, the verdict by the pre-registered rule', '041900e', 26, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T28', 'Dissertation.NestedHierarchyAbstraction', 28, '2026-11-30', 'docs', 'open', 'Front matter, reference list, exports (PDF, Word, Markdown) published to exports/', '—', 27, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T28', 'Dissertation.NestedHierarchyAbstraction', 28, '2026-11-30', 'docs', 'closed', 'Front matter, reference list, exports (PDF, Word, Markdown) published to exports/', '345a938', 27, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T29', 'Dissertation.NestedHierarchyAbstraction', 29, '2026-11-30', 'chore', 'open', 'Owner reads the export and accepts or returns it', '—', 28, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T30', 'Dissertation.NestedHierarchyAbstraction', 30, '2026-11-30', 'docs', 'wont-do', 'probe', '—', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T31', 'Dissertation.NestedHierarchyAbstraction', 31, '2026-11-30', 'chore', 'closed', 'Re-measure C1-C7 exactly as measurement 1 did, after MAT-T478 repaired its defects; report beside measurement 1 per the pre-registration note, never replacing it', 'bdae9cc', 30, NULL);
@@ -190830,6 +190830,8 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188847, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188848, 'DNHA-T3', '2026-11-30T20:35:29Z', 'rollup', NULL, 'DNHA-T11');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188849, 'DNHA-T28', '2026-11-30T20:36:02Z', 'working', NULL, 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188850, 'DNHA-T28', '2026-11-30T20:36:07Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188851, 'DNHA-T28', '2026-11-30T20:49:47Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188852, 'DNHA-T28', '2026-11-30T20:49:47Z', 'ref', '—', '345a938');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
