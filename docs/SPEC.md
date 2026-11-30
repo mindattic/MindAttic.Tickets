@@ -10,6 +10,10 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** Tickets is the platform owner of **the plan** (`docs/ECOSYSTEM.md` §2.1): every request in
+every repo is a ticket in the epic > feature > story > task tree, and Tickets computes the build order (the waves) that
+the waterfall shows.
+
 MindAttic.Tickets is the workspace's ticket engine: a .NET library, the `tickets` CLI and the Tickets Desktop WPF app
 that keep every MindAttic repo's tickets, their links, their place in the epic > feature > story > task tree,
 milestones and full history in one store (local SQL Server, with a committed SQLite copy and SQL dump), and run
@@ -126,45 +130,53 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 #### F6.3 Bus and deploy — M.TIX-T523 — built
 - **S6.3.1 Message bus** — M.TIX-T158; **S6.3.2 Independent deploy** — M.TIX-T174; **S6.3.3 Sibling deploy removed** — M.TIX-T148 — built. The shared run menu deploy is M.TIX-T384 (under MAT-T290).
 
-### E7. Retire legacy planning tables — M.TIX-T390 — MS-15
+### E7. The ticket tree is the only plan — M.TIX-T390 — MS-15
 #### F7.1 Freeze legacy writes — M.TIX-T394 — built
 - Task M.TIX-T402 — built.
-#### F7.2 Archive and drop tables — M.TIX-T395 — MS-15
+#### F7.2 Legacy tables archived and dropped — M.TIX-T395 — MS-15
 - Task M.TIX-T403 (archive with verified counts) — built.
 - Task M.TIX-T404 — MS-15. As the owner, the stories/epics/backlog tables and commands are gone and `USER_STORIES.md` renders from tickets only. Acceptance: given the archive in `data/`, when the migration runs, then the tables are dropped and `db check` is clean.
 
-### E8. Desktop planning tree — M.TIX-T391 — MS-15
+### E8. The plan is visible in Desktop — M.TIX-T391 — MS-15
 #### F8.1 Milestone tree view — M.TIX-T396 — MS-15
 - Task M.TIX-T405 — MS-15. As the owner, the Stories view becomes milestone > epic > feature > story > task with done/total on each node.
 - Task M.TIX-T188 — MS-15. As the owner, clicking an epic filters the Queue and Board to that epic.
 #### F8.2 Execution order — M.TIX-T397 — built (M.TIX-T186, T195)
 
-### E9. Desktop refresh and controls — M.TIX-T392 — MS-15
+### E9. Desktop matches the family — M.TIX-T392 — MS-15
 #### F9.1 Incremental refresh — M.TIX-T235 — built (M.TIX-T369, T370, T371)
-#### F9.2 Shared Components controls — M.TIX-T398 — MS-15
+#### F9.2 Shared family controls — M.TIX-T398 — MS-15 (UI controls are owned by MindAttic.Components)
 - Tasks M.TIX-T176, T177, T179 — built.
 - Task M.TIX-T178 — MS-15. As the owner, PromptWindow is an MaModal-hosted dialog.
 - Task M.TIX-T180 — MS-15. As the owner, the new-ticket dialog is MaModal content with the shared chrome and focus trap.
 
-### E10. Release 7.0 and hygiene — M.TIX-T393 — MS-15
+### E10. Tickets 7.0 released — M.TIX-T393 — MS-15 (the milestone's closing epic)
 #### F10.1 Workspace integration — M.TIX-T399 — built (M.TIX-T337)
 #### F10.2 Hardening and docs — M.TIX-T400 — built (M.TIX-T381, T406)
-#### F10.3 Ship 7.0 — M.TIX-T401 — MS-15
+#### F10.3 Polish and release 7.0 — M.TIX-T401 — MS-15 (requires F7.2, F8.1, F9.2, F10.4)
 - Task M.TIX-T407 (bump and deploy 7.0.0) — built.
 - Task M.TIX-T385 — MS-15. The old `C:\Apps\MindAttic.Tickets.Desktop` deploy is deleted.
-#### F10.4 Main green, known bugs fixed — M.TIX-T502 — MS-15
+#### F10.4 Reported defects closed — M.TIX-T502 — MS-15
 - Task M.TIX-T421 — MS-15. The 53 Desktop tests failing with a DBNull cast (M.TIX-T421..T473) pass again: one root cause.
 - Task M.TIX-T419 — MS-15. The sync CLI test sets up through ticket levels, not the frozen `epic new`.
 - Task M.TIX-T418 — MS-15. `ticket note <ID> -` reads the note from stdin.
 - Task M.TIX-T417 — MS-15. The Assign menu names the global login's real alias.
 
-### E11. Recovery, viewer depth, 8.0 — M.TIX-T524 — MS-92
+### E11. Tickets 8.0: recoverable, visible, waved — M.TIX-T524 — MS-92
+The finished engine: the store restores from its dump, the viewer shows links and history, Tickets computes the build
+waves itself, then 8.0 is released.
 #### F11.1 Restore from dump — M.TIX-T525 — MS-92
-- **S11.1.1 db restore from dump** — M.TIX-T526 — MS-92. As the owner, `tickets db restore` rebuilds the store from `data/Tickets.sql` and proves it matches, so a corrupt or conflicted binary is never data loss. Acceptance: given the committed dump, when I restore into a scratch store, then row counts match per table, `db check` is clean and every view renders unchanged.
+- **S11.1.1 db restore from dump** — M.TIX-T526 — MS-92 (requires F10.3, the end of MS-15). As the owner, `tickets db restore` rebuilds the store from `data/Tickets.sql` and proves it matches, so a corrupt or conflicted binary is never data loss. Acceptance: given the committed dump, when I restore into a scratch store, then row counts match per table, `db check` is clean and every view renders unchanged.
 #### F11.2 Viewer links and history — M.TIX-T527 — MS-92
 - **S11.2.1 View shows links and history** — M.TIX-T528 — MS-92. As the owner, `tickets view` shows a ticket's links both ways, its history and notes, and IDs in text link to their ticket. Acceptance: given a blocked ticket, when I open it in the view, then I see what it waits for.
+#### F11.4 Build waves from the plan — M.TIX-T531 — MS-92 (575)
+- **S11.4.1 tickets waterfall command** — M.TIX-T532 — MS-92. As the owner and the Orchestrator, `tickets waterfall
+  [--json]` lists every open leaf by wave (wave 0 = nothing open to wait for; a container prerequisite counts as its
+  leaves; cycles reported), so that the plan's owner computes build order and MindAttic.Agency's
+  `shared/waterfall/build-waterfall.ps1` only renders it. Acceptance: given the workspace, when the command runs, then
+  its waves match the script's and no leaf is missing.
 #### F11.3 Polish and release 8.0 — M.TIX-T529 — MS-92
-- **S11.3.1 Release 8.0 with sign-off** — M.TIX-T530 — MS-92 (requires T526, T528). As the owner, 8.0.0 is deployed to R: Debug and Release with the CLI reinstalled, the docs match it, and I sign it off as the finished product.
+- **S11.3.1 Release 8.0 with sign-off** — M.TIX-T530 — MS-92 (requires T526, T528, T532). As the owner, 8.0.0 is deployed to R: Debug and Release with the CLI reinstalled, the docs match it, and I sign it off as the finished product.
 
 ## 5. Non-functional requirements
 - Windows, .NET 10; the solution builds with 0 warnings (TreatWarningsAsErrors, Nullable).
@@ -175,8 +187,11 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - Destructive workspace jobs preview by default and never lose what exists only on this machine.
 
 ## 6. Interfaces and dependencies
-- Uses: local SQL Server, `git`, the GitHub API (repo index), MindAttic.Vault (token), MindAttic.Components.Wpf,
-  MindAttic.Log, MindAttic.Browser (`tickets view`).
+- Platform concerns it uses (ECOSYSTEM §2.1): credentials: MindAttic.Vault (GitHub token); UI controls:
+  MindAttic.Components.Wpf; logging: MindAttic.Log; browser: MindAttic.Browser (`tickets view`); app-to-app messages:
+  the Orchestrator's bus today, MindAttic.Relay later; shipping: `run.ps1` over Agency's deploy-lib. Outside: local SQL
+  Server, `git`, the GitHub API (repo index).
+- Concern it owns: the plan, including build order (F11.4).
 - Used by: every agent and CLI (`tickets` global tool), the commit-msg hook and commit gate, MindAttic.Orchestrator (queue,
   claims, milestones, the app bus), MindAttic.Launcher, and every repo's generated `docs/USER_STORIES.md`.
 
@@ -189,3 +204,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, docs, code and the ticket history; built product mirrored as closed epics E1-E6; MS-92 added for the last of the product | MAT-T363 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 9 renamed (every open epic to an outcome; E10 "Tickets 7.0 released" is the closing epic, its "hygiene" bucket wording dropped; F10.4 "Reported defects closed"); new F11.4 Build waves from the plan (M.TIX-T531/T532) so the plan owner, not Agency, computes the waterfall; 8 requires added | MAT-T463 |

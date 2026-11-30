@@ -34,10 +34,10 @@ Each line is also a `tickets milestone check` on MS-15.
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | M.TIX-T390 Retire legacy planning tables | The ticket tree becomes the only planning model | M.TIX-T394 Freeze legacy writes (990), M.TIX-T395 Archive and drop tables (980) |
-| 800 | M.TIX-T391 Desktop planning tree | Milestone > epic > feature > task in Tickets Desktop, with rollups and execution order | M.TIX-T396 Milestone tree view (890), M.TIX-T397 Execution order (880) |
-| 700 | M.TIX-T392 Desktop refresh and controls | Delta refresh, and shared Components.Wpf dialogs and toasts | M.TIX-T235 Incremental refresh (790), M.TIX-T398 Shared Components controls (780) |
-| 600 | M.TIX-T393 Release 7.0 and hygiene | Orchestrator claim integration, a bughunt, docs that match the store, main green, and the deploy | M.TIX-T399 Workspace integration (690), M.TIX-T400 Hardening and docs (680), M.TIX-T401 Ship 7.0 (670), M.TIX-T502 Main green, known bugs fixed (660) |
+| 900 | M.TIX-T390 The ticket tree is the only plan | The legacy planning tables are archived and gone | M.TIX-T394 Freeze legacy writes (990), M.TIX-T395 Legacy tables archived and dropped (980) |
+| 800 | M.TIX-T391 The plan is visible in Desktop | Milestone > epic > feature > task in Tickets Desktop, with rollups and execution order | M.TIX-T396 Milestone tree view (890), M.TIX-T397 Execution order (880) |
+| 700 | M.TIX-T392 Desktop matches the family | Delta refresh, and the shared family dialogs and toasts | M.TIX-T235 Incremental refresh (790), M.TIX-T398 Shared family controls (780) |
+| 600 | M.TIX-T393 Tickets 7.0 released | The closing epic: integration, hardening, reported defects closed, then polished and deployed | M.TIX-T399 Workspace integration (690), M.TIX-T400 Hardening and docs (680), M.TIX-T502 Reported defects closed (660), M.TIX-T401 Polish and release 7.0 (670) |
 
 Open tasks (2026-11-30): T404 (drop tables); T405 tree view, then T188 epic filter; T178, T180 (MaModal dialogs);
 T385 (delete the old C:\Apps deploy); T421, T419, T418, T417 (main green and known bugs). Done since the reset: T176,
@@ -71,3 +71,4 @@ dump and a viewer that shows links and history.
 - 2026-11-30 - MAT-T360 consolidation: 74 open before -> done 2 (T177, T179), superseded 1 (T420 by T404), wont-do 53
   (T475 nothing to change; T422-T473 duplicates of T421), kept 18 (T417-T419, T421 recast under the new feature
   M.TIX-T502); spec: built 65 stories and tasks under closed epics T503-T523, MS-15 10 tasks, MS-92 3 stories (T524-T530).
+- 2026-11-30 — MAT-T462 source-to-sea pass (MAT-T463): epics renamed to outcomes; M.TIX-T393 is the closing "Tickets 7.0 released" epic; MS-92 gains F11.4 Build waves from the plan (M.TIX-T531).
