@@ -178,6 +178,10 @@ waves itself, then 8.0 is released.
 #### F11.3 Polish and release 8.0 — M.TIX-T529 — MS-92
 - **S11.3.1 Release 8.0 with sign-off** — M.TIX-T530 — MS-92 (requires T526, T528, T532). As the owner, 8.0.0 is deployed to R: Debug and Release with the CLI reinstalled, the docs match it, and I sign it off as the finished product.
 
+### Added by MAT-T477 (owner stories and cross-repo links)
+- **F M.TIX-T533 Desktop updates live over Relay** (epic M.TIX-T524, MS-92)
+  - S M.TIX-T534 Desktop hears changes over Relay: requires M.RLY-T87; related M.RLY-T89. Given Tickets Desktop is open, when any agent closes, files or links a ticket, then the change shows within seconds, delivered over Relay.
+
 ## 5. Non-functional requirements
 - Windows, .NET 10; the solution builds with 0 warnings (TreatWarningsAsErrors, Nullable).
 - The store is append-only: ticket rows are never deleted; only status, ref and the sanctioned, logged corrections change.
@@ -205,3 +209,4 @@ waves itself, then 8.0 is released.
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, docs, code and the ticket history; built product mirrored as closed epics E1-E6; MS-92 added for the last of the product | MAT-T363 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 9 renamed (every open epic to an outcome; E10 "Tickets 7.0 released" is the closing epic, its "hygiene" bucket wording dropped; F10.4 "Reported defects closed"); new F11.4 Build waves from the plan (M.TIX-T531/T532) so the plan owner, not Agency, computes the waterfall; 8 requires added | MAT-T463 |
+| 2026-11-30 | MAT-T477 owner story for Relay adoption | MAT-T477 |
