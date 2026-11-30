@@ -190486,6 +190486,17 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188537, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188538, 'M.TIX-T535', '2026-11-30T19:38:45Z', 'priority', '0', '575');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188539, 'M.TIX-T535', '2026-11-30T19:38:45Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188540, 'MAT-T478', '2026-11-30T19:39:01Z', 'working', NULL, 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188541, 'U.HARE-T243', '2026-11-30T19:39:29Z', 'link', 'requires U.HARE-T247', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188542, 'U.HARE-T247', '2026-11-30T19:39:29Z', 'link', 'U.HARE-T243 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188543, 'MAT-T478', '2026-11-30T19:39:33Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188544, 'U.HARE-T248', '2026-11-30T19:40:50Z', 'link', 'requires U.HARE-T246', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188545, 'U.HARE-T246', '2026-11-30T19:40:50Z', 'link', 'U.HARE-T248 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188546, 'U.HARE-T249', '2026-11-30T19:40:51Z', 'link', NULL, 'requires U.HARE-T246');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188547, 'U.HARE-T246', '2026-11-30T19:40:52Z', 'link', NULL, 'U.HARE-T249 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188548, 'U.HARE-T240', '2026-11-30T19:40:53Z', 'link', 'requires U.HARE-T247', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188549, 'U.HARE-T247', '2026-11-30T19:40:53Z', 'link', 'U.HARE-T240 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188550, 'U.HARE-T240', '2026-11-30T19:40:54Z', 'link', NULL, 'requires U.HARE-T248');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188551, 'U.HARE-T248', '2026-11-30T19:40:54Z', 'link', NULL, 'U.HARE-T240 requires');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -200458,7 +200469,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T89', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:30:09Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T91', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:09:54Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('MAT-T105', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-11-07T05:26:05Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('MAT-T478', NULL, 0, 'pdftransferjr@mindattic.com', 'eda188a9-e423-4922-adff-557d7f2948c8', '2026-11-30T19:39:01Z', '2026-11-30T19:39:01Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('MAT-T58', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:02:45Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('MAT-T59', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:10:13Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T109', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:35:28Z');
@@ -269000,12 +269010,11 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T239', 'MS-138', 
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T24', 'U.HARE-T64', 'requires', 'build order (UH-T34)');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T24', 'U.HARE-US-H2', 'implements', 'U.HARE-T118 audit: built by eb2d6e8; code on main');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T240', 'U.HARE-T239', 'part-of', NULL);
-INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T240', 'U.HARE-T247', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T240', 'U.HARE-T248', 'requires', 'MAT-T478: order is session (T248) -> combat (T240) -> world (T243) -> bots play a level (T249); removes the T248/T240 cycle');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T241', 'U.HARE-T238', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T241', 'U.HARE-T240', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T242', 'U.HARE-T240', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T243', 'U.HARE-T239', 'part-of', NULL);
-INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T243', 'U.HARE-T247', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T244', 'U.HARE-T242', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T244', 'U.HARE-T243', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T245', 'U.HARE-T243', 'part-of', NULL);
@@ -269015,8 +269024,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T246', 'U.HARE-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T247', 'U.HARE-T143', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T247', 'U.HARE-T239', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T247', 'UM-T98', 'requires', NULL);
-INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T248', 'U.HARE-T246', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T248', 'U.HARE-T247', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T249', 'U.HARE-T246', 'requires', 'MAT-T478: order is session (T248) -> combat (T240) -> world (T243) -> bots play a level (T249); removes the T248/T240 cycle');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T249', 'U.HARE-T247', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T249', 'U.HARE-T248', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('U.HARE-T25', 'U.HARE-T22', 'requires', 'build order (UH-T34)');
@@ -279035,8 +279044,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-11-30T19:16:37Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 908c40a');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:16:37Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 908c40a');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-11-30T19:42:20Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at f1b64a3');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:42:20Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at f1b64a3');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:16:38Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 906ed8d');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:16:38Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 906ed8d');
@@ -281603,6 +281612,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (22
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2287, 'MS-165', '2026-11-30T19:31:26Z', 'proposed', NULL, 'MAD-T22');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2288, 'MS-166', '2026-11-30T19:31:28Z', 'proposed', NULL, 'DW-T17');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2289, 'MS-166', '2026-11-30T19:31:29Z', 'proposed', NULL, 'DW-T18');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2290, 'MS-165', '2026-11-30T19:42:20Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at f1b64a3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2291, 'MS-165', '2026-11-30T19:42:20Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at f1b64a3)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
