@@ -626,3 +626,4 @@ updated: 2026-10-12
 | M.TIX-T494 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T495 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T496 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T497 | 2026-11-29 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
