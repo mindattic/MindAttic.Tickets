@@ -4694,6 +4694,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T22', 'AssetForge', 22, '2026-11-30', 'feature', 'open', 'Docs current and the owner has run every step on real art', '—', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T23', 'AssetForge', 23, '2026-11-30', 'docs', 'open', 'docs/overview.md names current consumers (GridGame.Unity, not GridGameGaiden), the R: install, licences and the known limitation; AGENTS.md purpose line updated', '—', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T24', 'AssetForge', 24, '2026-11-30', 'chore', 'open', 'Owner hands-on: run assetforge clean, crop and mesh normalize on real project art and accept the results', '—', 23, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T25', 'AssetForge', 25, '2026-11-30', 'feature', 'open', 'Every image clean-up and crop a project re-solves today (GridGame.Studio tools/remove_bg.py, tools/portrait_cut.py) is one AssetForge step', '—', 24, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T26', 'AssetForge', 26, '2026-11-30', 'feature', 'open', 'As a project pipeline, I want one AssetForge step that removes a background (edge-connected flood fill with calculated tolerance, colour-to-alpha unmixing), trims whitespace and cuts and centres a portrait into its frame, so that GridGame.Studio''s remove_bg.py and portrait_cut.py and any other project call AssetForge instead of keeping their own copies', '—', 25, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T1', 'Auto.GamePlay', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T2', 'Auto.GamePlay', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T3', 'Auto.GamePlay', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: open-ended bughunt; real bugs get their own fix tickets', 2, NULL);
@@ -4748,6 +4750,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T52', 'Auto.GamePlay', 52, '2026-11-30', 'feature', 'open', 'As the owner, I want frames flagged by oracles or parity diffs sent to a small vision model through MindAttic.Legion, its verdict attached to the finding, so that false positives drop without a model watching every frame. Acceptance: given a flagged frame, when triage is on, then the finding carries the model verdict, and no unflagged frame is ever sent', '—', 51, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T53', 'Auto.GamePlay', 53, '2026-11-30', 'feature', 'open', 'Docs current, version tagged, owner sign-off', '—', 52, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T54', 'Auto.GamePlay', 54, '2026-11-30', 'feature', 'open', 'As the owner, I want PERCEPTION.md, ORACLES.md and the engine docs to describe visual checks, the version tagged and a parity run watched end to end on REA.Bloodlines, so that 1.1 is finished. Acceptance: given the docs and tag, when I watch a parity run, then its report and findings match what I see', '—', 53, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T55', 'Auto.GamePlay', 55, '2026-11-30', 'feature', 'open', 'As a game repo, I want Auto.GamePlay''s s&box adapter to drive my game, so that no game keeps its own autoplay bridge', '—', 54, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T1', 'Auto.MidjourneyNav', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T2', 'Auto.MidjourneyNav', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T3', 'Auto.MidjourneyNav', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: open-ended bughunt; real bugs get their own fix tickets', 2, NULL);
@@ -5223,7 +5226,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T18', 'Dissertation.NestedHierarchyAbstraction', 18, '2026-11-30', 'docs', 'closed', 'Chapter 03: levels as abstraction functions; covers, disjoint, no buckets, one owner; the rubric formalised', 'abbbc59', 17, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T19', 'Dissertation.NestedHierarchyAbstraction', 19, '2026-11-30', 'docs', 'closed', 'Chapter 04: the requires graph across repos, waves as topological layers, asynchronous building, roll-up', '1e97d1d', 18, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T20', 'Dissertation.NestedHierarchyAbstraction', 20, '2026-11-30', 'docs', 'closed', 'Chapter 05: the written vision, one owner per concern, alignment across repos, Conway''s law', '31af034', 19, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T21', 'Dissertation.NestedHierarchyAbstraction', 21, '2026-11-30', 'docs', 'open', 'Chapter 02: WBS and waterfall, agile epics/stories, HTN planning, requirements engineering, LLM agent and multi-agent frameworks, human-in-the-loop; every claim cited', '—', 20, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T21', 'Dissertation.NestedHierarchyAbstraction', 21, '2026-11-30', 'docs', 'closed', 'Chapter 02: WBS and waterfall, agile epics/stories, HTN planning, requirements engineering, LLM agent and multi-agent frameworks, human-in-the-loop; every claim cited', '37aab81', 20, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T22', 'Dissertation.NestedHierarchyAbstraction', 22, '2026-11-30', 'docs', 'open', 'Appendix 90: each cited source with how far it was verified', '—', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T23', 'Dissertation.NestedHierarchyAbstraction', 23, '2026-11-30', 'docs', 'closed', 'Chapter 06: case-study design, data sources (ticket DB, git, agent reports, session record), measures for C1-C7 as pre-registered', '90c1710', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DNHA-T24', 'Dissertation.NestedHierarchyAbstraction', 24, '2026-11-30', 'chore', 'open', 'Compute C1-C6 from the ticket DB, specs, waterfall and hierarchy lint; raw data in appendix files', '—', 23, NULL);
@@ -6455,7 +6458,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAD-T972', 'Gadfly', 972, '2026-11-30', 'fix', 'open', 'Fails on main: Gadfly.Tests.Engine.OneQuestionPerTurnTests.AnOverlongDraft_IsRedrafted — Assert.That(q, Is.EqualTo("What happens to the light a leaf absorbs?")) Expected string length 41 but was 287. Strings differ at index 0. Expected: "What happens to the light a leaf absorbs?" But was: "Suppose leaf leaf leaf leaf leaf leaf leaf leaf leaf leaf lea..." -----------^ (bisected to 0d0c092 "Exam prompt v12: the examiner engages with the student''s own words, then presses that claim (GAD-T958)" on main, reopening GAD-T958''s work: fix what that commit changed so this passes again; bisected from the last green 1ee27e8 in 2 steps)', 'main@858518c', 971, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAD-T973', 'Gadfly', 973, '2026-11-30', 'fix', 'open', 'Fails on main: Gadfly.Tests.Engine.ExamPromptsTests.Question_ForbidsRevealingTheAnswer — Assert.That(ExamPrompts.Question, Does.Contain("never reveal or hint at the answer")) Expected: String containing "never reveal or hint at the answer" But was: "You are the examiner in a spoken Socratic oral exam: a conversation with one student, not a questionnaire read aloud. Your purpose is to... (bisected to 0d0c092 "Exam prompt v12: the examiner engages with the student''s own words, then presses that claim (GAD-T958)" on main, reopening GAD-T958''s work: fix what that commit changed so this passes again; bisected from the last green 1ee27e8 in 2 steps)', 'main@858518c', 972, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAD-T974', 'Gadfly', 974, '2026-11-30', 'fix', 'open', 'Fails on main: Gadfly.Tests.Server.Scenarios.MasterPlanScenarioTests.Scenario_C_AmbiguousAnswer — Assert.That(clarify.Question, Is.EqualTo(QuestionGenerator.Fallback(MoveKind.Clarify, "Photosynthesis", null))) Expected string length 80 but was 147. Strings differ at index 0. Expected: "When you talk about Photosynthesis, what exactly do you mean,..." But was: "You said, “It is when the plant ... (bisected to 0d0c092 "Exam prompt v12: the examiner engages with the student''s own words, then presses that claim (GAD-T958)" on main, reopening GAD-T958''s work: fix what that commit changed so this passes again; bisected from the last green 1ee27e8 in 2 steps)', 'main@858518c', 973, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAD-T975', 'Gadfly', 975, '2026-11-30', 'feature', 'open', 'The exam never ends because a clock ran out: the examiner ends it when the conversation reaches its natural conclusion (every objective settled), with a spoken close; no countdown cuts a student off mid-thought', '—', 974, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAD-T975', 'Gadfly', 975, '2026-11-30', 'feature', 'closed', 'The exam never ends because a clock ran out: the examiner ends it when the conversation reaches its natural conclusion (every objective settled), with a spoken close; no countdown cuts a student off mid-thought', 'f1bff88', 974, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAD-T976', 'Gadfly', 976, '2026-11-30', 'feature', 'open', 'Every test on main passes before the pilot; failures found by the suite are fixed here', '—', 975, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T1', 'GridGame.Studio', 1, '2026-11-21', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T2', 'GridGame.Studio', 2, '2026-11-21', 'feature', 'closed', 'GridGame.Studio: ThumbnailStudio moved here as one WPF app, plus Gallery tabs (Heroes/Enemies/Abilities paste-to-replace: background cut, centred 1024x1024, Figure update; 64px icons) and an eraser (circle/square 1-100 px), Python image steps run as one-off commands, no web server', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T3', 'GridGame.Studio', 3, '2026-11-21', 'feature', 'closed', 'Studio gallery: Backgrounds tab grouped by region (campaign.json Themes Name/Backgrounds set), replace any image or add the next numbered one (<set>_NN.jpg)', '—', 2, NULL);
@@ -6526,6 +6530,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T68', 'GridGame.Studio', 68, '2026-11-30', 'feature', 'open', 'As the owner, I edit enchant recipes, the cosmetics catalogue and season pass tiers in the Studio; the rules refuse anything that sells power', '—', 67, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T69', 'GridGame.Studio', 69, '2026-11-30', 'feature', 'open', 'Fit and finish, docs current, Release deployed, owner sign-off: the finished Studio', '—', 68, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T70', 'GridGame.Studio', 70, '2026-11-30', 'chore', 'open', 'As the owner, I edit one of each finished-game content type in the Studio Release build and the game''s validate agrees; the Studio then changes only when the game''s content does', '—', 69, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T71', 'GridGame.Studio', 71, '2026-11-30', 'feature', 'open', 'Studio cleans and crops art through AssetForge instead of its own scripts', '—', 70, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T72', 'GridGame.Studio', 72, '2026-11-30', 'feature', 'open', 'As the content author, I want Studio''s portrait and background clean-up done by AssetForge, so that one engine serves every project', '—', 71, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T1', 'GridGame.Unity', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| GG-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2', 'GridGame.Unity', 2, '2026-10-12', 'chore', 'closed', 'Gitignore local scratch art (content-drafts, portrait-repair working copies) so ~270 MB of PNGs never reaches LFS', '—', 1, '| GG-T2 | 2026-10-12 | chore | closed | Gitignore local scratch art (content-drafts, portrait-repair working copies) so ~270 MB of PNGs never reaches LFS | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T3', 'GridGame.Unity', 3, '2026-10-13', 'feature', 'closed', 'Archetype sub-kit pass: 3-5 sub-archetypes per role (Tank/Healer/Support/Mage/Striker), 2 new bespoke abilities per cluster in DefaultLoadout slots 1+4 (slot 0 role baseline kept per SynergyTests), 66 new abilities total', '`Every_hero_has_a_role_and_kits_match_it`, `Every_hero_ability_resolves_against_a_live_board`, `CatalogTests.Every_class_can_be_instantiated_and_has_art_reference`', 2, '| GG-T3 | 2026-10-13 | feature | closed | Archetype sub-kit pass: 3-5 sub-archetypes per role (Tank/Healer/Support/Mage/Striker), 2 new bespoke abilities per cluster in DefaultLoadout slots 1+4 (slot 0 role baseline kept per SynergyTests), 66 new abilities total | `Every_hero_has_a_role_and_kits_match_it`, `Every_hero_ability_resolves_against_a_live_board`, `CatalogTests.Every_class_can_be_instantiated_and_has_art_reference` |');
@@ -9174,6 +9180,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IDEA-T210', 'IdeaCms', 210, '2026-11-30', 'feature', 'open', 'As an Author, I can hand the CMS pixels instead of a file path — paste a base64 image (or a clipboard capture) and have it become a stored asset with a `/_media/{uid}` URL, so base64 never reaches a page. Lands in MindAttic.Media, surfaced…', '—', 209, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IDEA-T211', 'IdeaCms', 211, '2026-11-30', 'feature', 'open', 'Fit and finish, docs current, Release on R:, owner sign-off.', '—', 210, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IDEA-T212', 'IdeaCms', 212, '2026-11-30', 'feature', 'open', 'As the owner, I want IdeaCms 1.1 polished, documented and deployed, so that the finished CMS is what I run every day.', '—', 211, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IDEA-T213', 'IdeaCms', 213, '2026-11-30', 'chore', 'open', 'IdeaCms stops referencing MindAttic.Storage.Azure and stores files on local disk through MindAttic.Storage', '—', 212, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IP-T1', 'IdiotProof', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| IP-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IP-T2', 'IdiotProof', 2, '2026-10-12', 'chore', 'closed', '/commit now logs every commit as a ticket in this table', '`.claude/skills/commit/SKILL.md`', 1, '| IP-T2 | 2026-10-12 | chore | closed | /commit now logs every commit as a ticket in this table | `.claude/skills/commit/SKILL.md` |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('IP-T3', 'IdiotProof', 3, '2026-10-13', 'chore', 'closed', 'Standard deploy convention: root deploy.ps1 (change-gated, -Force/-Launch) writes C:\Apps\IdiotProof\deploy.bat; removed deploy-idiotproof.bat, publish-all.bat, launch.bat and Start* leftovers', 'deploy.ps1', 2, '| IP-T3 | 2026-10-13 | chore | closed | Standard deploy convention: root deploy.ps1 (change-gated, -Force/-Launch) writes C:\Apps\IdiotProof\deploy.bat; removed deploy-idiotproof.bat, publish-all.bat, launch.bat and Start* leftovers | deploy.ps1 |');
@@ -10230,6 +10237,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KP-T80', 'KdpPublish', 80, '2026-11-30', 'feature', 'open', 'As a maintainer, App.OnStartup''s argument handling is a tested parser (--crawl-categories, --probe-categories, --diagnose default step, --scan-bookshelf, auto-run codes, too-few-args), so a bad argument can never start live automation in the wrong mode', 'replaces wont-do KP-T6', 79, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KP-T81', 'KdpPublish', 81, '2026-11-30', 'feature', 'open', 'As a maintainer, MainWindow.FormatEvent/Truncate move to a static helper with NUnit tests for every OperatorEvent kind and the truncation boundaries, since that text is the durable run log', 'replaces wont-do KP-T7', 80, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KP-T82', 'KdpPublish', 82, '2026-11-30', 'feature', 'open', 'As the owner, docs/overview.md and docs/SPEC.md match the 2.0 app, and I sign off one full catalog pass where every pressed book shows Live with an Amazon link', '—', 81, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KP-T83', 'KdpPublish', 83, '2026-11-30', 'feature', 'open', 'KdpPublish announces each book that goes live on Kindle on the shared Relay bus', '—', 82, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KP-T84', 'KdpPublish', 84, '2026-11-30', 'feature', 'open', 'As the owner, I want every new Kindle listing announced on Relay, so that the wiki and Prose learn of it without polling', '—', 83, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T1', 'KnowYourMech', 1, '2026-11-25', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T2', 'KnowYourMech', 2, '2026-11-25', 'chore', 'closed', 'Rename drill terminology to quiz, make button text unselectable, and clean up naming/cruft across the app', 'a5f7760', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T3', 'KnowYourMech', 3, '2026-11-25', 'feature', 'closed', 'BattleMech ID flashcards with a fresh image every showing, rotating sources (Sarna TRO art/minis/game shots, DeviantArt fan art, Flickr minis, Lemmy posts, Commons, MechWiki), plus name, tonnage and visual tells on reveal', '9dc8758', 2, NULL);
@@ -10864,13 +10873,14 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T467', 'MindAttic.Agency', 467, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Automata, Auto.GamePlay, Auto.WebNav, Auto.MidjourneyNav, Android.Emulator.Suite, Corobs, Unity.Shared, Unity.Multiplayer, Unreal.Shared, Dissertation.Tools', '9bf0135 6487f44 bbc4f77 9fe58ed 6e4f91c c121f0b 9a777b6 8a8b3c5 57c17d5 f7e5e0f', 466, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T468', 'MindAttic.Agency', 468, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Prose, Prose.Wiki.GLMZ, KdpPublish', 'Prose c7fa847c8, Prose.Wiki.GLMZ 1e1f33a, KdpPublish e2bd558', 467, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T469', 'MindAttic.Agency', 469, '2026-11-30', 'chore', 'open', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Tutor, IdeaCms, ThinkTank, Gadfly, JobHunt, JoyceFit', '—', 468, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T470', 'MindAttic.Agency', 470, '2026-11-30', 'chore', 'open', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for IdiotProof, TaxRateCollector, OpenCredentials, MediaButler, JellyFinPoster, KnowYourMech', '—', 469, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T471', 'MindAttic.Agency', 471, '2026-11-30', 'chore', 'open', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for GridGame.Unity, GridGame.Studio', '—', 470, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T470', 'MindAttic.Agency', 470, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for IdiotProof, TaxRateCollector, OpenCredentials, MediaButler, JellyFinPoster, KnowYourMech', 'IdiotProof 189035b3, TaxRateCollector b8907c4, OpenCredentials 5385923, MediaButler/JellyFinPoster/KnowYourMech see job report', 469, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T471', 'MindAttic.Agency', 471, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for GridGame.Unity, GridGame.Studio', 'GridGame.Unity cb11f0ae, GridGame.Studio 8587d4d', 470, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T472', 'MindAttic.Agency', 472, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for SpaceGod.Unreal, SpaceGod.Studio, Unreal.Playground, Unreal.Eve, REA.Bloodlines', '355a480 (SpaceGod.Unreal), 4c282b8 (SpaceGod.Studio), b9511e1 (Unreal.Playground), b604681 (Unreal.Eve), f5f3ff9 (REA.Bloodlines)', 471, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T473', 'MindAttic.Agency', 473, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Unity.Cursory, UnityRonin, TownWalker, MindPuck.Web, MindPuck.Unity, MindPuck.Unreal, Unity.Rea.Ricochet, Unity.Rea.Hare, Unity.Rea.Chain, Unity.Rea.QuickDuel, Unity.Rea.Incognito, Unity.Rea.Overworld, Unity.Rea.ProjectVania', '908e35d UC, 8fd1d60 U.RON (local: repo archived), f8f38f1 GGC, b0490dc MP, 1755a92 MPU, cdd74a1 MIN, 5866aac U.RICO, c8d1813 U.HARE, 6700467 U.CHN, 956d83d UQD, 6ff7749 U.INC, 2d41ec6 U.OVW, 1280403 U.VAN', 472, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T474', 'MindAttic.Agency', 474, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Mods.MechWarrior5.SaveEditor, Mods.GTFO.EZ, Mods.GTFO.EZ.AbsurdWeapons, Mods.GTFO.EZ.AbsurdItems, Mods.GTFO.EZ.AbsurdMoves, Mods.GTFO.EZ.Shared, Mods.GTFO.SkipDrop, Mods.GTFO.CrashTestDummies, Mods.RogueTrader.Overwatch, Mods.RogueTrader.Brevity, Mods.RogueTrader.Shared, Mods.Cyberpunk2077.WebSlinger, Mods.Cyberpunk2077.ShootDodge', 'M5SE 7004d4b, G.EZ 92a715d, G.AWPN 767da88, GAI 4ab89cd, GAM be1526c, GES 5fec4b6, G.SD 7efcfd9, G.CTD dd95f2b, RTO f77c2c6, RTB a9e8058, RTS f8e1fe0, C2WS 9451bab, C2SD d045c10', 473, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T475', 'MindAttic.Agency', 475, '2026-11-30', 'chore', 'open', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Dissertation.ElenchusAtScale, Dissertation.SyntheticExchangeTheory, Formicarium, Hardware.ChiMesh, Hardware.Claudia', '—', 474, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T476', 'MindAttic.Agency', 476, '2026-11-30', 'chore', 'open', 'MAT-T360 plus MAT-T462 treatment for repos that were never consolidated: AssetForge, MindAttic.Docs, MindAttic.Docs.Wiki (each: triage, docs/SPEC.md, release sequence, tree, source-to-sea rubric); SendToYouTube has no commits: report it for the owner, write nothing', '—', 475, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T475', 'MindAttic.Agency', 475, '2026-11-30', 'chore', 'closed', 'MAT-T462 job: abstraction audit, one-owner re-points, requires graph and SPEC alignment for Dissertation.ElenchusAtScale, Dissertation.SyntheticExchangeTheory, Formicarium, Hardware.ChiMesh, Hardware.Claudia', 'DEAS 81c406d, SET 833af70, Formicarium 31af2ad, Hardware.ChiMesh 660c64f, Hardware.Claudia 53d764a', 474, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T476', 'MindAttic.Agency', 476, '2026-11-30', 'chore', 'closed', 'MAT-T360 plus MAT-T462 treatment for repos that were never consolidated: AssetForge, MindAttic.Docs, MindAttic.Docs.Wiki (each: triage, docs/SPEC.md, release sequence, tree, source-to-sea rubric); SendToYouTube has no commits: report it for the owner, write nothing', 'AssetForge 4dfb9ca, MindAttic.Docs 908c40a, MindAttic.Docs.Wiki 906ed8d', 475, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T477', 'MindAttic.Agency', 477, '2026-11-30', 'chore', 'open', 'File the owner-repo stories the MAT-T462 jobs reported missing (docs/portfolio-consolidation/SOURCE_TO_SEA_RESULTS.md) under the right features, approved, and add the consumer requires links', '—', 476, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T1', 'MindAttic.Authentication', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.AUTH-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T2', 'MindAttic.Authentication', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.LoginAsync core pipeline (Services/AuthenticationService.cs; only its alert side effects are tested today): account- or IP-throttled login calls VerifyDecoy, audits Throttled/Locked and returns Failed without a user lookup; unknown and inactive users both run the decoy and audit UnknownUser vs Disabled; bad password records failures on both Account and Ip scopes and audits BadPassword; success resets both throttles, applies ApplyRehash only when Verify reports NeedsRehash, stamps LastLoginUtc, creates an AuthSession with hashed IP, 512-char-truncated user agent and AbsoluteExpiry = now + AbsoluteTimeout; MfaEnabled users get MfaRequired with no session and no claims; claims include NameIdentifier, UserId, Name, Role, SecurityStamp, SessionId, amr=pwd, plus MustChangePassword/MustEnrollMfa flags only when set - this is the login gate, so regressions here are security bugs', 'fed920d', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T3', 'MindAttic.Authentication', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.ConfirmMfaAsync (Services/AuthenticationService.cs): missing, inactive or non-MFA user returns Failed; locked account audits MfaChallenge Throttled; valid TOTP succeeds and persists LastTotpStepUsed so the same code cannot be replayed; TOTP with no enabled secret or an unprotectable (tampered) SecretEncrypted fails without throwing; recovery code is trimmed, matched against unused codes only, marks UsedUtc and cannot be reused; failure records Account+Ip failures and audits MfaBad; success resets throttles, creates a session, audits RecoveryUsed vs MfaChallenge, and returns claims with amr pwd and mfa - second-factor correctness and replay protection', 'AuthenticationServiceConfirmMfaTests', 2, NULL);
@@ -10994,6 +11004,10 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T121', 'MindAttic.Authentication', 121, '2026-11-30', 'feature', 'open', 'As a U, I list, rename and remove my passkeys, keeping at least one working factor; as an Admin, I can require a passkey for admins. Acceptance: removing the last factor is refused; RequirePasskeyForAdmin forces enrollment', '—', 120, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T122', 'MindAttic.Authentication', 122, '2026-11-30', 'feature', 'open', '11.0 ships with passkeys documented, consumers ticketed and the owner''s sign-off', '—', 121, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T123', 'MindAttic.Authentication', 123, '2026-11-30', 'feature', 'open', 'As a Host, 11.0 is in C:\LocalNuGet with the passkey setup documented in docs/ and SECURITY_SPEC, the AITM residual marked closed, and each consumer repo ticketed to move to it. Acceptance: the owner registers a passkey in one consuming app and signs in with it', '—', 122, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T124', 'MindAttic.Authentication', 124, '2026-11-30', 'feature', 'open', 'As an admin, I want to invite someone by email with a set-your-own-password link, so that I never handle their password', '—', 123, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T125', 'MindAttic.Authentication', 125, '2026-11-30', 'feature', 'open', 'Users sign in through their institution''s single sign-on (SAML or OIDC) with no separate password', '—', 124, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T126', 'MindAttic.Authentication', 126, '2026-11-30', 'feature', 'open', 'A host enables SAML or OIDC sign-in per institution', '—', 125, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T127', 'MindAttic.Authentication', 127, '2026-11-30', 'feature', 'open', 'As a student or staff member, I want to sign in with my institution''s account, so that I keep no separate password', '—', 126, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAA-T1', 'MindAttic.Avatar', 1, '2026-11-20', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAA-T2', 'MindAttic.Avatar', 2, '2026-11-20', 'chore', 'closed', 'Bootstrap the repo: AGENTS.md/CLAUDE.md forwarders, npm package @mindattic/avatar plus .NET 10 MindAttic.Avatar (ElevenLabs TTS, ASP.NET Core helpers), NuGet.config, commit-msg hook, README skeleton, docs site', '4593f11', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAA-T3', 'MindAttic.Avatar', 3, '2026-11-20', 'feature', 'closed', 'ElevenLabs TTS client (.NET): streaming with-timestamps (HTTP) and WebSocket input streaming, voice and model settings, character alignment to word timings, key from MindAttic.Vault, cache for fixed phrases', '3acd43e', 2, NULL);
@@ -11411,6 +11425,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.COMP-T286', 'MindAttic.Components', 286, '2026-11-30', 'feature', 'closed', 'As a site owner, I rebuild my hand-made page from the package and only its MINDATTIC.COMPONENTS marker blocks change, proven identical by tests/parity', 'built: web/build/build-sites.mjs, web/tests/parity', 285, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.COMP-T287', 'MindAttic.Components', 287, '2026-11-30', 'feature', 'closed', 'com.mindattic.components.unity: themed uGUI + TMP menus and controls for the MindAttic games', 'built: com.mindattic.components.unity 1.0.0', 286, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.COMP-T288', 'MindAttic.Components', 288, '2026-11-30', 'feature', 'closed', 'MenuStack, modals, toasts, controls, keyboard/gamepad navigation and HUD widgets', 'built', 287, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.COMP-T289', 'MindAttic.Components', 289, '2026-11-30', 'feature', 'open', 'The Unity package gives games every control they need, themed from the game''s own tokens', '—', 288, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.COMP-T290', 'MindAttic.Components', 290, '2026-11-30', 'feature', 'open', 'As a game, I want the shared Unity controls styled from my design tokens, so that I keep one look without writing my own controls', '—', 289, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('CS-T1', 'MindAttic.Components.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('CS-T2', 'MindAttic.Components.SIDEBAR', 2, '2026-11-07', 'fix', 'wont-do', 'Fails on main: MindAttic.Components.Wpf.Tests.MaMessageBoxTests.MindAttic.Components.Wpf.Tests.MaMessageBoxTests.The_package_is_version_26 — Assert.Equal() Failure: Values differ Expected: 28 Actual: 29 (landed on main since the last green run: tickets M.COMP-T168, M.COMP-T167 in f2700ba MindAttic.Components.Wpf 29.0.0: MaTabControl.AllowReorder opt-in drag-to-reorder for MaTabItems, with MaTabItem.IsLocked keeping any tab in its own fixed slot and a Reordered event for the consumer to apply and persist the move itself (M.COMP-T168); 031cae7 MindAttic.Components.Wpf 28.0.0: MaCalloutToolTip / MaCallout, a callout tooltip whose arrow points at its target and that flips and shifts to stay on its monitor like Floating UI (M.COMP-T167))', 'Owner: SIDEBAR branch tickets closed wont-do (2026-11-26)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('CS-T3', 'MindAttic.Components.SIDEBAR', 3, '2026-11-08', 'fix', 'closed', 'Fails on main: MindAttic.Components.Wpf.Tests.MaSecretBoxTests.MindAttic.Components.Wpf.Tests.MaSecretBoxTests.A_reveal_hides_itself_after_the_timeout — Assert.True() Failure Expected: True Actual: False (landed on main since the last green run: tickets M.COMP-T170, M.COMP-T171, M.COMP-T172, M.COMP-T168, M.COMP-T167 in e915abd MaBadge''s text content (e.g. "zzz") is visually centered by tightening its ContentPresenter''s line height to the badge''s own FontSize, not just box-centered by M.COMP-T170''s StackPanel fix; MaTabItem gets TrailingContent/TrailingContentTemplate, arbitrary content docked exactly where Trailing sits (including right-aligned in TabStripPlacement=Left), for a consumer whose trailing figures are more than a string (M.COMP-T171) (M.COMP-T172); afe5e15 MindAttic.Components.Wpf 30.0.0: MaBadge''s own ControlTemplate centers its glyph/content, instead of a StackPanel hugging the left edge whenever the badge is forced bigger than its content (M.COMP-T170); f2700ba MindAttic.Components.Wpf 29.0.0: MaTabControl.AllowReorder opt-in drag-to-reorder for MaTabItems, with MaTabItem.IsLocked keeping any tab in its own fixed slot and a Reordered event for the consumer to apply and persist the move itself (M.COMP-T168); 031cae7 MindAttic.Components.Wpf 28.0.0: MaCalloutToolTip / MaCallout, a callout tooltip whose arrow points at its target and that flips and shifts to stay on its monitor like Floating UI (M.COMP-T167))', 'passes on main@6a0c2a4', 2, NULL);
@@ -11523,6 +11539,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.DPLY-T75', 'MindAttic.Deploy', 75, '2026-11-30', 'feature', 'open', 'Docs current and the owner deploys an app end to end', '—', 74, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.DPLY-T76', 'MindAttic.Deploy', 76, '2026-11-30', 'feature', 'open', 'docs/ and the BIBLE describe 2.0; the owner deploys one app and one root site from the CLI', '—', 75, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.DPLY-T77', 'MindAttic.Deploy', 77, '2026-11-30', 'feature', 'open', 'MS-48 closes: the docs describe the tool as it is, and the owner deploys the live sites from it', '—', 76, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.DPLY-T78', 'MindAttic.Deploy', 78, '2026-11-30', 'feature', 'open', 'As the owner, I want MediaWiki sites deployed through the sites pipeline, so that no wiki keeps its own deploy script', '—', 77, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T1', 'MindAttic.Docs', 1, '2026-11-30', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T2', 'MindAttic.Docs', 2, '2026-11-30', 'feature', 'closed', 'Every public MindAttic repo''s README and docs gathered into one hub', 'built: 4440b00 (MAT-T351)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T3', 'MindAttic.Docs', 3, '2026-11-30', 'feature', 'closed', 'Front page and docs of every public wip repo copied with links and images intact', 'built: 4440b00, cbf9081', 2, NULL);
@@ -12035,6 +12052,17 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T129', 'MindAttic.Legion', 129, '2026-11-30', 'feature', 'open', 'Legion resolves every provider key through Vault only and checks key health through Vault''s probe instead of its own', '—', 128, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T130', 'MindAttic.Legion', 130, '2026-11-30', 'feature', 'open', 'Remove LegionClient''s caller-supplied key-lookup override and any env/config fallback; MindAtticCredentialStore reads Vault only; fix Kimi base URL api.moonshot.cn -> api.moonshot.ai to match Vault', '—', 129, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T131', 'MindAttic.Legion', 131, '2026-11-30', 'feature', 'open', 'LlmHealthCheck.cs calls Vault''s catalog-driven probe and verdicts (M.VALT-T207/T208) instead of its own per-provider checks', '—', 130, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T132', 'MindAttic.Legion', 132, '2026-11-30', 'feature', 'open', 'When one key of a provider is rejected or rate limited, Legion moves to the next key Vault holds for that provider', '—', 131, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T133', 'MindAttic.Legion', 133, '2026-11-30', 'feature', 'open', 'As an app, I want Legion to try my provider''s other Vault keys when one fails, so that one dead key never stops my work', '—', 132, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T134', 'MindAttic.Legion', 134, '2026-11-30', 'feature', 'open', 'A fake provider host apps can point Legion at, so their end-to-end tests run without spending', '—', 133, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T135', 'MindAttic.Legion', 135, '2026-11-30', 'feature', 'open', 'As an app maintainer, I want Legion to answer from a scripted fake provider in tests, so that end-to-end runs cost nothing', '—', 134, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T136', 'MindAttic.Legion', 136, '2026-11-30', 'feature', 'open', 'Generated speech, image and video, and calls from any language, all go through Legion with Vault credentials', '—', 135, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T137', 'MindAttic.Legion', 137, '2026-11-30', 'feature', 'open', 'Legion calls speech, image and video generation providers through the same client and Vault keys as chat', '—', 136, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T138', 'MindAttic.Legion', 138, '2026-11-30', 'feature', 'open', 'As an app, I want to generate speech, images and video through Legion, so that I keep no provider client of my own', '—', 137, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T139', 'MindAttic.Legion', 139, '2026-11-30', 'feature', 'open', 'Programs that are not .NET call Legion through a local HTTP or command-line front', '—', 138, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T140', 'MindAttic.Legion', 140, '2026-11-30', 'feature', 'open', 'As a device such as Claudia''s Pi, I want to call Legion over the network, so that I hold no provider keys myself', '—', 139, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T141', 'MindAttic.Legion', 141, '2026-11-30', 'feature', 'open', 'Docs current, Legion 30 published, owner sign-off', '—', 140, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T142', 'MindAttic.Legion', 142, '2026-11-30', 'feature', 'open', 'As the owner, I want Legion 30 published with docs current, so that every app can move its media and device calls onto it', '—', 141, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T1', 'MindAttic.Log', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.LOGS-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T2', 'MindAttic.Log', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Reader LogQueryService.QueryAsync filtering (MindAttic.Log.Reader/Services/LogQueryService.cs, LogFilter.cs): seed a temp MindAttic.Log.db via MindAtticSqliteSink or LogSchema DDL and assert SinceUtc/UntilUtc bounds are inclusive, MinLevel keeps Level at or above, Application is exact match, Category and SearchText are case-insensitive substring LIKE matches, filters combine with AND, empty filter returns everything, results are newest-first and capped at MaxResults; also LogFilter JSON from app.js (web camelCase, MaxResults accepted as a string, default 500). The Reader has no test coverage at all and this is the viewer''s whole query surface.', 'c34ec76', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T3', 'MindAttic.Log', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for Reader LogQueryService robustness and row mapping: QueryAsync returns empty for a missing file and for a non-SQLite or table-less file instead of throwing, opens read-only (no file created, no writes) and can read while a MindAtticSqliteSink holds the db open in WAL mode, ReadEntry round-trips every column (nullable Category/MessageTemplate/Exception/PropertiesJson/CorrelationId/MachineName as null, TimestampUtc parsed as UTC Kind regardless of current culture); plus DiscoverApps lists only app folders containing MindAttic.Log.db, ordered case-insensitively, and returns empty when the Logging bucket is absent (redirect APPDATA or VaultPaths root for the test).', 'b33671b', 2, NULL);
@@ -12092,6 +12120,11 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T55', 'MindAttic.Log', 55, '2026-11-30', 'feature', 'closed', 'As the owner, I deploy and run the Reader from R:\MindAttic\Apps\MindAttic.Log through the shared run menu', 'built: 5af4b5d', 54, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T56', 'MindAttic.Log', 56, '2026-11-30', 'feature', 'closed', '3.0.0 on the local feed', 'built', 55, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T57', 'MindAttic.Log', 57, '2026-11-30', 'feature', 'closed', 'As a consuming app, I reference MindAttic.Log 3.0.0 (with snupkg) from C:\LocalNuGet', 'built: C:\LocalNuGet\MindAttic.Log.3.0.0.nupkg', 56, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T58', 'MindAttic.Log', 58, '2026-11-30', 'feature', 'open', 'Anyone can search every app''s logs in one place and see repeated failures grouped as issues', '—', 57, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T59', 'MindAttic.Log', 59, '2026-11-30', 'feature', 'open', 'Search across apps and group repeated errors into issues with counts and first and last seen', '—', 58, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T60', 'MindAttic.Log', 60, '2026-11-30', 'feature', 'open', 'As the owner, I want to search all apps'' logs and see repeated errors as issues, so that I know what is breaking without reading raw lines', '—', 59, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T61', 'MindAttic.Log', 61, '2026-11-30', 'feature', 'open', 'Docs current, 5.0 published, owner sign-off', '—', 60, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LOGS-T62', 'MindAttic.Log', 62, '2026-11-30', 'feature', 'open', 'As the owner, I want Log 5.0 published with docs current, so that apps can drop their own log stores', '—', 61, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.CAPT-T1', 'MindAttic.Media.Capture', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.CAPT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.CAPT-T2', 'MindAttic.Media.Capture', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for the agent HTTP API (src/MindAttic.Capture.Agent/ApiServer.cs): start ApiServer on a free port against a fake ICapture and cover bearer-token auth (missing/wrong token rejected, token from InfoFile accepted), CORS allowOrigin echo, each op (raise, marker, screenshot, record/start|stop|pause|resume, clip, replay) reaching the fake, unknown op -> error status, oversized body rejected by ReadBodyAsync, NaN/out-of-range seconds clamped, /status shape, and the /ws WebSocket path; only IsAllowedOrigin is tested today and this is the remote-control surface', '9770dd8 tests/MindAttic.Capture.Windows.Tests/ApiServerTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.CAPT-T3', 'MindAttic.Media.Capture', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for crash recovery (SessionFinalizer.RunAsync/RecoverAsync/DeleteTape and TapeState.OwnerIsAlive): orphaned session tapes whose owner PID/start-ticks are dead get finalized, live-owner tapes are left alone, orphaned scratch (non-session) tapes are discarded, empty tape dir yields no files, DeleteTape removes the tape then empty session staging and .staging folders but keeps non-empty ones; this is what saves footage after a crash and is untested', '0d8ae74 tests/MindAttic.Capture.Tests/SessionFinalizerTests.cs', 2, NULL);
@@ -15022,6 +15055,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2519', 'MindAttic.Orchestrator', 2519, '2026-11-30', 'feature', 'open', 'As the owner, I want each dependent repo built against the new packages with a fix filed where it breaks, and every active milestone and job in one board, so that cross-repo work is visible and safe', '—', 2518, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2520', 'MindAttic.Orchestrator', 2520, '2026-11-30', 'feature', 'open', 'Fit and finish, docs current, the owner''s sign-off: the finished Orchestrator', '—', 2519, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2521', 'MindAttic.Orchestrator', 2521, '2026-11-30', 'feature', 'open', 'As the owner, I want a cross-repo job run end to end on mixed models, docs current and a Release redeploy signed off, so that the Orchestrator is finished', '—', 2520, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2522', 'MindAttic.Orchestrator', 2522, '2026-11-30', 'feature', 'open', 'The Orchestrator publishes and receives job and ticket events on the shared Relay bus instead of its own named pipe', '—', 2521, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2523', 'MindAttic.Orchestrator', 2523, '2026-11-30', 'feature', 'open', 'As the owner, I want the Orchestrator''s job and ticket events on Relay, so that every app sees them through one bus', '—', 2522, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T1', 'MindAttic.Orchestrator.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T2', 'MindAttic.Orchestrator.SIDEBAR', 2, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.The_org_login_toolbar_is_the_Logins_dialogs_body — Assert.That(code, Does.Not.Contain("SettingsModal").And.Not.Contain("SizeSettings")) Expected: not String containing "SettingsModal" and not containing "SizeSettings" But was: "using System.Collections.Specialized; using System.Runtime.InteropServices; using System.Windows; using System.Windows.A... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T3', 'MindAttic.Orchestrator.SIDEBAR', 3, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.LibraryOnlyXamlTests.Every_xaml_element_is_a_library_control_or_library_styled — Assert.That(Violations(files), Is.Empty) Expected: <empty> But was: < "MainWindow.xaml:33 <Style>: a style with a template or resources of its own", "MainWindow.xaml:42 <ControlTemplate>: neither a library control nor library-styled", "MainWindow.xaml:43 <Border>: Background="{TemplateBinding Bac... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 2, NULL);
@@ -16161,6 +16196,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T530', 'MindAttic.Tickets', 530, '2026-11-30', 'chore', 'open', 'As the owner, MindAttic.Tickets 8.0.0 is built, deployed to R:\MindAttic\Apps\MindAttic.Tickets Debug and Release with the CLI reinstalled, docs (overview, BIBLE, SPEC) match it, and I sign it off as the finished product', '—', 529, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T531', 'MindAttic.Tickets', 531, '2026-11-30', 'feature', 'open', 'Tickets layers every open leaf into build waves from the cross-repo requires graph (the waterfall), so the plan owner computes build order instead of Agency''s script', '—', 530, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T532', 'MindAttic.Tickets', 532, '2026-11-30', 'feature', 'open', 'As the owner and the Orchestrator, I want ''tickets waterfall [--json]'' to list every open leaf by wave (wave 0 = nothing open to wait for; a container prerequisite counts as its leaves; cycles reported), so that MindAttic.Agency''s build-waterfall.ps1 just renders its output', '—', 531, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T533', 'MindAttic.Tickets', 533, '2026-11-30', 'feature', 'open', 'Tickets Desktop hears ticket and milestone changes on the shared Relay bus', '—', 532, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T534', 'MindAttic.Tickets', 534, '2026-11-30', 'feature', 'open', 'As the owner, I want Tickets Desktop to refresh when tickets change, so that the plan on screen is always current', '—', 533, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -19746,6 +19783,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1407', 'Prose', 1407, '2026-11-30', 'feature', 'open', 'Replace Prose''s Serilog file sinks and its own LoggingService/LogIssue store with MindAttic.Log, keeping log search and issue grouping by consuming whatever MindAttic.Log offers (needs a MindAttic.Log story for searchable logs)', '—', 1406, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1408', 'Prose', 1408, '2026-11-30', 'feature', 'open', 'Drop AzureBlobAudioStore, DualWriteAudioStore and the Azure.Storage.Blobs, Azure.Identity and MindAttic.Storage.Azure references; audio and files go through MindAttic.Storage''s local-disk store', '—', 1407, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1409', 'Prose', 1409, '2026-11-30', 'feature', 'open', 'Prose''s KDP operator reads and completes every KDP page it meets (React checkboxes, popover modals), so KdpPublish can list books without hand finishing', '—', 1408, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1410', 'Prose', 1410, '2026-11-30', 'feature', 'open', 'Prose''s own speech and video clients (ElevenLabs, Sora) move onto Legion''s generated-media calls; Prose keeps no provider client', '—', 1409, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('PRS-T1411', 'Prose', 1411, '2026-11-30', 'feature', 'open', 'As the owner, I want Prose''s wiki sync to call the shared wiki engine, so that only MindAttic.Docs.Wiki keeps the MediaWiki code', '—', 1410, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GW-T1', 'Prose.Wiki.GLMZ', 1, '2026-11-19', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GW-T2', 'Prose.Wiki.GLMZ', 2, '2026-11-21', 'feature', 'closed', 'Every universe gets a wiki: this site repo becomes the template (site.json carries the universe, deploy.py reads it), new-universe-wiki.ps1 scaffolds <UNIVERSE>.Wiki, and docs/prose-and-wiki.md sets who does what between Prose and the wiki', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GW-T3', 'Prose.Wiki.GLMZ', 3, '2026-11-21', 'chore', 'closed', 'Rename the site repo GLMZ.Wiki to Prose.Wiki.GLMZ (the next is Prose.Wiki.SCRY): folder, GitHub repo, ticket registry, the scaffold''s naming and every reference', '—', 2, NULL);
@@ -189729,6 +189768,401 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187862, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187863, 'GAD-T975', '2026-11-30T19:08:31Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187864, 'MAT-T473', '2026-11-30T19:08:33Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187865, 'MAT-T473', '2026-11-30T19:08:33Z', 'ref', '—', '908e35d UC, 8fd1d60 U.RON (local: repo archived), f8f38f1 GGC, b0490dc MP, 1755a92 MPU, cdd74a1 MIN, 5866aac U.RICO, c8d1813 U.HARE, 6700467 U.CHN, 956d83d UQD, 6ff7749 U.INC, 2d41ec6 U.OVW, 1280403 U.VAN');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187866, 'MAT-T475', '2026-11-30T19:09:17Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187867, 'MAT-T475', '2026-11-30T19:09:17Z', 'ref', '—', 'DEAS 81c406d, SET 833af70, Formicarium 31af2ad, Hardware.ChiMesh 660c64f, Hardware.Claudia 53d764a');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187868, 'AF-T17', '2026-11-30T19:09:27Z', 'link', NULL, 'part-of MS-164');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187869, 'MAT-T470', '2026-11-30T19:09:28Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187870, 'MAT-T470', '2026-11-30T19:09:28Z', 'ref', '—', 'IdiotProof 189035b3, TaxRateCollector b8907c4, OpenCredentials 5385923, MediaButler/JellyFinPoster/KnowYourMech see job report');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187871, 'MAD-T12', '2026-11-30T19:09:32Z', 'link', NULL, 'part-of MS-165');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187872, 'DW-T10', '2026-11-30T19:09:38Z', 'link', NULL, 'part-of MS-166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187873, 'MAT-T477', '2026-11-30T19:10:49Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187874, 'MAT-T477', '2026-11-30T19:10:49Z', 'name', NULL, 'File missing owner stories');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187875, 'MAT-T477', '2026-11-30T19:10:49Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187876, 'MAT-T477', '2026-11-30T19:10:49Z', 'link', NULL, 'part-of MAT-T462');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187877, 'MAT-T462', '2026-11-30T19:10:50Z', 'link', NULL, 'MAT-T477 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187878, 'MAT-T477', '2026-11-30T19:10:50Z', 'priority', '0', '900');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187879, 'MAT-T477', '2026-11-30T19:10:50Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187880, 'MAT-T471', '2026-11-30T19:10:59Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187881, 'MAT-T471', '2026-11-30T19:10:59Z', 'ref', '—', 'GridGame.Unity cb11f0ae, GridGame.Studio 8587d4d');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187882, 'MAT-T477', '2026-11-30T19:11:00Z', 'working', NULL, 'eda188a9-e423-4922-adff-557d7f2948c8');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187883, 'MAT-T477', '2026-11-30T19:11:13Z', 'working', 'eda188a9-e423-4922-adff-557d7f2948c8', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187884, 'MAT-T477', '2026-11-30T19:11:22Z', 'working', NULL, 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187885, 'MAT-T477', '2026-11-30T19:11:26Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187886, 'AF-T25', '2026-11-30T19:12:43Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187887, 'AF-T25', '2026-11-30T19:12:43Z', 'name', NULL, 'One clean-up and crop step for every project');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187888, 'AF-T25', '2026-11-30T19:12:44Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187889, 'AF-T25', '2026-11-30T19:12:45Z', 'link', NULL, 'part-of AF-T17');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187890, 'AF-T17', '2026-11-30T19:12:45Z', 'link', NULL, 'AF-T25 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187891, 'AF-T25', '2026-11-30T19:12:45Z', 'priority', '0', '900');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187892, 'AF-T25', '2026-11-30T19:12:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187893, 'AF-T25', '2026-11-30T19:12:46Z', 'priority', '900', '985');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187894, 'AF-T26', '2026-11-30T19:12:47Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187895, 'AF-T26', '2026-11-30T19:12:47Z', 'name', NULL, 'Clean up and crop images');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187896, 'AF-T26', '2026-11-30T19:12:47Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187897, 'AF-T26', '2026-11-30T19:12:48Z', 'link', NULL, 'part-of AF-T25');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187898, 'AF-T25', '2026-11-30T19:12:48Z', 'link', NULL, 'AF-T26 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187899, 'AF-T26', '2026-11-30T19:12:48Z', 'priority', '0', '985');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187900, 'AF-T26', '2026-11-30T19:12:48Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187901, 'AF-T23', '2026-11-30T19:12:50Z', 'link', NULL, 'requires AF-T26');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187902, 'AF-T26', '2026-11-30T19:12:50Z', 'link', NULL, 'AF-T23 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187903, 'AF-T26', '2026-11-30T19:12:51Z', 'link', NULL, 'related GGS-T50');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187904, 'GGS-T50', '2026-11-30T19:12:51Z', 'link', NULL, 'AF-T26 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187905, 'AF-T26', '2026-11-30T19:12:52Z', 'link', NULL, 'related GGS-T9');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187906, 'GGS-T9', '2026-11-30T19:12:52Z', 'link', NULL, 'AF-T26 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187907, 'DNHA-T21', '2026-11-30T19:14:03Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187908, 'DNHA-T21', '2026-11-30T19:14:03Z', 'ref', '—', '37aab81');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187909, 'M.ORCH-T2522', '2026-11-30T19:14:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187910, 'M.ORCH-T2522', '2026-11-30T19:14:41Z', 'name', NULL, 'Job and ticket events travel over Relay');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187911, 'M.ORCH-T2522', '2026-11-30T19:14:42Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187912, 'M.ORCH-T2522', '2026-11-30T19:14:42Z', 'link', NULL, 'part-of M.ORCH-T2475');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187913, 'M.ORCH-T2475', '2026-11-30T19:14:42Z', 'link', NULL, 'M.ORCH-T2522 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187914, 'M.ORCH-T2522', '2026-11-30T19:14:43Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187915, 'M.ORCH-T2522', '2026-11-30T19:14:43Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187916, 'M.ORCH-T2523', '2026-11-30T19:14:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187917, 'M.ORCH-T2523', '2026-11-30T19:14:44Z', 'name', NULL, 'Events reach every app over Relay');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187918, 'M.ORCH-T2523', '2026-11-30T19:14:44Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187919, 'M.ORCH-T2523', '2026-11-30T19:14:45Z', 'link', NULL, 'part-of M.ORCH-T2522');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187920, 'M.ORCH-T2522', '2026-11-30T19:14:45Z', 'link', NULL, 'M.ORCH-T2523 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187921, 'M.ORCH-T2523', '2026-11-30T19:14:45Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187922, 'M.ORCH-T2523', '2026-11-30T19:14:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187923, 'M.ORCH-T2523', '2026-11-30T19:14:47Z', 'link', NULL, 'requires M.RLY-T87');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187924, 'M.RLY-T87', '2026-11-30T19:14:47Z', 'link', NULL, 'M.ORCH-T2523 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187925, 'M.ORCH-T2522', '2026-11-30T19:14:48Z', 'link', NULL, 'related M.RLY-T88');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187926, 'M.RLY-T88', '2026-11-30T19:14:48Z', 'link', NULL, 'M.ORCH-T2522 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187927, 'M.TIX-T533', '2026-11-30T19:14:49Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187928, 'M.TIX-T533', '2026-11-30T19:14:49Z', 'name', NULL, 'Desktop updates live over Relay');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187929, 'M.TIX-T533', '2026-11-30T19:14:49Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187930, 'M.TIX-T533', '2026-11-30T19:14:50Z', 'link', NULL, 'part-of M.TIX-T524');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187931, 'M.TIX-T524', '2026-11-30T19:14:50Z', 'link', NULL, 'M.TIX-T533 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187932, 'M.TIX-T533', '2026-11-30T19:14:50Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187933, 'M.TIX-T533', '2026-11-30T19:14:50Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187934, 'M.TIX-T534', '2026-11-30T19:14:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187935, 'M.TIX-T534', '2026-11-30T19:14:51Z', 'name', NULL, 'Desktop hears changes over Relay');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187936, 'M.TIX-T534', '2026-11-30T19:14:52Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187937, 'M.TIX-T534', '2026-11-30T19:14:52Z', 'link', NULL, 'part-of M.TIX-T533');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187938, 'M.TIX-T533', '2026-11-30T19:14:52Z', 'link', NULL, 'M.TIX-T534 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187939, 'M.TIX-T534', '2026-11-30T19:14:52Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187940, 'M.TIX-T534', '2026-11-30T19:14:53Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187941, 'M.TIX-T534', '2026-11-30T19:14:54Z', 'link', NULL, 'requires M.RLY-T87');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187942, 'M.RLY-T87', '2026-11-30T19:14:54Z', 'link', NULL, 'M.TIX-T534 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187943, 'M.TIX-T533', '2026-11-30T19:14:55Z', 'link', NULL, 'related M.RLY-T89');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187944, 'M.RLY-T89', '2026-11-30T19:14:55Z', 'link', NULL, 'M.TIX-T533 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187945, 'KP-T83', '2026-11-30T19:14:56Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187946, 'KP-T83', '2026-11-30T19:14:56Z', 'name', NULL, 'Announces published books');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187947, 'KP-T83', '2026-11-30T19:14:56Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187948, 'KP-T83', '2026-11-30T19:14:57Z', 'link', NULL, 'part-of KP-T71');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187949, 'KP-T71', '2026-11-30T19:14:57Z', 'link', NULL, 'KP-T83 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187950, 'KP-T83', '2026-11-30T19:14:57Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187951, 'KP-T83', '2026-11-30T19:14:57Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187952, 'KP-T84', '2026-11-30T19:14:58Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187953, 'KP-T84', '2026-11-30T19:14:58Z', 'name', NULL, 'Each new listing is announced');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187954, 'KP-T84', '2026-11-30T19:14:58Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187955, 'KP-T84', '2026-11-30T19:14:59Z', 'link', NULL, 'part-of KP-T83');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187956, 'KP-T83', '2026-11-30T19:14:59Z', 'link', NULL, 'KP-T84 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187957, 'KP-T84', '2026-11-30T19:14:59Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187958, 'KP-T84', '2026-11-30T19:15:00Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187959, 'KP-T84', '2026-11-30T19:15:01Z', 'link', NULL, 'requires M.RLY-T99');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187960, 'M.RLY-T99', '2026-11-30T19:15:01Z', 'link', NULL, 'KP-T84 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187961, 'GAD-T975', '2026-11-30T19:15:02Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187962, 'GAD-T975', '2026-11-30T19:15:02Z', 'ref', '—', 'f1bff88');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187963, 'KP-T83', '2026-11-30T19:15:02Z', 'link', NULL, 'related M.RLY-T101');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187964, 'M.RLY-T101', '2026-11-30T19:15:03Z', 'link', NULL, 'KP-T83 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187965, 'DNHA-T22', '2026-11-30T19:15:03Z', 'link', NULL, 'requires DNHA-T25');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187966, 'DNHA-T25', '2026-11-30T19:15:03Z', 'link', NULL, 'DNHA-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187967, 'M.MDIA-T52', '2026-11-30T19:15:04Z', 'link', NULL, 'requires PRS-T1408');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187968, 'PRS-T1408', '2026-11-30T19:15:04Z', 'link', NULL, 'M.MDIA-T52 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187969, 'DNHA-T22', '2026-11-30T19:15:05Z', 'link', NULL, 'requires DNHA-T26');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187970, 'DNHA-T26', '2026-11-30T19:15:05Z', 'link', NULL, 'DNHA-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187971, 'IDEA-T213', '2026-11-30T19:15:05Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187972, 'IDEA-T213', '2026-11-30T19:15:05Z', 'name', NULL, 'Drop MindAttic.Storage.Azure');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187973, 'IDEA-T213', '2026-11-30T19:15:05Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187974, 'IDEA-T213', '2026-11-30T19:15:06Z', 'link', NULL, 'part-of IDEA-T99');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187975, 'IDEA-T99', '2026-11-30T19:15:06Z', 'link', NULL, 'IDEA-T213 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187976, 'IDEA-T213', '2026-11-30T19:15:06Z', 'priority', '0', '970');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187977, 'IDEA-T213', '2026-11-30T19:15:07Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187978, 'DNHA-T22', '2026-11-30T19:15:07Z', 'link', NULL, 'requires DNHA-T27');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187979, 'DNHA-T27', '2026-11-30T19:15:07Z', 'link', NULL, 'DNHA-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187980, 'M.MDIA-T52', '2026-11-30T19:15:08Z', 'link', NULL, 'requires IDEA-T213');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187981, 'IDEA-T213', '2026-11-30T19:15:09Z', 'link', NULL, 'M.MDIA-T52 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187982, 'M.DPLY-T78', '2026-11-30T19:15:10Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187983, 'M.DPLY-T78', '2026-11-30T19:15:10Z', 'name', NULL, 'Ships MediaWiki sites');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187984, 'M.DPLY-T78', '2026-11-30T19:15:10Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187985, 'M.DPLY-T78', '2026-11-30T19:15:11Z', 'link', NULL, 'part-of M.DPLY-T44');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187986, 'M.DPLY-T44', '2026-11-30T19:15:11Z', 'link', NULL, 'M.DPLY-T78 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187987, 'M.DPLY-T78', '2026-11-30T19:15:11Z', 'priority', '0', '980');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187988, 'M.DPLY-T78', '2026-11-30T19:15:11Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187989, 'GW-T26', '2026-11-30T19:15:13Z', 'link', NULL, 'requires M.DPLY-T78');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187990, 'M.DPLY-T78', '2026-11-30T19:15:13Z', 'link', NULL, 'GW-T26 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187991, 'AUTO-T55', '2026-11-30T19:15:14Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187992, 'AUTO-T55', '2026-11-30T19:15:14Z', 'name', NULL, 'Drives s&box games for every repo');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187993, 'AUTO-T55', '2026-11-30T19:15:14Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187994, 'AUTO-T55', '2026-11-30T19:15:15Z', 'link', NULL, 'part-of AUTO-T9');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187995, 'AUTO-T9', '2026-11-30T19:15:15Z', 'link', NULL, 'AUTO-T55 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187996, 'AUTO-T55', '2026-11-30T19:15:15Z', 'priority', '0', '990');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187997, 'AUTO-T55', '2026-11-30T19:15:15Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187998, 'RB-T309', '2026-11-30T19:15:17Z', 'link', NULL, 'requires AUTO-T55');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (187999, 'AUTO-T55', '2026-11-30T19:15:17Z', 'link', NULL, 'RB-T309 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188000, 'AUTO-T55', '2026-11-30T19:15:18Z', 'link', NULL, 'related RB-T309');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188001, 'RB-T309', '2026-11-30T19:15:18Z', 'link', NULL, 'AUTO-T55 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188002, 'M.COMP-T289', '2026-11-30T19:15:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188003, 'M.COMP-T289', '2026-11-30T19:15:19Z', 'name', NULL, 'Unity controls a game can theme');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188004, 'M.COMP-T289', '2026-11-30T19:15:19Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188005, 'M.COMP-T289', '2026-11-30T19:15:20Z', 'link', NULL, 'part-of M.COMP-T269');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188006, 'M.COMP-T269', '2026-11-30T19:15:20Z', 'link', NULL, 'M.COMP-T289 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188007, 'M.COMP-T289', '2026-11-30T19:15:20Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188008, 'M.COMP-T289', '2026-11-30T19:15:20Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188009, 'M.COMP-T290', '2026-11-30T19:15:21Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188010, 'M.COMP-T290', '2026-11-30T19:15:21Z', 'name', NULL, 'Games theme the shared controls');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188011, 'M.COMP-T290', '2026-11-30T19:15:22Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188012, 'M.COMP-T290', '2026-11-30T19:15:22Z', 'link', NULL, 'part-of M.COMP-T289');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188013, 'M.COMP-T289', '2026-11-30T19:15:23Z', 'link', NULL, 'M.COMP-T290 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188014, 'M.COMP-T290', '2026-11-30T19:15:23Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188015, 'M.COMP-T290', '2026-11-30T19:15:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188016, 'GG-T1986', '2026-11-30T19:15:25Z', 'link', NULL, 'requires M.COMP-T290');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188017, 'M.COMP-T290', '2026-11-30T19:15:25Z', 'link', NULL, 'GG-T1986 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188018, 'M.COMP-T273', '2026-11-30T19:15:27Z', 'link', NULL, 'requires M.COMP-T290');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188019, 'M.COMP-T290', '2026-11-30T19:15:27Z', 'link', NULL, 'M.COMP-T273 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188020, 'M.LEGN-T132', '2026-11-30T19:16:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188021, 'M.LEGN-T132', '2026-11-30T19:16:06Z', 'name', NULL, 'Fails over across a provider''s keys');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188022, 'M.LEGN-T132', '2026-11-30T19:16:06Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188023, 'M.LEGN-T132', '2026-11-30T19:16:07Z', 'link', NULL, 'part-of M.LEGN-T62');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188024, 'M.LEGN-T62', '2026-11-30T19:16:07Z', 'link', NULL, 'M.LEGN-T132 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188025, 'M.LEGN-T132', '2026-11-30T19:16:07Z', 'priority', '0', '900');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188026, 'MAT-T476', '2026-11-30T19:16:07Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188027, 'MAT-T476', '2026-11-30T19:16:07Z', 'ref', '—', 'AssetForge 4dfb9ca, MindAttic.Docs 908c40a, MindAttic.Docs.Wiki 906ed8d');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188028, 'M.LEGN-T132', '2026-11-30T19:16:07Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188029, 'M.LEGN-T133', '2026-11-30T19:16:08Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188030, 'M.LEGN-T133', '2026-11-30T19:16:08Z', 'name', NULL, 'Calls survive a dead key');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188031, 'M.LEGN-T133', '2026-11-30T19:16:09Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188032, 'M.LEGN-T133', '2026-11-30T19:16:09Z', 'link', NULL, 'part-of M.LEGN-T132');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188033, 'M.LEGN-T132', '2026-11-30T19:16:10Z', 'link', NULL, 'M.LEGN-T133 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188034, 'M.LEGN-T133', '2026-11-30T19:16:10Z', 'priority', '0', '900');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188035, 'M.LEGN-T133', '2026-11-30T19:16:10Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188036, 'TUT-T301', '2026-11-30T19:16:11Z', 'link', NULL, 'requires M.LEGN-T133');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188037, 'M.LEGN-T133', '2026-11-30T19:16:12Z', 'link', NULL, 'TUT-T301 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188038, 'M.LEGN-T134', '2026-11-30T19:16:13Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188039, 'M.LEGN-T134', '2026-11-30T19:16:13Z', 'name', NULL, 'Fake provider for spend-free tests');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188040, 'M.LEGN-T134', '2026-11-30T19:16:13Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188041, 'M.LEGN-T134', '2026-11-30T19:16:13Z', 'link', NULL, 'part-of M.LEGN-T114');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188042, 'M.LEGN-T114', '2026-11-30T19:16:14Z', 'link', NULL, 'M.LEGN-T134 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188043, 'M.LEGN-T134', '2026-11-30T19:16:14Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188044, 'M.LEGN-T134', '2026-11-30T19:16:14Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188045, 'M.LEGN-T135', '2026-11-30T19:16:15Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188046, 'M.LEGN-T135', '2026-11-30T19:16:15Z', 'name', NULL, 'Apps test against a fake provider');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188047, 'M.LEGN-T135', '2026-11-30T19:16:15Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188048, 'M.LEGN-T135', '2026-11-30T19:16:16Z', 'link', NULL, 'part-of M.LEGN-T134');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188049, 'M.LEGN-T134', '2026-11-30T19:16:16Z', 'link', NULL, 'M.LEGN-T135 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188050, 'M.LEGN-T135', '2026-11-30T19:16:16Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188051, 'M.LEGN-T135', '2026-11-30T19:16:16Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188052, 'TT-T162', '2026-11-30T19:16:17Z', 'link', NULL, 'requires M.LEGN-T135');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188053, 'M.LEGN-T135', '2026-11-30T19:16:18Z', 'link', NULL, 'TT-T162 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188054, 'M.LEGN-T136', '2026-11-30T19:16:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188055, 'M.LEGN-T136', '2026-11-30T19:16:19Z', 'name', NULL, 'Every model call goes through Legion');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188056, 'M.LEGN-T136', '2026-11-30T19:16:19Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188057, 'M.LEGN-T136', '2026-11-30T19:16:19Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188058, 'M.LEGN-T136', '2026-11-30T19:16:20Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188059, 'M.LEGN-T136', '2026-11-30T19:16:21Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188060, 'M.LEGN-T137', '2026-11-30T19:16:21Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188061, 'M.LEGN-T137', '2026-11-30T19:16:21Z', 'name', NULL, 'Speech, image and video generation');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188062, 'M.LEGN-T137', '2026-11-30T19:16:21Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188063, 'M.LEGN-T137', '2026-11-30T19:16:22Z', 'link', NULL, 'part-of M.LEGN-T136');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188064, 'M.LEGN-T136', '2026-11-30T19:16:22Z', 'link', NULL, 'M.LEGN-T137 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188065, 'M.LEGN-T137', '2026-11-30T19:16:23Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188066, 'M.LEGN-T137', '2026-11-30T19:16:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188067, 'M.LEGN-T138', '2026-11-30T19:16:24Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188068, 'M.LEGN-T138', '2026-11-30T19:16:24Z', 'name', NULL, 'Generated media through Legion');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188069, 'M.LEGN-T138', '2026-11-30T19:16:24Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188070, 'M.LEGN-T138', '2026-11-30T19:16:25Z', 'link', NULL, 'part-of M.LEGN-T137');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188071, 'M.LEGN-T137', '2026-11-30T19:16:25Z', 'link', NULL, 'M.LEGN-T138 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188072, 'M.LEGN-T138', '2026-11-30T19:16:25Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188073, 'M.LEGN-T138', '2026-11-30T19:16:25Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188074, 'M.LEGN-T139', '2026-11-30T19:16:26Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188075, 'M.LEGN-T139', '2026-11-30T19:16:26Z', 'name', NULL, 'Callable from any client');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188076, 'M.LEGN-T139', '2026-11-30T19:16:27Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188077, 'M.LEGN-T139', '2026-11-30T19:16:27Z', 'link', NULL, 'part-of M.LEGN-T136');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188078, 'M.LEGN-T136', '2026-11-30T19:16:27Z', 'link', NULL, 'M.LEGN-T139 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188079, 'M.LEGN-T139', '2026-11-30T19:16:28Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188080, 'M.LEGN-T139', '2026-11-30T19:16:28Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188081, 'M.LEGN-T140', '2026-11-30T19:16:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188082, 'M.LEGN-T140', '2026-11-30T19:16:29Z', 'name', NULL, 'Devices call Legion');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188083, 'M.LEGN-T140', '2026-11-30T19:16:29Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188084, 'M.LEGN-T140', '2026-11-30T19:16:30Z', 'link', NULL, 'part-of M.LEGN-T139');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188085, 'M.LEGN-T139', '2026-11-30T19:16:30Z', 'link', NULL, 'M.LEGN-T140 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188086, 'M.LEGN-T140', '2026-11-30T19:16:30Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188087, 'M.LEGN-T140', '2026-11-30T19:16:30Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188088, 'M.LEGN-T141', '2026-11-30T19:16:31Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188089, 'M.LEGN-T141', '2026-11-30T19:16:31Z', 'name', NULL, 'Polish and release 30');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188090, 'M.LEGN-T141', '2026-11-30T19:16:31Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188091, 'M.LEGN-T141', '2026-11-30T19:16:32Z', 'link', NULL, 'part-of M.LEGN-T136');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188092, 'M.LEGN-T136', '2026-11-30T19:16:32Z', 'link', NULL, 'M.LEGN-T141 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188093, 'M.LEGN-T141', '2026-11-30T19:16:32Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188094, 'M.LEGN-T141', '2026-11-30T19:16:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188095, 'M.LEGN-T142', '2026-11-30T19:16:34Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188096, 'M.LEGN-T142', '2026-11-30T19:16:34Z', 'name', NULL, 'Legion 30 released');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188097, 'M.LEGN-T142', '2026-11-30T19:16:34Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188098, 'M.LEGN-T142', '2026-11-30T19:16:35Z', 'link', NULL, 'part-of M.LEGN-T141');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188099, 'M.LEGN-T141', '2026-11-30T19:16:36Z', 'link', NULL, 'M.LEGN-T142 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188100, 'M.LEGN-T142', '2026-11-30T19:16:36Z', 'priority', '0', '600');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188101, 'M.LEGN-T142', '2026-11-30T19:16:36Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188102, 'M.LEGN-T137', '2026-11-30T19:16:38Z', 'priority', '600', '690');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188103, 'M.LEGN-T138', '2026-11-30T19:16:38Z', 'priority', '600', '690');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188104, 'M.LEGN-T139', '2026-11-30T19:16:39Z', 'priority', '600', '680');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188105, 'M.LEGN-T140', '2026-11-30T19:16:39Z', 'priority', '600', '680');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188106, 'M.LEGN-T141', '2026-11-30T19:16:39Z', 'priority', '600', '670');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188107, 'M.LEGN-T142', '2026-11-30T19:16:39Z', 'priority', '600', '670');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188108, 'M.LEGN-T138', '2026-11-30T19:16:41Z', 'link', NULL, 'requires M.LEGN-T125');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188109, 'M.LEGN-T125', '2026-11-30T19:16:41Z', 'link', NULL, 'M.LEGN-T138 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188110, 'M.LEGN-T140', '2026-11-30T19:16:42Z', 'link', NULL, 'requires M.LEGN-T125');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188111, 'M.LEGN-T125', '2026-11-30T19:16:42Z', 'link', NULL, 'M.LEGN-T140 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188112, 'M.LEGN-T142', '2026-11-30T19:16:43Z', 'link', NULL, 'requires M.LEGN-T138');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188113, 'M.LEGN-T138', '2026-11-30T19:16:43Z', 'link', NULL, 'M.LEGN-T142 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188114, 'M.LEGN-T142', '2026-11-30T19:16:45Z', 'link', NULL, 'requires M.LEGN-T140');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188115, 'M.LEGN-T140', '2026-11-30T19:16:45Z', 'link', NULL, 'M.LEGN-T142 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188116, 'M.LEGN-T136', '2026-11-30T19:16:46Z', 'link', NULL, 'part-of MS-167');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188117, 'HC-T14', '2026-11-30T19:16:49Z', 'link', NULL, 'requires M.LEGN-T140');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188118, 'M.LEGN-T140', '2026-11-30T19:16:49Z', 'link', NULL, 'HC-T14 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188119, 'HC-T34', '2026-11-30T19:16:50Z', 'link', NULL, 'requires M.LEGN-T140');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188120, 'M.LEGN-T140', '2026-11-30T19:16:51Z', 'link', NULL, 'HC-T34 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188121, 'HC-T35', '2026-11-30T19:16:52Z', 'link', NULL, 'requires M.LEGN-T140');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188122, 'M.LEGN-T140', '2026-11-30T19:16:52Z', 'link', NULL, 'HC-T35 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188123, 'PRS-T1410', '2026-11-30T19:16:53Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188124, 'PRS-T1410', '2026-11-30T19:16:53Z', 'name', NULL, 'Speech and video through Legion');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188125, 'PRS-T1410', '2026-11-30T19:16:53Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188126, 'PRS-T1410', '2026-11-30T19:16:54Z', 'link', NULL, 'part-of PRS-T1406');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188127, 'PRS-T1406', '2026-11-30T19:16:54Z', 'link', NULL, 'PRS-T1410 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188128, 'PRS-T1410', '2026-11-30T19:16:54Z', 'priority', '0', '970');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188129, 'PRS-T1410', '2026-11-30T19:16:54Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188130, 'PRS-T1410', '2026-11-30T19:16:56Z', 'link', NULL, 'requires M.LEGN-T138');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188131, 'M.LEGN-T138', '2026-11-30T19:16:56Z', 'link', NULL, 'PRS-T1410 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188132, 'M.LOGS-T58', '2026-11-30T19:16:58Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188133, 'M.LOGS-T58', '2026-11-30T19:16:58Z', 'name', NULL, 'Logs are searchable');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188134, 'M.LOGS-T58', '2026-11-30T19:16:58Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188135, 'M.LOGS-T58', '2026-11-30T19:16:58Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188136, 'M.LOGS-T58', '2026-11-30T19:16:58Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188137, 'M.LOGS-T58', '2026-11-30T19:16:59Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188138, 'M.LOGS-T59', '2026-11-30T19:17:00Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188139, 'M.LOGS-T59', '2026-11-30T19:17:00Z', 'name', NULL, 'Search and issue grouping');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188140, 'M.LOGS-T59', '2026-11-30T19:17:00Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188141, 'M.LOGS-T59', '2026-11-30T19:17:01Z', 'link', NULL, 'part-of M.LOGS-T58');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188142, 'M.LOGS-T58', '2026-11-30T19:17:01Z', 'link', NULL, 'M.LOGS-T59 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188143, 'M.LOGS-T59', '2026-11-30T19:17:01Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188144, 'M.LOGS-T59', '2026-11-30T19:17:01Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188145, 'M.LOGS-T60', '2026-11-30T19:17:02Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188146, 'M.LOGS-T60', '2026-11-30T19:17:02Z', 'name', NULL, 'Find and group failures');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188147, 'M.LOGS-T60', '2026-11-30T19:17:03Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188148, 'M.LOGS-T60', '2026-11-30T19:17:03Z', 'link', NULL, 'part-of M.LOGS-T59');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188149, 'M.LOGS-T59', '2026-11-30T19:17:03Z', 'link', NULL, 'M.LOGS-T60 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188150, 'M.LOGS-T60', '2026-11-30T19:17:04Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188151, 'M.LOGS-T60', '2026-11-30T19:17:04Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188152, 'M.LOGS-T61', '2026-11-30T19:17:05Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188153, 'M.LOGS-T61', '2026-11-30T19:17:05Z', 'name', NULL, 'Polish and release 5.0');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188154, 'M.LOGS-T61', '2026-11-30T19:17:05Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188155, 'M.LOGS-T61', '2026-11-30T19:17:06Z', 'link', NULL, 'part-of M.LOGS-T58');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188156, 'M.LOGS-T58', '2026-11-30T19:17:06Z', 'link', NULL, 'M.LOGS-T61 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188157, 'M.LOGS-T61', '2026-11-30T19:17:06Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188158, 'M.LOGS-T61', '2026-11-30T19:17:06Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188159, 'M.LOGS-T62', '2026-11-30T19:17:07Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188160, 'M.LOGS-T62', '2026-11-30T19:17:07Z', 'name', NULL, 'Log 5.0 released');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188161, 'M.LOGS-T62', '2026-11-30T19:17:07Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188162, 'M.LOGS-T62', '2026-11-30T19:17:08Z', 'link', NULL, 'part-of M.LOGS-T61');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188163, 'M.LOGS-T61', '2026-11-30T19:17:08Z', 'link', NULL, 'M.LOGS-T62 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188164, 'M.LOGS-T62', '2026-11-30T19:17:08Z', 'priority', '0', '700');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188165, 'M.LOGS-T62', '2026-11-30T19:17:09Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188166, 'M.LOGS-T59', '2026-11-30T19:17:10Z', 'priority', '700', '790');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188167, 'M.LOGS-T60', '2026-11-30T19:17:10Z', 'priority', '700', '790');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188168, 'M.LOGS-T61', '2026-11-30T19:17:11Z', 'priority', '700', '780');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188169, 'M.LOGS-T62', '2026-11-30T19:17:11Z', 'priority', '700', '780');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188170, 'M.LOGS-T60', '2026-11-30T19:17:12Z', 'link', NULL, 'requires M.LOGS-T42');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188171, 'M.LOGS-T42', '2026-11-30T19:17:12Z', 'link', NULL, 'M.LOGS-T60 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188172, 'DNHA-T24', '2026-11-30T19:17:12Z', 'working', NULL, 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188173, 'M.LOGS-T62', '2026-11-30T19:17:13Z', 'link', NULL, 'requires M.LOGS-T60');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188174, 'M.LOGS-T60', '2026-11-30T19:17:14Z', 'link', NULL, 'M.LOGS-T62 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188175, 'PRS-T1407', '2026-11-30T19:17:15Z', 'link', NULL, 'requires M.LOGS-T60');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188176, 'M.LOGS-T60', '2026-11-30T19:17:15Z', 'link', NULL, 'PRS-T1407 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188177, 'M.LOGS-T58', '2026-11-30T19:17:16Z', 'link', NULL, 'part-of MS-168');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188178, 'M.AUTH-T124', '2026-11-30T19:17:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188179, 'M.AUTH-T124', '2026-11-30T19:17:19Z', 'name', NULL, 'Invitation email sets a password');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188180, 'M.AUTH-T124', '2026-11-30T19:17:19Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188181, 'M.AUTH-T124', '2026-11-30T19:17:20Z', 'link', NULL, 'part-of M.AUTH-T56');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188182, 'M.AUTH-T56', '2026-11-30T19:17:20Z', 'link', NULL, 'M.AUTH-T124 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188183, 'M.AUTH-T124', '2026-11-30T19:17:21Z', 'priority', '0', '890');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188184, 'M.AUTH-T124', '2026-11-30T19:17:21Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188185, 'TUT-T258', '2026-11-30T19:17:22Z', 'link', NULL, 'requires M.AUTH-T124');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188186, 'M.AUTH-T124', '2026-11-30T19:17:22Z', 'link', NULL, 'TUT-T258 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188187, 'M.AUTH-T125', '2026-11-30T19:17:23Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188188, 'M.AUTH-T125', '2026-11-30T19:17:23Z', 'name', NULL, 'Sign in with an institution');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188189, 'M.AUTH-T125', '2026-11-30T19:17:23Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188190, 'M.AUTH-T125', '2026-11-30T19:17:23Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188191, 'M.AUTH-T125', '2026-11-30T19:17:24Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188192, 'M.AUTH-T125', '2026-11-30T19:17:25Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188193, 'M.AUTH-T126', '2026-11-30T19:17:25Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188194, 'M.AUTH-T126', '2026-11-30T19:17:25Z', 'name', NULL, 'SAML and OIDC single sign-on');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188195, 'M.AUTH-T126', '2026-11-30T19:17:25Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188196, 'M.AUTH-T126', '2026-11-30T19:17:26Z', 'link', NULL, 'part-of M.AUTH-T125');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188197, 'M.AUTH-T125', '2026-11-30T19:17:26Z', 'link', NULL, 'M.AUTH-T126 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188198, 'M.AUTH-T126', '2026-11-30T19:17:26Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188199, 'M.AUTH-T126', '2026-11-30T19:17:27Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188200, 'M.AUTH-T127', '2026-11-30T19:17:28Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188201, 'M.AUTH-T127', '2026-11-30T19:17:28Z', 'name', NULL, 'Institution single sign-on');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188202, 'M.AUTH-T127', '2026-11-30T19:17:28Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188203, 'M.AUTH-T127', '2026-11-30T19:17:28Z', 'link', NULL, 'part-of M.AUTH-T126');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188204, 'M.AUTH-T126', '2026-11-30T19:17:29Z', 'link', NULL, 'M.AUTH-T127 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188205, 'M.AUTH-T127', '2026-11-30T19:17:29Z', 'priority', '0', '500');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188206, 'M.AUTH-T127', '2026-11-30T19:17:29Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188207, 'M.AUTH-T126', '2026-11-30T19:17:31Z', 'priority', '500', '590');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188208, 'M.AUTH-T127', '2026-11-30T19:17:31Z', 'priority', '500', '590');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188209, 'M.AUTH-T125', '2026-11-30T19:17:32Z', 'link', NULL, 'part-of MS-135');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188210, 'DNHA-T24', '2026-11-30T19:17:32Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188211, 'GAD-T943', '2026-11-30T19:17:33Z', 'link', NULL, 'requires M.AUTH-T127');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188212, 'M.AUTH-T127', '2026-11-30T19:17:33Z', 'link', NULL, 'GAD-T943 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188213, 'M.AUTH-T122', '2026-11-30T19:17:34Z', 'link', NULL, 'requires M.AUTH-T127');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188214, 'M.AUTH-T127', '2026-11-30T19:17:35Z', 'link', NULL, 'M.AUTH-T122 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188215, 'GGS-T71', '2026-11-30T19:17:46Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188216, 'GGS-T71', '2026-11-30T19:17:46Z', 'name', NULL, 'Art through the shared pipeline');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188217, 'GGS-T71', '2026-11-30T19:17:46Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188218, 'GGS-T71', '2026-11-30T19:17:47Z', 'link', NULL, 'part-of GGS-T38');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188219, 'GGS-T38', '2026-11-30T19:17:47Z', 'link', NULL, 'GGS-T71 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188220, 'GGS-T71', '2026-11-30T19:17:47Z', 'priority', '0', '800');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188221, 'GGS-T71', '2026-11-30T19:17:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188222, 'GGS-T72', '2026-11-30T19:17:48Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188223, 'GGS-T72', '2026-11-30T19:17:48Z', 'name', NULL, 'Uses AssetForge''s clean-up and crop');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188224, 'GGS-T72', '2026-11-30T19:17:49Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188225, 'GGS-T72', '2026-11-30T19:17:49Z', 'link', NULL, 'part-of GGS-T71');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188226, 'GGS-T71', '2026-11-30T19:17:49Z', 'link', NULL, 'GGS-T72 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188227, 'GGS-T72', '2026-11-30T19:17:50Z', 'priority', '0', '800');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188228, 'GGS-T72', '2026-11-30T19:17:50Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188229, 'GGS-T72', '2026-11-30T19:17:51Z', 'link', NULL, 'requires AF-T26');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188230, 'AF-T26', '2026-11-30T19:17:51Z', 'link', NULL, 'GGS-T72 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188231, 'PRS-T1411', '2026-11-30T19:17:52Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188232, 'PRS-T1411', '2026-11-30T19:17:52Z', 'name', NULL, 'GLMZ wiki uses the shared wiki engine');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188233, 'PRS-T1411', '2026-11-30T19:17:52Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188234, 'PRS-T1411', '2026-11-30T19:17:53Z', 'link', NULL, 'part-of PRS-T1406');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188235, 'PRS-T1406', '2026-11-30T19:17:53Z', 'link', NULL, 'PRS-T1411 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188236, 'PRS-T1411', '2026-11-30T19:17:53Z', 'priority', '0', '970');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188237, 'PRS-T1411', '2026-11-30T19:17:54Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188238, 'PRS-T1411', '2026-11-30T19:17:55Z', 'link', NULL, 'requires DW-T12');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188239, 'DW-T12', '2026-11-30T19:17:55Z', 'link', NULL, 'PRS-T1411 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188240, 'DW-T12', '2026-11-30T19:17:56Z', 'link', NULL, 'related PRS-T1411');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188241, 'PRS-T1411', '2026-11-30T19:17:56Z', 'link', NULL, 'DW-T12 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188242, 'GAD-T976', '2026-11-30T19:17:57Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188243, 'GAD-T976', '2026-11-30T19:17:57Z', 'name', NULL, 'Main suite stays green');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188244, 'GAD-T976', '2026-11-30T19:17:58Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188245, 'GAD-T976', '2026-11-30T19:17:58Z', 'link', NULL, 'part-of GAD-T829');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188246, 'GAD-T829', '2026-11-30T19:17:59Z', 'link', NULL, 'GAD-T976 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188247, 'GAD-T976', '2026-11-30T19:17:59Z', 'priority', '0', '800');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188248, 'GAD-T976', '2026-11-30T19:17:59Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188249, 'GAD-T969', '2026-11-30T19:18:01Z', 'link', NULL, 'part-of GAD-T976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188250, 'GAD-T976', '2026-11-30T19:18:01Z', 'link', NULL, 'GAD-T969 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188251, 'GAD-T970', '2026-11-30T19:18:03Z', 'link', NULL, 'part-of GAD-T976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188252, 'GAD-T976', '2026-11-30T19:18:04Z', 'link', NULL, 'GAD-T970 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188253, 'GAD-T971', '2026-11-30T19:18:06Z', 'link', NULL, 'part-of GAD-T976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188254, 'GAD-T976', '2026-11-30T19:18:06Z', 'link', NULL, 'GAD-T971 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188255, 'GAD-T972', '2026-11-30T19:18:09Z', 'link', NULL, 'part-of GAD-T976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188256, 'GAD-T976', '2026-11-30T19:18:09Z', 'link', NULL, 'GAD-T972 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188257, 'GAD-T973', '2026-11-30T19:18:11Z', 'link', NULL, 'part-of GAD-T976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188258, 'GAD-T976', '2026-11-30T19:18:12Z', 'link', NULL, 'GAD-T973 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188259, 'GAD-T974', '2026-11-30T19:18:14Z', 'link', NULL, 'part-of GAD-T976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (188260, 'GAD-T976', '2026-11-30T19:18:14Z', 'link', NULL, 'GAD-T974 part-of');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -189761,6 +190195,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T22', 'approved', 970, '2026-11-30T19:03:58Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T23', 'approved', 970, '2026-11-30T19:04:02Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T24', 'approved', 970, '2026-11-30T19:04:12Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T25', 'approved', 985, '2026-11-30T19:12:46Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T26', 'approved', 985, '2026-11-30T19:12:48Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T10', 'approved', 0, '2026-10-28T03:55:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T11', 'approved', 0, '2026-10-28T03:55:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T12', 'approved', 0, '2026-10-28T03:55:08Z', NULL);
@@ -189832,6 +190268,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T52', 'approved', 780, '2026-11-30T14:44:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T53', 'approved', 770, '2026-11-30T14:44:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T54', 'approved', 770, '2026-11-30T14:44:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T55', 'approved', 990, '2026-11-30T19:15:15Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T6', 'approved', 360, '2026-11-27T00:01:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T7', 'approved', 900, '2026-11-27T10:42:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T8', 'approved', 800, '2026-11-27T10:42:06Z', NULL);
@@ -190886,6 +191323,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAD-T973', 'proposed', 1092, '2026-11-30T19:07:49Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAD-T974', 'proposed', 1091, '2026-11-30T19:07:49Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAD-T975', 'approved', 700, '2026-11-30T19:08:31Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAD-T976', 'approved', 800, '2026-11-30T19:17:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAD-T98', 'proposed', 972, '2026-11-21T00:59:43Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAD-T99', 'proposed', 971, '2026-11-21T01:00:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T18', 'approved', 0, '2026-10-21T04:34:53Z', NULL);
@@ -191004,6 +191442,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T68', 'approved', 690, '2026-11-30T17:00:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T69', 'approved', 680, '2026-11-30T17:00:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T70', 'approved', 680, '2026-11-30T17:00:51Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T71', 'approved', 800, '2026-11-30T19:17:47Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T72', 'approved', 800, '2026-11-30T19:17:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T1002', 'approved', 0, '2026-11-24T18:55:43Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T1003', 'approved', 0, '2026-11-24T18:55:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T1004', 'approved', 0, '2026-11-24T18:55:54Z', NULL);
@@ -192850,6 +193290,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T210', 'approved', 660, '2026-11-30T11:26:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T211', 'approved', 650, '2026-11-30T11:26:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T212', 'approved', 650, '2026-11-30T11:26:29Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T213', 'approved', 970, '2026-11-30T19:15:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T23', 'approved', 0, '2026-10-21T04:34:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T27', 'proposed', 100011, '2026-10-31T19:46:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('IDEA-T29', 'approved', 0, '2026-10-31T14:49:06Z', NULL);
@@ -193460,6 +193901,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KP-T80', 'approved', 690, '2026-11-30T08:44:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KP-T81', 'approved', 690, '2026-11-30T08:44:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KP-T82', 'approved', 690, '2026-11-30T08:44:07Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KP-T83', 'approved', 700, '2026-11-30T19:14:57Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KP-T84', 'approved', 700, '2026-11-30T19:15:00Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T21', 'approved', 800, '2026-11-30T12:50:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T22', 'approved', 890, '2026-11-30T12:50:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T23', 'approved', 880, '2026-11-30T12:50:40Z', NULL);
@@ -193489,6 +193932,10 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T121', 'approved', 690, '2026-11-30T08:13:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T122', 'approved', 680, '2026-11-30T08:13:14Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T123', 'approved', 680, '2026-11-30T08:13:16Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T124', 'approved', 890, '2026-11-30T19:17:21Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T125', 'approved', 500, '2026-11-30T19:17:25Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T126', 'approved', 590, '2026-11-30T19:17:31Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T127', 'approved', 590, '2026-11-30T19:17:31Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T14', 'approved', 5, '2026-10-21T04:35:34Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T15', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T16', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
@@ -193796,6 +194243,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T272', 'approved', 590, '2026-11-30T07:06:20Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T273', 'approved', 580, '2026-11-30T07:06:21Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T274', 'approved', 580, '2026-11-30T07:06:21Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T289', 'approved', 500, '2026-11-30T19:15:20Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T290', 'approved', 500, '2026-11-30T19:15:23Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T30', 'approved', 0, '2026-10-20T16:16:36Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T31', 'approved', 0, '2026-10-20T16:16:36Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.COMP-T32', 'approved', 0, '2026-10-20T16:16:36Z', NULL);
@@ -193860,6 +194309,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.DPLY-T75', 'approved', 760, '2026-11-30T17:21:26Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.DPLY-T76', 'approved', 760, '2026-11-30T17:21:26Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.DPLY-T77', 'approved', 970, '2026-11-30T18:31:52Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.DPLY-T78', 'approved', 980, '2026-11-30T19:15:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.DPLY-T9', 'approved', 5, '2026-10-21T04:35:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.EXPT-T10', 'approved', 0, '2026-10-21T04:34:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.EXPT-T25', 'approved', 980, '2026-11-27T10:25:00Z', NULL);
@@ -193919,6 +194369,17 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T129', 'approved', 900, '2026-11-30T18:11:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T130', 'approved', 900, '2026-11-30T18:11:13Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T131', 'approved', 900, '2026-11-30T18:11:15Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T132', 'approved', 900, '2026-11-30T19:16:07Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T133', 'approved', 900, '2026-11-30T19:16:10Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T134', 'approved', 700, '2026-11-30T19:16:14Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T135', 'approved', 700, '2026-11-30T19:16:16Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T136', 'approved', 600, '2026-11-30T19:16:21Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T137', 'approved', 690, '2026-11-30T19:16:38Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T138', 'approved', 690, '2026-11-30T19:16:38Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T139', 'approved', 680, '2026-11-30T19:16:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T140', 'approved', 680, '2026-11-30T19:16:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T141', 'approved', 670, '2026-11-30T19:16:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T142', 'approved', 670, '2026-11-30T19:16:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T17', 'approved', 5, '2026-10-21T04:35:36Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T18', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LEGN-T19', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
@@ -194058,7 +194519,12 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T47', 'approved', 0, '2026-11-29T20:26:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T48', 'approved', 0, '2026-11-29T21:16:15Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T5', 'approved', 990, '2026-11-27T10:27:10Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T58', 'approved', 700, '2026-11-30T19:16:59Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T59', 'approved', 790, '2026-11-30T19:17:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T6', 'approved', 980, '2026-11-27T10:27:11Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T60', 'approved', 790, '2026-11-30T19:17:10Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T61', 'approved', 780, '2026-11-30T19:17:11Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T62', 'approved', 780, '2026-11-30T19:17:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T8', 'approved', 880, '2026-11-27T10:27:12Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LOGS-T9', 'approved', 5, '2026-10-21T04:35:36Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T10', 'approved', 890, '2026-11-27T10:30:00Z', NULL);
@@ -194840,6 +195306,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2519', 'approved', 180, '2026-11-30T06:54:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2520', 'approved', 170, '2026-11-30T06:54:54Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2521', 'approved', 170, '2026-11-30T06:54:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2522', 'approved', 500, '2026-11-30T19:14:43Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2523', 'approved', 500, '2026-11-30T19:14:45Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T256', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T284', 'proposed', 1, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T285', 'proposed', 100, '2026-10-18T08:37:30Z', NULL);
@@ -195600,6 +196068,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T530', 'approved', 570, '2026-11-30T06:47:23Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T531', 'approved', 575, '2026-11-30T18:38:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T532', 'approved', 575, '2026-11-30T18:39:00Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T533', 'approved', 500, '2026-11-30T19:14:50Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T534', 'approved', 500, '2026-11-30T19:14:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T59', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T60', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T61', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
@@ -196088,6 +196558,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T474', 'approved', 900, '2026-11-30T18:27:49Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T475', 'approved', 900, '2026-11-30T18:27:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T476', 'approved', 900, '2026-11-30T18:39:13Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T477', 'approved', 900, '2026-11-30T19:10:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T48', 'approved', 0, '2026-10-24T10:20:41Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T49', 'approved', 960, '2026-11-27T09:57:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T52', 'approved', 0, '2026-10-24T05:52:27Z', NULL);
@@ -196565,6 +197036,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T1407', 'approved', 970, '2026-11-30T18:33:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T1408', 'approved', 990, '2026-11-30T18:33:23Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T1409', 'approved', 670, '2026-11-30T18:40:28Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T1410', 'approved', 970, '2026-11-30T19:16:54Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T1411', 'approved', 970, '2026-11-30T19:17:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T187', 'approved', 0, '2026-10-19T01:44:34Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T217', 'approved', 0, '2026-10-21T04:34:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('PRS-T22', 'approved', 0, '2026-11-05T18:33:56Z', NULL);
@@ -205167,6 +205640,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33086, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33087, 'GAD-T960', 'ryand', '2026-11-30T18:51:54Z', 'Done in 858518c: cues use SteeringJudgment (provisional verdict + judge summary when unconvincing); follow-up fallbacks quote the student''s last answer (en/es/ko), not when a streamed part was already said. Not done: a separate fast claim-extraction call per answer (judged unneeded once the provisional verdict reaches the prompt; would add latency and cost). Temperature: deliberately unsent (Claude 5 rejects it). FallbackQuestionTests that pin exact fallback text need updating in GAD-T962.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33088, 'GAD-T961', 'ryand', '2026-11-30T18:56:40Z', 'Done in 3241cee. Not done: BOTH (a question followed by an answer in one long utterance stays judged as an answer; the v13 engagement step responds to it next turn), and replacing the fixed receipt line (''Mm, okay.'') with a generated one: the v12 turn now opens by engaging the student''s words, so the instant receipt stays as the wait cue. Not verified in a browser: needs a live mic session.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33089, 'GAD-T962', 'ryand', '2026-11-30T18:58:34Z', 'Guides and SOCRATIC_PLATFORM done in b959784. Remaining: the GAD-T956 story in docs/SPEC.md (held: SPEC.md carries another agent''s uncommitted MAT-T469 edits), and test updates once the owner runs /test (planner decisions, fallback text and prompt-version pins changed in 0d0c092..3241cee).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33090, 'MAT-T469', 'ryand', '2026-11-30T19:12:15Z', 'Committed and pushed: Tutor 7d05167, IdeaCms 47b7736, Gadfly 1b76afa, JobHunt 2a47588, JoyceFit aa512e1. ThinkTank NOT committed: its pre-commit hook runs dotnet build ThinkTank.slnx, which stalled twice (no CPU progress for 20 min, likely build contention); docs/SPEC.md, docs/RELEASE.md, docs/USER_STORIES.md are left modified. Commit them with: git -C D:\Projects\MindAttic\ThinkTank commit -m ''ThinkTank: source-to-sea pass (MAT-T469)'' -- docs/SPEC.md docs/RELEASE.md docs/USER_STORIES.md, then close this ticket.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33091, 'GAD-T975', 'ryand', '2026-11-30T19:15:01Z', 'Done in f1bff88. Left as is: the exam form''s duration fields (now only a guide; labels still say duration), staff live-monitor time displays, and the unused time-warning strings in examRoom.*.json; StaleSessionSweepTests and other time-based tests will need updating after /test.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33092, 'DNHA-T22', 'ryand', '2026-11-30T19:15:08Z', 'Coordinator, 2026-11-30: the ledger compiles every chapter''s notes, so it now waits for chapters 7-9; before compiling, page-fetch the sources chapters 4 and 6 could only search, to raise their verification level where possible.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -205672,6 +206148,7 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AUTO-T4', 'O
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AUTO-T5', 'Repo: D:\Projects\MindAttic\Auto.GamePlay. Comments and docs only; no package reference. Verify: `dotnet build AutoGamePlay.slnx`.
 
 Rules: change live references only (code, config, scripts, current docs); leave dated records as they are (USER_STORIES ticket rows, changelogs/AMENDMENTS, quicksaves, .agent session files, EF migration *.Designer.cs). Verify by building only; tests are run by the owner via /test. One commit ending in this ticket''s ID.', '2026-11-24T16:18:12Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AUTO-T55', 'Given REA.Bloodlines loaded in s&box, when its autoplay scenario runs through Auto.GamePlay, then the same moves and checks pass that its own bridge ran, and the bridge can be removed.', '2026-11-30T19:15:14Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AUTO-T6', 'Part of epic MAT-T256 (Unify app deploys on R:), feature MAT-T260 (Per-repo deploy rollout). Owner-approved 2026-11-26: every repo that produces an executable deploys Debug and Release to one standard place, R:\MindAttic\Apps\<repo>\{Debug,Release}\<exe>, every time.
 
 Steps:
@@ -208789,6 +209266,7 @@ Repo: D:\Projects\MindAttic\GridGame.Studio (9 references to the GridGame.Unity 
 - Shared checkout with other live sessions: run `git status` first, stage only your own paths (never `git add -A` / `commit -a`), never commit someone else''s hunks; temp-index commits are based on fetched origin/main.
 - Any artifact or design page is also saved as html/css/js under `docs/design/<name>/`.
 - Story words follow the Prose convention: local seeds via `tools/prose_text.py`, drafts to Prose, agents never publish (RFC 0009, docs/PROSE.md).', '2026-11-29T21:05:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GGS-T72', 'Given a new portrait or background in Studio, when it is imported, then AssetForge removes the background and crops it, and Studio''s own remove_bg.py and portrait_cut.py are no longer called.', '2026-11-30T19:17:48Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T1002', 'GridGame.Unity side of M.CAPT-T183. Already in place (no work): the package is referenced (GG-T999), BattleScreen raises battle-start/battle-end, EndlessCapture records per-encounter clips, harness --record adds -capture video hq. Missing: AutomationServer''s screenshot/record endpoints write PNGs with ScreenCapture and never touch the capture session; harness --record runs without -capture-config so no rules (replay ring) are armed; harness failures leave no footage of what went wrong; nothing publishes a run''s screenshots as a preview set for /preview. Core.Tests are pure .NET (no rendering), so ''test failures screenshot'' means harness checks, which render.', '2026-11-24T18:47:13Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T1003', 'AutomationServer gains capture ops; harness --record loads a harness capture config that arms the replay ring.', '2026-11-24T18:47:59Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T1004', 'Uses the installed agent''s capture set new/add/show CLI.', '2026-11-24T18:48:04Z');
@@ -216722,6 +217200,7 @@ Do not delete any old C:\Apps copy here. That is the separate cleanup ticket und
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KP-T41', 'Part of epic MAT-T256, feature MAT-T261 (C: deploy cleanup). This requires the repo''s R:\ deploy ticket: work it only once that one is closed with a note that both R:\MindAttic\Apps\<repo>\Debug and \Release launch. The old C:\Apps copy is the only working build until then.
 
 First confirm the folder is this repo''s MindAttic deploy output (its exe names match the R:\ copy), and that no shortcut, scheduled task, startup entry, PATH entry or other app''s exe path still points into it. Repoint any that do at R:\MindAttic\Apps\<repo>\Release (file a ticket in the owning repo if it is another repo''s code). Never touch anything else under C:\Apps, never do a blanket wipe, and never touch R:\MindAttic\Capture, \Media or \Preview. Note on this ticket what was deleted and its size.', '2026-11-27T00:02:57Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KP-T84', 'Given a book goes live on Kindle, when KdpPublish records it, then a book-published message with its ASIN is on the Relay bus and survives a restart through the outbox.', '2026-11-30T19:14:58Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T31', 'Filed by the milestone steward for acceptance check #1 of MS-32 (KnowYourMech 1.0 live on mindattic.com).
 
 - Check: exists: https://mindattic.com/knowyourmech/ serves the build of main (dist/site)
@@ -216738,6 +217217,8 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T32', 'F
 - Evidence: pool.json isn''t in KnowYourMech on main at 2287455
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-32.', '2026-11-27T10:50:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.AUTH-T124', 'Given an admin invites an address, when the invitee opens the emailed link before it expires, then they set their own password and the invitation cannot be used again.', '2026-11-30T19:17:19Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.AUTH-T127', 'Given a host configured with an institution''s SAML or OIDC settings, when a user chooses their institution, then they return signed in with their account linked, and the institution''s logout ends the session.', '2026-11-30T19:17:28Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.AUTH-T23', 'LAMP migration for **MindAttic.Authentication** (plan: MindAttic.Vault/docs/rfc/0003-lamp.md, Rollout step 5).
 
 - Move to the new MindAttic.Vault major.
@@ -217546,6 +218027,7 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.COMP-T241'
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.COMP-T242', 'M.COMP-T241 fixed MaTextBox/MaPasswordBox vertical padding (6,4 -> 6,6) because descenders (g, j, p, q, y) were being clipped by the ScrollViewer against the field border. No test in MaTextBoxTests.cs (or anywhere in MindAttic.Components.Wpf.Tests) actually rasterizes the control and checks pixels, so a future padding/template regression wouldn''t be caught.
 
 Add a RenderTargetBitmap-based test: render an MaTextBox styled control with text containing descenders (e.g. "gjpqy"), rasterize it, and assert non-transparent/foreground pixels exist down near the control''s bottom edge (i.e. the descender isn''t clipped off). Follow the existing Sta()/Pump()/Add() harness pattern already in MaTextBoxTests.cs.', '2026-11-26T01:48:23Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.COMP-T290', 'Given a game''s token set, when it uses the package''s buttons, lists, dialogs and HUD, then they render in the game''s colours, type and spacing with no per-game control code.', '2026-11-30T19:15:21Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.CRYP-T15', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:03:18Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.CRYP-T17', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
@@ -217573,6 +218055,7 @@ Steps:
 5. Note the two exe paths on this ticket. If an old copy of this repo''s build exists anywhere other than R:\MindAttic\Apps (beyond what a cleanup ticket already covers), say so in that note.
 
 Do not delete any old C:\Apps copy here. That is the separate cleanup ticket under MAT-T261, which requires this one, so nothing is removed before the R:\ copy is proven. Never touch R:\MindAttic\Capture, \Media or \Preview. Verification is build-and-launch only, with no test suites. Commit in this repo by path, with this ticket''s ID.', '2026-11-27T00:01:25Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.DPLY-T78', 'Given a MediaWiki site registered in Deploy, when a deploy runs, then skin, settings and extensions upload over FTPS and the site answers with the new version.', '2026-11-30T19:15:10Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.EXPT-T31', 'Markdown documents with image references (e.g. SET dissertation figures/*.svg) export to Markdown/Pages fine but images are dropped from PDF and DOCX. Add an image block to the model, parse ![alt](src) from Markdown, render it in DOCX and PDF (SVG native where possible, PNG fallback), keep caption. Book path must remain byte-identical.', '2026-11-03T04:39:14Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.EXPT-T36', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:05:15Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.EXPT-T37', 'Part of PRS-T942 (Prose): the author wants book-export directories restructured so each
@@ -217669,6 +218152,11 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.HELP-T34',
 - Evidence: C:\LocalNuGet\MindAttic.Helpers.1.0.0.nupkg doesn''t exist
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-53.', '2026-11-27T10:50:20Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T133', 'Given two Vault keys for a provider, the first revoked, when an app calls Legion, then the call succeeds on the second key and the first is reported to Vault''s health record.', '2026-11-30T19:16:08Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T135', 'Given an app configured with the fake provider, when its tests drive a vote or a chat, then Legion returns the scripted answers through its normal API and no real provider is called.', '2026-11-30T19:16:15Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T138', 'Given an app needing narration or a video clip, when it asks Legion with a provider and a prompt, then Legion returns the audio or video using the Vault key, and the call shows in the LLM Health Dashboard.', '2026-11-30T19:16:24Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T140', 'Given a provisioned device on the local network, when it sends a chat or speech request to Legion''s front, then Legion answers with Vault credentials and the device stores no key.', '2026-11-30T19:16:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T142', 'Given both features done, when Legion 30 is released, then it is on the local feed and nuget.org and the owner signs off.', '2026-11-30T19:16:34Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T44', 'LAMP migration for **MindAttic.Legion** (plan: MindAttic.Vault/docs/rfc/0003-lamp.md, Rollout step 5).
 
 - Move to the new MindAttic.Vault major.
@@ -217836,6 +218324,8 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LOGS-T46',
 - Evidence: C:\LocalNuGet\MindAttic.Log.4.0.0.nupkg doesn''t exist
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-50.', '2026-11-27T10:50:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LOGS-T60', 'Given the shared SQL Server log store, when I search by app, level or text, then matching lines return in seconds and identical errors appear as one issue with its count.', '2026-11-30T19:17:02Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LOGS-T62', 'Given search done, when Log 5.0 is released, then it is on the local feed and the owner signs off.', '2026-11-30T19:17:07Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MDIA-T20', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:05:30Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MDIA-T22', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
@@ -222187,6 +222677,7 @@ Repo: D:\Projects\MindAttic\MindAttic.Orchestrator (no hits in tracked files; ch
 - Shared checkout with other live sessions: run `git status` first, stage only your own paths (never `git add -A` / `commit -a`), never commit someone else''s hunks; temp-index commits are based on fetched origin/main.
 - Any artifact or design page is also saved as html/css/js under `docs/design/<name>/`.
 - Story words follow the Prose convention: local seeds via `tools/prose_text.py`, drafts to Prose, agents never publish (RFC 0009, docs/PROSE.md).', '2026-11-29T21:06:07Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2523', 'Given Relay is running, when a ticket closes or a job changes state, then the event appears on the Relay bus and Tickets Desktop shows it without the named pipe.', '2026-11-30T19:14:44Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T833', 'Symptom: Inside the Orchestrator''s embedded Terminals panel (TerminalPanesHost), when a CLI running
 in a pane shows an interactive, arrow-key-driven menu (e.g. a selection list or permission prompt),
 the Up/Down/Left/Right keys don''t reach the CLI. It looks like the WPF app is intercepting/consuming
@@ -223179,6 +223670,7 @@ Repo: D:\Projects\MindAttic\MindAttic.Tickets (1 references per the epic note). 
 - Shared checkout with other live sessions: run `git status` first, stage only your own paths (never `git add -A` / `commit -a`), never commit someone else''s hunks; temp-index commits are based on fetched origin/main.
 - Any artifact or design page is also saved as html/css/js under `docs/design/<name>/`.
 - Story words follow the Prose convention: local seeds via `tools/prose_text.py`, drafts to Prose, agents never publish (RFC 0009, docs/PROSE.md).', '2026-11-29T21:05:57Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T534', 'Given Tickets Desktop is open, when any agent closes, files or links a ticket, then the change shows within seconds, delivered over Relay.', '2026-11-30T19:14:51Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T104', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -224328,6 +224820,7 @@ pushes a Main Page whose wikitext contains a "Last reviewed: <timestamp>" line r
 that run''s time, replacing whatever line was there before; a -NoPush dry run does not
 add/change the line (nothing is pushed on that run anyway, so there is nothing to stamp
 with a real push time).', '2026-11-30T01:26:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('PRS-T1411', 'Given a Season sync, when Prose publishes to the GLMZ wiki, then it calls the engine moved to MindAttic.Docs.Wiki and tools/wiki holds only a thin caller.', '2026-11-30T19:17:52Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('PRS-T320', 'The Book Node.Status string column (default ''draft'') carries no real signal across 37 GLMZ books -- every book sits at ''draft'' except 3, and nothing meaningfully branches on the other values either. Clear/remove it.
 
 Add two real fields to Node (book-kind rows, but the column lives on the shared Node table):
@@ -231886,6 +232379,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T21', 'Licence-c
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T22', 'Polish and release 1.0', '2026-11-30T19:03:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T23', 'Docs current', '2026-11-30T19:03:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T24', 'Owner sign-off: real art', '2026-11-30T19:04:09Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T25', 'One clean-up and crop step for every project', '2026-11-30T19:12:43Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T26', 'Clean up and crop images', '2026-11-30T19:12:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T3', 'Background cleanup', '2026-11-30T19:02:00Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T4', 'Remove a background automatically', '2026-11-30T19:02:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T5', 'Choose the cleanup mode per file', '2026-11-30T19:02:12Z');
@@ -231979,6 +232474,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T51', 'Frame t
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T52', 'Triage flagged frames', '2026-11-30T14:44:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T53', 'Polish and release 1.1', '2026-11-30T14:44:36Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T54', 'Release 1.1', '2026-11-30T14:44:38Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T55', 'Drives s&box games for every repo', '2026-11-30T19:15:14Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T6', 'Auto.GamePlay on R:', '2026-11-27T00:01:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T7', 'Real-engine play', '2026-11-27T10:40:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AUTO-T8', 'Tests on the house framework', '2026-11-30T18:30:40Z');
@@ -233106,6 +233602,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T961', 'Student
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T962', 'Docs for the conversational exam', '2026-11-30T18:38:00Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T97', 'Reconciliation workflow', '2026-11-21T00:58:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T975', 'Natural conclusion, no time-out', '2026-11-30T19:08:23Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T976', 'Main suite stays green', '2026-11-30T19:17:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T98', 'Final approval and grade statuses', '2026-11-21T00:59:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAD-T99', 'Assessment report', '2026-11-21T01:00:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T33', 'Compatibility rule documented', '2026-11-30T18:46:20Z');
@@ -233273,6 +233770,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T68', 'Edit enc
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T69', 'Polish and release Studio 1.2', '2026-11-30T17:00:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T7', 'Every asset + cleanup tools', '2026-11-21T22:18:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T70', 'Owner signs off the finished Studio', '2026-11-30T17:00:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T71', 'Art through the shared pipeline', '2026-11-30T19:17:46Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T72', 'Uses AssetForge''s clean-up and crop', '2026-11-30T19:17:48Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T8', 'Data tab: actor stats & tags', '2026-11-21T23:19:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T9', 'Move GridGame tools into Studio', '2026-11-22T00:08:54Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T1002', 'GridGame uses Capture.Unity fully', '2026-11-24T18:47:13Z');
@@ -234916,6 +235415,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T209', 'Paste-
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T210', 'Paste images as assets', '2026-11-30T11:26:24Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T211', 'Polish and release 1.1', '2026-11-30T11:26:25Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T212', 'IdeaCms 1.1 release', '2026-11-30T11:26:28Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T213', 'Drop MindAttic.Storage.Azure', '2026-11-30T19:15:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T61', 'GetInstancesAsync tests', '2026-11-22T06:19:58Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T62', 'SaveSettingsAsync tests', '2026-11-22T06:20:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('IDEA-T63', 'Verify and upgrade verb tests', '2026-11-22T06:21:42Z');
@@ -235296,6 +235796,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KP-T79', 'KdpPublis
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KP-T80', 'Launch-mode parsing tests', '2026-11-30T08:22:38Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KP-T81', 'Run-log formatting tests', '2026-11-30T08:22:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KP-T82', '2.0 docs and owner sign-off', '2026-11-30T08:22:40Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KP-T83', 'Announces published books', '2026-11-30T19:14:56Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KP-T84', 'Each new listing is announced', '2026-11-30T19:14:58Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T10', 'Familiarity / renown', '2026-11-26T02:56:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T11', 'Deploy command', '2026-11-26T03:29:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T12', 'Image pool identifiability audit', '2026-11-26T07:32:01Z');
@@ -235346,6 +235848,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T120', 'Sign
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T121', 'Manage passkeys', '2026-11-30T08:13:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T122', 'Polish and release 11.0', '2026-11-30T08:13:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T123', 'Release 11.0', '2026-11-30T08:13:15Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T124', 'Invitation email sets a password', '2026-11-30T19:17:19Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T125', 'Sign in with an institution', '2026-11-30T19:17:23Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T126', 'SAML and OIDC single sign-on', '2026-11-30T19:17:25Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T127', 'Institution single sign-on', '2026-11-30T19:17:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T34', 'Organizations and memberships', '2026-11-20T21:51:53Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T35', 'Email invitations', '2026-11-20T21:51:58Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T38', 'Let the host refuse an invitation acceptance with its own message', '2026-11-22T17:20:08Z');
@@ -235663,6 +236169,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.COMP-T285', 'Site
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.COMP-T286', 'Marker-block site build', '2026-11-30T07:10:55Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.COMP-T287', 'Unity UI package', '2026-11-30T07:11:00Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.COMP-T288', 'Menus, controls and HUD', '2026-11-30T07:11:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.COMP-T289', 'Unity controls a game can theme', '2026-11-30T19:15:19Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.COMP-T290', 'Games theme the shared controls', '2026-11-30T19:15:21Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.CRYP-T17', 'Exhaustive bughunt', '2026-11-24T07:00:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.CRYP-T18', 'README pointer to docs wiki', '2026-11-29T21:16:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.DPLY-T29', 'Enable ThinkTank app deploy', '2026-11-19T23:59:28Z');
@@ -235710,6 +236218,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.DPLY-T74', 'Plain
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.DPLY-T75', 'Polish and release 2.0', '2026-11-30T17:10:21Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.DPLY-T76', 'Release Deploy 2.0', '2026-11-30T17:10:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.DPLY-T77', 'Polish and release Deploy 1.0', '2026-11-30T18:31:49Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.DPLY-T78', 'Ships MediaWiki sites', '2026-11-30T19:15:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.EXPT-T39', 'ImageBlock model parsing', '2026-11-22T06:39:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.EXPT-T40', 'PDF image rendering', '2026-11-22T06:39:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.EXPT-T41', 'DOCX image rendering', '2026-11-22T06:39:53Z');
@@ -235790,6 +236299,17 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T128', 'Owne
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T129', 'Credentials only from Vault', '2026-11-30T18:11:09Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T130', 'Vault-only key lookup', '2026-11-30T18:11:11Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T131', 'Health check via Vault', '2026-11-30T18:11:13Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T132', 'Fails over across a provider''s keys', '2026-11-30T19:16:06Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T133', 'Calls survive a dead key', '2026-11-30T19:16:08Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T134', 'Fake provider for spend-free tests', '2026-11-30T19:16:13Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T135', 'Apps test against a fake provider', '2026-11-30T19:16:15Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T136', 'Every model call goes through Legion', '2026-11-30T19:16:19Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T137', 'Speech, image and video generation', '2026-11-30T19:16:21Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T138', 'Generated media through Legion', '2026-11-30T19:16:24Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T139', 'Callable from any client', '2026-11-30T19:16:26Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T140', 'Devices call Legion', '2026-11-30T19:16:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T141', 'Polish and release 30', '2026-11-30T19:16:31Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T142', 'Legion 30 released', '2026-11-30T19:16:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T26', 'Mistral answers or leaves the panel', '2026-11-30T18:35:02Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T50', 'Grounded judging with citations', '2026-11-20T21:49:42Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T51', 'OpenAI low tier uses retired model', '2026-11-20T22:34:31Z');
@@ -235956,6 +236476,11 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T54', 'Log R
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T55', 'Reader deploys to R:', '2026-11-30T17:01:21Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T56', 'Package 3.0', '2026-11-30T17:01:23Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T57', '3.0.0 on the local feed', '2026-11-30T17:01:25Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T58', 'Logs are searchable', '2026-11-30T19:16:58Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T59', 'Search and issue grouping', '2026-11-30T19:17:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T60', 'Find and group failures', '2026-11-30T19:17:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T61', 'Polish and release 5.0', '2026-11-30T19:17:05Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T62', 'Log 5.0 released', '2026-11-30T19:17:07Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T22', 'Exhaustive bughunt', '2026-11-24T07:00:48Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T23', 'Rename to MindAttic.Storage', '2026-11-24T15:49:09Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T24', 'MindAttic.Storage library', '2026-11-24T16:13:41Z');
@@ -236698,6 +237223,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2518', 'Cro
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2519', 'Integration gate and workspace board', '2026-11-30T06:54:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2520', 'Polish and release 3.0', '2026-11-30T06:54:52Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2521', 'Release 3.0', '2026-11-30T06:54:55Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2522', 'Job and ticket events travel over Relay', '2026-11-30T19:14:41Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2523', 'Events reach every app over Relay', '2026-11-30T19:14:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T44', 'Exhaustive bughunt', '2026-11-24T07:00:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T50', 'MindAttic.Psst on R:', '2026-11-27T00:01:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T51', 'Every notification arrives', '2026-11-30T18:34:57Z');
@@ -237033,6 +237560,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T529', 'Polis
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T530', 'Release 8.0 with sign-off', '2026-11-30T06:47:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T531', 'Build waves from the plan', '2026-11-30T18:35:53Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T532', 'tickets waterfall command', '2026-11-30T18:35:56Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T533', 'Desktop updates live over Relay', '2026-11-30T19:14:49Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T534', 'Desktop hears changes over Relay', '2026-11-30T19:14:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -237650,6 +238179,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T473', 'Source 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T474', 'Source to sea Mods.MechWarrior5.SaveEditor', '2026-11-30T18:27:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T475', 'Source to sea Dissertation.ElenchusAtScale', '2026-11-30T18:27:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T476', 'Consolidate the uncharted four', '2026-11-30T18:39:10Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T477', 'File missing owner stories', '2026-11-30T19:10:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T18', 'Shared headless mode', '2026-11-07T04:32:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T20', 'Rename code', '2026-11-22T06:45:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T21', 'Rename repo and folder', '2026-11-22T06:45:45Z');
@@ -238195,6 +238725,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1406', 'Uses t
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1407', 'Logging through MindAttic.Log', '2026-11-30T18:33:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1408', 'Audio on local disk via Storage', '2026-11-30T18:33:13Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1409', 'Kindle operator handles KDP pages', '2026-11-30T18:33:25Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1410', 'Speech and video through Legion', '2026-11-30T19:16:53Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T1411', 'GLMZ wiki uses the shared wiki engine', '2026-11-30T19:17:52Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T919', 'Texts status=all hides retired', '2026-11-07T23:22:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T920', 'Import into new universe 404', '2026-11-07T23:22:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('PRS-T921', 'Leak check skips merged nodes', '2026-11-07T23:39:48Z');
@@ -240310,6 +240842,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T21', 'level:tas
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T22', 'level:feature', '2026-11-30T19:03:50Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T23', 'level:task', '2026-11-30T19:04:00Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T24', 'level:task', '2026-11-30T19:04:09Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T25', 'level:feature', '2026-11-30T19:12:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T26', 'level:story', '2026-11-30T19:12:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T3', 'level:feature', '2026-11-30T19:02:00Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T4', 'level:story', '2026-11-30T19:02:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T5', 'level:story', '2026-11-30T19:02:12Z');
@@ -240418,6 +240952,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T51', 'level:f
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T52', 'level:story', '2026-11-30T14:44:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T53', 'level:feature', '2026-11-30T14:44:36Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T54', 'level:story', '2026-11-30T14:44:38Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T55', 'level:story', '2026-11-30T19:15:14Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T6', 'level:story', '2026-11-30T14:44:42Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T7', 'epic', '2026-11-27T10:40:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T7', 'level:epic', '2026-11-27T10:40:05Z');
@@ -241579,6 +242114,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAD-T960', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAD-T961', 'level:task', '2026-11-30T18:37:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAD-T962', 'level:task', '2026-11-30T18:38:00Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAD-T975', 'level:task', '2026-11-30T19:08:23Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAD-T976', 'level:feature', '2026-11-30T19:17:58Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T19', 'level:task', '2026-11-22T05:49:45Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T33', 'level:task', '2026-11-22T05:49:46Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T34', 'level:task', '2026-11-22T05:49:47Z');
@@ -241797,6 +242333,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T68', 'level:st
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T69', 'level:feature', '2026-11-30T17:00:43Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T7', 'level:story', '2026-11-30T16:55:45Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T70', 'level:story', '2026-11-30T17:00:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T71', 'level:feature', '2026-11-30T19:17:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T72', 'level:story', '2026-11-30T19:17:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T8', 'level:story', '2026-11-30T16:55:53Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T9', 'level:story', '2026-11-30T16:55:51Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T1002', 'level:feature', '2026-11-24T18:47:13Z');
@@ -243733,6 +244271,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T209', 'level:
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T210', 'level:story', '2026-11-30T11:26:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T211', 'level:feature', '2026-11-30T11:26:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T212', 'level:story', '2026-11-30T11:26:28Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T213', 'level:task', '2026-11-30T19:15:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T25', 'level:task', '2026-11-22T05:41:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T3', 'level:story', '2026-11-22T06:19:43Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('IDEA-T38', 'level:task', '2026-11-22T05:41:08Z');
@@ -244152,6 +244691,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KP-T79', 'level:fea
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KP-T80', 'level:story', '2026-11-30T08:22:38Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KP-T81', 'level:story', '2026-11-30T08:22:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KP-T82', 'level:story', '2026-11-30T08:22:40Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KP-T83', 'level:feature', '2026-11-30T19:14:56Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KP-T84', 'level:story', '2026-11-30T19:14:58Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T11', 'level:story', '2026-11-30T12:50:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T12', 'level:story', '2026-11-30T12:50:29Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T15', 'level:story', '2026-11-30T12:50:14Z');
@@ -244214,6 +244755,11 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T120', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T121', 'level:story', '2026-11-30T08:13:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T122', 'level:feature', '2026-11-30T08:13:12Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T123', 'level:story', '2026-11-30T08:13:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T124', 'level:story', '2026-11-30T19:17:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T125', 'epic', '2026-11-30T19:17:23Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T125', 'level:epic', '2026-11-30T19:17:23Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T126', 'level:feature', '2026-11-30T19:17:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T127', 'level:story', '2026-11-30T19:17:28Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T14', 'level:task', '2026-11-22T05:44:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T15', 'level:task', '2026-11-22T05:44:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.AUTH-T16', 'level:task', '2026-11-22T05:44:05Z');
@@ -244646,6 +245192,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T286', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T287', 'epic', '2026-11-30T07:11:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T287', 'level:epic', '2026-11-30T07:11:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T288', 'level:feature', '2026-11-30T07:11:02Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T289', 'level:feature', '2026-11-30T19:15:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T290', 'level:story', '2026-11-30T19:15:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T3', 'level:story', '2026-11-30T07:10:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T30', 'level:story', '2026-11-30T07:09:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.COMP-T32', 'level:story', '2026-11-30T07:09:52Z');
@@ -244768,6 +245316,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.DPLY-T74', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.DPLY-T75', 'level:feature', '2026-11-30T17:10:21Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.DPLY-T76', 'level:story', '2026-11-30T17:10:32Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.DPLY-T77', 'level:feature', '2026-11-30T18:31:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.DPLY-T78', 'level:story', '2026-11-30T19:15:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.DPLY-T9', 'level:task', '2026-11-22T05:45:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.EXPT-T11', 'level:story', '2026-11-30T17:03:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.EXPT-T14', 'level:task', '2026-11-22T05:47:19Z');
@@ -244888,6 +245437,18 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T129', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T13', 'level:task', '2026-11-22T05:39:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T130', 'level:task', '2026-11-30T18:11:11Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T131', 'level:task', '2026-11-30T18:11:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T132', 'level:feature', '2026-11-30T19:16:06Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T133', 'level:story', '2026-11-30T19:16:09Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T134', 'level:feature', '2026-11-30T19:16:13Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T135', 'level:story', '2026-11-30T19:16:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T136', 'epic', '2026-11-30T19:16:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T136', 'level:epic', '2026-11-30T19:16:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T137', 'level:feature', '2026-11-30T19:16:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T138', 'level:story', '2026-11-30T19:16:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T139', 'level:feature', '2026-11-30T19:16:27Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T140', 'level:story', '2026-11-30T19:16:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T141', 'level:feature', '2026-11-30T19:16:31Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T142', 'level:story', '2026-11-30T19:16:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T17', 'level:task', '2026-11-22T05:39:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T18', 'level:task', '2026-11-22T05:39:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LEGN-T19', 'level:task', '2026-11-22T05:39:06Z');
@@ -245136,7 +245697,13 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T54', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T55', 'level:story', '2026-11-30T17:01:21Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T56', 'level:feature', '2026-11-30T17:01:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T57', 'level:story', '2026-11-30T17:01:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T58', 'epic', '2026-11-30T19:16:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T58', 'level:epic', '2026-11-30T19:16:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T59', 'level:feature', '2026-11-30T19:17:00Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T6', 'level:task', '2026-11-22T05:46:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T60', 'level:story', '2026-11-30T19:17:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T61', 'level:feature', '2026-11-30T19:17:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T62', 'level:story', '2026-11-30T19:17:07Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T7', 'level:task', '2026-11-22T05:46:48Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T8', 'level:task', '2026-11-22T05:46:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LOGS-T9', 'level:task', '2026-11-22T05:46:51Z');
@@ -245868,6 +246435,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2518', 'lev
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2519', 'level:story', '2026-11-30T06:54:50Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2520', 'level:feature', '2026-11-30T06:54:53Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2521', 'level:story', '2026-11-30T06:54:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2522', 'level:feature', '2026-11-30T19:14:42Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2523', 'level:story', '2026-11-30T19:14:44Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');
@@ -246399,6 +246968,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T529', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T530', 'level:story', '2026-11-30T06:47:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T531', 'level:feature', '2026-11-30T18:35:54Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T532', 'level:story', '2026-11-30T18:35:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T533', 'level:feature', '2026-11-30T19:14:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T534', 'level:story', '2026-11-30T19:14:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T63', 'level:feature', '2026-11-30T06:44:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T64', 'level:story', '2026-11-30T06:44:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T65', 'level:story', '2026-11-30T06:43:19Z');
@@ -247137,6 +247708,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T473', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T474', 'level:task', '2026-11-30T18:27:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T475', 'level:task', '2026-11-30T18:27:50Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T476', 'level:task', '2026-11-30T18:39:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T477', 'level:task', '2026-11-30T19:10:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T49', 'level:task', '2026-11-22T05:37:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T5', 'level:task', '2026-11-22T05:37:42Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T55', 'level:task', '2026-11-22T05:37:48Z');
@@ -247812,6 +248384,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T1406', 'level:
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T1407', 'level:task', '2026-11-30T18:33:08Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T1408', 'level:task', '2026-11-30T18:33:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T1409', 'level:feature', '2026-11-30T18:33:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T1410', 'level:task', '2026-11-30T19:16:53Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T1411', 'level:story', '2026-11-30T19:17:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T185', 'glmz-vision', '2026-10-30T17:00:41Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T185', 'phase:5-final', '2026-10-30T17:00:41Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('PRS-T185', 'theme:process', '2026-10-30T17:00:41Z');
@@ -253990,6 +254564,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T12', 'AF-T8', 'part-
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T13', 'AF-T12', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T15', 'AF-T14', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T16', 'AF-T15', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T17', 'MS-164', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T18', 'AF-T17', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T19', 'AF-T18', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T20', 'AF-T17', 'part-of', NULL);
@@ -253998,8 +254573,13 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T22', 'AF-T17', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T19', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T21', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T22', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T26', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T25', 'AF-T17', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'AF-T25', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'GGS-T50', 'related', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'GGS-T9', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T3', 'AF-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T4', 'AF-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T5', 'AF-T3', 'part-of', NULL);
@@ -254203,6 +254783,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T54', 'AUTO-T49', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T54', 'AUTO-T50', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T54', 'AUTO-T52', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T54', 'AUTO-T53', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T55', 'AUTO-T9', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T55', 'RB-T309', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T6', 'AUTO-T42', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T6', 'MAT-T290', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T7', 'MS-89', 'part-of', NULL);
@@ -254654,6 +255236,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T20', 'DNHA-T10', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T21', 'DNHA-T11', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T22', 'DNHA-T11', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T22', 'DNHA-T21', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T22', 'DNHA-T25', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T22', 'DNHA-T26', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T22', 'DNHA-T27', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T23', 'DNHA-T12', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T23', 'DNHA-T18', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DNHA-T23', 'DNHA-T19', 'requires', NULL);
@@ -254700,8 +255285,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('DT-T7', 'DT-T5', 'part-o
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DT-T8', 'DT-T5', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DT-T9', 'DT-T2', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DT-T9', 'DT-T7', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T10', 'MS-166', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T11', 'DW-T10', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T12', 'DW-T11', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T12', 'PRS-T1411', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T13', 'DW-T10', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T14', 'DW-T13', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T15', 'DW-T10', 'part-of', NULL);
@@ -255834,6 +256421,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T941', 'GAD-T935', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T941', 'MS-159', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T942', 'GAD-T941', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T943', 'GAD-T942', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T943', 'M.AUTH-T127', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T944', 'GAD-T941', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T945', 'GAD-T944', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T946', 'GAD-T941', 'part-of', NULL);
@@ -255868,19 +256456,26 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T962', 'GAD-T956', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T962', 'GAD-T961', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T969', 'GAD-T958', 'follow-up-of', 'broke main in 0d0c092');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T969', 'GAD-T963', 'supersedes', 'bisected to 0d0c092');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T969', 'GAD-T976', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T97', 'GAD-T96', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T97', 'GAD-US-MP1', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T970', 'GAD-T958', 'follow-up-of', 'broke main in 0d0c092');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T970', 'GAD-T964', 'supersedes', 'bisected to 0d0c092');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T970', 'GAD-T976', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T971', 'GAD-T958', 'follow-up-of', 'broke main in 0d0c092');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T971', 'GAD-T965', 'supersedes', 'bisected to 0d0c092');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T971', 'GAD-T976', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T972', 'GAD-T958', 'follow-up-of', 'broke main in 0d0c092');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T972', 'GAD-T966', 'supersedes', 'bisected to 0d0c092');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T972', 'GAD-T976', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T973', 'GAD-T958', 'follow-up-of', 'broke main in 0d0c092');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T973', 'GAD-T967', 'supersedes', 'bisected to 0d0c092');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T973', 'GAD-T976', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T974', 'GAD-T958', 'follow-up-of', 'broke main in 0d0c092');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T974', 'GAD-T968', 'supersedes', 'bisected to 0d0c092');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T974', 'GAD-T976', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T975', 'GAD-T956', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T976', 'GAD-T829', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T98', 'GAD-T83', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T98', 'GAD-T84', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAD-T98', 'GAD-T96', 'requires', NULL);
@@ -257613,6 +258208,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1983', 'GG-T1941', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1984', 'GG-T2343', 'part-of', 'MAT-T462 source-to-sea');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1985', 'GG-T1941', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1986', 'GG-T2343', 'part-of', 'MAT-T462 source-to-sea');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1986', 'M.COMP-T290', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1987', 'GG-T1941', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1988', 'GG-T1941', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1989', 'GG-T1258', 'part-of', 'MAT-T462 source-to-sea');
@@ -259225,6 +259821,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T70', 'GGS-T66', 're
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T70', 'GGS-T67', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T70', 'GGS-T68', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T70', 'GGS-T69', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T71', 'GGS-T38', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T72', 'AF-T26', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T72', 'GGS-T71', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T8', 'GGS-T53', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T9', 'GGS-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T10', 'GW-T8', 'part-of', NULL);
@@ -259247,6 +259846,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T24', 'GW-T23', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T25', 'GW-T24', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T26', 'GW-T24', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T26', 'GW-T25', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T26', 'M.DPLY-T78', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T6', 'MS-22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T7', 'GW-T6', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T8', 'GW-T6', 'part-of', NULL);
@@ -259408,6 +260008,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T13', 'HC-T45', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T13', 'HC-T7', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T14', 'HC-T12', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T14', 'HC-T13', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T14', 'M.LEGN-T140', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T15', 'HC-T11', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T16', 'HC-T14', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T16', 'HC-T15', 'part-of', NULL);
@@ -259431,8 +260032,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T32', 'HC-T31', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T33', 'HC-T30', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T34', 'HC-T16', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T34', 'HC-T33', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T34', 'M.LEGN-T140', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T35', 'HC-T16', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T35', 'HC-T33', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T35', 'M.LEGN-T140', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T36', 'MS-126', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T37', 'HC-T36', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('HC-T38', 'HC-T16', 'requires', NULL);
@@ -259634,6 +260237,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T209', 'IDEA-T202',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T210', 'IDEA-T209', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T211', 'IDEA-T202', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T212', 'IDEA-T211', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T213', 'IDEA-T99', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T29', 'M.COMP-T157', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T29', 'M.VALT-T35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('IDEA-T29', 'M.VALT-T39', 'requires', NULL);
@@ -260602,6 +261206,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T81', 'KP-T79', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T82', 'KP-T79', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T82', 'KP-T80', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T82', 'KP-T81', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T83', 'KP-T71', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T83', 'M.RLY-T101', 'related', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T84', 'KP-T83', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KP-T84', 'M.RLY-T99', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T11', 'KYM-T36', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T12', 'KYM-T35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T15', 'KYM-T34', 'part-of', NULL);
@@ -260668,9 +261276,14 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T121', 'M.AUTH-T1
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T121', 'M.AUTH-T119', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T122', 'M.AUTH-T117', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T122', 'M.AUTH-T118', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T122', 'M.AUTH-T127', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T123', 'M.AUTH-T120', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T123', 'M.AUTH-T121', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T123', 'M.AUTH-T122', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T124', 'M.AUTH-T56', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T125', 'MS-135', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T126', 'M.AUTH-T125', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T127', 'M.AUTH-T126', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T17', 'M.AUTH-T38', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T17', 'M.AUTH-T57', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.AUTH-T23', 'M.COMP-T157', 'requires', NULL);
@@ -261330,6 +261943,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T271', 'M.COMP-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T272', 'M.COMP-T270', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T273', 'M.COMP-T269', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T273', 'M.COMP-T270', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T273', 'M.COMP-T290', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T274', 'M.COMP-T271', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T274', 'M.COMP-T272', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T274', 'M.COMP-T273', 'part-of', NULL);
@@ -261344,6 +261958,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T284', 'M.COMP-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T285', 'M.COMP-T282', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T286', 'M.COMP-T285', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T288', 'M.COMP-T287', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T289', 'M.COMP-T269', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T290', 'M.COMP-T289', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T3', 'M.COMP-T285', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T30', 'M.COMP-T278', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.COMP-T32', 'M.COMP-T278', 'part-of', NULL);
@@ -261458,6 +262074,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-T76', 'M.DPLY-T72
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-T76', 'M.DPLY-T74', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-T76', 'M.DPLY-T75', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-T77', 'M.DPLY-T42', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-T78', 'M.DPLY-T44', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-US-A1', 'M.DPLY-EPIC-A', 'part-of', 'migrated: story under its epic');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-US-A2', 'M.DPLY-EPIC-A', 'part-of', 'migrated: story under its epic');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.DPLY-US-A3', 'M.DPLY-EPIC-A', 'part-of', 'migrated: story under its epic');
@@ -261595,7 +262212,22 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T130', 'M.VALT-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T131', 'M.LEGN-T129', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T131', 'M.LEGN-T60', 'supersedes', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T131', 'M.VALT-T208', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T132', 'M.LEGN-T62', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T133', 'M.LEGN-T132', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T134', 'M.LEGN-T114', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T135', 'M.LEGN-T134', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T136', 'MS-167', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T137', 'M.LEGN-T136', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T138', 'M.LEGN-T125', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T138', 'M.LEGN-T137', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T139', 'M.LEGN-T136', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T14', 'M.TIX-T14', 'related', 'migrated: named in ref');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T140', 'M.LEGN-T125', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T140', 'M.LEGN-T139', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T141', 'M.LEGN-T136', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T142', 'M.LEGN-T138', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T142', 'M.LEGN-T140', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T142', 'M.LEGN-T141', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T17', 'M.LEGN-T60', 'requires', 'blocked by hand');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T2', 'M.LEGN-T82', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LEGN-T20', 'M.LEGN-T66', 'part-of', NULL);
@@ -261885,7 +262517,14 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T54', 'M.LOGS-T49
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T55', 'M.LOGS-T54', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T56', 'M.LOGS-T49', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T57', 'M.LOGS-T56', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T58', 'MS-168', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T59', 'M.LOGS-T58', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T6', 'M.LOGS-T40', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T60', 'M.LOGS-T42', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T60', 'M.LOGS-T59', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T61', 'M.LOGS-T58', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T62', 'M.LOGS-T60', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T62', 'M.LOGS-T61', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T8', 'M.LOGS-T43', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-T8', 'M.LOGS-T44', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LOGS-US-A1', 'M.LOGS-EPIC-A', 'part-of', 'migrated: story under its epic');
@@ -261951,7 +262590,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T49', 'M.MDIA-T39
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T5', 'M.TIX-T14', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T50', 'M.MDIA-T49', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T51', 'M.MDIA-T49', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T52', 'IDEA-T213', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T52', 'MS-154', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T52', 'PRS-T1408', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T53', 'M.MDIA-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T54', 'M.MDIA-T36', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T54', 'M.MDIA-T53', 'part-of', NULL);
@@ -262982,6 +263623,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2518', 'M.ORCH-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2519', 'M.ORCH-T2518', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2520', 'M.ORCH-T2514', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2521', 'M.ORCH-T2520', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2522', 'M.ORCH-T2475', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2522', 'M.RLY-T88', 'related', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2523', 'M.ORCH-T2522', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2523', 'M.RLY-T87', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T43', 'M.ORCH-T44', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T45', 'M.ORCH-T9', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T475', 'M.SCHD-T5', 'requires', NULL);
@@ -264009,6 +264654,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T530', 'M.TIX-T529
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T530', 'M.TIX-T532', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T531', 'M.TIX-T524', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T532', 'M.TIX-T531', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T533', 'M.RLY-T89', 'related', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T533', 'M.TIX-T524', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T534', 'M.RLY-T87', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T534', 'M.TIX-T533', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T6', 'M.TIX-US-B2', 'implements', 'migrated: story named in ticket');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T63', 'M.TIX-T520', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-T63', 'part-of', NULL);
@@ -264603,6 +265252,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAA-US-A1', 'MAA-EPIC-A'
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAB-T2', 'M.TIX-T14', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T10', 'MAD-T9', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T11', 'MAD-T10', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T12', 'MS-165', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T13', 'MAD-T12', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T14', 'MAD-T13', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T15', 'MAD-T12', 'part-of', NULL);
@@ -265013,6 +265663,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T473', 'MAT-T462', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T474', 'MAT-T462', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T475', 'MAT-T462', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T476', 'MAT-T462', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T477', 'MAT-T462', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T49', 'M.LNCH-T74', 'requires', 'MAT-T49''s regenerate-after-Cryptography-fix step needs M.LNCH-T74 done first');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T49', 'MAT-T337', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T60', 'M.ORCH-T879', 'related', NULL);
@@ -265821,9 +266472,14 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1405', 'M.LEGN-T130
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1405', 'M.VALT-T200', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1405', 'PRS-T1406', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1406', 'PRS-T1272', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1407', 'M.LOGS-T60', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1407', 'PRS-T1406', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1408', 'PRS-T1276', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1409', 'PRS-T1275', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1410', 'M.LEGN-T138', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1410', 'PRS-T1406', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1411', 'DW-T12', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T1411', 'PRS-T1406', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T169', 'PRS-T138', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T169', 'PRS-T139', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('PRS-T169', 'PRS-T141', 'requires', NULL);
@@ -266300,6 +266956,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T306', 'RB-T305', 're
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T306', 'RB-T313', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T307', 'MAT-T324', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T308', 'MS-13', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T309', 'AUTO-T55', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T309', 'MS-13', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T31', 'RB-T358', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RB-T310', 'MS-13', 'part-of', NULL);
@@ -267107,6 +267764,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T16', 'TT-T87', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T160', 'TT-T131', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T160', 'TT-T159', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T161', 'TT-T158', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T162', 'M.LEGN-T135', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T162', 'TT-T161', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T163', 'TT-T158', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-T164', 'TT-T163', 'part-of', NULL);
@@ -267348,6 +268006,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T254', 'TUT-T253', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T255', 'TUT-T253', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T256', 'TUT-T253', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T257', 'TUT-T252', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T258', 'M.AUTH-T124', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T258', 'TUT-T257', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T259', 'TUT-T257', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T260', 'MS-97', 'part-of', NULL);
@@ -267390,6 +268049,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T298', 'TUT-T268', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T299', 'TUT-T298', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T300', 'TUT-T298', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T301', 'M.LEGN-T130', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T301', 'M.LEGN-T133', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T301', 'M.VALT-T213', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T301', 'TUT-T173', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T301', 'TUT-T65', 'supersedes', NULL);
@@ -277532,6 +278192,11 @@ INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated
 INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-161', 161, 'MindAttic.Web: every site verified', 'Every site''s documented behaviour is proven by an automated check: ryandebraal.com''s themes, profiles, exports and host allow-list in the MindAttic.Components suite, mindatticcares.com''s links and anchors, and every page''s HTML validity; stories graduate, all four sites redeploy from one tag and the owner signs off. This is the finished MindAttic.Web.', 160, 'planned', '2026-11-30T17:21:20Z', '2026-11-30T17:21:20Z', NULL, NULL, NULL);
 INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-162', 162, 'MindAttic.Deploy 2.0: apps on the server', 'Apps deploy again through the MindAttic server pipeline, the Node front door reads the Vault, the plain site and app modes are tested; the finished deploy tool', 161, 'planned', '2026-11-30T17:21:37Z', '2026-11-30T17:21:37Z', NULL, NULL, NULL);
 INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-163', 163, 'MediaButler 6.0: every naming case, every front door proven', 'Date-based TV and anime absolute numbering are filed automatically, the desktop shell suites and an opt-in live FileBot/OpenSubtitles harness run on a real desktop, and 6.0.0 ships: the finished MediaButler.', 162, 'planned', '2026-11-30T17:22:25Z', '2026-11-30T17:22:25Z', NULL, NULL, NULL);
+INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-164', 164, 'AssetForge 1.0: the one art pipeline', 'Every project cleans, frames and normalises its art through one installed, licence-clean, documented AssetForge', 163, 'active', '2026-11-30T19:09:26Z', '2026-11-30T19:09:30Z', '2026-11-30T19:09:30Z', NULL, NULL);
+INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-165', 165, 'MindAttic.Docs 1.0: the hub explains the whole ecosystem', 'The hub carries every active public repo, its own docs and the ecosystem vision, current within minutes', 164, 'active', '2026-11-30T19:09:31Z', '2026-11-30T19:09:36Z', '2026-11-30T19:09:36Z', NULL, NULL);
+INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-166', 166, 'MindAttic.Docs.Wiki 1.0: the docs wiki stands on its own', 'The docs wiki is live, current without anyone running it, and owns its engine and its docs', 165, 'active', '2026-11-30T19:09:37Z', '2026-11-30T19:09:40Z', '2026-11-30T19:09:40Z', NULL, NULL);
+INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-167', 167, 'MindAttic.Legion 30: every model call, any client', 'Every model call in the workspace, including generated speech, image and video, goes through Legion, and non-.NET clients can call it', 166, 'planned', '2026-11-30T19:16:18Z', '2026-11-30T19:16:18Z', NULL, NULL, NULL);
+INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-168', 168, 'MindAttic.Log 5.0: searchable logs', 'Every app''s logs in the shared store can be searched and grouped by issue', 167, 'planned', '2026-11-30T19:16:57Z', '2026-11-30T19:16:57Z', NULL, NULL, NULL);
 
 -- milestone_repos
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-1', 'MindAttic.Webcam');
@@ -277610,6 +278275,11 @@ INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-160', 'MindAttic.Ex
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-161', 'MindAttic.Web');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-162', 'MindAttic.Deploy');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-163', 'MediaButler');
+INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-164', 'AssetForge');
+INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-165', 'MindAttic.Docs');
+INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-166', 'MindAttic.Docs.Wiki');
+INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-167', 'MindAttic.Legion');
+INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-168', 'MindAttic.Log');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-17', 'Unreal.Shared');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-18', 'MindAttic.Legion');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-19', 'ThinkTank');
@@ -277880,6 +278550,19 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-162', 2, 'signoff', 'The owner deploys one app and one root site end to end from the CLI', 'MindAttic.Deploy', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-163', 1, 'build', 'MediaButler.slnx builds clean on main at 6.0.0', 'MediaButler', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-163', 2, 'signoff', 'The owner runs a dry-run then a live run on M:\Torrents with daily and anime dumps and the library comes out right', NULL, NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-11-30T19:16:37Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 908c40a');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:16:37Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 908c40a');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:16:38Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 906ed8d');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:16:38Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 906ed8d');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 3, 'signoff', 'Owner searches the wiki and finds what a repo docs say', 'MindAttic.Docs.Wiki', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-167', 1, 'build', 'MindAttic.Legion builds clean on main', 'MindAttic.Legion', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-167', 2, 'signoff', 'Owner generates speech through Legion from a device', 'MindAttic.Legion', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-168', 1, 'build', 'MindAttic.Log builds clean on main', 'MindAttic.Log', NULL, 'unknown', NULL, NULL);
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-168', 2, 'signoff', 'Owner finds a real failure by search', 'MindAttic.Log', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-17', 1, 'build', 'tests/HostProject (HostProjectEditor) builds clean with the plugin on UE 5.8', 'Unreal.Shared', NULL, 'pass', '2026-11-30T08:13:17Z', 'Unreal.Shared on main at 07ea036 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-17', 2, 'harness', 'tests/Run-HostProjectTests.ps1 passes off/flag/env/launcher (run on the owner''s /test)', 'Unreal.Shared', 'tests/Run-HostProjectTests.ps1', 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-17', 3, 'exists', 'MindAtticShared.uplugin at VersionName 1.0', 'Unreal.Shared', 'Plugins/MindAtticShared/MindAtticShared.uplugin', 'pass', '2026-11-30T18:43:12Z', 'Plugins/MindAtticShared/MindAtticShared.uplugin is in Unreal.Shared on main at 57c17d5');
@@ -277915,7 +278598,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 2, 'exists', 'Vault.Desktop Release deploy exists', 'MindAttic.Vault', 'R:\MindAttic\Apps\MindAttic.Vault\Release\MindAttic.Vault.Desktop.Wpf.exe', 'fail', '2026-11-27T10:03:20Z', 'R:\MindAttic\Apps\MindAttic.Vault\Release\MindAttic.Vault.Desktop.Wpf.exe doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 3, 'signoff', 'Owner opens Vault.Desktop from an app cog, edits a key and a setting on the Local profile, the app picks it up; no Azure profile anywhere', 'MindAttic.Vault', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 1, 'build', 'pwsh tools/build.ps1 -Release -Platform Android writes Build/AndroidRelease/GridGame.aab with zero error CS', 'GridGame.Unity', 'Build/AndroidRelease/GridGame.aab', 'pass', '2026-11-30T07:22:13Z', 'GridGame.Unity on main at 83373b1 has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 2, 'exists', 'docs/release/StoreReadiness.md has every Google Play row done or accepted by the owner', 'GridGame.Unity', 'docs/release/StoreReadiness.md', 'pass', '2026-11-30T07:22:13Z', 'docs/release/StoreReadiness.md is in GridGame.Unity on main at 83373b1');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 2, 'exists', 'docs/release/StoreReadiness.md has every Google Play row done or accepted by the owner', 'GridGame.Unity', 'docs/release/StoreReadiness.md', 'pass', '2026-11-30T19:11:47Z', 'docs/release/StoreReadiness.md is in GridGame.Unity on main at cb11f0a');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 3, 'signoff', 'Owner installs the production build from Google Play and plays a fresh install from the splash through the drills into the campaign', 'GridGame.Unity', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 4, 'harness', 'The release stability check (GG-T1570), run once on the RC build, records no crash, hang or texture drift in docs/EndlessStability.md', 'GridGame.Unity', 'endless 300 --leakprobe: no crash, hang or drift', 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-28', 1, 'build', 'MindAttic.Authentication.slnx builds clean on main', 'MindAttic.Authentication', 'MindAttic.Authentication.slnx', 'pass', '2026-11-30T18:41:04Z', 'MindAttic.Authentication on main at 93b9457 builds');
@@ -277934,8 +278617,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 2, 'exists', '.publish-state.json records 7.0.0 as the last published version', 'Mods.MechWarrior5.SaveEditor', '.publish-state.json', 'pass', '2026-11-30T18:59:15Z', '.publish-state.json is in Mods.MechWarrior5.SaveEditor on main at 7004d4b');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 3, 'signoff', 'Owner confirms both NexusMods pages serve 7.0.0, out of quarantine', 'Mods.MechWarrior5.SaveEditor', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 4, 'signoff', 'An editor-written save loads in MechWarrior 5: Mercenaries and in MechWarrior 5: Clans', 'Mods.MechWarrior5.SaveEditor', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 1, 'exists', 'https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'KnowYourMech', 'https://mindattic.com/knowyourmech/', 'fail', '2026-11-30T13:53:36Z', 'https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at e84b185');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 2, 'exists', 'pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'KnowYourMech', 'pool.json', 'fail', '2026-11-30T13:53:36Z', 'pool.json isn''t in KnowYourMech on main at e84b185');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 1, 'exists', 'https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'KnowYourMech', 'https://mindattic.com/knowyourmech/', 'fail', '2026-11-30T19:10:37Z', 'https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at ca9e647');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 2, 'exists', 'pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'KnowYourMech', 'pool.json', 'fail', '2026-11-30T19:10:38Z', 'pool.json isn''t in KnowYourMech on main at ca9e647');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 3, 'signoff', 'Owner plays a full quiz on the live site on desktop and phone', 'KnowYourMech', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-33', 1, 'build', 'MediaButler.slnx builds clean on main', 'MediaButler', NULL, 'pass', '2026-11-30T17:33:38Z', 'MediaButler on main at 7fc0bf2 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-33', 2, 'exists', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe and MediaButler.Wpf.exe', 'MediaButler', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe', 'pass', '2026-11-27T10:17:45Z', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe exists');
@@ -278038,8 +278721,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 2, 'signoff', 'Owner signoff: all four mods'' external/GTFO.EZ.Shared pin the same Shared commit at the v22 release and each builds', 'Mods.GTFO.EZ.Shared', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-65', 1, 'build', 'MindAttic.Telemetry.slnx builds clean on main', 'MindAttic.Telemetry', NULL, 'pass', '2026-11-30T17:31:52Z', 'MindAttic.Telemetry on main at 2125837 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-65', 2, 'signoff', 'A GridGame.Unity session written with the refreshed plugin reads back with TelemetryReader.Flatten', 'MindAttic.Telemetry', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-66', 1, 'exists', 'Business-card PRINT PDF regenerated with the real number', 'JoyceFit', 'joycefit-businesscard-PRINT.pdf', 'pass', '2026-11-30T17:33:58Z', 'joycefit-businesscard-PRINT.pdf is in JoyceFit on main at a783ab5');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-66', 2, 'exists', 'Flyer PRINT PDF regenerated with the real number', 'JoyceFit', 'joycefit-flyer-PRINT.pdf', 'pass', '2026-11-30T17:33:58Z', 'joycefit-flyer-PRINT.pdf is in JoyceFit on main at a783ab5');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-66', 1, 'exists', 'Business-card PRINT PDF regenerated with the real number', 'JoyceFit', 'joycefit-businesscard-PRINT.pdf', 'pass', '2026-11-30T19:09:31Z', 'joycefit-businesscard-PRINT.pdf is in JoyceFit on main at aa512e1');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-66', 2, 'exists', 'Flyer PRINT PDF regenerated with the real number', 'JoyceFit', 'joycefit-flyer-PRINT.pdf', 'pass', '2026-11-30T19:09:31Z', 'joycefit-flyer-PRINT.pdf is in JoyceFit on main at aa512e1');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-66', 3, 'signoff', 'No placeholder left in any .htm; owner pages through the deck on a phone and approves the kit', 'JoyceFit', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-67', 1, 'build', 'src\GTFO.SkipDrop\GTFO.SkipDrop.csproj builds clean with build.ps1 on main', 'Mods.GTFO.SkipDrop', 'src\GTFO.SkipDrop\GTFO.SkipDrop.csproj', 'pass', '2026-11-30T17:36:10Z', 'Mods.GTFO.SkipDrop on main at 26f6429 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-67', 2, 'exists', 'Thunderstore listing MindAttic/GtfoSkipDrop shows the milestone release', 'Mods.GTFO.SkipDrop', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoSkipDrop/', 'fail', '2026-11-30T19:01:43Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoSkipDrop isn''t in Mods.GTFO.SkipDrop on main at 7efcfd9');
@@ -278056,10 +278739,10 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-70', 1, 'build', 'MindAttic.Browser.slnx builds clean on main', 'MindAttic.Browser', NULL, 'pass', '2026-11-30T18:42:56Z', 'MindAttic.Browser on main at 0ddccc1 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-70', 2, 'exists', 'Release deploy exe', 'MindAttic.Browser', 'R:\MindAttic\Apps\MindAttic.Browser\Release\MindAttic.Browser.exe', 'pass', '2026-11-27T10:38:26Z', 'R:\MindAttic\Apps\MindAttic.Browser\Release\MindAttic.Browser.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-70', 3, 'signoff', 'Owner browses, takes a cropped screenshot and records a clip in the Release build', 'MindAttic.Browser', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-71', 1, 'exists', 'provision-node.ps1 accepts -Psk and the README documents the secured channel (RFC 0001)', 'Hardware.ChiMesh', 'scripts/cli/provision-node.ps1', 'pass', '2026-11-30T11:27:33Z', 'scripts/cli/provision-node.ps1 is in Hardware.ChiMesh on main at 4111e16');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-71', 1, 'exists', 'provision-node.ps1 accepts -Psk and the README documents the secured channel (RFC 0001)', 'Hardware.ChiMesh', 'scripts/cli/provision-node.ps1', 'pass', '2026-11-30T19:09:32Z', 'scripts/cli/provision-node.ps1 is in Hardware.ChiMesh on main at 660c64f');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-71', 2, 'signoff', 'Owner: one node built per README, provisioned, healthcheck six of six recorded in README', 'Hardware.ChiMesh', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-71', 3, 'signoff', 'Owner: node ran seven days outdoors on solar and LFP without brown-out; power numbers in README', 'Hardware.ChiMesh', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-72', 1, 'exists', 'Pi scripts install-claudia.sh, healthcheck.sh, wonderecho-wake.py present and syntax-clean on main', 'Hardware.Claudia', 'scripts/pi/install-claudia.sh', 'pass', '2026-11-30T11:27:33Z', 'scripts/pi/install-claudia.sh is in Hardware.Claudia on main at 8b45ee4');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-72', 1, 'exists', 'Pi scripts install-claudia.sh, healthcheck.sh, wonderecho-wake.py present and syntax-clean on main', 'Hardware.Claudia', 'scripts/pi/install-claudia.sh', 'pass', '2026-11-30T19:09:32Z', 'scripts/pi/install-claudia.sh is in Hardware.Claudia on main at 53d764a');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-72', 2, 'signoff', 'Owner: installer completes on a real Pi Zero 2 WH and healthcheck shows five of five green', 'Hardware.Claudia', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-72', 3, 'signoff', 'Owner: after reboot, Claudia answers a spoken question out loud; BIBLE section 6 hardware row verified', 'Hardware.Claudia', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-73', 1, 'build', 'run.ps1 -Redeploy builds the Debug and Release Windows players clean on main', 'Unity.Rea.Hare', NULL, 'pass', '2026-11-30T12:28:42Z', 'Unity.Rea.Hare on main at 5416663 has no solution at its root; nothing to build');
@@ -280387,6 +281070,49 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (22
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2236, 'MS-44', '2026-11-30T19:07:30Z', 'check-result', '#2 pass', '#2 pass (chapters/08-conclusion.md is in Dissertation.ElenchusAtScale on main at 81c406d)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2237, 'MS-46', '2026-11-30T19:07:31Z', 'check-result', '#1 fail', '#1 fail (LICENSE isn''t in Dissertation.SyntheticExchangeTheory on main at 833af70)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2238, 'MS-46', '2026-11-30T19:07:31Z', 'check-result', '#2 pass', '#2 pass (exports/Synthetic Exchange Theory.pdf is in Dissertation.SyntheticExchangeTheory on main at 833af70)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2239, 'MS-164', '2026-11-30T19:09:26Z', 'created', NULL, 'planned');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2240, 'MS-164', '2026-11-30T19:09:27Z', 'member', NULL, 'AF-T17');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2241, 'MS-164', '2026-11-30T19:09:28Z', 'check', NULL, '#1 build: AssetForge.slnx builds clean on main');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2242, 'MS-164', '2026-11-30T19:09:29Z', 'check', NULL, '#2 exists: assetforge installed at R:\MindAttic\Apps\AssetForge\Release');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2243, 'MS-164', '2026-11-30T19:09:29Z', 'check', NULL, '#3 signoff: Owner runs clean, crop and mesh normalize on real art and accepts the output');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2244, 'MS-164', '2026-11-30T19:09:30Z', 'state', 'planned', 'active');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2245, 'MS-165', '2026-11-30T19:09:31Z', 'created', NULL, 'planned');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2246, 'MS-66', '2026-11-30T19:09:31Z', 'check-result', '#1 pass', '#1 pass (joycefit-businesscard-PRINT.pdf is in JoyceFit on main at aa512e1)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2247, 'MS-66', '2026-11-30T19:09:31Z', 'check-result', '#2 pass', '#2 pass (joycefit-flyer-PRINT.pdf is in JoyceFit on main at aa512e1)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2248, 'MS-165', '2026-11-30T19:09:32Z', 'member', NULL, 'MAD-T12');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2249, 'MS-71', '2026-11-30T19:09:32Z', 'check-result', '#1 pass', '#1 pass (scripts/cli/provision-node.ps1 is in Hardware.ChiMesh on main at 660c64f)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2250, 'MS-72', '2026-11-30T19:09:32Z', 'check-result', '#1 pass', '#1 pass (scripts/pi/install-claudia.sh is in Hardware.Claudia on main at 53d764a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2251, 'MS-165', '2026-11-30T19:09:33Z', 'check', NULL, '#1 exists: The wiki page MindAttic.Docs exists');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2252, 'MS-165', '2026-11-30T19:09:33Z', 'check', NULL, '#2 exists: The hub front page links ECOSYSTEM and the waterfall');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2253, 'MS-165', '2026-11-30T19:09:35Z', 'check', NULL, '#3 signoff: Owner opens the hub, follows the vision and waterfall links and finds a repo by search');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2254, 'MS-165', '2026-11-30T19:09:36Z', 'state', 'planned', 'active');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2255, 'MS-166', '2026-11-30T19:09:37Z', 'created', NULL, 'planned');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2256, 'MS-166', '2026-11-30T19:09:38Z', 'member', NULL, 'DW-T10');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2257, 'MS-166', '2026-11-30T19:09:39Z', 'check', NULL, '#1 exists: The wiki answers with every repo page tree');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2258, 'MS-166', '2026-11-30T19:09:39Z', 'check', NULL, '#2 exists: llms.txt lists every repo page with its raw-text URL');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2259, 'MS-166', '2026-11-30T19:09:40Z', 'check', NULL, '#3 signoff: Owner searches the wiki and finds what a repo docs say');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2260, 'MS-166', '2026-11-30T19:09:40Z', 'state', 'planned', 'active');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2261, 'MS-32', '2026-11-30T19:10:37Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at ca9e647)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2262, 'MS-32', '2026-11-30T19:10:38Z', 'check-result', '#2 fail', '#2 fail (pool.json isn''t in KnowYourMech on main at ca9e647)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2263, 'MS-164', '2026-11-30T19:10:46Z', 'check-result', '#2 unknown', '#2 fail (R:\MindAttic\Apps\AssetForge\Release doesn''t exist)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2264, 'MS-165', '2026-11-30T19:10:46Z', 'check-result', '#1 unknown', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at c799094)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2265, 'MS-165', '2026-11-30T19:10:47Z', 'check-result', '#2 unknown', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at c799094)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2266, 'MS-166', '2026-11-30T19:10:47Z', 'check-result', '#1 unknown', '#1 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 410984a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2267, 'MS-166', '2026-11-30T19:10:47Z', 'check-result', '#2 unknown', '#2 fail (https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 410984a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2268, 'MS-27', '2026-11-30T19:11:47Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in GridGame.Unity on main at cb11f0a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2269, 'MS-167', '2026-11-30T19:16:18Z', 'created', NULL, 'planned');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2270, 'MS-165', '2026-11-30T19:16:37Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 908c40a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2271, 'MS-165', '2026-11-30T19:16:37Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 908c40a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2272, 'MS-166', '2026-11-30T19:16:38Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 906ed8d)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2273, 'MS-166', '2026-11-30T19:16:38Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 906ed8d)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2274, 'MS-167', '2026-11-30T19:16:46Z', 'member', NULL, 'M.LEGN-T136');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2275, 'MS-167', '2026-11-30T19:16:47Z', 'check', NULL, '#1 build: MindAttic.Legion builds clean on main');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2276, 'MS-167', '2026-11-30T19:16:48Z', 'check', NULL, '#2 signoff: Owner generates speech through Legion from a device');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2277, 'MS-168', '2026-11-30T19:16:57Z', 'created', NULL, 'planned');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2278, 'MS-168', '2026-11-30T19:17:16Z', 'member', NULL, 'M.LOGS-T58');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2279, 'MS-168', '2026-11-30T19:17:17Z', 'check', NULL, '#1 build: MindAttic.Log builds clean on main');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2280, 'MS-168', '2026-11-30T19:17:18Z', 'check', NULL, '#2 signoff: Owner finds a real failure by search');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2281, 'MS-135', '2026-11-30T19:17:32Z', 'member', NULL, 'M.AUTH-T125');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
