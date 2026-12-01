@@ -12637,6 +12637,17 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T86', 'MindAttic.Media.Viewer', 86, '2026-11-30', 'feature', 'open', 'Polish and release the finished Media.Viewer', '—', 85, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T87', 'MindAttic.Media.Viewer', 87, '2026-11-30', 'feature', 'open', 'Fit and finish, docs current, deploy, owner sign-off', '—', 86, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T88', 'MindAttic.Media.Viewer', 88, '2026-11-30', 'chore', 'open', 'As the owner, I want Media.Viewer 1.1 versioned, redeployed to R:\MindAttic\Apps\MindAttic.Media.Viewer Debug and Release, and docs/overview.md and SPEC.md current, so that the finished Viewer is what Capture and the Orchestrator open', '—', 87, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T89', 'MindAttic.Media.Viewer', 89, '2026-12-01', 'feature', 'closed', 'As the owner, I want --slideshow <interval> to step through the open items and wrap at the end, so that a set plays hands-free', '246daa6 (M.MVIEW-T4); comb MAT-T484', 88, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T90', 'MindAttic.Media.Viewer', 90, '2026-12-01', 'feature', 'closed', 'Built membrane (R17): the app shell joins Viewing, Collections and preview sets, Light edits and Integration in one window', '246daa6 (M.MVIEW-T4), 99f63fc (M.MVIEW-T3); comb MAT-T484', 89, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T91', 'MindAttic.Media.Viewer', 91, '2026-12-01', 'fix', 'open', 'ViewerSettings.SlideshowSeconds is shown in Vault but nothing reads it; --slideshow with no value is hard-coded to 3 s', '—', 90, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T92', 'MindAttic.Media.Viewer', 92, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the window code-behind: each epic''s logic in its own MainWindow partial, the remaining wiring is the app shell membrane', '—', 91, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T93', 'MindAttic.Media.Viewer', 93, '2026-12-01', 'chore', 'open', 'Abstract and rebuild trim: the trim bar, marks and save move out of StageView into a TrimBar control, as CropOverlay did for crop', '—', 92, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T94', 'MindAttic.Media.Viewer', 94, '2026-12-01', 'chore', 'open', 'Abstract and rebuild LaunchRequest: command-line parsing only; collection building (Collect, TryLoad) moves into MediaCollection; dead ToArgs removed', '—', 93, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T95', 'MindAttic.Media.Viewer', 95, '2026-12-01', 'chore', 'open', 'Abstract and rebuild image decoding: the WIC decode with EXIF upright moves out of Thumbnails into a WicDecoder, and format detection (KindOf) out of MediaSet', '—', 94, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T96', 'MindAttic.Media.Viewer', 96, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the app-bus client: use the owner''s shared client instead of a copy of the Orchestrator AppBus contract', '—', 95, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T97', 'MindAttic.Media.Viewer', 97, '2026-12-01', 'chore', 'open', 'Remove code with no caller: StageView.VideoLayer, StageView.IsFit, ThumbItem.Invalidate', '—', 96, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T98', 'MindAttic.Media.Viewer', 98, '2026-12-01', 'chore', 'open', 'Remove run.ps1''s removal of the old C:\Apps and pre-rename installs, done once by M.MVIEW-T40', '—', 97, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T99', 'MindAttic.Media.Viewer', 99, '2026-12-01', 'chore', 'open', 'Abstract and rebuild MediaKinds and PreviewManifest: consume MindAttic.Media.Capture.Sets, the owner of mindattic.preview/1, instead of local copies', '—', 98, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T1', 'MindAttic.Orchestrator', 1, '2026-10-13', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.ORCH-T1 | 2026-10-13 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2', 'MindAttic.Orchestrator', 2, '2026-10-13', 'feature', 'closed', 'Status dashboard (WPF on MindAttic.Components.Wpf) + CLI: repos grouped Needs you / Working / Open tickets / Quiet from Workflow tickets, Launcher host pipes and Claude transcripts; toast + taskbar flash when an agent finishes a turn', 'TranscriptReaderTests, MatchingTests', 1, '| M.ORCH-T2 | 2026-10-13 | feature | closed | Status dashboard (WPF on MindAttic.Components.Wpf) + CLI: repos grouped Needs you / Working / Open tickets / Quiet from Workflow tickets, Launcher host pipes and Claude transcripts; toast + taskbar flash when an agent finishes a turn | TranscriptReaderTests, MatchingTests |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T3', 'MindAttic.Orchestrator', 3, '2026-10-13', 'feature', 'closed', 'Session control: start a Claude/Codex/Gemini/Kimi Launcher tab for any repo (prompt pre-filled, never sent) and type replies into a live Launcher tab', 'MatchingTests.Start_arguments_escape_semicolons_for_windows_terminal', 2, '| M.ORCH-T3 | 2026-10-13 | feature | closed | Session control: start a Claude/Codex/Gemini/Kimi Launcher tab for any repo (prompt pre-filled, never sent) and type replies into a live Launcher tab | MatchingTests.Start_arguments_escape_semicolons_for_windows_terminal |');
@@ -15723,10 +15734,10 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T30', 'MindAttic.Storage', 30, '2026-11-24', 'docs', 'closed', 'After every consumer task: a workspace sweep confirms no live MindAttic.Media / MindAttic.Media.Azure reference remains, and docs/MIGRATION.md records old -> new ids and the consumers moved (with ticket IDs)', '5c18aad', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T31', 'MindAttic.Storage', 31, '2026-11-27', 'feature', 'closed', 'Apps store files on local disk through one proven registration', 'children done', 30, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T32', 'MindAttic.Storage', 32, '2026-11-27', 'feature', 'closed', 'AddMedia registers and configures the local store correctly', '9cf80aa', 31, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T33', 'MindAttic.Storage', 33, '2026-11-27', 'feature', 'open', 'Every consumer knows Azure storage is gone and how to move to the local store', '—', 32, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T33', 'MindAttic.Storage', 33, '2026-11-27', 'feature', 'closed', 'Every consumer knows Azure storage is gone and how to move to the local store', 'children done', 32, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T34', 'MindAttic.Storage', 34, '2026-11-27', 'feature', 'closed', 'docs/overview.md presents local disk as the supported store and the Azure package as frozen', 'children done', 33, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T35', 'MindAttic.Storage', 35, '2026-11-27', 'feature', 'open', 'Consumers still on MindAttic.Storage.Azure know how to move to AddMedia', '—', 34, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T36', 'MindAttic.Storage', 36, '2026-11-27', 'docs', 'open', 'docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up', '—', 35, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T35', 'MindAttic.Storage', 35, '2026-11-27', 'feature', 'closed', 'Consumers still on MindAttic.Storage.Azure know how to move to AddMedia', 'children done', 34, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T36', 'MindAttic.Storage', 36, '2026-11-27', 'docs', 'closed', 'docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up', 'a57d29d', 35, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T37', 'MindAttic.Storage', 37, '2026-11-29', 'feature', 'closed', 'Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356)', '4c58162', 36, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T38', 'MindAttic.Storage', 38, '2026-11-29', 'chore', 'closed', 'README.md becomes the standard short pointer to the repo''s MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355)', '—', 37, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T39', 'MindAttic.Storage', 39, '2026-11-30', 'feature', 'closed', 'Built: Media storage library', 'built: see docs/SPEC.md', 38, NULL);
@@ -15747,7 +15758,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T54', 'MindAttic.Storage', 54, '2026-11-30', 'feature', 'open', 'As the maintainer, once Prose and IdeaCms no longer reference MindAttic.Storage.Azure (checked with a workspace grep), the Azure project, its tests and AddMediaAzure/IMediaUrlSigner leave the solution and docs say 1.0.0 was the last Azure package', '—', 53, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T55', 'MindAttic.Storage', 55, '2026-11-30', 'feature', 'open', 'Pack 2.0.0, docs current, owner sign-off', '—', 54, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T56', 'MindAttic.Storage', 56, '2026-11-30', 'feature', 'open', 'As a consumer, MindAttic.Storage 2.0.0 is on C:\LocalNuGet, docs/overview.md and MIGRATION.md describe the local-disk-only library, and the owner signs off', '—', 55, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T57', 'MindAttic.Storage', 57, '2026-12-01', 'feature', 'open', 'Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader''s path and one API, as the code names it', '—', 56, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T57', 'MindAttic.Storage', 57, '2026-12-01', 'feature', 'closed', 'Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader''s path and one API, as the code names it', '65d5a5d', 56, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T58', 'MindAttic.Storage', 58, '2026-12-01', 'feature', 'open', 'Membrane of M.MDIA-T52: the Azure removal (M.MDIA-T53) and the 2.0.0 release (M.MDIA-T55) meet in the package on the feed; a scratch app restores it and stores one file', '—', 57, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T1', 'MindAttic.Telemetry', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.TELE-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T2', 'MindAttic.Telemetry', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for TelemetryReader edge cases (TelemetryReader.cs): Read skips blank lines, parses kind case-insensitively, yields null Name when name is missing or null, keeps the seq=-1 recovered SessionEnd; Flatten carries _turnIndex/_wave/_accepted from the turn, skips turns with no events array or a non-object payload, unwraps ints as long, non-integers as double, nested objects/arrays as JsonElement - analysis scripts depend on this flattening being stable', 'cc04c1b', 1, NULL);
@@ -23940,7 +23951,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T39', 'Unity.Shared', 39, '2026-11-30', 'feature', 'closed', 'Profiles, mindattic.settings v1, MiniJson and atomic files', 'built: docs/BIBLE.md Â§6', 38, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T40', 'Unity.Shared', 40, '2026-11-30', 'feature', 'closed', 'The standard app icon and the published docs', 'built: docs/BIBLE.md Â§6', 39, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T41', 'Unity.Shared', 41, '2026-11-30', 'feature', 'closed', 'The muted and headless switches change only the current run, never the saved settings', 'built: docs/BIBLE.md §6', 40, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T42', 'Unity.Shared', 42, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the session switches: move the -muted reading and SessionMuted out of the Profiles facade into one reader shared with Headless, with obsolete forwarders', '—', 41, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T42', 'Unity.Shared', 42, '2026-12-01', 'chore', 'closed', 'Abstract and rebuild the session switches: move the -muted reading and SessionMuted out of the Profiles facade into one reader shared with Headless, with obsolete forwarders', '94031e5', 41, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T43', 'Unity.Shared', 43, '2026-12-01', 'feature', 'open', 'Membrane of MAU-T25: the bug hunt (MAU-T27) and the consumer compile (MAU-T28) meet at main; the compile ran on a main holding every hunt fix', '—', 42, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T44', 'Unity.Shared', 44, '2026-12-01', 'feature', 'open', 'Membrane of MAU-T26: the release cut (MAU-T29) and the docs links (MAU-T30) meet in what release 2 shows; version, changelog and docs agree', '—', 43, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAU-T45', 'Unity.Shared', 45, '2026-12-01', 'feature', 'open', 'Membrane of MAU-T28: the GridGame rename (MAU-T36) and the consumer compile (MAU-T31) meet in the consumer list; every game, by its current name, compiles against main', '—', 44, NULL);
@@ -195156,6 +195167,95 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191853, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191854, 'M.MDIA-T34', '2026-12-01T14:43:40Z', 'ref', '—', 'children done');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191855, 'M.MDIA-T34', '2026-12-01T14:43:40Z', 'rollup', NULL, 'M.MDIA-T10');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191856, 'M.MDIA-T10', '2026-12-01T14:43:58Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191857, 'M.MDIA-T36', '2026-12-01T14:46:28Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191858, 'M.MDIA-T36', '2026-12-01T14:46:28Z', 'ref', '—', 'a57d29d');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191859, 'M.MDIA-T35', '2026-12-01T14:46:28Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191860, 'M.MDIA-T35', '2026-12-01T14:46:28Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191861, 'M.MDIA-T35', '2026-12-01T14:46:28Z', 'rollup', NULL, 'M.MDIA-T36');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191862, 'M.MDIA-T36', '2026-12-01T14:46:33Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191863, 'M.MDIA-T57', '2026-12-01T14:47:07Z', 'working', NULL, 'storage-buildup');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191864, 'M.MDIA-T57', '2026-12-01T14:47:10Z', 'working', 'storage-buildup', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191865, 'M.MDIA-T57', '2026-12-01T14:47:16Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191866, 'M.MDIA-T57', '2026-12-01T14:51:21Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191867, 'M.MDIA-T57', '2026-12-01T14:51:21Z', 'ref', '—', '65d5a5d');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191868, 'M.MDIA-T33', '2026-12-01T14:51:21Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191869, 'M.MDIA-T33', '2026-12-01T14:51:21Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191870, 'M.MDIA-T33', '2026-12-01T14:51:21Z', 'rollup', NULL, 'M.MDIA-T57');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191871, 'M.MVIEW-T89', '2026-12-01T14:51:59Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191872, 'M.MVIEW-T89', '2026-12-01T14:51:59Z', 'name', NULL, 'Slideshow');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191873, 'M.MVIEW-T89', '2026-12-01T14:51:59Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191874, 'M.MVIEW-T89', '2026-12-01T14:52:00Z', 'link', NULL, 'part-of M.MVIEW-T53');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191875, 'M.MVIEW-T53', '2026-12-01T14:52:00Z', 'link', NULL, 'M.MVIEW-T89 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191876, 'MAU-T42', '2026-12-01T14:52:53Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191877, 'MAU-T42', '2026-12-01T14:52:53Z', 'ref', '—', '94031e5');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191878, 'M.MVIEW-T90', '2026-12-01T14:54:22Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191879, 'M.MVIEW-T90', '2026-12-01T14:54:22Z', 'name', NULL, 'Viewer app shell');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191880, 'M.MVIEW-T90', '2026-12-01T14:54:22Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191881, 'M.MVIEW-T90', '2026-12-01T14:54:23Z', 'link', NULL, 'part-of M.MVIEW-T52');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191882, 'M.MVIEW-T52', '2026-12-01T14:54:23Z', 'link', NULL, 'M.MVIEW-T90 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191883, 'M.MVIEW-T91', '2026-12-01T14:54:24Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191884, 'M.MVIEW-T91', '2026-12-01T14:54:24Z', 'name', NULL, 'Slideshow setting never read');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191885, 'M.MVIEW-T91', '2026-12-01T14:54:25Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191886, 'M.MVIEW-T91', '2026-12-01T14:54:26Z', 'link', NULL, 'part-of M.MVIEW-T89');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191887, 'M.MVIEW-T89', '2026-12-01T14:54:26Z', 'link', NULL, 'M.MVIEW-T91 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191888, 'M.MVIEW-T91', '2026-12-01T14:54:26Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191889, 'M.MVIEW-T92', '2026-12-01T14:54:31Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191890, 'M.MVIEW-T92', '2026-12-01T14:54:31Z', 'name', NULL, 'Window logic split by epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191891, 'M.MVIEW-T92', '2026-12-01T14:54:31Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191892, 'M.MVIEW-T92', '2026-12-01T14:54:31Z', 'link', NULL, 'part-of M.MVIEW-T52');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191893, 'M.MVIEW-T52', '2026-12-01T14:54:32Z', 'link', NULL, 'M.MVIEW-T92 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191894, 'M.MVIEW-T92', '2026-12-01T14:54:32Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191895, 'M.MVIEW-T92', '2026-12-01T14:54:34Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191896, 'M.MVIEW-T93', '2026-12-01T14:54:37Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191897, 'M.MVIEW-T93', '2026-12-01T14:54:37Z', 'name', NULL, 'Trim in its own control');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191898, 'M.MVIEW-T93', '2026-12-01T14:54:37Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191899, 'M.MVIEW-T93', '2026-12-01T14:54:38Z', 'link', NULL, 'part-of M.MVIEW-T72');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191900, 'M.MVIEW-T72', '2026-12-01T14:54:38Z', 'link', NULL, 'M.MVIEW-T93 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191901, 'M.MVIEW-T93', '2026-12-01T14:54:39Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191902, 'M.MVIEW-T93', '2026-12-01T14:54:40Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191903, 'M.MVIEW-T94', '2026-12-01T14:54:45Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191904, 'M.MVIEW-T94', '2026-12-01T14:54:45Z', 'name', NULL, 'Command line apart from collections');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191905, 'M.MVIEW-T94', '2026-12-01T14:54:45Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191906, 'M.MVIEW-T94', '2026-12-01T14:54:46Z', 'link', NULL, 'part-of M.MVIEW-T64');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191907, 'M.MVIEW-T64', '2026-12-01T14:54:46Z', 'link', NULL, 'M.MVIEW-T94 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191908, 'M.MVIEW-T94', '2026-12-01T14:54:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191909, 'M.MVIEW-T94', '2026-12-01T14:54:49Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191910, 'M.MVIEW-T95', '2026-12-01T14:54:54Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191911, 'M.MVIEW-T95', '2026-12-01T14:54:54Z', 'name', NULL, 'Decoding in one place');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191912, 'M.MVIEW-T95', '2026-12-01T14:54:54Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191913, 'M.MVIEW-T95', '2026-12-01T14:54:55Z', 'link', NULL, 'part-of M.MVIEW-T57');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191914, 'M.MVIEW-T57', '2026-12-01T14:54:55Z', 'link', NULL, 'M.MVIEW-T95 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191915, 'M.MVIEW-T95', '2026-12-01T14:54:55Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191916, 'M.MVIEW-T95', '2026-12-01T14:54:57Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191917, 'M.MVIEW-T96', '2026-12-01T14:54:59Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191918, 'M.MVIEW-T96', '2026-12-01T14:54:59Z', 'name', NULL, 'App-bus client from its owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191919, 'M.MVIEW-T96', '2026-12-01T14:54:59Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191920, 'M.MVIEW-T96', '2026-12-01T14:54:59Z', 'link', NULL, 'part-of M.MVIEW-T78');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191921, 'M.MVIEW-T78', '2026-12-01T14:55:00Z', 'link', NULL, 'M.MVIEW-T96 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191922, 'M.MVIEW-T96', '2026-12-01T14:55:00Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191923, 'M.MVIEW-T96', '2026-12-01T14:55:01Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191924, 'M.MVIEW-T97', '2026-12-01T14:55:02Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191925, 'M.MVIEW-T97', '2026-12-01T14:55:02Z', 'name', NULL, 'Remove dead members');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191926, 'M.MVIEW-T97', '2026-12-01T14:55:02Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191927, 'M.MVIEW-T97', '2026-12-01T14:55:03Z', 'link', NULL, 'part-of M.MVIEW-T52');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191928, 'M.MVIEW-T52', '2026-12-01T14:55:03Z', 'link', NULL, 'M.MVIEW-T97 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191929, 'M.MVIEW-T97', '2026-12-01T14:55:04Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191930, 'M.MVIEW-T97', '2026-12-01T14:55:05Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191931, 'M.MVIEW-T98', '2026-12-01T14:55:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191932, 'M.MVIEW-T98', '2026-12-01T14:55:06Z', 'name', NULL, 'Drop pre-R: cleanup from run.ps1');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191933, 'M.MVIEW-T98', '2026-12-01T14:55:07Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191934, 'M.MVIEW-T98', '2026-12-01T14:55:08Z', 'link', NULL, 'part-of M.MVIEW-T47');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191935, 'M.MVIEW-T47', '2026-12-01T14:55:08Z', 'link', NULL, 'M.MVIEW-T98 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191936, 'M.MVIEW-T98', '2026-12-01T14:55:08Z', 'priority', '0', '980');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191937, 'M.MVIEW-T98', '2026-12-01T14:55:08Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191938, 'M.MVIEW-T98', '2026-12-01T14:55:10Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191939, 'M.MVIEW-T99', '2026-12-01T14:55:34Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191940, 'M.MVIEW-T99', '2026-12-01T14:55:34Z', 'name', NULL, 'Media kinds and preview.json from Capture');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191941, 'M.MVIEW-T99', '2026-12-01T14:55:34Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191942, 'M.MVIEW-T99', '2026-12-01T14:55:35Z', 'link', NULL, 'part-of M.MVIEW-T67');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191943, 'M.MVIEW-T67', '2026-12-01T14:55:35Z', 'link', NULL, 'M.MVIEW-T99 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191944, 'M.MVIEW-T99', '2026-12-01T14:55:35Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191945, 'M.MVIEW-T99', '2026-12-01T14:55:36Z', 'label', NULL, 'debt');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -199708,6 +199808,15 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T86', 'approved', 600, '2026-11-30T06:49:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T87', 'approved', 690, '2026-11-30T06:49:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T88', 'approved', 690, '2026-11-30T06:49:29Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T91', 'approved', 0, '2026-12-01T14:54:26Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T92', 'approved', 0, '2026-12-01T14:54:32Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T93', 'approved', 0, '2026-12-01T14:54:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T94', 'approved', 0, '2026-12-01T14:54:47Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T95', 'approved', 0, '2026-12-01T14:54:55Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T96', 'approved', 0, '2026-12-01T14:55:00Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T97', 'approved', 0, '2026-12-01T14:55:04Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T98', 'approved', 980, '2026-12-01T14:55:08Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T99', 'approved', 0, '2026-12-01T14:55:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T1011', 'proposed', 616, '2026-10-27T00:13:20Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T1012', 'proposed', 615, '2026-10-27T00:13:20Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T1046', 'proposed', 612, '2026-10-26T19:14:08Z', NULL);
@@ -205298,7 +205407,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T573', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:18Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T596', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:21Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.LNCH-T80', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:47Z');
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.MDIA-T36', NULL, 0, 'pdftransferjr@mindattic.com', 'eda188a9-e423-4922-adff-557d7f2948c8', '2026-12-01T14:30:19Z', '2026-12-01T14:30:19Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T534', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:00Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T758', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-27T21:16:49Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.ORCH-T768', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:01Z');
@@ -211107,6 +211215,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33221, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33222, 'MAU-T24', 'ryand', '2026-12-01T14:33:14Z', 'Handoff: exhaustive bughunt of Runtime, Runtime/Core, tools/Start-Headless.ps1 and the docs path references: 1 bug found, 1 fixed (MAU-T46, 1b6f5dd, GetFloat overflow). Dropped as speculative: stale Headless/SessionMuted statics with domain reload off (every consumer project reloads the domain on Play: m_EnterPlayModeOptions 0); Profiles.Current re-reads current.txt and lists the folder per call (cost, not a bug; worth caching only if a game reads it per frame). MAU-T31 and T32 may count the core as hunted.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33223, 'M.MDIA-T4', 'ryand', '2026-12-01T14:41:08Z', 'Handoff: built src/MindAttic.Storage.Tests/ServiceCollectionExtensionsTests.cs (NUnit, 4 tests): AddMedia<TContext> registers IMediaStore as Scoped -> LocalDiskMediaStore<TContext>, one instance per scope, IOptions<MediaStoreOptions> equals new MediaStoreOptions() when no configure delegate, and a configure delegate''s MediaRoot/InlineThresholdBytes/CacheMaxAgeSeconds apply. No production code changed. Verification: dotnet build of the test project only (tests not run, by rule). Tier above: F2.1 (M.MDIA-T32) has no other part; epic M.MDIA-T31 is single-feature (owner: fold or plan more). Azure registration deliberately untested (frozen, removed by M.MDIA-T54).');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33224, 'M.MDIA-T10', 'ryand', '2026-12-01T14:43:43Z', 'Handoff: docs/overview.md now leads with MindAttic.Storage (AddMedia<TContext>, MapMediaEndpoints, local disk) as the supported package; the Azure badge, the AzureBlobMediaStore branch of the diagram, the AddMediaAzure quick-start block and the Azurite command are gone. A blockquote ''Azure is frozen'' under the diagram states the 2026-11-26 decommission, that Storage.Azure 1.0.0 stays only for existing consumers with no new work and goes in 2.0.0 (MS-154), and links MIGRATION.md. A ''Frozen: Azure Blob backend'' feature bullet keeps the signer/redirect behaviour documented (checked against EndpointRouteBuilderExtensions.cs lines 31-43); SignedUrlLifetime and AzureMediaOptions tables marked frozen. For the membrane M.MDIA-T57: the notice links MIGRATION.md as a whole; the switch section''s anchor (#switching-off-mindatticstorageazure, from M.MDIA-T36) is what the membrane should point it at.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33225, 'M.MDIA-T36', 'ryand', '2026-12-01T14:46:30Z', 'Handoff: docs/MIGRATION.md gained ''## Switching off MindAttic.Storage.Azure'' (anchor #switching-off-mindatticstorageazure) after ''Consumers moved''. It states the freeze (2026-11-26 decommission; 1.0.0 stays on C:\LocalNuGet, removed in 2.0.0 by M.MDIA-T54/MS-154), a table of the two remaining consumers read from their code: Prose.Core (PackageReference only; media already uses AddMedia<ProseDbContext>(); follow-up PRS-T1408) and IdeaCms.Blazor (PackageReference + Debug ProjectReference; Media:Provider=azure calls AddMediaAzure in Services/MediaProviderSetup.cs; follow-up IDEA-T213), then four steps: AddMedia<TContext>(o => o.MediaRoot = ...), keep MapMediaEndpoints, drop the Azure-only options, remove the references, build; old blob-URL rows redirect to a dead account and need re-upload. For M.MDIA-T57: API named is AddMedia<TContext>, MediaStoreOptions.MediaRoot/InlineThresholdBytes/SignedUrlLifetime, MapMediaEndpoints, IMediaUrlSigner, MediaItem, AzureMediaOptions members.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33226, 'M.MDIA-T57', 'ryand', '2026-12-01T14:51:22Z', 'Handoff (membrane, R9): parts M.MDIA-T34 (T10, 39a4031) and M.MDIA-T35 (T36, a57d29d) joined in 65d5a5d: docs/overview.md''s ''Azure is frozen'' notice and the ''Frozen: Azure Blob backend'' bullet now link MIGRATION.md#switching-off-mindatticstorageazure and name the same call (AddMedia<TContext>, local MediaRoot). Recorded joined run, 2026-12-01: a cross-read script (R:\Temp\claude\storage-buildup\crossread.ps1) followed the reader''s path overview -> MIGRATION.md anchor (heading found, frozen notice present) and checked every code span on both pages: 34 API names, 23 in src/MindAttic.Storage (AddMedia, MapMediaEndpoints, MediaStoreOptions, MediaRoot, InlineThresholdBytes, SignedUrlLifetime, IMediaUrlSigner, IMediaStore, MediaItem, ...), 11 only in frozen src/MindAttic.Storage.Azure (AddMediaAzure, AzureMediaOptions and its options, AzureBlobMediaStore, AzureBlobUrlSigner); 0 missing; 3 non-API spans (Cache-Control header, C:\LocalNuGet, IdeaCms''s MediaProviderSetup). No code changed, so no build was needed beyond T4''s. Still to see: the wiki page after the next sync (anchor style may differ on MediaWiki). Tier above: epic M.MDIA-T33 done; M.MDIA-T54 (removal) can rely on MIGRATION.md as the consumers'' instructions.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33227, 'MAU-T42', 'ryand', '2026-12-01T14:52:55Z', 'Handoff: built in 94031e5. New owner Unity.Shared.Core.SessionSwitches (Runtime/Core/SessionSwitches.cs): Muted {get;set;}, MuteRequested(), MuteRequested(args, env), ApplyMuteRequest(), IsTruthy(v), HasSwitch(args, params switches), CommandLineArgs(); constants MutedEnvironmentVariable (MINDATTIC_CLI_MUTED) and MutedCommandLineSwitch (-muted). Headless.Requested and Profiles.OverrideRoot read it; CommonSettings and HeadlessBootstrap read SessionSwitches.Muted. Unity side: Runtime/SessionSwitchesBootstrap.cs applies the mute at SubsystemRegistration and on editor load; ProfilesBootstrap now only roots the store; UnityColorExtensions is its own file (new .meta GUIDs). Obsolete forwarders on Profiles (SessionMuted, MutedOverride, ApplyMutedOverride, MutedEnvironmentVariable, MutedCommandLineSwitch) stay for release 2; no consumer game under D:\Projects\MindAttic\*\Assets references them (grep), so removal after release 2 is safe. Tier above: MAU-T31/T45 consumer compile should see no break (forwarders keep source compatibility; a consumer with warnings-as-errors would see CS0618); MAU-T32 changelog: add SessionSwitches and the deprecations. Verified by build only: Core.Build (warnings as errors), Core.Tests compiled, Runtime compiled against Unity 6000.4.3f1 CoreModule DLLs with UNITY_EDITOR. Ledger 23/23.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -224761,6 +224872,13 @@ The finished Viewer (SPEC section 1) is only what Capture and the Orchestrator o
 ## Acceptance
 
 Given the 1.1 release redeployed to `R:\MindAttic\Apps\MindAttic.Media.Viewer` Debug and Release, when `capture set show` runs, then the 1.1 Release Viewer opens the set, and `docs/overview.md` and `docs/SPEC.md` describe 1.1.', '2026-12-01T14:40:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T89', '## Why
+
+`--slideshow 3s|500ms|2m` cycles the items and wraps at the end (built in 246daa6 with M.MVIEW-T4''s shell), but no story in the tree covers it: S1.1.1 Browse a folder names the stage, filmstrip, filter, zoom and keys, not the slideshow. The comb (MAT-T484) found the behaviour unaccounted.
+
+## Acceptance
+
+Given `--slideshow 2s` on a folder, when the Viewer opens, then it steps to the next item every two seconds and wraps to the first after the last.', '2026-12-01T14:51:59Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T9', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -224769,6 +224887,100 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T9',
 4. When nothing confirmed is left, close this ticket with a one-line count of bugs found and fixed.
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T07:00:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T90', '## Why
+
+The comb (MAT-T484) found the files that wire the four built epics together (E1 Viewing M.MVIEW-T52, E2 Collections and preview sets M.MVIEW-T63, E3 Light edits M.MVIEW-T71, E4 Integration M.MVIEW-T77) with no story: `App.xaml.cs` starts the log, settings and theme, the window, LibVLC and Magick warm-up, the launch request, the single-instance pipe and the app bus; `MainWindow.xaml` lays out every epic''s controls in one window. R7 cannot place them under one epic and nothing sits above an epic, so they are this built membrane under the core epic (R13, R17). The wiring left in `MainWindow.xaml.cs` after its split (debt) belongs here too.
+
+## Acceptance
+
+Given a cold start with a set on the command line, when the window shows, then the set is on the stage, the recent list, toggles, crop, trim and cog are live, and a second start or a `show-preview` message reaches the same window.', '2026-12-01T14:54:22Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T91', '## Why
+
+The comb (MAT-T484) read `ViewerSettings.cs`: `SlideshowSeconds` (default 3) is written to the Vault settings manifest, so the owner can change it, but no code reads it; `LaunchRequest.Parse` uses a fixed 3 s when `--slideshow` has no interval. A setting that does nothing misleads.
+
+## Acceptance
+
+Given `SlideshowSeconds` set to 5 in Vault, when the Viewer starts with `--slideshow` and no interval, then it steps every 5 seconds; an explicit interval still wins.', '2026-12-01T14:54:24Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T92', '## Why
+
+The comb (MAT-T484) found `MainWindow.xaml.cs` (about 480 lines) holding logic of all four built epics: navigation, keys and fullscreen (E1), collections, recent sets and watchers (E2), hand-offs (E3), and the front, app-bus and cog handling (E4). It has four reasons to change (R7). `MainWindow.Crop.cs` and `MainWindow.Unseen.cs` already show the shape.
+
+## What to abstract and rebuild
+
+Move each epic''s handlers into its own partial (`MainWindow.Collections.cs` open, drop and save; `MainWindow.Sets.cs` watchers, recent list, set opened; `MainWindow.HandOffs.cs` the right-click actions; `MainWindow.Integration.cs` hand-off, show-preview, bring to front, cog). What stays in `MainWindow.xaml.cs` is the wiring recorded by the app shell membrane. No behaviour change.
+
+## Acceptance
+
+Given the split, when the solution builds and the Viewer opens a set, then every toolbar, key and right-click action works as before, and `MainWindow.xaml.cs` holds no handler that belongs to a single epic.', '2026-12-01T14:54:31Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T93', '## Why
+
+The comb (MAT-T484) found the trim feature (E3, S3.1.2 M.MVIEW-T74) living inside `StageView.xaml` and `StageView.xaml.cs` (about 200 of its 600 lines), the stage of E1 Viewing. StageView changes for playback and for trimming (R7). Crop already sits in its own `CropOverlay`.
+
+## What to abstract and rebuild
+
+Extract the trim bar markup, marks, range preview and save into a `TrimBar` user control hosted by the stage, calling `Media/VideoTrim.cs`. No behaviour change.
+
+## Acceptance
+
+Given a video with ffmpeg on PATH, when I set start and end marks and save, then a `_trim` file is written as before; given ffmpeg missing, then the trim bar is disabled; and StageView holds no trim logic.', '2026-12-01T14:54:37Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T94', '## Why
+
+The comb (MAT-T484) found `LaunchRequest.cs` mixing command-line parsing (`--select`, `--slideshow` of E1, `--follow` of E2) with building collections from paths and `.macollection` files (S2.1.1, S2.1.2): two reasons to change (R7). `ToArgs()` has no caller.
+
+## What to abstract and rebuild
+
+Move `Collect` and `TryLoad` into `Media/MediaCollection.cs`; `LaunchRequest` keeps parsing and calls it. Delete `ToArgs()`. No behaviour change.
+
+## Acceptance
+
+Given the same command lines (a folder, several files, a `.macollection`, `--recursive`), when the Viewer starts, then the same collection opens as before, and `LaunchRequest.cs` builds no collection itself.', '2026-12-01T14:54:45Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T95', '## Why
+
+The comb (MAT-T484) found decoding spread across files of other concerns: `Media/Thumbnails.cs` holds the full-size WIC decode and EXIF upright logic (S1.1.2) beside thumbnail caching, and `ImageLoader` and `Thumbnails` call each other; `Media/MediaSet.cs` holds `KindOf`, format detection (S1.2.1), beside the preview-set listing (S2.2.1). Each file has two reasons to change (R7).
+
+## What to abstract and rebuild
+
+A `Media/WicDecoder.cs` owns WIC decoding and EXIF orientation; `ImageLoader` and `Thumbnails` both call it. `KindOf` moves beside the media kinds (after the Capture kinds story). No behaviour change.
+
+## Acceptance
+
+Given a JPEG with EXIF orientation 6, a webp, a heic and an animated gif, when shown and thumbnailed, then each looks as before, and `Thumbnails.cs` and `MediaSet.cs` hold no decoding or format detection.', '2026-12-01T14:54:54Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T96', '## Why
+
+The comb (MAT-T484) found `Bus/AppBusClient.cs` to be a copy of `MindAttic.Orchestrator` `Orchestrator.Core/Status/AppBus.cs`; MindAttic.Tickets.Desktop keeps a third copy. App-to-app messages belong to one owner (docs/ECOSYSTEM.md; MindAttic.Relay is planned for it, MAT-T60) that has no package yet. R14, R35: the owner-repo story is filed by the coordinator; this story `requires` it.
+
+## What to abstract and rebuild
+
+Replace the local client with the owner''s package once it exists, keeping the app-bus id `viewer` and `show-preview`.
+
+## Acceptance
+
+Given the Orchestrator sends `show-preview`, when the Viewer runs, then the set opens as before, and the repo holds no copy of the bus contract.', '2026-12-01T14:54:59Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T97', '## Why
+
+The comb (MAT-T484) found members nothing calls: `StageView.VideoLayer` (the `VideoOverlay` grid, documented as the right-click layer over video but never wired), `StageView.IsFit`, `ThumbItem.Invalidate()`. (`LaunchRequest.ToArgs` goes with the command-line debt; `RecentSets.Scan(string root)` comes back into use with M.MVIEW-T85.)
+
+## Acceptance
+
+Given the removal, when the solution builds, then nothing references the removed members. Before removing `VideoLayer`, check that right-click over a playing video opens the context menu; if it does not, wire the layer instead and file it as a fix.', '2026-12-01T14:55:02Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T98', '## Why
+
+The comb (MAT-T484) found `run.ps1`''s PostBuild still removing `C:\Apps` and `%LOCALAPPDATA%\Programs` installs, `MindAttic.MediaViewer` registry entries and old shortcuts on every deploy. M.MVIEW-T40 and the feature M.MVIEW-T47 are closed: those installs are gone, so the code is dead weight on every redeploy.
+
+## Acceptance
+
+Given the removal, when `run.ps1 -Redeploy` runs, then Debug and Release land under `R:\MindAttic\Apps\MindAttic.Media.Viewer` as before and the script no longer touches `C:\Apps` or the pre-rename names.', '2026-12-01T14:55:06Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T99', '## Why
+
+The comb (MAT-T484) found `Media/MediaKinds.cs` and `Media/PreviewManifest.cs` to be copies of MindAttic.Media.Capture.Sets'' `MediaKinds` and `PreviewSet`, kept as local copies until that package was in C:\LocalNuGet. `MindAttic.Media.Capture.Sets` 2.1.0 is there now, and the copies have drifted (Capture knows more extensions and keeps kinds as strings). The owner of the preview-set schema is Capture (SPEC section 6), so the Viewer should read it through Capture''s package (R14).
+
+## What to abstract and rebuild
+
+Reference `MindAttic.Media.Capture.Sets` and use its kinds and manifest reader; delete the local copies. Read the package''s semantics before swapping (R36): kinds as strings vs the local enum, extensions the Viewer did not know, and how a corrupt `preview.json` is handled (M.MVIEW-LAW-2: the folder is the truth).
+
+## Acceptance
+
+Given a preview set with a corrupt `preview.json` and a folder with every kind of media, when opened, then every media file is listed and shown as before, and the repo has no `MediaKinds` or manifest reader of its own.', '2026-12-01T14:55:34Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T1070', 'Investigated this ticket''s full scope before writing any code, and found it is already built and
 shipped, end to end, across tickets that landed concurrently with (and mostly before) this one was
 filed. No new code is needed; closing as satisfied by existing work rather than duplicating it.
@@ -243095,7 +243307,18 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T85', 'Only
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T86', 'Release 1.1', '2026-11-30T06:49:20Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T87', 'Polish and release', '2026-11-30T06:49:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T88', 'Ship Media.Viewer 1.1', '2026-11-30T06:49:24Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T89', 'Slideshow', '2026-12-01T14:51:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T9', 'Exhaustive bughunt', '2026-11-24T07:00:50Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T90', 'Viewer app shell', '2026-12-01T14:54:22Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T91', 'Slideshow setting never read', '2026-12-01T14:54:24Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T92', 'Window logic split by epic', '2026-12-01T14:54:31Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T93', 'Trim in its own control', '2026-12-01T14:54:37Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T94', 'Command line apart from collections', '2026-12-01T14:54:45Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T95', 'Decoding in one place', '2026-12-01T14:54:54Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T96', 'App-bus client from its owner', '2026-12-01T14:54:59Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T97', 'Remove dead members', '2026-12-01T14:55:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T98', 'Drop pre-R: cleanup from run.ps1', '2026-12-01T14:55:06Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T99', 'Media kinds and preview.json from Capture', '2026-12-01T14:55:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T1446', 'Usage tab', '2026-11-07T16:04:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T1493', 'Pagefile backstop script', '2026-11-07T02:21:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T1494', 'Memory guard pace step', '2026-11-07T02:21:11Z');
@@ -252617,7 +252840,26 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T86', 'epic
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T86', 'level:epic', '2026-11-30T06:49:20Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T87', 'level:feature', '2026-11-30T06:49:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T88', 'level:story', '2026-11-30T06:49:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T89', 'level:story', '2026-12-01T14:51:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T9', 'level:story', '2026-11-24T07:00:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T90', 'level:story', '2026-12-01T14:54:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T91', 'level:story', '2026-12-01T14:54:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T92', 'debt', '2026-12-01T14:54:34Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T92', 'level:story', '2026-12-01T14:54:31Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T93', 'debt', '2026-12-01T14:54:40Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T93', 'level:story', '2026-12-01T14:54:37Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T94', 'debt', '2026-12-01T14:54:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T94', 'level:story', '2026-12-01T14:54:45Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T95', 'debt', '2026-12-01T14:54:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T95', 'level:story', '2026-12-01T14:54:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T96', 'debt', '2026-12-01T14:55:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T96', 'level:story', '2026-12-01T14:54:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T97', 'debt', '2026-12-01T14:55:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T97', 'level:task', '2026-12-01T14:55:02Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T98', 'debt', '2026-12-01T14:55:10Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T98', 'level:task', '2026-12-01T14:55:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T99', 'debt', '2026-12-01T14:55:36Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T99', 'level:story', '2026-12-01T14:55:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T1128', 'hub-and-spoke', '2026-10-27T16:03:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T1129', 'hub-and-spoke', '2026-10-27T16:04:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T1130', 'hub-and-spoke', '2026-10-27T16:04:41Z');
@@ -269899,6 +270141,17 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T86', 'MS-101', 
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T87', 'M.MVIEW-T86', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T88', 'M.MVIEW-T85', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T88', 'M.MVIEW-T87', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T89', 'M.MVIEW-T53', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T90', 'M.MVIEW-T52', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T91', 'M.MVIEW-T89', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T92', 'M.MVIEW-T52', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T93', 'M.MVIEW-T72', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T94', 'M.MVIEW-T64', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T95', 'M.MVIEW-T57', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T96', 'M.MVIEW-T78', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T97', 'M.MVIEW-T52', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T98', 'M.MVIEW-T47', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T99', 'M.MVIEW-T67', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T1057', 'M.PSST-T25', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T1070', 'M.ORCH-T854', 'duplicates', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T1070', 'M.ORCH-T879', 'duplicates', NULL);
@@ -286026,7 +286279,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-39', 2, 'exists', 'Release build deployed on R:', 'KdpPublish', 'R:\MindAttic\Apps\KdpPublish\Release\KdpPublish.exe', 'pass', '2026-11-27T10:22:12Z', 'R:\MindAttic\Apps\KdpPublish\Release\KdpPublish.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-39', 3, 'signoff', 'Owner sees all 23 Series 1 books Live on the KDP bookshelf, each linked from https://mindattic.com/glmz/', 'KdpPublish', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-40', 1, 'build', 'dotnet build tests/Core.Build (netstandard2.1, warnings as errors) is clean on main', 'Unity.Shared', NULL, 'pass', '2026-11-30T18:41:29Z', 'Unity.Shared on main at 9a777b6 has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-40', 2, 'exists', 'package.json version is 2.0.0 and CHANGELOG.md exists', 'Unity.Shared', 'CHANGELOG.md', 'fail', '2026-12-01T14:34:02Z', 'CHANGELOG.md isn''t in Unity.Shared on main at 951228b');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-40', 2, 'exists', 'package.json version is 2.0.0 and CHANGELOG.md exists', 'Unity.Shared', 'CHANGELOG.md', 'fail', '2026-12-01T14:53:46Z', 'CHANGELOG.md isn''t in Unity.Shared on main at c4d06e4');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-40', 3, 'signoff', 'Owner confirms the consumer compile pass is clean across the games', 'Unity.Shared', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-41', 1, 'build', 'run.ps1 -Redeploy builds the Debug and Release Windows players clean on main', 'Unity.Rea.QuickDuel', NULL, 'pass', '2026-11-30T12:06:24Z', 'Unity.Rea.QuickDuel on main at 5d87879 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-41', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release holds a player that launches', 'Unity.Rea.QuickDuel', 'R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release', 'pass', '2026-11-27T10:22:12Z', 'R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release exists');
@@ -286079,7 +286332,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-56', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdWeapons shows the milestone release', 'Mods.GTFO.EZ.AbsurdWeapons', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons/', 'fail', '2026-12-01T04:55:07Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons isn''t in Mods.GTFO.EZ.AbsurdWeapons on main at 53f5e6f');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-56', 3, 'signoff', 'Owner signoff: a bot fires the Laser Rifle and Shrink Beam in a co-op drop', 'Mods.GTFO.EZ.AbsurdWeapons', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-57', 1, 'build', 'MindAttic.Storage.slnx builds clean on main', 'MindAttic.Storage', NULL, 'pass', '2026-11-30T17:31:36Z', 'MindAttic.Storage on main at dc55dfa builds');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-57', 2, 'exists', 'README states the Azure backend is frozen', 'MindAttic.Storage', 'README.md', 'pass', '2026-12-01T14:44:37Z', 'README.md is in MindAttic.Storage on main at f1b46c9');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-57', 2, 'exists', 'README states the Azure backend is frozen', 'MindAttic.Storage', 'README.md', 'pass', '2026-12-01T14:53:06Z', 'README.md is in MindAttic.Storage on main at 84e4114');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 1, 'build', 'run.ps1 -Redeploy builds the Debug and Release Windows players clean on main', 'Unity.Rea.Chain', NULL, 'pass', '2026-11-30T12:28:40Z', 'Unity.Rea.Chain on main at f5b2c17 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release holds a player that launches', 'Unity.Rea.Chain', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release', 'fail', '2026-11-27T10:34:16Z', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 3, 'signoff', 'The owner plays the Release player end to end: fly, swing, grapple and throw enemies, take hits, game over and auto-reset', 'Unity.Rea.Chain', NULL, 'unknown', NULL, NULL);
@@ -288788,6 +289041,13 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2572, 'MS-57', '2026-12-01T14:44:37Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at f1b46c9)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2573, 'MS-165', '2026-12-01T14:45:46Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8ed0624)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2574, 'MS-165', '2026-12-01T14:45:46Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8ed0624)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2575, 'MS-57', '2026-12-01T14:46:42Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at a57d29d)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2576, 'MS-57', '2026-12-01T14:47:54Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at abe3cd7)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2577, 'MS-40', '2026-12-01T14:48:42Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at 05452de)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2578, 'MS-57', '2026-12-01T14:51:51Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at 65d5a5d)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2579, 'MS-40', '2026-12-01T14:53:01Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at 94031e5)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2580, 'MS-57', '2026-12-01T14:53:06Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at 84e4114)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2581, 'MS-40', '2026-12-01T14:53:46Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at c4d06e4)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
