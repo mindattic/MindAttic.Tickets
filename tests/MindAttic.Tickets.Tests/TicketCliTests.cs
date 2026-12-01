@@ -516,11 +516,14 @@ public sealed class TicketCliTests
         Assert.That(dup.Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T3"), "stdout is still just the ID");
         Assert.That(dup.Out, Does.Contain("warning:").And.Contain("AA-T1"));
 
+        // AA-T4 and AA-T5 are dup's own Intake epic and feature (M.TIX-T539): neither call named --parent, so filing
+        // dup seated it under A's Intake, creating that feature (and its epic) the first time A needed one.
         var closedOnly = Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "Export drops the labels column again");
-        Assert.That(closedOnly.Out.Trim(), Is.EqualTo("AA-T4"), "a closed ticket isn't a duplicate");
+        Assert.That(closedOnly.Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T6"), "a closed ticket isn't a duplicate");
+        Assert.That(closedOnly.Out, Does.Not.Contain("warning:"), "a closed ticket isn't a duplicate");
 
-        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "unrelated thing", "--template").Out.Trim(), Is.EqualTo("AA-T5"));
-        var description = JsonDocument.Parse(Run("ticket", "show", "AA-T5", "--json").Out).RootElement.GetProperty("description").GetString();
+        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "unrelated thing", "--template").Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T7"));
+        var description = JsonDocument.Parse(Run("ticket", "show", "AA-T7", "--json").Out).RootElement.GetProperty("description").GetString();
         Assert.That(description, Does.Contain("## Symptom").And.Contain("## Cause").And.Contain("## Test"));
         Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "x", "--template", "--description", "y").Code, Is.Not.Zero);
 
