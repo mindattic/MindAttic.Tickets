@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 using MindAttic.Components.Wpf.Controls;
 using MindAttic.Tickets.Desktop.Bus;
 using MindAttic.Tickets.Desktop.Data;
@@ -20,6 +21,7 @@ public partial class App : Application
 
     private readonly CancellationTokenSource stopListening = new();
     private IDisposable? highContrast;
+    private RoadmapWindow? roadmap;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -40,8 +42,11 @@ public partial class App : Application
 
         log.Information("Started {Version} on {Root}{Ticket}", typeof(App).Assembly.GetName().Version, root,
             ticket is null ? "" : $", opening {ticket}");
-        var window = new MainWindow(new MainViewModel(new TicketStore(root), DesktopSettings.Load()), ticket);
+        var model = new MainViewModel(new TicketStore(root), DesktopSettings.Load());
+        var window = new MainWindow(model, ticket);
         MainWindow = window;
+        model.RoadmapRequested += (repo, id) => ShowRoadmap(window, model, repo, id);
+        window.InputBindings.Add(new KeyBinding(model.ShowRoadmapCommand, Key.M, ModifierKeys.Control | ModifierKeys.Shift));
         window.Show();
         window.AttachBus(new AppBusClient()); // the Orchestrator's app bus (M.TIX-T158); harmless when no daemon runs
 
@@ -50,6 +55,21 @@ public partial class App : Application
             log.Information("Handed {Ticket} by a second start", id);
             await window.OpenTicketAsync(id);
         }), stopListening.Token);
+    }
+
+    /// <summary>The Roadmap window (M.TIX-T541): one, opened beside the main window and brought forward when asked again, at
+    /// <paramref name="repo"/> or ticket <paramref name="id"/> when given.</summary>
+    private void ShowRoadmap(MainWindow owner, MainViewModel model, string? repo, string? id)
+    {
+        if (roadmap is null)
+        {
+            roadmap = new RoadmapWindow(model.Roadmap, async t => { owner.Activate(); await owner.OpenTicketAsync(t); }) { Owner = owner };
+            roadmap.Closed += (_, _) => roadmap = null;
+            roadmap.Show();
+        }
+        if (roadmap.WindowState == WindowState.Minimized) roadmap.WindowState = WindowState.Normal;
+        roadmap.Activate();
+        if (repo is not null || id is not null) model.Roadmap.Open(repo, id);
     }
 
     protected override void OnExit(ExitEventArgs e)

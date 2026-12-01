@@ -44,6 +44,26 @@ public sealed class DesktopSettings
     [SettingChoices("feature", "fix", "chore", "docs", "interview")]
     public string LastType { get; set; } = "feature";
 
+    [Setting("Column width", Group = "Roadmap", Order = 1, Help = "The width of each Roadmap column: the repo list, then one per opened row.")]
+    [SettingRange(200, 1200)]
+    public double RoadmapColumnWidthPx { get; set; } = 420;
+
+    [Setting("Description lines", Group = "Roadmap", Order = 2, Help = "How many lines of a ticket's description each Roadmap row shows before the rest is trimmed.")]
+    [SettingRange(0, 40)]
+    public int RoadmapDescriptionLines { get; set; } = 6;
+
+    [Setting("Closed epic days", Group = "Roadmap", Order = 3, Help = "How many days a closed epic stays on the Roadmap after it closed.")]
+    [SettingRange(0, 365)]
+    public int RoadmapClosedEpicDays { get; set; } = 14;
+
+    [Setting("Working credit", Group = "Roadmap", Order = 4, Help = "What an open task someone is working on counts toward its parents' percent; a closed task counts 1 and an untouched one 0.")]
+    [SettingRange(0, 1)]
+    public double RoadmapWorkingCredit { get; set; } = 0.5;
+
+    /// <summary>Where the Roadmap was left: the repo, then the opened ticket of each level under it.</summary>
+    [SettingIgnore]
+    public List<string> RoadmapSelection { get; set; } = [];
+
     /// <summary>Epic group keys ("Repo|Key", upper-invariant) collapsed in the Stories view (M.TIX-T182); absent means expanded.</summary>
     [SettingIgnore]
     public HashSet<string> CollapsedEpics { get; set; } = [];
