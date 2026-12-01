@@ -42,7 +42,7 @@ public sealed partial class TicketsDb : IDisposable
     /// that changed; the file's own schema is 8's. 8 (M.TIX-T335): milestones, their repos, acceptance checks and history. 7 (M.TIX-T75): <c>ticket_queue.estimate</c>,
     /// a ticket's effort estimate in tokens. 6 (M.TIX-T137): on SQL Server, tickets, their queue state, work and links are
     /// system-versioned; the file's schema is 5's plus the estimate and the milestones.</summary>
-    public const int SchemaVersion = 11;
+    public const int SchemaVersion = 13;
     public const string RelativePath = "data/Tickets.db";
     public const string DumpRelativePath = "data/Tickets.sql";
     public const string EnvVar = "MINDATTIC_TICKETS_DB";
@@ -339,6 +339,10 @@ public sealed partial class TicketsDb : IDisposable
         // Schema 7 (M.TIX-T75): a ticket's effort estimate in tokens, null while it has none; a file made before it gains the column.
         if (Convert.ToInt64(ScalarOn(connection, tx, "SELECT COUNT(*) FROM pragma_table_info('ticket_queue') WHERE name = 'estimate'"), CultureInfo.InvariantCulture) == 0)
             Raw(connection, tx, "ALTER TABLE ticket_queue ADD COLUMN estimate INTEGER");
+        // Schema 13 (M.TIX-T610): a milestone's design, its home for what 'tickets reason' writes (milestones carry only a
+        // Goal, with no description of their own); null while it has none. A file made before it gains the column.
+        if (Convert.ToInt64(ScalarOn(connection, tx, "SELECT COUNT(*) FROM pragma_table_info('milestones') WHERE name = 'design'"), CultureInfo.InvariantCulture) == 0)
+            Raw(connection, tx, "ALTER TABLE milestones ADD COLUMN design TEXT");
         Raw(connection, tx, $"INSERT INTO meta (key, value) VALUES ('schema_version', '{SchemaVersion}') " +
              $"ON CONFLICT (key) DO UPDATE SET value = excluded.value WHERE CAST(value AS INTEGER) < {SchemaVersion}");
     }

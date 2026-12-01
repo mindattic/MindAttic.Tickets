@@ -383,4 +383,19 @@ public sealed class MilestoneTests
         Assert.That(db.ApproveMilestoneAddition("MS-1", "AL-T3", "owner").Select(x => x.Id), Is.EqualTo(new[] { "AL-T9" }), "the old ID still names what's waiting");
         Assert.That(db.MilestoneGrowth("MS-1")!.Added, Is.EqualTo(1));
     }
+
+    [Test]
+    public void A_milestone_has_a_home_for_its_design_since_it_carries_only_a_goal()
+    {
+        db.AddMilestone("Ship alpha", "Alpha works end to end", ["Alpha"]);
+        Assert.That(db.Milestone("MS-1")!.Design, Is.Null);
+
+        Assert.That(db.SetMilestoneDesign("MS-1", "## Design\n\nParts: AL-T1, AL-T3.\n"), Is.True);
+        Assert.That(db.Milestone("MS-1")!.Design, Is.EqualTo("## Design\n\nParts: AL-T1, AL-T3."));
+        Assert.That(db.MilestoneHistory("MS-1").Last().Field, Is.EqualTo("design"));
+
+        Assert.That(db.SetMilestoneDesign("MS-1", "## Design\n\nParts: AL-T1, AL-T3."), Is.False, "unchanged is a no-op");
+        Assert.That(db.SetMilestoneDesign("MS-1", ""), Is.True, "a blank design clears it");
+        Assert.That(db.Milestone("MS-1")!.Design, Is.Null);
+    }
 }

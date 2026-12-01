@@ -62,7 +62,7 @@ internal static class MilestoneOutput
         var growth = db.MilestoneGrowth(m.Id, graph);
         return new
         {
-            id = m.Id, name = m.Name, goal = m.Goal, repos = m.Repos, order = m.Order, state = m.State,
+            id = m.Id, name = m.Name, goal = m.Goal, design = m.Design, repos = m.Repos, order = m.Order, state = m.State,
             created = m.Created, updated = m.Updated, activated = m.Activated, reached = m.Reached, reachedBy = m.ReachedBy,
             done, total,
             members = members.Select(x => new
@@ -198,6 +198,11 @@ public sealed class MilestoneShowCommand : Command<MilestoneShowCommand.Settings
         AnsiConsole.MarkupLine($"[bold]{Output.Esc(m.Id)}[/] · [bold]{Output.Esc(m.Name)}[/] · {MilestoneOutput.State(m.State)} · order {m.Order.ToString(CultureInfo.InvariantCulture)}");
         if (m.Goal.Length > 0) AnsiConsole.WriteLine(m.Goal);
         AnsiConsole.MarkupLine($"[grey]Repos:[/] {Output.Esc(string.Join(", ", m.Repos))}");
+        if (m.Design is { } design)
+        {
+            AnsiConsole.MarkupLine(Output.Heading("Design"));
+            AnsiConsole.WriteLine(design);
+        }
         AnsiConsole.MarkupLine($"[grey]Created:[/] {Output.Esc(m.Created)}" + (m.Activated is { } on ? $" · [grey]activated:[/] {Output.Esc(on)}" : "") +
             (m.Reached is { } at ? $" · [grey]reached:[/] {Output.Esc(at)} [grey]by[/] {Output.Esc(m.ReachedBy ?? "unknown")}" : ""));
         AnsiConsole.MarkupLine($"{Output.Heading("Tickets")} ({done} of {total} done)");

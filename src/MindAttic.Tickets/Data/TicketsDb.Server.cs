@@ -290,7 +290,7 @@ public sealed partial class TicketsDb
     private static readonly string SchemaIsCurrent =
         "IF OBJECT_ID(N'meta', N'U') IS NULL SELECT 0 ELSE SELECT CASE WHEN " +
         string.Concat(TicketsServer.Tables.Select(create => $"OBJECT_ID(N'{Regex.Match(create, @"CREATE TABLE (\w+)").Groups[1].Value}', N'U') IS NOT NULL AND ")) +
-        "COL_LENGTH(N'ticket_queue', N'estimate') IS NOT NULL AND " +
+        "COL_LENGTH(N'ticket_queue', N'estimate') IS NOT NULL AND COL_LENGTH(N'milestones', N'design') IS NOT NULL AND " +
         string.Concat(TicketsServer.Triggers.Select(t => $"OBJECT_ID(N'{t.Name}', N'TR') IS NOT NULL AND ")) +
         "(SELECT COUNT_BIG(*) FROM sys.tables WHERE temporal_type = 2 AND name IN (" + string.Join(", ", TicketsServer.Versioned.Select(v => $"N'{v.Table}'")) + $")) = {TicketsServer.Versioned.Length} AND " +
         $"EXISTS (SELECT 1 FROM meta WHERE [key] = 'schema_version' AND TRY_CAST(value AS int) >= {SchemaVersion}) " +
@@ -306,6 +306,8 @@ public sealed partial class TicketsDb
         // Schema 7 (M.TIX-T75): the effort estimate, added to a table made before it. Nullable, so a system-versioned table takes
         // it as it is (SQL Server adds it to the history table too).
         Raw(connection, tx, "IF COL_LENGTH(N'ticket_queue', N'estimate') IS NULL ALTER TABLE ticket_queue ADD estimate bigint NULL");
+        // Schema 13 (M.TIX-T610): a milestone's design, added to a table made before it.
+        Raw(connection, tx, "IF COL_LENGTH(N'milestones', N'design') IS NULL ALTER TABLE milestones ADD design nvarchar(max) NULL");
         // Schema 11 (M.TIX-T412): the indexes a ticket's history, the activity feed, the status reads and the queue seek on.
         foreach (var (table, name, columns) in TicketsServer.Indexes)
             Raw(connection, tx, $"IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'{table}') AND name = N'{name}') CREATE INDEX {name} ON {table} {columns}");

@@ -44,7 +44,7 @@ public static class MilestoneCheckResults
 /// and by whom it was accepted as reached.
 /// </summary>
 public sealed record Milestone(string Id, string Name, string Goal, IReadOnlyList<string> Repos, long Order, string State,
-    string Created, string Updated, string? Activated, string? Reached, string? ReachedBy)
+    string Created, string Updated, string? Activated, string? Reached, string? ReachedBy, string? Design = null)
 {
     public bool IsActive => State == MilestoneStates.Active;
 
@@ -126,11 +126,30 @@ public sealed partial class TicketsDb
     {
         var repos = Rows("SELECT milestone_id, repo FROM milestone_repos ORDER BY repo", r => (Id: r.GetString(0), Repo: r.GetString(1)))
             .ToLookup(x => x.Id, x => x.Repo, StringComparer.OrdinalIgnoreCase);
-        return [.. Rows("SELECT id, name, goal, ordinal, state, created, updated, activated, reached, reached_by FROM milestones " +
+        return [.. Rows("SELECT id, name, goal, ordinal, state, created, updated, activated, reached, reached_by, design FROM milestones " +
                         "WHERE $s IS NULL OR state = $s ORDER BY ordinal, number",
             r => new Milestone(r.GetString(0), r.GetString(1), r.GetString(2), [], Convert.ToInt64(r.GetValue(3), CultureInfo.InvariantCulture), r.GetString(4),
-                r.GetString(5), r.GetString(6), r.IsDBNull(7) ? null : r.GetString(7), r.IsDBNull(8) ? null : r.GetString(8), r.IsDBNull(9) ? null : r.GetString(9)),
+                r.GetString(5), r.GetString(6), r.IsDBNull(7) ? null : r.GetString(7), r.IsDBNull(8) ? null : r.GetString(8), r.IsDBNull(9) ? null : r.GetString(9),
+                r.IsDBNull(10) ? null : r.GetString(10)),
             ("$s", state)).Select(m => m with { Repos = [.. repos[m.Id]] })];
+    }
+
+    /// <summary>
+    /// Sets (or, with a blank <paramref name="design"/>, clears) a milestone's design, its home for what <c>tickets reason</c>
+    /// writes (M.TIX-T610): milestones aren't tickets and carry only a Goal, with no description to put a "## Design" section
+    /// in. Recorded as a 'design' milestone event. Returns false when nothing changed.
+    /// </summary>
+    public bool SetMilestoneDesign(string idOrName, string? design)
+    {
+        var m = RequireMilestone(idOrName);
+        var text = NormalizeDescription(design);
+        if (m.Design == text) return false;
+        InWrite(() =>
+        {
+            Exec("UPDATE milestones SET design = $d, updated = " + SqlNow + " WHERE id = $id", null, ("$id", m.Id), ("$d", text));
+            MilestoneEvent(m.Id, "design", m.Design, text);
+        });
+        return true;
     }
 
     /// <summary>The milestone with this <c>MS-n</c> ID, or with exactly this name (any case); null if neither.</summary>

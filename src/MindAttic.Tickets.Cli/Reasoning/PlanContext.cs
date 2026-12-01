@@ -27,6 +27,23 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
         return new(repo, Item(db, ticket), children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws));
     }
 
+    /// <summary>
+    /// The plan context for a milestone (M.TIX-T610), an <c>MS-n</c> id: not a ticket, so it has no level, labels or
+    /// requires of its own, and no repo SPEC section (it can span several). Its Goal stands in for a summary and its
+    /// design (<see cref="TicketsDb.Milestone(string)"/>'s <c>Design</c>, set by a previous <c>tickets reason</c>) for a
+    /// description, so the model sees what it wrote last time. Its children are its direct part-of members.
+    /// </summary>
+    public static PlanContext ForMilestone(TicketsDb db, Workspace ws, string id, int specChars)
+    {
+        var m = db.Milestone(id) ?? throw new InvalidOperationException($"No milestone {id}.");
+        var children = db.Links(m.Id)
+            .Where(l => l.Kind == TicketsDb.PartOf && l.To.Equals(m.Id, StringComparison.OrdinalIgnoreCase))
+            .Select(l => db.Ticket(l.From)).OfType<(string Repo, Ticket Ticket)>()
+            .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
+        var container = new PlanItem(m.Id, m.Name, m.Goal, "milestone", m.State, null, [], m.Design, []);
+        return new(string.Join(", ", m.Repos), container, children, null, ReadOwnerTable(ws));
+    }
+
     public static PlanContext ForRepo(TicketsDb db, Workspace ws, string repo, int specChars)
     {
         var name = ws.Find(repo)?.Name ?? throw new InvalidOperationException($"No repo named '{repo}' under {ws.Root}.");

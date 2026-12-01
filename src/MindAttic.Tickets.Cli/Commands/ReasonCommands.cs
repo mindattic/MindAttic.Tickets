@@ -55,7 +55,7 @@ public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
     public sealed class Settings : PlanReasonSettings
     {
         [CommandArgument(0, "<ID>")]
-        [Description("The container to design: an epic, feature or story, e.g. KYM-T21.")]
+        [Description("The container to design: an epic, feature or story (e.g. KYM-T21), or a milestone's MS-n id (M.TIX-T610).")]
         public string Id { get; init; } = "";
 
         [CommandOption("--dry-run")]
@@ -65,8 +65,12 @@ public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
 
     public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
     {
+        var isMilestone = TicketsDb.IsMilestoneId(settings.Id);
         PlanContext plan;
-        using (var db = Db.Open(settings)) plan = PlanContext.ForTicket(db, settings.Workspace, settings.Id, settings.SpecChars);
+        using (var db = Db.Open(settings))
+            plan = isMilestone
+                ? PlanContext.ForMilestone(db, settings.Workspace, settings.Id, settings.SpecChars)
+                : PlanContext.ForTicket(db, settings.Workspace, settings.Id, settings.SpecChars);
         var prompt = PlanPrompts.Reason(plan);
         if (settings.PromptOnly) { PlanReasonSettings.Print(prompt); return 0; }
 
@@ -81,8 +85,14 @@ public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
         }
         using (var db = Db.Open(settings))
         {
-            var changed = db.SetDescription(id, PlanResponses.MergeDesign(db.Description(id), design));
-            Console.WriteLine(changed ? $"{id} design written ({provider} {model}); review it with 'tickets ticket show {id}'" : $"{id} design unchanged");
+            // A milestone has no other description section to merge against (M.TIX-T610: it carries only a Goal and a
+            // design, nothing else), so its own column takes the body alone, without the "## Design" wrapper a ticket's
+            // mixed-section description needs.
+            var changed = isMilestone
+                ? db.SetMilestoneDesign(id, MindAttic.Tickets.Buildup.DescriptionSections.Read(design, PlanResponses.DesignHeading))
+                : db.SetDescription(id, PlanResponses.MergeDesign(db.Description(id), design));
+            var showWith = isMilestone ? "tickets milestone show" : "tickets ticket show";
+            Console.WriteLine(changed ? $"{id} design written ({provider} {model}); review it with '{showWith} {id}'" : $"{id} design unchanged");
         }
         return 0;
     }
