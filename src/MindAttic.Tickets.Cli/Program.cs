@@ -147,6 +147,7 @@ app.Configure(config =>
         r.AddCommand<ReposRenamesCommand>("renames").WithDescription("List recorded repo renames (--repo to filter).");
     });
 
+    config.AddCommand<LedgerCommand>("ledger").WithDescription("The comb (MAT-T484): write <REPO>/docs/CODE_LEDGER.md, every tracked source file and the seated ticket that accounts for it (assigned rows kept; --json prints the rows, --check exits 1 below 100%).");
     config.AddCommand<ViewCommand>("view").WithDescription("Open a read-only page of every repo's stories and tickets in MindAttic.Browser.");
 });
 

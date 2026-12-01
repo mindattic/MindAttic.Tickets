@@ -1,0 +1,61 @@
+using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Log;
+
+namespace MindAttic.Tickets.Buildup;
+
+/// <summary>
+/// One ticket as the build-up tools read the plan (MAT-T484): the row <c>tickets ticket list --json</c> prints, with its
+/// labels, level and first part-of parent.
+/// </summary>
+public sealed record PlanTicket(string Repo, string Id, string? Name, string Status, string Summary, string Ref,
+    IReadOnlyList<string> Labels, string? Level, string? Parent)
+{
+    public bool IsOpen => Status == TicketRules.Open;
+
+    /// <summary>Its friendly name, else its summary.</summary>
+    public string Title => Name is { Length: > 0 } ? Name : Summary;
+
+    public bool HasLabel(string label) => Labels.Contains(label, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Seated: it has a level and sits in its repo's tree (an epic, or a ticket with a parent).</summary>
+    public bool Seated => Level is not null && (Level == TicketsDb.LevelEpic || Parent is not null);
+
+    /// <summary>Every ticket (of one repo, or of the workspace) with its labels, level and first parent.</summary>
+    public static IReadOnlyList<PlanTicket> Load(TicketsDb db, string? repo = null)
+    {
+        var graph = db.Graph();
+        var labels = db.AllLabels();
+        var names = db.Names();
+        return [.. db.Tickets(repo).Select(x =>
+        {
+            var l = labels.TryGetValue(x.Ticket.Id, out var found) ? found : [];
+            return new PlanTicket(x.Repo, x.Ticket.Id, names.GetValueOrDefault(x.Ticket.Id), x.Ticket.Status, x.Ticket.Summary,
+                x.Ticket.Ref, l, TicketsDb.LevelOf(l), graph.Parents(x.Ticket.Id).FirstOrDefault()?.Id);
+        })];
+    }
+}
+
+/// <summary>The source files the comb accounts for: tracked code, not vendored, generated or built (MAT-T484).</summary>
+public static class SourceFiles
+{
+    private static readonly System.Text.RegularExpressions.Regex Source = new(
+        @"\.(cs|xaml|axaml|razor|cshtml|ps1|psm1|py|js|mjs|ts|tsx|jsx|vue|svelte|css|scss|html|cpp|cc|c|h|hpp|kt|kts|java|swift|go|rs|lua|gd|shader|hlsl|uss|uxml|sql|props|targets)$",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private static readonly System.Text.RegularExpressions.Regex Vendor = new(
+        @"(^|/)(ThirdParty|Plugins|vendor|node_modules|Packages|Library|External|Assets/(Plugins|ThirdParty|Store|AssetStore|TextMesh Pro))/|\.min\.(js|css)$|(^|/)(wwwroot/lib|dist|build|bin|obj)/",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    public static bool IsSource(string path) => Source.IsMatch(path) && !Vendor.IsMatch(path);
+
+    /// <summary>The repo's tracked source files, repo-relative with forward slashes.</summary>
+    public static IReadOnlyList<string> Tracked(string repoDir) =>
+        [.. Git.Run(repoDir, "ls-files").Lines.Where(IsSource)];
+
+    /// <summary>Writes text with LF line ends, UTF-8 without a BOM, creating the folder.</summary>
+    public static void WriteLf(string path, string text)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, text.Replace("\r\n", "\n", StringComparison.Ordinal), new System.Text.UTF8Encoding(false));
+    }
+}

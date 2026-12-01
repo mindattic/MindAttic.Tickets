@@ -156,7 +156,12 @@ tickets repos rollout tickets [--apply]
 tickets repos rename   <OLD> <NEW> [--reason "..."]
 tickets repos renames  [--repo X]
 tickets repos recode   <REPO> <CODE> --reason "..."   # every ticket/story/epic ID moves to the new code; old IDs still resolve
+tickets ledger <REPO> [--json] [--check]
 ```
+
+Build up (MAT-T484; method: `mindattic-agent-standard/docs/build-up.md`). These commands test a repo's plan against its code; they replaced the PowerShell stopgaps in `MindAttic.Agency/shared/buildup/`, which now forward here.
+
+- `ledger <REPO>` (M.TIX-T552) is the comb: it writes `<REPO>/docs/CODE_LEDGER.md` (LF, UTF-8 without a BOM), every tracked source file and the ticket that accounts for it. A file is placed first by an `assigned` row agents write in the ledger (a path, or a folder ending in `/` covering every file under it unless a longer row overrides it; kept on every regeneration), then by its history: the ticket IDs in the subjects of commits that touched it, or, only when no subject names a ticket, a ticket whose `ref` names the commit. The ticket must be *seated* (it has a level and is an epic or has a parent); among several the deepest (task, story, feature) wins. Each file is `accounted`, `unseated` (only tickets outside the tree touched it) or `unaccounted`. Source is tracked code (C#, XAML, Razor, PowerShell, Python, JS/TS, CSS, HTML, C/C++, Kotlin, Java, Swift, Go, Rust, Lua, GDScript, shaders, Unity UI, SQL, MSBuild `.props`/`.targets`), not vendored, generated or built folders. `--json` also prints the rows; `--check` exits 1 below 100%.
 
 Every command takes `--root <DIR>` (default `D:\Projects\MindAttic`). `--repo` defaults to the repo containing the current directory. Exit codes: 0 success, 1 problems found or the operation failed, 2 bad arguments.
 

@@ -1,0 +1,152 @@
+using System.ComponentModel;
+using MindAttic.Tickets.Cli.Reasoning;
+using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Log;
+using Spectre.Console.Cli;
+
+namespace MindAttic.Tickets.Cli.Commands;
+
+/// <summary>Options shared by the commands that ask a model to reason over the plan (M.TIX-T543).</summary>
+public class PlanReasonSettings : WorkspaceSettings
+{
+    [CommandOption("--provider <ID>")]
+    [Description("Ask this Legion provider only (claude, openai, ...). Default: the first of Legion's trusted providers with a key.")]
+    public string? Provider { get; init; }
+
+    [CommandOption("--tier <TIER>")]
+    [Description("Legion model tier: low, medium, high, higher or highest. Default: high.")]
+    public string Tier { get; init; } = "high";
+
+    [CommandOption("--max-tokens <N>")]
+    [Description("The reply's token budget. Default: 4000.")]
+    public int MaxTokens { get; init; } = 4000;
+
+    [CommandOption("--timeout <SECONDS>")]
+    [Description("How long to wait for the model. Default: 180.")]
+    public int TimeoutSeconds { get; init; } = 180;
+
+    [CommandOption("--spec-chars <N>")]
+    [Description("Cut the docs/SPEC.md text handed to the model at this many characters. Default: 12000.")]
+    public int SpecChars { get; init; } = 12000;
+
+    [CommandOption("--prompt-only")]
+    [Description("Print the prompt and stop: no model call, nothing written.")]
+    public bool PromptOnly { get; init; }
+
+    public override Spectre.Console.ValidationResult Validate() =>
+        MaxTokens <= 0 || TimeoutSeconds <= 0 || SpecChars <= 0
+            ? Spectre.Console.ValidationResult.Error("--max-tokens, --timeout and --spec-chars must be greater than 0.")
+            : Spectre.Console.ValidationResult.Success();
+
+    internal Task<(string Provider, string Model, string Reply)> AskAsync(PlanPrompt prompt) =>
+        PlanModel.AskAsync(prompt, Provider, PlanModel.ParseTier(Tier), MaxTokens, TimeSpan.FromSeconds(TimeoutSeconds));
+
+    internal static void Print(PlanPrompt prompt) =>
+        Console.WriteLine("=== system ===\n" + prompt.System + "\n\n=== user ===\n" + prompt.User);
+}
+
+/// <summary>
+/// <c>tickets reason &lt;ID&gt; [--dry-run]</c> (M.TIX-T549): an architecture pass on a container. The container, its children,
+/// its docs/SPEC.md section and docs/ECOSYSTEM.md's owner table go to one model through Legion, which designs how the parts
+/// fit (parts, interfaces, data, order, risks, owners); the design replaces the container description's "## Design" section.
+/// </summary>
+public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
+{
+    public sealed class Settings : PlanReasonSettings
+    {
+        [CommandArgument(0, "<ID>")]
+        [Description("The container to design: an epic, feature or story, e.g. KYM-T21.")]
+        public string Id { get; init; } = "";
+
+        [CommandOption("--dry-run")]
+        [Description("Print the design without writing it.")]
+        public bool DryRun { get; init; }
+    }
+
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    {
+        PlanContext plan;
+        using (var db = Db.Open(settings)) plan = PlanContext.ForTicket(db, settings.Workspace, settings.Id, settings.SpecChars);
+        var prompt = PlanPrompts.Reason(plan);
+        if (settings.PromptOnly) { PlanReasonSettings.Print(prompt); return 0; }
+
+        var (provider, model, reply) = await settings.AskAsync(prompt);
+        var design = PlanResponses.DesignSection(reply);
+        var id = plan.Container!.Id;
+        if (settings.DryRun)
+        {
+            Console.WriteLine(design);
+            Console.WriteLine($"({provider} {model}; --dry-run, nothing written)");
+            return 0;
+        }
+        using (var db = Db.Open(settings))
+        {
+            var changed = db.SetDescription(id, PlanResponses.MergeDesign(db.Description(id), design));
+            Console.WriteLine(changed ? $"{id} design written ({provider} {model}); review it with 'tickets ticket show {id}'" : $"{id} design unchanged");
+        }
+        return 0;
+    }
+}
+
+/// <summary>
+/// <c>tickets gaps &lt;ID|repo&gt; [--apply]</c> (M.TIX-T550): finds the stories missing between a container's children:
+/// requires links that should exist, the membrane that joins them, and stories its acceptance needs that no child covers.
+/// --apply files each story as a proposed (unapproved) level-story ticket part-of the container, so the owner approves
+/// before work; missing links between existing tickets are printed as commands for the owner to run, never written.
+/// </summary>
+public sealed class GapsCommand : AsyncCommand<GapsCommand.Settings>
+{
+    public sealed class Settings : PlanReasonSettings
+    {
+        [CommandArgument(0, "<TARGET>")]
+        [Description("A container ticket (e.g. KYM-T21), or a repo name to reason over its open epics.")]
+        public string Target { get; init; } = "";
+
+        [CommandOption("--apply")]
+        [Description("File the proposed stories as proposed tickets part-of the container.")]
+        public bool Apply { get; init; }
+    }
+
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    {
+        PlanContext plan;
+        using (var db = Db.Open(settings))
+            plan = db.Ticket(settings.Target) is not null
+                ? PlanContext.ForTicket(db, settings.Workspace, settings.Target, settings.SpecChars)
+                : PlanContext.ForRepo(db, settings.Workspace, settings.Target, settings.SpecChars);
+        var prompt = PlanPrompts.Gaps(plan);
+        if (settings.PromptOnly) { PlanReasonSettings.Print(prompt); return 0; }
+
+        var (provider, model, reply) = await settings.AskAsync(prompt);
+        var gaps = PlanResponses.ParseGaps(reply, plan.KnownIds);
+        var where = plan.Container?.Id ?? plan.Repo;
+        Console.WriteLine($"{where}: {gaps.Links.Count} missing link(s), {gaps.Stories.Count} missing stor(ies) ({provider} {model})");
+        foreach (var l in gaps.Links)
+            Console.WriteLine($"  link   tickets ticket link {l.From} requires {l.Requires}\n         why: {l.Reason}");
+        foreach (var s in gaps.Stories)
+            Console.WriteLine($"  {s.Kind,-10} {s.Summary}{(s.Requires.Count > 0 ? "  [requires " + string.Join(", ", s.Requires) + "]" : "")}\n         why: {s.Reason}");
+        foreach (var d in gaps.Dropped) Console.Error.WriteLine($"  dropped: {d}");
+
+        if (!settings.Apply || gaps.Stories.Count == 0) return 0;
+        if (plan.Container is not { } container)
+            throw new InvalidOperationException("--apply needs a container ticket: a repo has no ticket to file stories under. Run gaps on one of its epics.");
+        using (var db = Db.Open(settings))
+        {
+            var priority = db.QueueState(container.Id).Priority;
+            foreach (var s in gaps.Stories)
+            {
+                var description = $"Proposed by `tickets gaps {container.Id}` ({s.Kind}): {s.Reason}";
+                var t = db.Add(plan.Repo, container.Type, TicketRules.Open, s.Summary, "", description: description, name: s.Name);
+                db.AddLink(t.Id, container.Id, TicketsDb.PartOf);
+                db.SetLevel(t.Id, TicketsDb.LevelStory);
+                if (s.Kind == PlanResponses.MembraneKind) db.AddLabels(t.Id, [PlanResponses.MembraneKind]);
+                foreach (var r in s.Requires) db.AddLink(t.Id, r, TicketsDb.RequiresKind);
+                db.SetPriority(t.Id, priority);
+                Console.WriteLine($"  filed {t.Id} (proposed)  {t.Summary}");
+            }
+            Db.Rerender(db, settings);
+        }
+        Console.WriteLine($"Approve the ones you want with 'tickets ticket approve <ID>'; reject the rest with 'tickets ticket reject <ID> --reason ...'.");
+        return 0;
+    }
+}

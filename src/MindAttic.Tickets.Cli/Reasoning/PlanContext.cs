@@ -1,0 +1,126 @@
+using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Log;
+using MindAttic.Tickets.Repos;
+
+namespace MindAttic.Tickets.Cli.Reasoning;
+
+/// <summary>One ticket as the plan reasoning sees it: what it is, what it says, and what it waits for.</summary>
+public sealed record PlanItem(string Id, string? Name, string Summary, string Type, string Status, string? Level,
+    IReadOnlyList<string> Labels, string? Description, IReadOnlyList<string> Requires);
+
+/// <summary>
+/// Everything <c>tickets reason</c> and <c>tickets gaps</c> hand the model about a container (M.TIX-T549, M.TIX-T550):
+/// the container, its part-of children, the repo's docs/SPEC.md section for it and docs/ECOSYSTEM.md's owner table.
+/// Gathered deterministically (children in ID order) so the same plan always builds the same prompt.
+/// A repo container has no ticket: its children are the repo's open epics and its acceptance is the whole SPEC.
+/// </summary>
+public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList<PlanItem> Children, string? Spec, string? OwnerTable)
+{
+    public static PlanContext ForTicket(TicketsDb db, Workspace ws, string id, int specChars)
+    {
+        var (repo, ticket) = db.Ticket(id) ?? throw new InvalidOperationException($"No ticket {id}.");
+        var children = db.Links(ticket.Id)
+            .Where(l => l.Kind == TicketsDb.PartOf && l.To.Equals(ticket.Id, StringComparison.OrdinalIgnoreCase))
+            .Select(l => db.Ticket(l.From)).OfType<(string Repo, Ticket Ticket)>()
+            .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
+        var spec = ReadSpec(ws, repo);
+        return new(repo, Item(db, ticket), children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws));
+    }
+
+    public static PlanContext ForRepo(TicketsDb db, Workspace ws, string repo, int specChars)
+    {
+        var name = ws.Find(repo)?.Name ?? throw new InvalidOperationException($"No repo named '{repo}' under {ws.Root}.");
+        var epics = db.Tickets(name)
+            .Where(t => t.Ticket.Status == TicketRules.Open && db.Level(t.Ticket.Id) == TicketsDb.LevelEpic)
+            .Select(t => Item(db, t.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
+        var spec = ReadSpec(ws, name);
+        return new(name, null, epics, spec is null ? null : Cap(spec, specChars), ReadOwnerTable(ws));
+    }
+
+    /// <summary>Every ID the prompt shows: the container and its children. Proposals may only point at these.</summary>
+    public IReadOnlySet<string> KnownIds =>
+        new HashSet<string>(Children.Select(c => c.Id).Concat(Container is null ? [] : [Container.Id]), StringComparer.OrdinalIgnoreCase);
+
+    private static PlanItem Item(TicketsDb db, Ticket t)
+    {
+        var labels = db.Labels(t.Id);
+        var requires = db.Links(t.Id)
+            .Where(l => l.Kind == TicketsDb.RequiresKind && l.From.Equals(t.Id, StringComparison.OrdinalIgnoreCase))
+            .Select(l => l.To).OrderBy(x => x, TicketIdComparer.Instance).ToList();
+        return new(t.Id, db.Name(t.Id), t.Summary, t.Type, t.Status, db.Level(t.Id), labels, db.Description(t.Id), requires);
+    }
+
+    private static string? ReadSpec(Workspace ws, string repo) =>
+        ws.Find(repo) is { } r && File.Exists(Path.Combine(r.Path, "docs", "SPEC.md")) ? File.ReadAllText(Path.Combine(r.Path, "docs", "SPEC.md")) : null;
+
+    /// <summary>
+    /// The SPEC heading that names <paramref name="id"/> (e.g. "### E3. Live site — KYM-T21 — MS-32") and everything under it,
+    /// up to the next heading at its level or above; null when no heading names it.
+    /// </summary>
+    internal static string? SpecSection(string spec, string id)
+    {
+        var lines = spec.Replace("\r\n", "\n").Split('\n');
+        var start = Array.FindIndex(lines, l => HeadingLevel(l) > 0 && NamesId(l, id));
+        if (start < 0) return null;
+        var level = HeadingLevel(lines[start]);
+        var end = start + 1;
+        while (end < lines.Length && (HeadingLevel(lines[end]) is 0 || HeadingLevel(lines[end]) > level)) end++;
+        return string.Join('\n', lines[start..end]).Trim();
+    }
+
+    /// <summary>docs/ECOSYSTEM.md's platform owner table: section 2.1, up to the next heading.</summary>
+    internal static string? OwnerSection(string ecosystem)
+    {
+        var lines = ecosystem.Replace("\r\n", "\n").Split('\n');
+        var start = Array.FindIndex(lines, l => HeadingLevel(l) > 0 && l.Contains("platform", StringComparison.OrdinalIgnoreCase));
+        if (start < 0) return null;
+        var end = start + 1;
+        while (end < lines.Length && HeadingLevel(lines[end]) is 0) end++;
+        return string.Join('\n', lines[start..end]).Trim();
+    }
+
+    private static string? ReadOwnerTable(Workspace ws)
+    {
+        var path = Path.Combine(ws.Root, "docs", "ECOSYSTEM.md");
+        return File.Exists(path) ? OwnerSection(File.ReadAllText(path)) : null;
+    }
+
+    private static int HeadingLevel(string line)
+    {
+        var n = 0;
+        while (n < line.Length && line[n] == '#') n++;
+        return n > 0 && n < line.Length && line[n] == ' ' ? n : 0;
+    }
+
+    private static bool NamesId(string line, string id)
+    {
+        for (var i = line.IndexOf(id, StringComparison.OrdinalIgnoreCase); i >= 0; i = line.IndexOf(id, i + 1, StringComparison.OrdinalIgnoreCase))
+        {
+            var after = i + id.Length;
+            if (after == line.Length || !char.IsDigit(line[after])) return true; // KYM-T2 doesn't match KYM-T21
+        }
+        return false;
+    }
+
+    private static string Cap(string text, int chars) => text.Length <= chars ? text : text[..chars] + "\n[...cut at " + chars + " characters]";
+}
+
+/// <summary>Orders ticket IDs by code, then number, so T9 comes before T10.</summary>
+internal sealed class TicketIdComparer : IComparer<string>
+{
+    public static readonly TicketIdComparer Instance = new();
+
+    public int Compare(string? x, string? y)
+    {
+        var (cx, nx) = Split(x ?? "");
+        var (cy, ny) = Split(y ?? "");
+        var c = string.Compare(cx, cy, StringComparison.OrdinalIgnoreCase);
+        return c != 0 ? c : nx.CompareTo(ny);
+    }
+
+    private static (string Code, long Number) Split(string id)
+    {
+        var t = id.LastIndexOf("-T", StringComparison.OrdinalIgnoreCase);
+        return t >= 0 && long.TryParse(id[(t + 2)..], out var n) ? (id[..t], n) : (id, 0);
+    }
+}

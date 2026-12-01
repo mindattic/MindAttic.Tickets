@@ -15,8 +15,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- `tickets reason` and `tickets gaps` make their model calls through Legion (M.TIX-T549, M.TIX-T550). -->
+    <PackageReference Include="MindAttic.Legion" Version="28.0.0" />
     <PackageReference Include="MindAttic.Log" Version="3.0.0" />
-    <PackageReference Include="MindAttic.Vault" Version="6.0.0" />
+    <PackageReference Include="MindAttic.Vault" Version="7.0.0" />
     <PackageReference Include="Spectre.Console" Version="0.49.1" />
     <PackageReference Include="Spectre.Console.Cli" Version="0.49.1" />
   </ItemGroup>
