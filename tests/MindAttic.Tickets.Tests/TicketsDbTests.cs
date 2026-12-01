@@ -126,7 +126,12 @@ public sealed class TicketsDbTests
             Assert.That(t.Id, Is.EqualTo("AL-T3"));
             db.Close("AL-T1", reference: "the test"); // a feature, never approved: any ticket closes (M.TIX-T253)
             Assert.That(db.Ticket("al-t1")!.Value.Ticket, Has.Property("Status").EqualTo("closed").And.Property("Ref").EqualTo("the test"));
-            Assert.That(db.History("AL-T1").Select(e => (e.Field, e.Old, e.New)), Is.EqualTo(new[] { ("status", (string?)"open", (string?)"closed"), ("ref", "—", "the test") }));
+            Assert.That(db.History("AL-T1").Select(e => (e.Field, e.Old, e.New)), Is.EqualTo(new[]
+            {
+                ("status", (string?)"open", (string?)"closed"),
+                ("ref", "—", "the test"),
+                (TicketsDb.ClosedByEvent, (string?)null, TicketsDb.OwnerCloser),
+            }));
             Assert.That(db.History("AL-T3").Single().Field, Is.EqualTo("created"));
 
             var text = System.Text.Encoding.UTF8.GetString(db.Export("Alpha")!);
