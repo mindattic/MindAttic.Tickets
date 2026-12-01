@@ -154,7 +154,7 @@ app.Configure(config =>
     config.AddBranch("plan", p =>
     {
         p.SetDescription("Checks on a repo's plan before it is built up (MAT-T484).");
-        p.AddCommand<PlanCheckCommand>("check").WithDescription("What <REPO>'s plan still lacks: stories without acceptance or a why, open containers with no parts, single-part epics, containers missing a membrane, a code ledger below 100%; exits 1 when anything is found (--json) (M.TIX-T554).");
+        p.AddCommand<PlanCheckCommand>("check").WithDescription("What <REPO>'s plan still lacks: stories without acceptance or a why, open containers with no parts, single-part epics, containers missing a membrane, a container whose children don't cover its acceptance clauses (M.TIX-T628), a code ledger below 100%; exits 1 when anything is found (--json) (M.TIX-T554).");
     });
     config.AddCommand<ReasonCommand>("reason").WithDescription("Architecture pass on a container: one model (through Legion) designs how its children fit from them, its SPEC section and the ECOSYSTEM owner table, written to its description's '## Design' (--dry-run prints it, --prompt-only shows the prompt) (M.TIX-T549).");
     config.AddCommand<GapsCommand>("gaps").WithDescription("Find the stories missing between a container's (or repo's) children: missing requires links, the membrane that joins them, acceptance no child covers; --apply files the stories as proposed tickets for the owner to approve (M.TIX-T550).");

@@ -11,12 +11,18 @@ public sealed record PlanFinding(string Kind, string? Id, string Detail);
 /// The plan check (M.TIX-T554): a deterministic report of what a repo's plan still lacks before it can be built up
 /// (MAT-T484). Open stories without acceptance (Given/When/Then, an "Acceptance:" line or an "## Acceptance" section in
 /// the description) or without a why ("## Why"); open epics and features with no parts; epics with a single part;
-/// containers with two or more parts and no membrane; and a code ledger below 100%. No model and no writes.
+/// containers with two or more parts and no membrane; a container whose children don't cover its acceptance clauses
+/// (M.TIX-T628); and a code ledger below 100%. No model and no writes.
 /// </summary>
 public static partial class PlanCheck
 {
     public const string NoAcceptance = "no-acceptance", NoWhy = "no-why", EmptyContainer = "empty-container",
-        SingleFeatureEpic = "single-feature-epic", NoMembrane = "no-membrane", LedgerIncomplete = "ledger-incomplete";
+        SingleFeatureEpic = "single-feature-epic", NoMembrane = "no-membrane", NoCoverage = "no-coverage", LedgerIncomplete = "ledger-incomplete";
+
+    /// <summary>How alike a clause and a child's summary/description must be (Dice coefficient of significant words,
+    /// <see cref="TicketSimilarity.Score(string, string)"/>) to call the clause covered: looser than duplicate detection's
+    /// 0.6, since a clause's wording and a child's summary describe the same thing at different altitudes.</summary>
+    public const double CoverageThreshold = 0.3;
 
     [GeneratedRegex(@"\bGiven\b[\s\S]*\bWhen\b[\s\S]*\bThen\b", RegexOptions.IgnoreCase)]
     private static partial Regex GivenWhenThen();
@@ -24,8 +30,37 @@ public static partial class PlanCheck
     [GeneratedRegex(@"^\s*(#+\s*Acceptance\b|[*_]*Acceptance[*_]*\s*:)", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
     private static partial Regex AcceptanceLine();
 
+    [GeneratedRegex(@"^\s*[*_]*Acceptance[*_]*\s*:\s*(?<text>.+)$", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
+    private static partial Regex AcceptanceLabelled();
+
+    [GeneratedRegex(@"\bGiven\b[\s\S]*?\bThen\b[^.\n]*[.\n]?", RegexOptions.IgnoreCase)]
+    private static partial Regex GivenWhenThenSentence();
+
     public static bool HasAcceptance(string? description) =>
         description is not null && (GivenWhenThen().IsMatch(description) || AcceptanceLine().IsMatch(description));
+
+    /// <summary>
+    /// The acceptance clauses in <paramref name="description"/> (M.TIX-T628): each bullet line under an "## Acceptance"
+    /// section; else each "Acceptance: ..." line's text, split at ";"; else, with neither, the one Given/.../Then sentence.
+    /// Empty when the description has no acceptance at all.
+    /// </summary>
+    public static IReadOnlyList<string> AcceptanceClauses(string? description)
+    {
+        if (string.IsNullOrWhiteSpace(description)) return [];
+        if (DescriptionSections.Read(description, "## Acceptance") is { } section)
+        {
+            var bullets = section.Replace("\r\n", "\n").Split('\n')
+                .Select(l => l.TrimStart('-', '*', ' ', '\t').Trim())
+                .Where(l => l.Length > 0).ToList();
+            if (bullets.Count > 0) return bullets;
+        }
+        var labelled = AcceptanceLabelled().Matches(description)
+            .SelectMany(m => m.Groups["text"].Value.Split(';'))
+            .Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+        if (labelled.Count > 0) return labelled;
+        var gwt = GivenWhenThenSentence().Match(description);
+        return gwt.Success ? [gwt.Value.Trim()] : [];
+    }
 
     /// <summary>
     /// Checks <paramref name="tickets"/> (one repo's) with their descriptions from <paramref name="description"/>, and
@@ -50,6 +85,19 @@ public static partial class PlanCheck
                 var parts = kids[t.Id].Count();
                 if (parts == 0) findings.Add(new(EmptyContainer, t.Id, $"{t.Level} '{t.Title}' is open with no parts"));
                 else if (parts == 1 && t.Level == TicketsDb.LevelEpic) findings.Add(new(SingleFeatureEpic, t.Id, $"epic '{t.Title}' has a single part: fold it into its feature, or plan the rest"));
+            }
+
+            // M.TIX-T628: a container's acceptance is a promise its children must keep between them; a clause none of
+            // them addresses (by summary or their own acceptance/description) is a gap the plan check surfaces, not
+            // silently trusts.
+            var children = kids[t.Id].ToList();
+            if (children.Count > 0)
+            {
+                var childText = children.Select(c => string.Join(' ', c.Title, description(c.Id) ?? "")).ToList();
+                foreach (var clause in AcceptanceClauses(description(t.Id)))
+                    if (!childText.Any(c => TicketSimilarity.Score(clause, c) >= CoverageThreshold))
+                        findings.Add(new(NoCoverage, t.Id,
+                            $"{t.Level ?? "ticket"} '{t.Title}' has an acceptance clause no child's acceptance or summary addresses: \"{(clause.Length > 80 ? clause[..79] + "…" : clause)}\""));
             }
         }
         foreach (var m in Membranes.Missing(tickets))
