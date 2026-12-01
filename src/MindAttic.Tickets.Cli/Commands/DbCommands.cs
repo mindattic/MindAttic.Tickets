@@ -293,7 +293,7 @@ public sealed class TicketShowCommand : Command<TicketShowCommand.Settings>
                 notes = notes.Select(n => new { seq = n.Seq, author = n.Author, at = n.At, markdown = n.Markdown }),
                 milestones = milestones.Select(x => new { id = x.Milestone.Id, name = x.Milestone.Name, state = x.Milestone.State, direct = x.Direct }),
                 approval,priority, assignee = work.Assignee, reserved = work.Reserved, labels,
-                working = work.IsWorking ? new { login = work.Login, session = work.Session, since = work.Since } : null,
+                working = work.IsWorking ? new { login = work.Login, session = work.Session, since = work.Since, stale = work.IsStale(DateTime.UtcNow) } : null,
                 commits = commits.Select(c => new { hash = c.Hash, shortHash = c.ShortHash, date = c.Date, author = c.Author, subject = c.Subject, url = c.Url }),
                 diff,
             }, new JsonSerializerOptions { WriteIndented = true }));
@@ -314,7 +314,8 @@ public sealed class TicketShowCommand : Command<TicketShowCommand.Settings>
             AnsiConsole.MarkupLine($"[grey]Milestone:[/] {Output.Esc(milestone.Caption)} · {Output.Esc(milestone.State)}" + (direct ? "" : " [grey](through its parent)[/]"));
         if (work.IsWorking)
             AnsiConsole.MarkupLine($"[grey]Being worked:[/] {Output.Esc(work.Login ?? "unknown login")}{(work.Session is { } s ? Output.Esc($" ({s})") : "")}" +
-                (work.Since is { } since ? $" [grey]since {Output.Esc(since)}[/]" : ""));
+                (work.Since is { } since ? $" [grey]since {Output.Esc(since)}[/]" : "") +
+                (work.IsStale(DateTime.UtcNow) ? " [grey](stale: 'tickets ticket working' lets a successor claim it over)[/]" : ""));
         if (db.IdHistory(t.Id) is { Count: > 0 } former)
             AnsiConsole.MarkupLine($"[grey]Formerly:[/] {Output.Esc(string.Join(", ", former.Select(c => c.OldId)))}");
         if (description is not null)

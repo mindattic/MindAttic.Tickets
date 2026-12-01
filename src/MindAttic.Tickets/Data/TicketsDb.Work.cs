@@ -32,6 +32,16 @@ public sealed record TicketWork(string? Assignee, long Reserved, string? Login, 
             return string.Join(' ', parts.Where(p => p is { Length: > 0 }));
         }
     }
+
+    /// <summary>
+    /// Whether this claim has gone quiet long enough (<see cref="TicketsDb.StaleAfter"/> since <see cref="Since"/>) that
+    /// its session is presumed gone (M.TIX-T670): this repo has no way to ask the Orchestrator whether an arbitrary
+    /// session is still alive, so age is the only signal it has of its own. False for a ticket nobody is working.
+    /// </summary>
+    public bool IsStale(DateTime nowUtc) =>
+        IsWorking && Since is { } s
+        && DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var since)
+        && nowUtc - since > TicketsDb.StaleAfter;
 }
 
 /// <summary>A change to a ticket's assignee: who had it before and who has it now (null: nobody).</summary>
@@ -52,6 +62,10 @@ public sealed partial class TicketsDb
 {
     /// <summary>The most tokens that can be reserved: a quadrillion, far past any limit (the Orchestrator's own bound).</summary>
     public const long MaxReserved = 1_000_000_000_000_000;
+
+    /// <summary>How long a claim can go without being renewed before <see cref="TicketWork.IsStale"/> presumes its session
+    /// is gone (M.TIX-T670).</summary>
+    public static readonly TimeSpan StaleAfter = TimeSpan.FromHours(12);
 
     /// <summary>A ticket's work attributes (none for a ticket never assigned, reserved or worked).</summary>
     public TicketWork Work(string id) =>
@@ -141,6 +155,13 @@ public sealed partial class TicketsDb
             var work = Work(t.Id);
             var next = work with { Login = who, Session = what, Role = OneLine(role) ?? work.Role, Subagent = OneLine(subagent) ?? work.Subagent, Model = OneLine(model) ?? work.Model, Since = Now() };
             if (work == next with { Since = work.Since }) return;
+            // M.TIX-T670: this repo can't ask whether another claim's own session is still alive, so a successor claims
+            // straight over it instead of needing 'orchestrator release' by hand first; either way (lapsed on its own
+            // past StaleAfter, or handed off while still fresh), a note marks that the claim changed hands and why.
+            if (work.IsWorking && (who != work.Login || what != work.Session))
+                AddNote(t.Id, "system", work.IsStale(DateTime.UtcNow)
+                    ? $"Claim lapsed: {work.Identity} hadn't renewed it since {work.Since}, so {next.Identity} took over {t.Id}."
+                    : $"Claim handed off: {next.Identity} took over {t.Id} from {work.Identity} (claimed since {work.Since}).");
             SaveWork(t.Id, next);
             Event(t.Id, "working", work.Identity, next.Identity);
         });
