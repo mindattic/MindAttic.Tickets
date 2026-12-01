@@ -25,7 +25,9 @@ public sealed class MembranesCommand : Command<MembranesCommand.Settings>
     {
         var repo = settings.ResolveRepo();
         using var db = Db.Open(settings);
-        var missing = Membranes.Missing(PlanTicket.Load(db, repo.Name));
+        var specPath = Path.Combine(repo.Path, "docs", "SPEC.md");
+        var spec = File.Exists(specPath) ? File.ReadAllText(specPath) : null;
+        var missing = Membranes.Missing(PlanTicket.Load(db, repo.Name), id => Membranes.SpecNumber(spec, id));
         if (missing.Count == 0)
         {
             Console.WriteLine($"{repo.Name}: every open feature and epic with two or more open parts has its membrane.");
