@@ -697,8 +697,10 @@ public sealed class TicketCliTests
         Run("db", "migrate", "--cutover");
         Assert.That(Run("db", "sync", "--no-push").Code, Is.Zero, "the database is tracked and committed before the failing hook is installed");
 
-        // Another agent's own ticket work dirties the shared database again.
-        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "chore", "--summary", "two").Out.Trim(), Is.EqualTo("AA-T2"));
+        // Another agent's own ticket work dirties the shared database again. AA-T2 is seated under A's
+        // Intake (M.TIX-T539, since this call names no --parent), which prints a seating notice as a
+        // second output line.
+        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "chore", "--summary", "two").Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T2"));
 
         var hooks = Path.Combine(mw, ".git", "hooks");
         Directory.CreateDirectory(hooks);
