@@ -39,14 +39,19 @@ public sealed record PlanTicket(string Repo, string Id, string? Name, string Sta
 public static class SourceFiles
 {
     private static readonly System.Text.RegularExpressions.Regex Source = new(
-        @"\.(cs|xaml|axaml|razor|cshtml|ps1|psm1|py|js|mjs|ts|tsx|jsx|vue|svelte|css|scss|html|htm|cpp|cc|c|h|hpp|kt|kts|java|swift|go|rs|lua|gd|shader|hlsl|uss|uxml|sql|props|targets)$",
+        @"\.(cs|xaml|axaml|razor|cshtml|ps1|psm1|py|js|mjs|ts|tsx|jsx|vue|svelte|css|scss|html|htm|cpp|cc|c|h|hpp|kt|kts|java|swift|go|rs|lua|gd|shader|hlsl|uss|uxml|sql|props|targets|reds)$|(^|/)(pre-commit|commit-msg|pre-push|post-commit|post-merge)$",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     private static readonly System.Text.RegularExpressions.Regex Vendor = new(
         @"(^|/)(ThirdParty|Plugins|vendor|node_modules|Packages|Library|External|Assets/(Plugins|ThirdParty|Store|AssetStore|TextMesh Pro))/|\.min\.(js|css)$|(^|/)(wwwroot/lib|dist|build|bin|obj)/",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
-    public static bool IsSource(string path) => Source.IsMatch(path) && !Vendor.IsMatch(path);
+    /// <summary>A game's install layout is the product, not vendor, though it sits under bin/ and plugins/ (build-up R16).</summary>
+    private static readonly System.Text.RegularExpressions.Regex Product = new(
+        @"(^|/)bin/x64/plugins/cyber_engine_tweaks/mods/",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    public static bool IsSource(string path) => Source.IsMatch(path) && (!Vendor.IsMatch(path) || Product.IsMatch(path));
 
     /// <summary>The repo's tracked source files, repo-relative with forward slashes.</summary>
     public static IReadOnlyList<string> Tracked(string repoDir) =>
