@@ -15647,6 +15647,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.RLY-T168', 'MindAttic.Relay', 168, '2026-11-30', 'feature', 'open', 'As the architect, version-skew (N-1 vs N contracts) and chaos cases (hub killed, spoke asleep, clock skew) are covered by tests', 'from M.RLY-T66', 167, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.RLY-T169', 'MindAttic.Relay', 169, '2026-11-30', 'feature', 'open', 'The finished product: members'' machines joined into one Orchestrator', '—', 168, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.RLY-T170', 'MindAttic.Relay', 170, '2026-11-30', 'feature', 'open', 'As the owner, members'' machines are joined into one Orchestrator over Relay: org presence, terminals, tickets and pacing work across machines and single-machine behaviour is unchanged; docs and runbooks current; I sign it off', '—', 169, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.RLY-T171', 'MindAttic.Relay', 171, '2026-12-01', 'feature', 'open', 'Run relay install elevated on a real machine and check the generated config end to end: nats-server -c accepts it, the server comes up in operator mode with JetStream on in the MindAttic account, a TLS connection using secrets\creds\relay-admin.creds and pki\ca.pem works, a non-TLS or credential-less connection is refused, and monitoring answers only on 127.0.0.1:8222. Then run install again and confirm nothing changes and the service doesn''t restart.', '—', 170, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T1', 'MindAttic.Scheduler', 1, '2026-10-18', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T2', 'MindAttic.Scheduler', 2, '2026-10-18', 'feature', 'closed', 'Scaffold the scheduled-jobs host: jobs.json manifest (name, command, schedule, replaces) and an idempotent install.ps1 that registers every job under \MindAttic\WatchDog\ (HOUSE-LAW-11) through conhost --headless so none opens a window or steals focus, removes the older copies a job lists under ''replaces'', and unregisters WatchDog tasks no longer in the manifest; README; first commit of AGENTS.md and docs/USER_STORIES.md', 'tests/install.Tests.ps1 (ae85b6d)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T3', 'MindAttic.Scheduler', 3, '2026-10-18', 'chore', 'closed', 'Audit every repo for scheduled tasks and record each as a job (owner repo, registrar file, task path, schedule, command): found so far Automata (SchTasksRegistrar, Tick), MindAttic.Orchestrator (Setup/Installer.cs, daemon), MindAttic.Launcher (ScheduledTaskService + tools/register-nightly-backup-task.ps1), JellyFinPoster (scripts/register_scheduled_task.ps1), IdiotProof (tools/register-research-scan-task.ps1), MindAttic.Psst (Cli/Scheduling per-reminder tasks), Unstuck (UnstuckTaskbar logon task), Prose (scripts/fix-task-focus-stealing.ps1 patches others'' tasks); also any task under \MindAttic\ on this machine with no repo', '72f26f7', 2, NULL);
@@ -16895,6 +16896,10 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T242', 'MindAttic.Vault', 242, '2026-12-01', 'feature', 'open', 'An app''s settings manifest can declare a structured credential group it reads (Notifications), not only an API-key provider, so Vault.Desktop''s app tab shows it (needed by M.PSST-T84)', '—', 241, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T243', 'MindAttic.Vault', 243, '2026-12-01', 'chore', 'open', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', '—', 242, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T244', 'MindAttic.Vault', 244, '2026-12-01', 'chore', 'open', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', '—', 243, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T245', 'MindAttic.Vault', 245, '2026-12-01', 'feature', 'open', 'Extend ProviderInfo record in Credentials/ProviderCatalog.cs with six new optional trailing fields (BaseUrl, AuthStyle, KeyCheckRequest, BalanceRequest, ErrorCodeMap, BillingUrl; all string?, default null, placed after Aliases so every existing positional new(...) call keeps compiling unchanged). Fill in the Tier 1 entries already in the catalog from docs\research\llm-provider-catalog.md''s table: claude, openai, gemini, deepseek, kimi, grok. Build to check.', '—', 244, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T246', 'MindAttic.Vault', 246, '2026-12-01', 'feature', 'open', 'Add the 4 new Tier 1 providers from docs\research\llm-provider-catalog.md to ProviderCatalog.All: meta, qwen, step, hunyuan - each with Id, DisplayName, Category=Llm, Bucket=LlmCredentialStore.Bucket, KeyPageUrl, Aliases, and the 6 new fields from the research doc''s table row (Kimi already exists and uses api.moonshot.ai; these are the other 4 new Tier 1 rows). Build to check.', '—', 245, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T247', 'MindAttic.Vault', 247, '2026-12-01', 'feature', 'open', 'Fill in the 6 new fields (BaseUrl, AuthStyle, KeyCheckRequest, BalanceRequest, ErrorCodeMap, BillingUrl) on the Tier 2 entries already in the catalog from docs\research\llm-provider-catalog.md''s Tier 2 table: mistral, cohere, perplexity, openrouter, together, groq, fireworks. Build to check.', '—', 246, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T248', 'MindAttic.Vault', 248, '2026-12-01', 'feature', 'open', 'Add the 5 new Tier 2 providers from docs\research\llm-provider-catalog.md to ProviderCatalog.All: glm, baidu, mimo, minimax, cerebras - each with Id, DisplayName, Category=Llm, Bucket=LlmCredentialStore.Bucket, KeyPageUrl, Aliases, and the 6 new fields from the research doc''s Tier 2 table row. Build to check.', '—', 247, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T1', 'MindAttic.Web', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.WEB-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T2', 'MindAttic.Web', 2, '2026-10-13', 'feature', 'closed', 'ryandebraal.com rebuilt with the slower Sand theme; capture.ps1 launches the Browser''s deploy.bat (launch.bat no longer exists)', 'ryandebraal.com/index.htm, capture.ps1', 1, '| M.WEB-T2 | 2026-10-13 | feature | closed | ryandebraal.com rebuilt with the slower Sand theme; capture.ps1 launches the Browser''s deploy.bat (launch.bat no longer exists) | ryandebraal.com/index.htm, capture.ps1 |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T3', 'MindAttic.Web', 3, '2026-10-13', 'chore', 'closed', 'Pages rebuilt with the default-tag site build: stamp lines take the page''s line endings, Cyberspace banner no longer mentions cdnTag', 'MindAttic.Components build-sites.mjs', 2, '| M.WEB-T3 | 2026-10-13 | chore | closed | Pages rebuilt with the default-tag site build: stamp lines take the page''s line endings, Cyberspace banner no longer mentions cdnTag | MindAttic.Components build-sites.mjs |');
@@ -22634,7 +22639,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T134', 'Tutor', 134, '2026-11-26', 'fix', 'closed', 'Chat.razor: Begin and Next record the spiral teaching twice, so a first lesson teaches at depth 2', '89d078f', 133, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T135', 'Tutor', 135, '2026-11-26', 'fix', 'closed', 'Chat.razor: Restart and course change leave the reading timer running, so Begin books the old elapsed time on section 1', '071faff', 134, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T136', 'Tutor', 136, '2026-11-26', 'fix', 'closed', 'Chat.razor: lesson-complete message and reading timer show a literal ?? and ? instead of text', 'c05fd86', 135, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T137', 'Tutor', 137, '2026-11-26', 'chore', 'open', 'Remove Azure leftovers after the 2026-11-26 decommission (MAT-T297): appsettings.json and the TutorAuthDbContext fallback still name the deleted Azure SQL server, and .github/workflows/azure-deploy.yml and kv-tutor references remain; make every environment use local SQL Server and delete the Azure-only config and workflow', '—', 136, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T137', 'Tutor', 137, '2026-11-26', 'chore', 'closed', 'Remove Azure leftovers after the 2026-11-26 decommission (MAT-T297): appsettings.json and the TutorAuthDbContext fallback still name the deleted Azure SQL server, and .github/workflows/azure-deploy.yml and kv-tutor references remain; make every environment use local SQL Server and delete the Azure-only config and workflow', 'ab07485', 136, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T138', 'Tutor', 138, '2026-11-26', 'feature', 'open', 'Tutor: adopt (or confirm) the shared run menu over deploy-lib.ps1, run Redeploy, and confirm its exe lands and starts at R:\MindAttic\Apps\Tutor\Debug and \Release; repoint anything in the repo still naming an old deploy path. Outcome: both builds exist under R: and launch', '—', 137, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T139', 'Tutor', 139, '2026-11-27', 'chore', 'open', 'LlmServiceRouter.GetCurrentService (Tutor.Core/Services/LlmServiceRouter.cs:59-69) bare catch swallows real DI/config resolution failures and silently reroutes the user to OpenAIService with no log entry, hiding a real misconfiguration; only catch the expected resolution failure and log before falling back.', '—', 138, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T140', 'Tutor', 140, '2026-11-27', 'chore', 'open', 'Tutor logs through MindAttic.Log''s sink and retires its own LogStorageService, whose save-every-10-entries debounce persists the whole 5000-entry store on every call once the ring buffer fills (Tutor.Core/Services/Logging/LogStorageService.cs:41-55)', '—', 139, NULL);
@@ -22659,7 +22664,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T159', 'Tutor', 159, '2026-11-27', 'feature', 'open', 'Several signed-in users on one instance each keep their own progress, quiz, lesson state, active course and certificate', '—', 158, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T160', 'Tutor', 160, '2026-11-27', 'feature', 'open', 'An author uploads a document in the web app and builds and monitors a course from it without the CLI', '—', 159, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T161', 'Tutor', 161, '2026-11-27', 'feature', 'open', 'The background queue, learner records and course bundles are proven by offline NUnit tests, and the suite is green on main', '—', 160, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T162', 'Tutor', 162, '2026-11-27', 'feature', 'open', 'Production and Development both use local SQL Server; no Azure server, Key Vault or deploy workflow left in config or code', '—', 161, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T162', 'Tutor', 162, '2026-11-27', 'feature', 'closed', 'Production and Development both use local SQL Server; no Azure server, Key Vault or deploy workflow left in config or code', 'children done', 161, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T163', 'Tutor', 163, '2026-11-27', 'feature', 'open', 'run.ps1 Redeploy puts Debug and Release builds under R:\MindAttic\Apps\Tutor and both start', '—', 162, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T164', 'Tutor', 164, '2026-11-27', 'feature', 'open', 'docs/overview.md and docs/BIBLE.md describe the local-only setup as it is', '—', 163, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('TUT-T165', 'Tutor', 165, '2026-11-27', 'feature', 'open', 'Users and Library admin actions re-check the Admin policy server-side, report real results and never kill the circuit', '—', 164, NULL);
@@ -199780,6 +199785,65 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195904, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195905, 'M.RLY-T39', '2026-12-01T22:17:59Z', 'ref', '—', '1812bb9');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195906, 'M.RLY-T39', '2026-12-01T22:17:59Z', 'closedBy', NULL, '26dc11ae-1b27-44ec-9cbd-a4d788ac8040');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195907, 'M.RLY-T39', '2026-12-01T22:18:18Z', 'working', 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195908, 'TUT-T137', '2026-12-01T22:20:33Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195909, 'TUT-T137', '2026-12-01T22:20:33Z', 'ref', '—', 'ab07485');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195910, 'TUT-T137', '2026-12-01T22:20:33Z', 'closedBy', NULL, '26dc11ae-1b27-44ec-9cbd-a4d788ac8040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195911, 'TUT-T162', '2026-12-01T22:20:33Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195912, 'TUT-T162', '2026-12-01T22:20:33Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195913, 'TUT-T162', '2026-12-01T22:20:33Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195914, 'TUT-T162', '2026-12-01T22:20:33Z', 'rollup', NULL, 'TUT-T137');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195915, 'TUT-T137', '2026-12-01T22:20:43Z', 'working', 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195916, 'M.RLY-T40', '2026-12-01T22:20:51Z', 'working', NULL, 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195917, 'M.RLY-T40', '2026-12-01T22:24:56Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195918, 'M.RLY-T40', '2026-12-01T22:24:56Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195919, 'M.RLY-T171', '2026-12-01T22:24:56Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195920, 'M.RLY-T171', '2026-12-01T22:24:57Z', 'link', NULL, 'part-of M.RLY-T40');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195921, 'M.RLY-T40', '2026-12-01T22:24:57Z', 'link', NULL, 'M.RLY-T171 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195922, 'M.RLY-T171', '2026-12-01T22:24:57Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195923, 'M.RLY-T171', '2026-12-01T22:24:57Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195924, 'M.RLY-T171', '2026-12-01T22:24:57Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195925, 'M.RLY-T40', '2026-12-01T22:25:08Z', 'working', 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195926, 'M.RLY-T171', '2026-12-01T22:25:24Z', 'working', NULL, 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195927, 'M.VALT-T205', '2026-12-01T22:25:24Z', 'working', NULL, 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195928, 'GG-T2345', '2026-12-01T22:27:59Z', 'working', NULL, 'ohleo199@mindattic.com (0396d5ba-9d15-4b3a-bd18-6a76b9193c3a)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195929, 'GG-T2368', '2026-12-01T22:28:00Z', 'working', NULL, 'ohleo199@mindattic.com (0396d5ba-9d15-4b3a-bd18-6a76b9193c3a)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195930, 'GG-T2355', '2026-12-01T22:28:00Z', 'working', NULL, 'ohleo199@mindattic.com (0396d5ba-9d15-4b3a-bd18-6a76b9193c3a)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195931, 'GG-T2347', '2026-12-01T22:28:00Z', 'working', NULL, 'ohleo199@mindattic.com (0396d5ba-9d15-4b3a-bd18-6a76b9193c3a)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195932, 'M.VALT-T205', '2026-12-01T22:28:13Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195933, 'M.VALT-T205', '2026-12-01T22:28:13Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195934, 'M.VALT-T245', '2026-12-01T22:28:13Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195935, 'M.VALT-T245', '2026-12-01T22:28:13Z', 'link', NULL, 'part-of M.VALT-T205');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195936, 'M.VALT-T205', '2026-12-01T22:28:13Z', 'link', NULL, 'M.VALT-T245 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195937, 'M.VALT-T245', '2026-12-01T22:28:13Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195938, 'M.VALT-T245', '2026-12-01T22:28:13Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195939, 'M.VALT-T245', '2026-12-01T22:28:13Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195940, 'M.VALT-T246', '2026-12-01T22:28:14Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195941, 'M.VALT-T246', '2026-12-01T22:28:14Z', 'link', NULL, 'part-of M.VALT-T205');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195942, 'M.VALT-T205', '2026-12-01T22:28:14Z', 'link', NULL, 'M.VALT-T246 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195943, 'M.VALT-T246', '2026-12-01T22:28:14Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195944, 'M.VALT-T246', '2026-12-01T22:28:14Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195945, 'M.VALT-T246', '2026-12-01T22:28:14Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195946, 'M.VALT-T246', '2026-12-01T22:28:14Z', 'link', NULL, 'requires M.VALT-T245');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195947, 'M.VALT-T245', '2026-12-01T22:28:14Z', 'link', NULL, 'M.VALT-T246 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195948, 'M.VALT-T247', '2026-12-01T22:28:14Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195949, 'M.VALT-T247', '2026-12-01T22:28:15Z', 'link', NULL, 'part-of M.VALT-T205');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195950, 'M.VALT-T205', '2026-12-01T22:28:15Z', 'link', NULL, 'M.VALT-T247 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195951, 'M.VALT-T247', '2026-12-01T22:28:15Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195952, 'M.VALT-T247', '2026-12-01T22:28:15Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195953, 'M.VALT-T247', '2026-12-01T22:28:15Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195954, 'M.VALT-T247', '2026-12-01T22:28:15Z', 'link', NULL, 'requires M.VALT-T246');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195955, 'M.VALT-T246', '2026-12-01T22:28:15Z', 'link', NULL, 'M.VALT-T247 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195956, 'M.VALT-T248', '2026-12-01T22:28:15Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195957, 'M.VALT-T248', '2026-12-01T22:28:16Z', 'link', NULL, 'part-of M.VALT-T205');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195958, 'M.VALT-T205', '2026-12-01T22:28:16Z', 'link', NULL, 'M.VALT-T248 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195959, 'M.VALT-T248', '2026-12-01T22:28:16Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195960, 'M.VALT-T248', '2026-12-01T22:28:16Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195961, 'M.VALT-T248', '2026-12-01T22:28:16Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195962, 'M.VALT-T248', '2026-12-01T22:28:16Z', 'link', NULL, 'requires M.VALT-T247');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195963, 'M.VALT-T247', '2026-12-01T22:28:16Z', 'link', NULL, 'M.VALT-T248 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195964, 'M.VALT-T245', '2026-12-01T22:28:38Z', 'working', NULL, 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195965, 'UE-T59', '2026-12-01T22:28:39Z', 'working', NULL, 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (195966, 'M.VALT-T205', '2026-12-01T22:28:58Z', 'working', 'ryandebraal@gmail.com (26dc11ae-1b27-44ec-9cbd-a4d788ac8040)', NULL);
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -205560,6 +205624,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T169', 'approved', 180, '2026-11-30T07:07:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T17', 'proposed', 686, '2026-10-28T02:39:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T170', 'approved', 180, '2026-11-30T07:07:12Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T171', 'approved', 1090, '2026-12-01T22:24:57Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T18', 'proposed', 685, '2026-10-28T02:39:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T19', 'proposed', 684, '2026-10-28T02:39:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.RLY-T2', 'approved', 701, '2026-10-29T17:26:45Z', NULL);
@@ -206228,6 +206293,10 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T239', 'proposed', 1091, '2026-11-30T20:17:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T240', 'approved', 1000, '2026-12-01T12:37:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T241', 'approved', 1000, '2026-12-01T12:37:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T245', 'approved', 1090, '2026-12-01T22:28:13Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T246', 'approved', 1090, '2026-12-01T22:28:14Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T247', 'approved', 1090, '2026-12-01T22:28:15Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T248', 'approved', 1090, '2026-12-01T22:28:16Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T28', 'proposed', 0, '2026-10-31T13:37:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T29', 'proposed', 0, '2026-10-31T13:37:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T30', 'proposed', 0, '2026-10-31T13:37:26Z', NULL);
@@ -210130,6 +210199,10 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2227', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T21:14:40Z', '2026-12-01T21:14:40Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2231', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T21:14:40Z', '2026-12-01T21:14:40Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2235', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T21:22:37Z', '2026-12-01T21:22:37Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2345', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T22:27:59Z', '2026-12-01T22:27:59Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2347', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T22:28:00Z', '2026-12-01T22:28:00Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2355', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T22:28:00Z', '2026-12-01T22:28:00Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T2368', NULL, 0, 'ohleo199@mindattic.com', '0396d5ba-9d15-4b3a-bd18-6a76b9193c3a', '2026-12-01T22:28:00Z', '2026-12-01T22:28:00Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T277', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:12Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T406', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:20Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T462', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T20:25:05Z', NULL, NULL, NULL);
@@ -210172,6 +210245,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T855', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T03:08:52Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T857', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T03:08:40Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T858', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:50:33Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.RLY-T171', NULL, 0, 'ryandebraal@gmail.com', '26dc11ae-1b27-44ec-9cbd-a4d788ac8040', '2026-12-01T22:25:24Z', '2026-12-01T22:25:24Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.SCHD-T22', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:44Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T118', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:59:15Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T147', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:59:15Z', NULL, NULL, NULL);
@@ -210258,6 +210332,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T88', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:35:10Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T89', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:30:09Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T91', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:09:54Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.VALT-T245', NULL, 0, 'ryandebraal@gmail.com', '26dc11ae-1b27-44ec-9cbd-a4d788ac8040', '2026-12-01T22:28:38Z', '2026-12-01T22:28:38Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T105', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-11-07T05:26:05Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T58', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:02:45Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T59', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:10:13Z', NULL, NULL, NULL);
@@ -210402,7 +210477,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T4', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:26Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T6', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:27Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T7', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:27Z', NULL, NULL, NULL);
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('TUT-T137', NULL, 0, 'ryandebraal@gmail.com', '26dc11ae-1b27-44ec-9cbd-a4d788ac8040', '2026-12-01T22:14:44Z', '2026-12-01T22:14:44Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('UE-T59', NULL, 0, 'ryandebraal@gmail.com', '26dc11ae-1b27-44ec-9cbd-a4d788ac8040', '2026-12-01T22:28:39Z', '2026-12-01T22:28:39Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('US-T100', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-06T23:10:16Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('US-T104', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-06T22:16:25Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('US-T117', 'shampoo1232@mindattic.com', 0, NULL, NULL, NULL, '2026-11-07T07:02:04Z', NULL, NULL, NULL);
@@ -260616,6 +260691,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T168', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T169', 'level:feature', '2026-11-30T07:07:09Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T17', 'level:task', '2026-11-22T05:39:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T170', 'level:story', '2026-11-30T07:07:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T171', 'level:task', '2026-12-01T22:24:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T18', 'level:task', '2026-11-22T05:39:42Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T19', 'level:task', '2026-11-22T05:39:44Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T2', 'epic', '2026-11-26T10:46:46Z');
@@ -260634,7 +260710,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T3', 'level:s
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T30', 'level:story', '2026-11-22T06:34:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T39', 'level:task', '2026-11-22T06:14:51Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T4', 'level:story', '2026-11-22T06:33:21Z');
-INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T40', 'level:task', '2026-11-22T06:15:36Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T40', 'level:story', '2026-12-01T22:24:56Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T41', 'level:task', '2026-11-22T06:16:37Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T42', 'level:task', '2026-11-22T06:47:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.RLY-T43', 'level:task', '2026-11-22T06:47:52Z');
@@ -261243,7 +261319,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T201', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T202', 'level:feature', '2026-11-30T18:10:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T203', 'level:feature', '2026-11-30T18:10:15Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T204', 'level:feature', '2026-11-30T18:10:17Z');
-INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T205', 'level:task', '2026-11-30T18:10:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T205', 'level:story', '2026-12-01T22:28:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T206', 'level:task', '2026-11-30T18:10:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T207', 'level:task', '2026-11-30T18:10:28Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T208', 'level:task', '2026-11-30T18:10:31Z');
@@ -261267,6 +261343,10 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T243', 'inta
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T243', 'level:epic', '2026-12-01T19:49:18Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T244', 'intake', '2026-12-01T19:49:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T244', 'level:feature', '2026-12-01T19:49:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T245', 'level:task', '2026-12-01T22:28:13Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T246', 'level:task', '2026-12-01T22:28:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T247', 'level:task', '2026-12-01T22:28:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T248', 'level:task', '2026-12-01T22:28:16Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T3', 'level:task', '2026-11-22T05:42:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T35', 'level:story', '2026-11-22T05:04:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T36', 'level:story', '2026-11-30T06:38:29Z');
@@ -278804,6 +278884,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T17', 'M.RLY-T14',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T17', 'M.RLY-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T170', 'M.RLY-T168', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T170', 'M.RLY-T169', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T171', 'M.RLY-T40', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T18', 'M.ORCH-T1133', 'supersedes', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T18', 'M.RLY-T15', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.RLY-T18', 'M.RLY-T16', 'requires', NULL);
@@ -279938,6 +280019,13 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T240', 'M.VALT-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T241', 'M.VALT-T240', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T242', 'M.VALT-T244', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T244', 'M.VALT-T243', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T245', 'M.VALT-T205', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T246', 'M.VALT-T205', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T246', 'M.VALT-T245', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T247', 'M.VALT-T205', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T247', 'M.VALT-T246', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T248', 'M.VALT-T205', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T248', 'M.VALT-T247', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T36', 'M.VALT-T179', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T36', 'M.VALT-T35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T37', 'M.VALT-T188', 'part-of', NULL);
@@ -293793,8 +293881,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'pass', '2026-12-01T17:10:47Z', 'AssetForge on main at 10acdf5 builds (its main-line suite passed there)');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'pass', '2026-12-01T17:11:51Z', 'R:\MindAttic\Apps\AssetForge\Release exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T22:16:46Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at c6f058a');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T22:16:47Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at c6f058a');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T22:20:33Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 9594cf8');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T22:20:33Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 9594cf8');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T11:11:07Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T11:11:08Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
@@ -296839,6 +296927,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (27
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2765, 'MS-27', '2026-12-01T22:16:16Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in GridGame.Unity on main at aba19b0)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2766, 'MS-165', '2026-12-01T22:16:46Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at c6f058a)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2767, 'MS-165', '2026-12-01T22:16:47Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at c6f058a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2768, 'MS-165', '2026-12-01T22:20:33Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 9594cf8)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2769, 'MS-165', '2026-12-01T22:20:33Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 9594cf8)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
