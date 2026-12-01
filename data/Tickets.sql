@@ -11637,8 +11637,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T18', 'MindAttic.Docs', 18, '2026-11-30', 'feature', 'open', 'build-hub.ps1 lists public wip repos without a front page or docs in the build stats, and newly tagged repos (AssetForge, Dissertation.NestedHierarchyAbstraction) appear in the hub', '—', 17, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T19', 'MindAttic.Docs', 19, '2026-11-30', 'feature', 'open', 'Owner accepts the hub', '—', 18, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T20', 'MindAttic.Docs', 20, '2026-11-30', 'chore', 'open', 'Owner hands-on: open the wiki front page, follow the ecosystem and waterfall links, search for a repo and accept the hub', '—', 19, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T21', 'MindAttic.Docs', 21, '2026-11-30', 'feature', 'open', 'MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists', '—', 20, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T22', 'MindAttic.Docs', 22, '2026-11-30', 'feature', 'open', 'MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the waterfall', '—', 21, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T21', 'MindAttic.Docs', 21, '2026-11-30', 'feature', 'wont-do', 'MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists', 'build-up plan: covered by the milestone''s own task MAD-T14 (hub docs reach the wiki page); the check passes when it is done (RN-T25, MAU-T34 precedent)', 20, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T22', 'MindAttic.Docs', 22, '2026-11-30', 'feature', 'wont-do', 'MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the waterfall', 'build-up plan: covered by the milestone''s own task MAD-T16 (ECOSYSTEM and waterfall linked from the front page); the check passes when it is done', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T23', 'MindAttic.Docs', 23, '2026-11-30', 'fix', 'closed', 'tools/build-hub.ps1 (Rebuild hub aggregation, MAT-T352, commit f1b64a3) deletes MindAttic.Docs'' own docs/SPEC.md, RELEASE.md, overview.md and USER_STORIES.md that MAT-T476 wrote in 908c40a; the rebuild must leave the hub''s own docs/ alone (or the hub''s docs must live where the rebuild never writes), then restore them from 908c40a and land the two local MAT-T478 commits', 'e4f7966 (also landed MAT-T478 eee9ffb, a6ce385, eafa100, 747d7c7)', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T1', 'MindAttic.Docs.Wiki', 1, '2026-11-30', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T2', 'MindAttic.Docs.Wiki', 2, '2026-11-30', 'feature', 'closed', 'https://mindattic.com/wiki/docs/ serves every repo''s docs, themed, readable by people and machines', 'built: 410984a (MAT-T353)', 1, NULL);
@@ -15732,6 +15732,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T54', 'MindAttic.Storage', 54, '2026-11-30', 'feature', 'open', 'As the maintainer, once Prose and IdeaCms no longer reference MindAttic.Storage.Azure (checked with a workspace grep), the Azure project, its tests and AddMediaAzure/IMediaUrlSigner leave the solution and docs say 1.0.0 was the last Azure package', '—', 53, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T55', 'MindAttic.Storage', 55, '2026-11-30', 'feature', 'open', 'Pack 2.0.0, docs current, owner sign-off', '—', 54, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T56', 'MindAttic.Storage', 56, '2026-11-30', 'feature', 'open', 'As a consumer, MindAttic.Storage 2.0.0 is on C:\LocalNuGet, docs/overview.md and MIGRATION.md describe the local-disk-only library, and the owner signs off', '—', 55, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T57', 'MindAttic.Storage', 57, '2026-12-01', 'feature', 'open', 'Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader''s path and one API, as the code names it', '—', 56, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T58', 'MindAttic.Storage', 58, '2026-12-01', 'feature', 'open', 'Membrane of M.MDIA-T52: the Azure removal (M.MDIA-T53) and the 2.0.0 release (M.MDIA-T55) meet in the package on the feed; a scratch app restores it and stores one file', '—', 57, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T1', 'MindAttic.Telemetry', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.TELE-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T2', 'MindAttic.Telemetry', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for TelemetryReader edge cases (TelemetryReader.cs): Read skips blank lines, parses kind case-insensitively, yields null Name when name is missing or null, keeps the seq=-1 recovered SessionEnd; Flatten carries _turnIndex/_wave/_accepted from the turn, skips turns with no events array or a non-object payload, unwraps ints as long, non-integers as double, nested objects/arrays as JsonElement - analysis scripts depend on this flattening being stable', 'cc04c1b', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T3', 'MindAttic.Telemetry', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for TelemetrySession lifecycle (TelemetrySession.cs): FinishAsync is idempotent and a second call writes nothing, RecordTurn/RecordEvent after finish are no-ops, RecordEvent with null/empty name is ignored, RecordCount tracks written lines, DisposeAsync finishes and renames the .tmp, null events serialize cleanly, concurrent RecordEvent calls from many threads produce gapless unique seq numbers - the never-throw, crash-safe contract games rely on', 'd9edb05', 2, NULL);
@@ -16416,11 +16418,12 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T633', 'MindAttic.Tickets', 633, '2026-12-01', 'fix', 'closed', 'tickets ledger silently drops an assigned-table row it cannot parse (e.g. How = ''comb'' instead of ''assigned''); it must warn and keep the row, or refuse, so an agent never loses an assignment unseen (JellyFinPoster, L19)', 'bcb2259', 632, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T634', 'MindAttic.Tickets', 634, '2026-12-01', 'chore', 'closed', 'Sync the ticket database for changes that touched no ticket (story, epic or backlog edits)', '—', 633, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T635', 'MindAttic.Tickets', 635, '2026-12-01', 'feature', 'closed', 'tickets ticket close can take the staged commit (or --ref HEAD after staging) and regenerates docs/USER_STORIES.md inside that commit, so a close never needs a second view-only commit (R21, R33)', 'fd0512f', 634, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T636', 'MindAttic.Tickets', 636, '2026-12-01', 'feature', 'open', 'tickets reason and gaps put the container''s existing requires links (whole subtree) and the SPEC''s owner/interfaces lines into the prompt, and the design must not contradict them (R34)', '—', 635, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T636', 'MindAttic.Tickets', 636, '2026-12-01', 'feature', 'closed', 'tickets reason and gaps put the container''s existing requires links (whole subtree) and the SPEC''s owner/interfaces lines into the prompt, and the design must not contradict them (R34)', '8a09428', 635, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T637', 'MindAttic.Tickets', 637, '2026-12-01', 'feature', 'open', 'SPEC section 4 renderer preserving hand-written prose', '—', 636, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T638', 'MindAttic.Tickets', 638, '2026-12-01', 'chore', 'closed', 'Sync the ticket database for changes that touched no ticket (story, epic or backlog edits)', '—', 637, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T639', 'MindAttic.Tickets', 639, '2026-12-01', 'fix', 'open', 'A milestone acceptance check whose exists: target is a URL is checked as a URL (HTTP fetch), not as a path in the repo; the steward filed false Fails tickets DW-T17/T18 for checks that pass live (MindAttic.Docs.Wiki, L25). If the steward logic lives in Orchestrator''s MilestoneSteward, move this ticket there', '—', 638, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T640', 'MindAttic.Tickets', 640, '2026-12-01', 'fix', 'open', 'tickets reason without --dry-run makes a second model call, so the design written can differ from the one reviewed in the dry run; keep the dry run''s design (cached by container and inputs) and write that one, or take --from-file (R43, KnowYourMech L26)', '—', 639, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T641', 'MindAttic.Tickets', 641, '2026-12-01', 'fix', 'open', 'tickets membranes --apply on a container whose parts are all closed files a membrane that requires nothing; it must link requires to every part (open or closed) so the membrane''s run joins them (GES-T42, L28)', '—', 640, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -16816,6 +16819,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MIN-T14', 'MindPuck.Unreal', 14, '2026-11-29', 'chore', 'closed', 'README.md becomes the standard short pointer to the repo''s MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355)', '—', 13, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MIN-T15', 'MindPuck.Unreal', 15, '2026-11-30', 'feature', 'closed', 'MindPuck rules ported to C++ on the Unreal gaze plugin, all three schemes, pars matching the web', 'built: MIN-T2..T5', 14, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MIN-T16', 'MindPuck.Unreal', 16, '2026-11-30', 'feature', 'closed', 'Core rules, runtime table and gaze plugin, magnetic, steer and repulsor with steer anchoring', 'built: fb75787, 0b26917, eacb8f7, 83853a4', 15, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MIN-T17', 'MindPuck.Unreal', 17, '2026-12-01', 'feature', 'open', 'Membrane of MIN-T9: the run-menu install (MIN-T10) and the freeze notice (MIN-T11) meet in one claim, the installed Shipping package is the port frozen at web 67e8725; prove it with one launch', '—', 16, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T1', 'MindPuck.Web', 1, '2026-11-19', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T2', 'MindPuck.Web', 2, '2026-11-19', 'feature', 'closed', 'three.js gaze-repulsion air-hockey puzzle: polygon collisions, drag, procedural solver-verified levels (MAT-T160)', '9bae509', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T3', 'MindPuck.Web', 3, '2026-11-19', 'chore', 'closed', 'Rename the web game repo MindPuck to MindPuck.Web (GitHub, disk, ticket log, docs and scripts) at the owner''s request', 'e3e81ac', 2, NULL);
@@ -17258,6 +17262,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T162', 'Mods.GTFO.EZ', 162, '2026-11-30', 'feature', 'closed', 'Built: the four family mods publish in lockstep to Thunderstore', 'built: 2def837 (G.EZ-T133); Thunderstore GtfoEZ', 161, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T163', 'Mods.GTFO.EZ', 163, '2026-11-30', 'feature', 'closed', 'As a player, I want to install GtfoEZ from its Thunderstore listing with the AbsurdItems dependency pulled in, so that setup is one click', 'built: https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ/ (v21)', 162, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T164', 'Mods.GTFO.EZ', 164, '2026-11-30', 'chore', 'closed', 'Move external/GTFO.EZ.Shared from 39b34a4 to 3f4d61a (Shared HEAD: the GES-T17 send fix, F2.2 plumbing, KitLoot gone) and build, so every family mod compiles one documented Shared (part of GES-T20)', 'f806c99', 163, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T165', 'Mods.GTFO.EZ', 165, '2026-12-01', 'chore', 'open', 'Move GTFO.EZ onto Mods.GTFO.EZ.Shared''s family helpers (pin >= 3010be8): LocalPlayerDamage.IsMine (6 calls) -> OwnPlayer.IsMine; Plugin''s private nested NonNegative replaced by Shared''s NonNegative (BindNonNegative keeps its 131 callers, body becomes NonNegative.Bind(Config, ...)); delete the uncalled Pure/GearJson.DisplayName. Delete the local copies so nothing shadows Shared''s types (see GES-T41''s handoff)', '—', 164, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T1', 'Mods.GTFO.EZ.AbsurdItems', 1, '2026-10-18', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T2', 'Mods.GTFO.EZ.AbsurdItems', 2, '2026-10-18', 'fix', 'closed', 'Push initial project scaffolding so origin/main exists and pull stops failing', '3309db6', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T3', 'Mods.GTFO.EZ.AbsurdItems', 3, '2026-10-18', 'feature', 'closed', 'v1: GTFO.AbsurdItems mod - artifact buffs (from GTFO.EZ), Hand Grenade and Stim Pack (from GTFO.AbsurdWeapons), kits as loot in lockers and out in the open (Loot Mix + shared KitLoot), plus the shared Insert/Delete toggles', '73ec87c', 2, NULL);
@@ -17705,6 +17710,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.AWPN-T271', 'Mods.GTFO.EZ.AbsurdWeapons', 271, '2026-11-30', 'feature', 'closed', 'Built: teammates see the shooter''s values and everyone holds the same datablocks', 'built: 454b4fd (G.AWPN-T235), a859ff5 (G.AWPN-T236)', 270, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.AWPN-T272', 'Mods.GTFO.EZ.AbsurdWeapons', 272, '2026-11-30', 'feature', 'closed', 'As a player, I want to install the arsenal from its Thunderstore listing', 'built: v21.0.0 (5cd2ea6), https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons/', 271, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.AWPN-T273', 'Mods.GTFO.EZ.AbsurdWeapons', 273, '2026-11-30', 'chore', 'closed', 'Move external/GTFO.EZ.Shared from 39b34a4 to 3f4d61a (Shared HEAD: the GES-T17 send fix, F2.2 plumbing, KitLoot gone) and build, so every family mod compiles one documented Shared (part of GES-T20)', '53f5e6f', 272, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.AWPN-T274', 'Mods.GTFO.EZ.AbsurdWeapons', 274, '2026-12-01', 'chore', 'open', 'Move AbsurdWeapons onto Mods.GTFO.EZ.Shared (pin >= 3010be8): AreaDamage.Apply(c,r,d,e,s,src,spared,gc) -> Blast.Damage(c,0f,r,d,e,s,src,gc,GTFO.EZ.AbsurdWeapons,spared); Formulas.AreaFalloff -> BlastFalloff.At(d,0f,r,e); LockDamage.Radius -> Blast.Locks in ImpactBursts and TentacleCannon (keep TryHit, Line, Hit); Explosion.Show -> BurstFlash.Spawn then Blast.Show; DataBlocks.Clone/CopyObject -> DataBlockCopy; GearJson.DisplayName -> ModdedName.Mark. Delete the local copies (see GES-T40/T41 handoffs)', '—', 273, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T1', 'Mods.GTFO.EZ.Shared', 1, '2026-10-20', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T2', 'Mods.GTFO.EZ.Shared', 2, '2026-10-20', 'docs', 'closed', 'Publish GTFO.EZ.Shared docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/GTFO.EZ.Shared/ returns 200. Depends on MAT-T8.', '.github/workflows/docs.yml', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T3', 'Mods.GTFO.EZ.Shared', 3, '2026-10-20', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', 'e42845204bb3ec7dc8e7c2707b2c6a875c4d99d7', 2, NULL);
@@ -194315,6 +194321,188 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191357, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191358, 'GES-T39', '2026-12-01T12:13:02Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191359, 'GES-T39', '2026-12-01T12:13:02Z', 'ref', '—', 'children done');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191360, 'GES-T39', '2026-12-01T12:13:02Z', 'rollup', NULL, 'GES-T42');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191361, 'M.MDIA-T54', '2026-12-01T12:15:08Z', 'description', NULL, '## What leaves
+The `MindAttic.Storage.Azure` project (store, container factory, naming, URL signer, options, `AddMediaAzure`), its two test files, `IMediaUrlSigner`, the endpoint''s signed-URL redirect branch and `MediaStoreOptions.SignedUrlLifetime` (the comb, MAT-T484, found these serve only the Azure package). The Azure store''s catalog code is a copy of the local store''s; removing the package ends the copy.
+
+## Acceptance
+Given a workspace grep that finds no `MindAttic.Storage.Azure` reference (Prose PRS-T1408 and IdeaCms IDEA-T213 done), when the solution builds, then it has no Azure project, no `IMediaUrlSigner`, and the docs say 1.0.0 was the last Azure package.
+
+## Why
+Azure is decommissioned (MAT-T297); a frozen package nobody references is dead code with a duplicated catalog that would drift.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191362, 'M.MDIA-T54', '2026-12-01T12:15:09Z', 'description', '## What leaves
+The `MindAttic.Storage.Azure` project (store, container factory, naming, URL signer, options, `AddMediaAzure`), its two test files, `IMediaUrlSigner`, the endpoint''s signed-URL redirect branch and `MediaStoreOptions.SignedUrlLifetime` (the comb, MAT-T484, found these serve only the Azure package). The Azure store''s catalog code is a copy of the local store''s; removing the package ends the copy.
+
+## Acceptance
+Given a workspace grep that finds no `MindAttic.Storage.Azure` reference (Prose PRS-T1408 and IdeaCms IDEA-T213 done), when the solution builds, then it has no Azure project, no `IMediaUrlSigner`, and the docs say 1.0.0 was the last Azure package.
+
+## Why
+Azure is decommissioned (MAT-T297); a frozen package nobody references is dead code with a duplicated catalog that would drift.', '## What leaves
+The `MindAttic.Storage.Azure` project (store, container factory, naming, URL signer, options, `AddMediaAzure`), its two test files, `IMediaUrlSigner`, the endpoint''s signed-URL redirect branch and `MediaStoreOptions.SignedUrlLifetime` (the comb, MAT-T484, found these serve only the Azure package). The Azure store''s catalog code is a copy of the local store''s; removing the package ends the copy.
+
+## Acceptance
+Given a workspace grep that finds no `MindAttic.Storage.Azure` reference (Prose PRS-T1408 and IdeaCms IDEA-T213 done), when the solution builds, then it has no Azure project, no `IMediaUrlSigner`, and the docs say 1.0.0 was the last Azure package.
+
+## Why
+
+Azure is decommissioned (MAT-T297); a frozen package nobody references is dead code whose catalog copies the local store''s and would drift.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191363, 'M.MDIA-T56', '2026-12-01T12:15:10Z', 'description', NULL, '## Acceptance
+Given the Azure package removed (M.MDIA-T54), when 2.0.0 is packed, then `MindAttic.Storage` 2.0.0 is on `C:\LocalNuGet`, `docs/overview.md` and `docs/MIGRATION.md` describe the local-disk-only library (no signer, no Azure), and the owner signs off.
+
+## Why
+Removing a public interface (`IMediaUrlSigner`) and an option is a breaking change, so consumers need a whole-number release that says so; the owner''s sign-off is the milestone''s close.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191364, 'M.MDIA-T56', '2026-12-01T12:15:15Z', 'description', '## Acceptance
+Given the Azure package removed (M.MDIA-T54), when 2.0.0 is packed, then `MindAttic.Storage` 2.0.0 is on `C:\LocalNuGet`, `docs/overview.md` and `docs/MIGRATION.md` describe the local-disk-only library (no signer, no Azure), and the owner signs off.
+
+## Why
+Removing a public interface (`IMediaUrlSigner`) and an option is a breaking change, so consumers need a whole-number release that says so; the owner''s sign-off is the milestone''s close.', '## Acceptance
+Given the Azure package removed (M.MDIA-T54), when 2.0.0 is packed, then `MindAttic.Storage` 2.0.0 is on `C:\LocalNuGet`, `docs/overview.md` and `docs/MIGRATION.md` describe the local-disk-only library (no signer, no Azure), and the owner signs off.
+
+## Why
+
+Removing IMediaUrlSigner and an option breaks the API, so consumers need a whole-number release that says so; the owner''s sign-off closes MS-154.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191365, 'M.MDIA-T57', '2026-12-01T12:15:18Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191366, 'M.MDIA-T57', '2026-12-01T12:15:18Z', 'name', NULL, 'Consumers guided off Azure works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191367, 'M.MDIA-T57', '2026-12-01T12:15:19Z', 'link', NULL, 'part-of M.MDIA-T33');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191368, 'M.MDIA-T33', '2026-12-01T12:15:19Z', 'link', NULL, 'M.MDIA-T57 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191369, 'M.MDIA-T57', '2026-12-01T12:15:19Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191370, 'M.MDIA-T57', '2026-12-01T12:15:19Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191371, 'M.MDIA-T57', '2026-12-01T12:15:20Z', 'link', NULL, 'requires M.MDIA-T34');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191372, 'M.MDIA-T34', '2026-12-01T12:15:20Z', 'link', NULL, 'M.MDIA-T57 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191373, 'M.MDIA-T57', '2026-12-01T12:15:21Z', 'link', NULL, 'requires M.MDIA-T35');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191374, 'M.MDIA-T35', '2026-12-01T12:15:22Z', 'link', NULL, 'M.MDIA-T57 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191375, 'M.MDIA-T58', '2026-12-01T12:15:22Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191376, 'M.MDIA-T58', '2026-12-01T12:15:22Z', 'name', NULL, 'One storage package works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191377, 'M.MDIA-T58', '2026-12-01T12:15:24Z', 'link', NULL, 'part-of M.MDIA-T52');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191378, 'M.MDIA-T52', '2026-12-01T12:15:24Z', 'link', NULL, 'M.MDIA-T58 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191379, 'M.MDIA-T58', '2026-12-01T12:15:24Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191380, 'M.MDIA-T58', '2026-12-01T12:15:25Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191381, 'M.MDIA-T58', '2026-12-01T12:15:26Z', 'link', NULL, 'requires M.MDIA-T53');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191382, 'M.MDIA-T53', '2026-12-01T12:15:26Z', 'link', NULL, 'M.MDIA-T58 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191383, 'M.MDIA-T58', '2026-12-01T12:15:27Z', 'link', NULL, 'requires M.MDIA-T55');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191384, 'M.MDIA-T55', '2026-12-01T12:15:28Z', 'link', NULL, 'M.MDIA-T58 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191385, 'G.EZ-T165', '2026-12-01T12:15:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191386, 'G.EZ-T165', '2026-12-01T12:15:44Z', 'name', NULL, 'Consume Shared helpers');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191387, 'G.EZ-T165', '2026-12-01T12:15:44Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191388, 'G.EZ-T165', '2026-12-01T12:15:45Z', 'link', NULL, 'part-of G.EZ-T162');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191389, 'G.EZ-T162', '2026-12-01T12:15:45Z', 'link', NULL, 'G.EZ-T165 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191390, 'G.EZ-T165', '2026-12-01T12:15:46Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191391, 'G.EZ-T165', '2026-12-01T12:15:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191392, 'G.AWPN-T274', '2026-12-01T12:15:49Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191393, 'G.AWPN-T274', '2026-12-01T12:15:49Z', 'name', NULL, 'Consume Shared blast and helpers');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191394, 'G.AWPN-T274', '2026-12-01T12:15:49Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191395, 'G.AWPN-T274', '2026-12-01T12:15:50Z', 'link', NULL, 'part-of G.AWPN-T257');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191396, 'G.AWPN-T257', '2026-12-01T12:15:50Z', 'link', NULL, 'G.AWPN-T274 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191397, 'G.AWPN-T274', '2026-12-01T12:15:51Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191398, 'M.MDIA-T57', '2026-12-01T12:15:52Z', 'description', NULL, '## How the parts meet
+F3.1 (M.MDIA-T34, task M.MDIA-T10) makes `docs/overview.md` present the local-disk store (`AddMedia`) as the supported path and the Azure package as frozen; F3.2 (M.MDIA-T35, task M.MDIA-T36) makes `docs/MIGRATION.md` name Prose and IdeaCms as still on Storage.Azure 1.0.0 and tell them how to switch. They meet at one reader''s path: the overview''s frozen notice must link the migration note, and both must describe the same API (`AddMedia<TContext>`, `MediaStoreOptions.MediaRoot`, `MapMediaEndpoints`) as the code has it.
+
+## Acceptance
+Given both docs written, when a consumer starts at `docs/overview.md`, then it learns Azure is frozen, follows a link to `MIGRATION.md`, and every type, method and option either page names exists in `src/MindAttic.Storage` with that name. Evidence: the cross-read in the close note (R9), and the wiki page after the next sync.
+
+## Why
+Each page can be right alone while a consumer reading the overview never reaches the switch note, or the two describe different calls.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191399, 'M.MDIA-T57', '2026-12-01T12:15:52Z', 'summary', 'Consumers guided off Azure works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader''s path and one API, as the code names it (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191400, 'G.AWPN-T274', '2026-12-01T12:15:52Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191401, 'M.MDIA-T57', '2026-12-01T12:15:53Z', 'description', '## How the parts meet
+F3.1 (M.MDIA-T34, task M.MDIA-T10) makes `docs/overview.md` present the local-disk store (`AddMedia`) as the supported path and the Azure package as frozen; F3.2 (M.MDIA-T35, task M.MDIA-T36) makes `docs/MIGRATION.md` name Prose and IdeaCms as still on Storage.Azure 1.0.0 and tell them how to switch. They meet at one reader''s path: the overview''s frozen notice must link the migration note, and both must describe the same API (`AddMedia<TContext>`, `MediaStoreOptions.MediaRoot`, `MapMediaEndpoints`) as the code has it.
+
+## Acceptance
+Given both docs written, when a consumer starts at `docs/overview.md`, then it learns Azure is frozen, follows a link to `MIGRATION.md`, and every type, method and option either page names exists in `src/MindAttic.Storage` with that name. Evidence: the cross-read in the close note (R9), and the wiki page after the next sync.
+
+## Why
+Each page can be right alone while a consumer reading the overview never reaches the switch note, or the two describe different calls.', '## How the parts meet
+F3.1 (M.MDIA-T34, task M.MDIA-T10) makes `docs/overview.md` present the local-disk store (`AddMedia`) as the supported path and the Azure package as frozen; F3.2 (M.MDIA-T35, task M.MDIA-T36) makes `docs/MIGRATION.md` name Prose and IdeaCms as still on Storage.Azure 1.0.0 and tell them how to switch. They meet at one reader''s path: the overview''s frozen notice must link the migration note, and both must describe the same API (`AddMedia<TContext>`, `MediaStoreOptions.MediaRoot`, `MapMediaEndpoints`) as the code has it.
+
+## Acceptance
+Given both docs written, when a consumer starts at `docs/overview.md`, then it learns Azure is frozen, follows a link to `MIGRATION.md`, and every type, method and option either page names exists in `src/MindAttic.Storage` with that name. Evidence: the cross-read in the close note (R9), and the wiki page after the next sync.
+
+## Why
+
+Each page can be right alone while a consumer reading the overview never reaches the switch note, or the two describe different calls.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191402, 'M.MDIA-T57', '2026-12-01T12:15:54Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191403, 'G.EZ-T165', '2026-12-01T12:15:54Z', 'link', NULL, 'requires GES-T41');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191404, 'GES-T41', '2026-12-01T12:15:54Z', 'link', NULL, 'G.EZ-T165 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191405, 'M.MDIA-T58', '2026-12-01T12:15:55Z', 'description', NULL, '## How the parts meet
+F4.1 (M.MDIA-T53, story M.MDIA-T54) removes the Azure project, `IMediaUrlSigner`, the signer branch and its option once Prose (PRS-T1408) and IdeaCms (IDEA-T213) have left it; F4.2 (M.MDIA-T55, story M.MDIA-T56) packs 2.0.0 and brings the docs current. They meet in the package that ships: 2.0.0 must be packed from the tree without Azure (the leaf link M.MDIA-T56 requires M.MDIA-T54 orders it), and its consumers must restore it.
+
+## Acceptance
+Given 2.0.0 on `C:\LocalNuGet`, when a scratch app restores `MindAttic.Storage` 2.0.0 from that feed alone, registers `AddMedia`, maps `/_media/{uid}` and uploads then reads back one file, then it works, and the package holds no Azure types. Evidence: one recorded run (R9) in the close note. The owner''s sign-off stays M.MDIA-T56''s.
+
+## Why
+Removal and release can each pass alone (a solution without Azure, a 2.0.0 on the feed) while the package on the feed still carries the removed API or does not restore.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191406, 'M.MDIA-T58', '2026-12-01T12:15:56Z', 'summary', 'One storage package works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of M.MDIA-T52: the Azure removal (M.MDIA-T53) and the 2.0.0 release (M.MDIA-T55) meet in the package on the feed; a scratch app restores it and stores one file (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191407, 'G.AWPN-T274', '2026-12-01T12:15:57Z', 'link', NULL, 'requires GES-T40');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191408, 'GES-T40', '2026-12-01T12:15:57Z', 'link', NULL, 'G.AWPN-T274 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191409, 'M.MDIA-T58', '2026-12-01T12:15:58Z', 'description', '## How the parts meet
+F4.1 (M.MDIA-T53, story M.MDIA-T54) removes the Azure project, `IMediaUrlSigner`, the signer branch and its option once Prose (PRS-T1408) and IdeaCms (IDEA-T213) have left it; F4.2 (M.MDIA-T55, story M.MDIA-T56) packs 2.0.0 and brings the docs current. They meet in the package that ships: 2.0.0 must be packed from the tree without Azure (the leaf link M.MDIA-T56 requires M.MDIA-T54 orders it), and its consumers must restore it.
+
+## Acceptance
+Given 2.0.0 on `C:\LocalNuGet`, when a scratch app restores `MindAttic.Storage` 2.0.0 from that feed alone, registers `AddMedia`, maps `/_media/{uid}` and uploads then reads back one file, then it works, and the package holds no Azure types. Evidence: one recorded run (R9) in the close note. The owner''s sign-off stays M.MDIA-T56''s.
+
+## Why
+Removal and release can each pass alone (a solution without Azure, a 2.0.0 on the feed) while the package on the feed still carries the removed API or does not restore.', '## How the parts meet
+F4.1 (M.MDIA-T53, story M.MDIA-T54) removes the Azure project, `IMediaUrlSigner`, the signer branch and its option once Prose (PRS-T1408) and IdeaCms (IDEA-T213) have left it; F4.2 (M.MDIA-T55, story M.MDIA-T56) packs 2.0.0 and brings the docs current. They meet in the package that ships: 2.0.0 must be packed from the tree without Azure (the leaf link M.MDIA-T56 requires M.MDIA-T54 orders it), and its consumers must restore it.
+
+## Acceptance
+Given 2.0.0 on `C:\LocalNuGet`, when a scratch app restores `MindAttic.Storage` 2.0.0 from that feed alone, registers `AddMedia`, maps `/_media/{uid}` and uploads then reads back one file, then it works, and the package holds no Azure types. Evidence: one recorded run (R9) in the close note. The owner''s sign-off stays M.MDIA-T56''s.
+
+## Why
+
+Removal and release can each pass alone while the package on the feed still carries the removed API or does not restore.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191410, 'G.AWPN-T274', '2026-12-01T12:15:59Z', 'link', NULL, 'requires GES-T41');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191411, 'M.MDIA-T58', '2026-12-01T12:15:59Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191412, 'GES-T41', '2026-12-01T12:15:59Z', 'link', NULL, 'G.AWPN-T274 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191413, 'M.TIX-T641', '2026-12-01T12:16:00Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191414, 'M.TIX-T641', '2026-12-01T12:16:00Z', 'name', NULL, 'Late membrane links its parts');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191415, 'M.TIX-T641', '2026-12-01T12:16:01Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191416, 'M.TIX-T641', '2026-12-01T12:16:01Z', 'link', NULL, 'part-of M.TIX-T546');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191417, 'M.TIX-T546', '2026-12-01T12:16:01Z', 'link', NULL, 'M.TIX-T641 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191418, 'M.TIX-T641', '2026-12-01T12:16:03Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191419, 'MIN-T17', '2026-12-01T12:18:22Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191420, 'MIN-T17', '2026-12-01T12:18:22Z', 'name', NULL, 'Unreal port frozen works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191421, 'MIN-T17', '2026-12-01T12:18:23Z', 'link', NULL, 'part-of MIN-T9');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191422, 'MIN-T9', '2026-12-01T12:18:23Z', 'link', NULL, 'MIN-T17 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191423, 'MIN-T17', '2026-12-01T12:18:23Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191424, 'MIN-T17', '2026-12-01T12:18:23Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191425, 'MIN-T17', '2026-12-01T12:18:24Z', 'link', NULL, 'requires MIN-T10');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191426, 'MIN-T10', '2026-12-01T12:18:24Z', 'link', NULL, 'MIN-T17 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191427, 'MIN-T17', '2026-12-01T12:18:25Z', 'link', NULL, 'requires MIN-T11');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191428, 'MIN-T11', '2026-12-01T12:18:25Z', 'link', NULL, 'MIN-T17 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191429, 'MIN-T17', '2026-12-01T12:18:59Z', 'description', NULL, '## How the parts meet
+F2.1 (MIN-T10, task MIN-T8) makes the frozen port installable: `run.ps1` over `deploy-lib.ps1 Publish-Unreal` packages DebugGame and Shipping to `R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}` (and finds the gaze plugin at `..\MindAttic.Webcam\unreal`, where `MindPuck.uproject` already looks). F2.2 (MIN-T11, task MIN-T12) tells every reader the port is frozen at MindPuck.Web `67e8725` and rule changes go to the web. They meet in one claim: the package the run menu installs is the frozen port the notice describes, so the notice names the run-menu install (not an editor `-game` run) and the pinned web commit, and the Shipping package runs the core at that pin.
+
+## Acceptance
+Given Redeploy from the run menu, when the Shipping package in `R:\MindAttic\Apps\MindPuck.Unreal\Release` is launched with no bridge, then it reaches level 1 in each of the three schemes (F1 cycles them), and `docs/overview.md` and `AGENTS.md` both say frozen at `67e8725`, rule changes go to MindPuck.Web, and how to install from the run menu. Evidence: one recorded launch (R9). A real-eye run stays MS-1''s owner check.
+
+## Why
+Each feature can pass alone (a package on R:, a notice in the docs) while the installed package is not the port the notice freezes; the epic''s promise is both at once.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191430, 'MIN-T17', '2026-12-01T12:19:00Z', 'summary', 'Unreal port frozen works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of MIN-T9: the run-menu install (MIN-T10) and the freeze notice (MIN-T11) meet in one claim, the installed Shipping package is the port frozen at web 67e8725; prove it with one launch (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191431, 'MIN-T17', '2026-12-01T12:19:03Z', 'description', '## How the parts meet
+F2.1 (MIN-T10, task MIN-T8) makes the frozen port installable: `run.ps1` over `deploy-lib.ps1 Publish-Unreal` packages DebugGame and Shipping to `R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}` (and finds the gaze plugin at `..\MindAttic.Webcam\unreal`, where `MindPuck.uproject` already looks). F2.2 (MIN-T11, task MIN-T12) tells every reader the port is frozen at MindPuck.Web `67e8725` and rule changes go to the web. They meet in one claim: the package the run menu installs is the frozen port the notice describes, so the notice names the run-menu install (not an editor `-game` run) and the pinned web commit, and the Shipping package runs the core at that pin.
+
+## Acceptance
+Given Redeploy from the run menu, when the Shipping package in `R:\MindAttic\Apps\MindPuck.Unreal\Release` is launched with no bridge, then it reaches level 1 in each of the three schemes (F1 cycles them), and `docs/overview.md` and `AGENTS.md` both say frozen at `67e8725`, rule changes go to MindPuck.Web, and how to install from the run menu. Evidence: one recorded launch (R9). A real-eye run stays MS-1''s owner check.
+
+## Why
+Each feature can pass alone (a package on R:, a notice in the docs) while the installed package is not the port the notice freezes; the epic''s promise is both at once.', '## How the parts meet
+F2.1 (MIN-T10, task MIN-T8) makes the frozen port installable: `run.ps1` over `deploy-lib.ps1 Publish-Unreal` packages DebugGame and Shipping to `R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}` (and finds the gaze plugin at `..\MindAttic.Webcam\unreal`, where `MindPuck.uproject` already looks). F2.2 (MIN-T11, task MIN-T12) tells every reader the port is frozen at MindPuck.Web `67e8725` and rule changes go to the web. They meet in one claim: the package the run menu installs is the frozen port the notice describes, so the notice names the run-menu install (not an editor `-game` run) and the pinned web commit, and the Shipping package runs the core at that pin.
+
+## Acceptance
+Given Redeploy from the run menu, when the Shipping package in `R:\MindAttic\Apps\MindPuck.Unreal\Release` is launched with no bridge, then it reaches level 1 in each of the three schemes (F1 cycles them), and `docs/overview.md` and `AGENTS.md` both say frozen at `67e8725`, rule changes go to MindPuck.Web, and how to install from the run menu. Evidence: one recorded launch (R9). A real-eye run stays MS-1''s owner check.
+
+## Why
+
+Each feature can pass alone while the installed package is not the port the notice freezes; the epic''s promise is both at once.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191432, 'MIN-T17', '2026-12-01T12:19:06Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191433, 'M.TIX-T636', '2026-12-01T12:19:49Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191434, 'M.TIX-T636', '2026-12-01T12:19:49Z', 'ref', '—', 'staged');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191435, 'MAD-T21', '2026-12-01T12:21:19Z', 'approval', 'proposed', 'rejected');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191436, 'MAD-T21', '2026-12-01T12:21:19Z', 'status', 'open', 'wont-do');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191437, 'MAD-T21', '2026-12-01T12:21:19Z', 'ref', '—', 'build-up plan: covered by the milestone''s own task MAD-T14 (hub docs reach the wiki page); the check passes when it is done (RN-T25, MAU-T34 precedent)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191438, 'MAD-T22', '2026-12-01T12:21:20Z', 'approval', 'proposed', 'rejected');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191439, 'MAD-T22', '2026-12-01T12:21:20Z', 'status', 'open', 'wont-do');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191440, 'MAD-T22', '2026-12-01T12:21:20Z', 'ref', '—', 'build-up plan: covered by the milestone''s own task MAD-T16 (ECOSYSTEM and waterfall linked from the front page); the check passes when it is done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191441, 'M.TIX-T636', '2026-12-01T12:21:56Z', 'ref', 'staged', '8a09428');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -194801,6 +194989,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T249', 'approved', 0, '2026-11-29T20:19:57Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T250', 'approved', 0, '2026-11-29T21:17:02Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T273', 'approved', 890, '2026-12-01T04:53:03Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T274', 'approved', 0, '2026-12-01T12:15:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T8', 'approved', 0, '2026-10-18T08:37:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T89', 'rejected', 0, '2026-10-20T15:23:44Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.AWPN-T9', 'approved', 0, '2026-10-18T08:37:29Z', NULL);
@@ -194828,6 +195017,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T153', 'approved', 0, '2026-11-29T20:01:42Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T154', 'approved', 0, '2026-11-29T21:16:56Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T164', 'approved', 890, '2026-12-01T04:53:00Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T165', 'approved', 0, '2026-12-01T12:15:47Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T22', 'proposed', 97, '2026-10-18T07:48:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T23', 'proposed', 96, '2026-10-18T07:48:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T24', 'proposed', 95, '2026-10-18T07:48:36Z', NULL);
@@ -198809,6 +198999,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T54', 'approved', 790, '2026-11-30T17:15:12Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T55', 'approved', 780, '2026-11-30T17:15:15Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T56', 'approved', 780, '2026-11-30T17:15:15Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T57', 'approved', 0, '2026-12-01T12:15:54Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T58', 'approved', 0, '2026-12-01T12:15:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T7', 'approved', 5, '2026-10-21T04:35:36Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T8', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T9', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
@@ -200443,6 +200635,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T636', 'approved', 0, '2026-12-01T09:12:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T637', 'proposed', 575, '2026-12-01T09:17:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T639', 'approved', 0, '2026-12-01T11:18:46Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T641', 'approved', 0, '2026-12-01T12:16:03Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T66', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T67', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T68', 'approved', 0, '2026-10-25T21:04:39Z', NULL);
@@ -200708,6 +200901,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T18', 'approved', 970, '2026-11-30T19:06:31Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T19', 'approved', 960, '2026-11-30T19:06:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T20', 'approved', 960, '2026-11-30T19:06:43Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T21', 'rejected', 0, '2026-12-01T12:21:19Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T22', 'rejected', 0, '2026-12-01T12:21:20Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T23', 'approved', 900, '2026-11-30T19:55:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T101', 'rejected', 0, '2026-11-06T16:55:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T107', 'approved', 980, '2026-11-27T09:57:25Z', NULL);
@@ -201039,6 +201234,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MIN-T14', 'approved', 0, '2026-11-29T21:16:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MIN-T15', 'approved', 0, '2026-11-30T07:25:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MIN-T16', 'approved', 0, '2026-11-30T07:25:37Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MIN-T17', 'approved', 0, '2026-12-01T12:19:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MIN-T8', 'approved', 990, '2026-11-27T10:33:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MIN-T9', 'approved', 900, '2026-11-27T10:34:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MOD-T3', 'rejected', 0, '2026-11-05T18:25:50Z', NULL);
@@ -210195,6 +210391,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33196, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33197, 'GES-T41', 'ryand', '2026-12-01T12:10:07Z', 'Handoff: built 3010be8. Four files in Shared, namespace MindAttic.GTFO.Shared, internal, each linked on its own: DataBlockCopy.cs (DataBlockCopy.Clone<T>(T) where T : GameDataBlockBase<T>, new(); DataBlockCopy.CopyObject<T>(T) where T : new()), OwnPlayer.cs (OwnPlayer.IsMine(Dam_PlayerDamageLocal)), NonNegative.cs (NonNegative.Instance; NonNegative.Bind(ConfigFile, section, key, float default, description) returns ConfigEntry<float>), ModdedName.cs (ModdedName.Mark(name) = name + '' (!)'', game-free, linkable into tests). Every copy read the same, so no behaviour change. Consumers: AbsurdItems (GAI-T72): DataBlocks.Clone (2 sites) to DataBlockCopy.Clone and delete DataBlocks.cs; LocalPlayerDamage.IsMine (2) to OwnPlayer.IsMine and delete LocalPlayerDamage.cs; NonNegative.Bind/Instance (20) to Shared''s NonNegative (same signature: link the file and delete the class, AtLeastOne stays in the mod''s own file); Formulas.DisplayName to ModdedName.Mark (the tests project links ModdedName.cs). GTFO.EZ (its own debt, not filed): LocalPlayerDamage.IsMine (6, Patches) to OwnPlayer.IsMine and delete Patches/LocalPlayerDamage.cs; Plugin''s private nested NonNegative to Shared''s (BindNonNegative keeps its 131 calls, its body becomes NonNegative.Bind(Config, ...)); Pure/GearJson.DisplayName is dead (no callers), delete it. AbsurdWeapons (its own debt, not filed): DataBlocks.Clone/CopyObject to DataBlockCopy (or keep the DataBlocks members forwarding), keep Lookup, AddedCategories, InLoadout and the GearJson forwards; GearJson.DisplayName to ModdedName.Mark (tests link ModdedName.cs). Each needs its Shared pin moved past 3010be8.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33198, 'GES-T39', 'ryand', '2026-12-01T12:10:35Z', 'Reopened: closing its last part (GES-T41) auto-closed it before its membrane existed; R9 keeps it open until the membrane''s joined run is recorded.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33199, 'GES-T42', 'ryand', '2026-12-01T12:13:01Z', 'Joined run recorded 2026-12-01 (build only, no tests): a temp copy of Mods.GTFO.EZ.AbsurdItems at abe24a3 (scratch, nothing committed to that mod) with external/GTFO.EZ.Shared extracted from Shared e50d9b3 (git archive), its csproj linking Blast.cs, BlastFalloff.cs, DataBlockCopy.cs, OwnPlayer.cs, NonNegative.cs and ModdedName.cs beside its existing seven Shared links, plus a JoinedRun.cs (namespace GTFO.EZ.AbsurdItems, using MindAttic.GTFO.Shared) calling Blast.Damage (inner 1.5 and inner 0 with spared), Blast.Locks, Blast.Show, BlastFalloff.At, DataBlockCopy.Clone and CopyObject on an ItemDataBlock, OwnPlayer.IsMine, MindAttic.GTFO.Shared.NonNegative.Bind, ModdedName.Mark, and the mod''s own NonNegative.Bind, LocalPlayerDamage.IsMine and DataBlocks.Clone in the same method. dotnet build with OutputPath in scratch (the deployed plugin untouched): Build succeeded, 0 warnings, 0 errors; the DLL holds JoinedRun, Blast, BlastFalloff, DataBlockCopy, OwnPlayer, ModdedName. Finding: both parts compile in one assembly with each other and beside the mod''s own same-named types (the mod''s own namespace wins for an unqualified NonNegative, so a consumer must delete its class or qualify Shared''s while both exist).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33200, 'GES-T39', 'ryand', '2026-12-01T12:13:15Z', 'Handoff: F1.4 built. GES-T40 (004971c): Blast.cs + BlastFalloff.cs, Blast.Damage/Locks/Show and BlastFalloff.At, AbsurdWeapons'' ceiling fix. GES-T41 (3010be8): DataBlockCopy, OwnPlayer.IsMine, NonNegative (+Bind), ModdedName.Mark. Membrane GES-T42 closed on a recorded joined run (temp AbsurdItems copy building both parts at e50d9b3). Consumers move their pins and drop their copies in their own debt: AbsurdItems GAI-T71, GAI-T72; GTFO.EZ and AbsurdWeapons have no debt tickets yet (the coordinator files them; exact changes in the GES-T40 and GES-T41 handoffs).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33201, 'MIN-T8', 'ryand', '2026-12-01T12:18:58Z', 'Comb (MAT-T484, 2026-12-01): today''s run.ps1 checks for the gaze plugin at ..\MindAttic.EyeTracker\unreal\..., a folder that no longer exists (the repo is MindAttic.Webcam; MindPuck.uproject already points at ../MindAttic.Webcam/unreal), so it throws before compiling. The replacement wrapper must use the Webcam path.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33202, 'M.TIX-T636', 'ryand', '2026-12-01T12:19:41Z', 'Handoff: tickets reason/gaps now read the whole part-of subtree''s requires edges (task depth included, PlanContext.SubtreeRequiresOf) and the repo''s docs/SPEC.md ''## 6.'' Interfaces and dependencies section (PlanContext.InterfacesSection), both added to PlanPrompts'' prompt body and to the reason system instruction. A new Reasoning/DesignCheck.cs parses docs/ECOSYSTEM.md''s owner table and flags (stderr warning, never auto-fixes) an ''### Owners'' line in a reason reply that names a different repo than the table already does for that concern; wired into ReasonCommand.ExecuteAsync before the dry-run/write branch so it fires either way. Added InternalsVisibleTo to MindAttic.Tickets.Cli.csproj (matching the library and Desktop projects'' existing pattern) so DesignCheckTests.cs and the new PlanContextSubtreeTests.cs (an end-to-end prompt-content test through the public ForTicket/Reason APIs) can compile. Program.cs and docs/overview.md updated to mention T636. Build-verified (CLI + Tests compiled); tests not run (build-verify only, per scope). Nothing left open on this ticket.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -223548,6 +223747,39 @@ Keep the old MindAttic.Media*.nupkg files in C:\LocalNuGet (old commits still re
 Outcome: the sweep is clean or every leftover is ticketed; MIGRATION.md is committed.
 
 Rules: change live references only (code, config, scripts, current docs); leave dated records as they are (USER_STORIES ticket rows, changelogs/AMENDMENTS, quicksaves, .agent session files, EF migration *.Designer.cs). Verify by building only; tests are run by the owner via /test. One commit ending in this ticket''s ID.', '2026-11-24T16:14:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MDIA-T54', '## What leaves
+The `MindAttic.Storage.Azure` project (store, container factory, naming, URL signer, options, `AddMediaAzure`), its two test files, `IMediaUrlSigner`, the endpoint''s signed-URL redirect branch and `MediaStoreOptions.SignedUrlLifetime` (the comb, MAT-T484, found these serve only the Azure package). The Azure store''s catalog code is a copy of the local store''s; removing the package ends the copy.
+
+## Acceptance
+Given a workspace grep that finds no `MindAttic.Storage.Azure` reference (Prose PRS-T1408 and IdeaCms IDEA-T213 done), when the solution builds, then it has no Azure project, no `IMediaUrlSigner`, and the docs say 1.0.0 was the last Azure package.
+
+## Why
+
+Azure is decommissioned (MAT-T297); a frozen package nobody references is dead code whose catalog copies the local store''s and would drift.', '2026-12-01T12:15:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MDIA-T56', '## Acceptance
+Given the Azure package removed (M.MDIA-T54), when 2.0.0 is packed, then `MindAttic.Storage` 2.0.0 is on `C:\LocalNuGet`, `docs/overview.md` and `docs/MIGRATION.md` describe the local-disk-only library (no signer, no Azure), and the owner signs off.
+
+## Why
+
+Removing IMediaUrlSigner and an option breaks the API, so consumers need a whole-number release that says so; the owner''s sign-off closes MS-154.', '2026-12-01T12:15:15Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MDIA-T57', '## How the parts meet
+F3.1 (M.MDIA-T34, task M.MDIA-T10) makes `docs/overview.md` present the local-disk store (`AddMedia`) as the supported path and the Azure package as frozen; F3.2 (M.MDIA-T35, task M.MDIA-T36) makes `docs/MIGRATION.md` name Prose and IdeaCms as still on Storage.Azure 1.0.0 and tell them how to switch. They meet at one reader''s path: the overview''s frozen notice must link the migration note, and both must describe the same API (`AddMedia<TContext>`, `MediaStoreOptions.MediaRoot`, `MapMediaEndpoints`) as the code has it.
+
+## Acceptance
+Given both docs written, when a consumer starts at `docs/overview.md`, then it learns Azure is frozen, follows a link to `MIGRATION.md`, and every type, method and option either page names exists in `src/MindAttic.Storage` with that name. Evidence: the cross-read in the close note (R9), and the wiki page after the next sync.
+
+## Why
+
+Each page can be right alone while a consumer reading the overview never reaches the switch note, or the two describe different calls.', '2026-12-01T12:15:53Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MDIA-T58', '## How the parts meet
+F4.1 (M.MDIA-T53, story M.MDIA-T54) removes the Azure project, `IMediaUrlSigner`, the signer branch and its option once Prose (PRS-T1408) and IdeaCms (IDEA-T213) have left it; F4.2 (M.MDIA-T55, story M.MDIA-T56) packs 2.0.0 and brings the docs current. They meet in the package that ships: 2.0.0 must be packed from the tree without Azure (the leaf link M.MDIA-T56 requires M.MDIA-T54 orders it), and its consumers must restore it.
+
+## Acceptance
+Given 2.0.0 on `C:\LocalNuGet`, when a scratch app restores `MindAttic.Storage` 2.0.0 from that feed alone, registers `AddMedia`, maps `/_media/{uid}` and uploads then reads back one file, then it works, and the package holds no Azure types. Evidence: one recorded run (R9) in the close note. The owner''s sign-off stays M.MDIA-T56''s.
+
+## Why
+
+Removal and release can each pass alone while the package on the feed still carries the removed API or does not restore.', '2026-12-01T12:15:58Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T10', 'Owner: "MindAttic.MediaViewer is great, just need to fix the colors, have a light and dark mode and make sure dark mode (default) has dark dropdowns/textboxes/etc, all built with MindAttic.Components."
 
 ![image 3](file:///D:/Projects/MindAttic/MindAttic.Tickets/data/attachments/M.MVIEW-T10/2026-11-24-image-3.png)
@@ -229828,6 +230060,15 @@ Steps:
 5. Note the two exe paths on this ticket. If an old copy of this repo''s build exists anywhere other than R:\MindAttic\Apps (beyond what a cleanup ticket already covers), say so in that note.
 
 Do not delete any old C:\Apps copy here. That is the separate cleanup ticket under MAT-T261, which requires this one, so nothing is removed before the R:\ copy is proven. Never touch R:\MindAttic\Capture, \Media or \Preview. Verification is build-and-launch only, with no test suites. Commit in this repo by path, with this ticket''s ID.', '2026-11-27T00:01:22Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MIN-T17', '## How the parts meet
+F2.1 (MIN-T10, task MIN-T8) makes the frozen port installable: `run.ps1` over `deploy-lib.ps1 Publish-Unreal` packages DebugGame and Shipping to `R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}` (and finds the gaze plugin at `..\MindAttic.Webcam\unreal`, where `MindPuck.uproject` already looks). F2.2 (MIN-T11, task MIN-T12) tells every reader the port is frozen at MindPuck.Web `67e8725` and rule changes go to the web. They meet in one claim: the package the run menu installs is the frozen port the notice describes, so the notice names the run-menu install (not an editor `-game` run) and the pinned web commit, and the Shipping package runs the core at that pin.
+
+## Acceptance
+Given Redeploy from the run menu, when the Shipping package in `R:\MindAttic\Apps\MindPuck.Unreal\Release` is launched with no bridge, then it reaches level 1 in each of the three schemes (F1 cycles them), and `docs/overview.md` and `AGENTS.md` both say frozen at `67e8725`, rule changes go to MindPuck.Web, and how to install from the run menu. Evidence: one recorded launch (R9). A real-eye run stays MS-1''s owner check.
+
+## Why
+
+Each feature can pass alone while the installed package is not the port the notice freezes; the epic''s promise is both at once.', '2026-12-01T12:19:03Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MIN-T6', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -238293,6 +238534,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.AWPN-T270', 'Vict
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.AWPN-T271', 'Weapons in multiplayer', '2026-11-30T17:03:13Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.AWPN-T272', 'GtfoEZAbsurdWeapons on Thunderstore', '2026-11-30T17:03:35Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.AWPN-T273', 'Pin Shared at 3f4d61a', '2026-12-01T04:53:01Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.AWPN-T274', 'Consume Shared blast and helpers', '2026-12-01T12:15:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.CTD-T53', 'Exhaustive bughunt', '2026-11-24T07:01:23Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.CTD-T54', 'Docs send players to the listing', '2026-11-30T18:46:20Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.CTD-T55', 'Thunderstore listing current', '2026-11-27T10:33:08Z');
@@ -238341,6 +238583,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T161', 'Team i
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T162', 'Family release pipeline', '2026-11-30T17:01:54Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T163', 'GtfoEZ on Thunderstore', '2026-11-30T17:02:00Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T164', 'Pin Shared at 3f4d61a', '2026-12-01T04:52:59Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T165', 'Consume Shared helpers', '2026-12-01T12:15:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.SD-T27', 'Exhaustive bughunt', '2026-11-24T07:01:35Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.SD-T28', 'Thunderstore listing current', '2026-11-27T10:31:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.SD-T29', 'Docs send players to the listing', '2026-11-30T18:46:20Z');
@@ -241934,6 +242177,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T53', 'Remov
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T54', 'Azure project removed', '2026-11-30T17:02:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T55', 'Storage 2.0 polish and release', '2026-11-30T17:02:08Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T56', 'Storage 2.0.0 released', '2026-11-30T17:02:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T57', 'Consumers guided off Azure works as one', '2026-12-01T12:15:18Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T58', 'One storage package works as one', '2026-12-01T12:15:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T1', 'MediaViewer app', '2026-11-24T06:50:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T10', 'Light and dark themes', '2026-11-24T14:33:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T11', 'Autoplay and frame preview', '2026-11-24T14:48:30Z');
@@ -243038,6 +243283,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T635', 'Close
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T636', 'Reasoning reads links and owners', '2026-12-01T09:12:07Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T639', 'Steward reads URL checks', '2026-12-01T11:18:15Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T640', 'Reason writes the reviewed design', '2026-12-01T11:24:10Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T641', 'Late membrane links its parts', '2026-12-01T12:16:00Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -243782,6 +244028,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T13', 'GitHub P
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T14', 'README pointer to docs wiki', '2026-11-29T21:16:38Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T15', 'Unreal port at parity', '2026-11-30T07:25:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T16', 'Port of the web core', '2026-11-30T07:25:36Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T17', 'Unreal port frozen works as one', '2026-12-01T12:18:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T2', 'MindPuck Unreal game', '2026-11-19T23:22:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T3', 'Magnetic mode and F1 toggle', '2026-11-20T02:23:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MIN-T4', 'Steer mode', '2026-11-20T02:38:00Z');
@@ -247164,6 +247411,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.AWPN-T270', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.AWPN-T271', 'level:feature', '2026-11-30T17:03:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.AWPN-T272', 'level:story', '2026-11-30T17:03:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.AWPN-T273', 'level:task', '2026-12-01T04:53:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.AWPN-T274', 'debt', '2026-12-01T12:15:51Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.AWPN-T274', 'level:story', '2026-12-01T12:15:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.CTD-T47', 'level:story', '2026-11-30T17:17:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.CTD-T48', 'level:story', '2026-11-30T17:17:36Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.CTD-T49', 'level:task', '2026-11-22T05:50:10Z');
@@ -247236,6 +247485,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T161', 'level:
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T162', 'level:feature', '2026-11-30T17:01:54Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T163', 'level:story', '2026-11-30T17:02:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T164', 'level:task', '2026-12-01T04:52:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T165', 'debt', '2026-12-01T12:15:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T165', 'level:story', '2026-12-01T12:15:44Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.SD-T22', 'level:story', '2026-11-30T17:16:27Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.SD-T23', 'level:task', '2026-11-22T05:50:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.SD-T27', 'level:story', '2026-11-24T07:01:36Z');
@@ -251417,6 +251668,10 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T53', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T54', 'level:story', '2026-11-30T17:02:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T55', 'level:feature', '2026-11-30T17:02:09Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T56', 'level:story', '2026-11-30T17:02:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T57', 'level:story', '2026-12-01T12:15:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T57', 'membrane', '2026-12-01T12:15:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T58', 'level:story', '2026-12-01T12:15:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T58', 'membrane', '2026-12-01T12:15:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T7', 'level:task', '2026-11-22T05:48:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T8', 'level:task', '2026-11-22T05:48:48Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T9', 'level:task', '2026-11-22T05:48:49Z');
@@ -252707,6 +252962,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T637', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T639', 'level:story', '2026-12-01T11:18:17Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T64', 'level:story', '2026-11-30T06:44:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T640', 'level:story', '2026-12-01T11:24:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T641', 'level:story', '2026-12-01T12:16:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T65', 'level:story', '2026-11-30T06:43:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T66', 'level:story', '2026-11-30T06:44:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T67', 'level:story', '2026-11-30T06:44:04Z');
@@ -253613,6 +253869,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T14', 'level:ta
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T15', 'epic', '2026-11-30T07:25:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T15', 'level:epic', '2026-11-30T07:25:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T16', 'level:feature', '2026-11-30T07:25:36Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T17', 'level:story', '2026-12-01T12:18:23Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T17', 'membrane', '2026-12-01T12:18:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T2', 'level:story', '2026-11-30T07:25:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T3', 'level:story', '2026-11-30T07:25:41Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MIN-T4', 'level:story', '2026-11-30T07:25:43Z');
@@ -261371,6 +261629,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T270', 'G.AWPN-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T271', 'G.AWPN-T251', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T272', 'G.AWPN-T271', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T273', 'G.AWPN-T245', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T274', 'G.AWPN-T257', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T274', 'GES-T40', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T274', 'GES-T41', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T89', 'G.AWPN-T87', 'follow-up-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T89', 'G.EZ-T81', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.AWPN-T94', 'G.AWPN-T93', 'requires', NULL);
@@ -261435,6 +261696,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T161', 'G.EZ-T159',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T162', 'G.EZ-T155', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T163', 'G.EZ-T162', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T164', 'G.EZ-T151', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T165', 'G.EZ-T162', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T165', 'GES-T41', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T4', 'G.EZ-T2', 'supersedes', 'migrated: superseded by in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T45', 'G.AWPN-T112', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T46', 'G.AWPN-T114', 'related', NULL);
@@ -268634,6 +268897,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T54', 'M.MDIA-T53
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T55', 'M.MDIA-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T56', 'M.MDIA-T54', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T56', 'M.MDIA-T55', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T57', 'M.MDIA-T33', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T57', 'M.MDIA-T34', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T57', 'M.MDIA-T35', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T58', 'M.MDIA-T52', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T58', 'M.MDIA-T53', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T58', 'M.MDIA-T55', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T12', 'M.MVIEW-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T13', 'M.MVIEW-T10', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T14', 'M.MVIEW-T13', 'requires', NULL);
@@ -270777,6 +271046,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T639', 'M.TIX-T512
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-T63', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-US-G1', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T640', 'M.TIX-T545', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T641', 'M.TIX-T546', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-T510', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-T63', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-US-G2', 'implements', NULL);
@@ -271998,6 +272268,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T12', 'MIN-T11', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T13', 'MAT-T356', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T14', 'MAT-T355', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T16', 'MIN-T15', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T17', 'MIN-T10', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T17', 'MIN-T11', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T17', 'MIN-T9', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T2', 'MIN-T16', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T3', 'MIN-T16', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MIN-T4', 'MIN-T16', 'part-of', NULL);
@@ -284898,7 +285171,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-56', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdWeapons shows the milestone release', 'Mods.GTFO.EZ.AbsurdWeapons', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons/', 'fail', '2026-12-01T04:55:07Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdWeapons isn''t in Mods.GTFO.EZ.AbsurdWeapons on main at 53f5e6f');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-56', 3, 'signoff', 'Owner signoff: a bot fires the Laser Rifle and Shrink Beam in a co-op drop', 'Mods.GTFO.EZ.AbsurdWeapons', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-57', 1, 'build', 'MindAttic.Storage.slnx builds clean on main', 'MindAttic.Storage', NULL, 'pass', '2026-11-30T17:31:36Z', 'MindAttic.Storage on main at dc55dfa builds');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-57', 2, 'exists', 'README states the Azure backend is frozen', 'MindAttic.Storage', 'README.md', 'pass', '2026-12-01T03:10:07Z', 'README.md is in MindAttic.Storage on main at ec164ca');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-57', 2, 'exists', 'README states the Azure backend is frozen', 'MindAttic.Storage', 'README.md', 'pass', '2026-12-01T12:17:19Z', 'README.md is in MindAttic.Storage on main at a997cb4');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 1, 'build', 'run.ps1 -Redeploy builds the Debug and Release Windows players clean on main', 'Unity.Rea.Chain', NULL, 'pass', '2026-11-30T12:28:40Z', 'Unity.Rea.Chain on main at f5b2c17 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release holds a player that launches', 'Unity.Rea.Chain', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release', 'fail', '2026-11-27T10:34:16Z', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 3, 'signoff', 'The owner plays the Release player end to end: fly, swing, grapple and throw enemies, take hits, game over and auto-reset', 'Unity.Rea.Chain', NULL, 'unknown', NULL, NULL);
@@ -284918,7 +285191,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-63', 1, 'build', 'JobHunt.slnx builds clean on main', 'JobHunt', 'JobHunt.slnx', 'pass', '2026-11-30T17:33:58Z', 'JobHunt on main at 435a247 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-63', 2, 'exists', 'Release exe on R:', 'JobHunt', 'R:\MindAttic\Apps\JobHunt\Release\JobHunt.App.exe', 'pass', '2026-11-27T10:42:10Z', 'R:\MindAttic\Apps\JobHunt\Release\JobHunt.App.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-63', 3, 'signoff', 'Owner runs a live signed-in LinkedIn hunt and Best Fits fills with scored jobs; C:\Apps\JobHunt is gone', 'JobHunt', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 1, 'exists', 'CHANGELOG.md has a 22.0.0 section', 'Mods.GTFO.EZ.Shared', 'CHANGELOG.md', 'pass', '2026-12-01T12:11:12Z', 'CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at e50d9b3');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 1, 'exists', 'CHANGELOG.md has a 22.0.0 section', 'Mods.GTFO.EZ.Shared', 'CHANGELOG.md', 'pass', '2026-12-01T12:14:28Z', 'CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at ad2d574');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 2, 'signoff', 'Owner signoff: all four mods'' external/GTFO.EZ.Shared pin the same Shared commit at the v22 release and each builds', 'Mods.GTFO.EZ.Shared', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-65', 1, 'build', 'MindAttic.Telemetry.slnx builds clean on main', 'MindAttic.Telemetry', NULL, 'pass', '2026-11-30T17:31:52Z', 'MindAttic.Telemetry on main at 2125837 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-65', 2, 'signoff', 'A GridGame.Unity session written with the refreshed plugin reads back with TelemetryReader.Flatten', 'MindAttic.Telemetry', NULL, 'unknown', NULL, NULL);
@@ -287578,6 +287851,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2543, 'MS-64', '2026-12-01T12:09:14Z', 'check-result', '#1 pass', '#1 pass (CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at 5a28879)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2544, 'MS-40', '2026-12-01T12:11:07Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at 44c2c7d)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2545, 'MS-64', '2026-12-01T12:11:12Z', 'check-result', '#1 pass', '#1 pass (CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at e50d9b3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2546, 'MS-64', '2026-12-01T12:14:28Z', 'check-result', '#1 pass', '#1 pass (CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at ad2d574)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2547, 'MS-57', '2026-12-01T12:17:19Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at a997cb4)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
