@@ -16297,8 +16297,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T535', 'MindAttic.Tickets', 535, '2026-11-30', 'feature', 'open', 'A repo''s docs/SPEC.md section 4 (epics, features, stories with IDs and status) is rendered from the ticket tree like USER_STORIES.md, so the spec can never drift from tickets filed after it was written; prose acceptance lines stay hand-written beside the rendered IDs', '—', 534, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T536', 'MindAttic.Tickets', 536, '2026-11-30', 'feature', 'open', 'A ticket claim records which agent (role, subagent id and model) works it, not only the login and session, so the record shows who did what', '—', 535, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T537', 'MindAttic.Tickets', 537, '2026-11-30', 'feature', 'open', 'As the owner, I want each claim and close to name its agent, so that a ticket history shows which agent wrote which change. Given a coordinator dispatching agents under one login, when each claims its ticket, then every claim, note and close records that agent''s own identity', '—', 536, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T538', 'MindAttic.Tickets', 538, '2026-11-30', 'feature', 'open', 'No ticket enters the plan without a place in the tree', '—', 537, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T539', 'MindAttic.Tickets', 539, '2026-11-30', 'feature', 'open', 'As the owner, I want every non-epic ticket to name its parent when filed (automation too: test runners, milestone steward), so that the plan never drifts. Given a ticket filed without --parent, when it is not an epic, then filing is refused or it is seated under its repo''s intake feature and flagged', '—', 538, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T538', 'MindAttic.Tickets', 538, '2026-11-30', 'feature', 'closed', 'No ticket enters the plan without a place in the tree', 'children done', 537, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T539', 'MindAttic.Tickets', 539, '2026-11-30', 'feature', 'closed', 'As the owner, I want every non-epic ticket to name its parent when filed (automation too: test runners, milestone steward), so that the plan never drifts. Given a ticket filed without --parent, when it is not an epic, then filing is refused or it is seated under its repo''s intake feature and flagged', '427aa83', 538, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T540', 'MindAttic.Tickets', 540, '2026-11-30', 'feature', 'closed', 'The roadmap model (repos > milestones > epics > features > stories, progress and checks) is computed by the Tickets library, not by Orchestrator', '1a688a4', 539, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T541', 'MindAttic.Tickets', 541, '2026-11-30', 'feature', 'closed', 'Tickets.Desktop shows the drill-down roadmap: repo list in portfolio order, one column per opened row, breadcrumbs, progress and descriptions, at parity with Orchestrator''s page', 'd9283ca', 540, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T542', 'MindAttic.Tickets', 542, '2026-11-30', 'feature', 'closed', 'Other apps open the roadmap at a repo or ticket through Tickets.Desktop (bus message or URI), so the roadmap has one home', '68c80cd', 541, NULL);
@@ -193226,6 +193226,89 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190678, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190679, 'MP-T13', '2026-12-01T08:21:43Z', 'rollup', NULL, 'MP-T15');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190680, 'M.TIX-T631', '2026-12-01T08:24:25Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190681, 'M.TIX-T631', '2026-12-01T08:24:25Z', 'ref', '—', 'f7bc6e2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190682, 'AMN2-T4', '2026-12-01T08:40:03Z', 'description', NULL, '## Design
+
+### Parts
+- **AMN2-T6**: Locates the MindAttic.Browser binary so automjnav can launch it from the real deploy path (`AUTOMJNAV_BROWSER` → `R:\MindAttic\Apps\MindAttic.Browser\Release\…`, fallback `C:\Apps`); task **AMN2-T10**.
+- **AMN2-T7**: Makes README and docs name this repo’s folder as `Auto.MidjourneyNav` at `D:\Projects\MindAttic\Auto.MidjourneyNav`; task **AMN2-T11**.
+- **AMN2-T26**: Retargets docs and examples from GridGame.Unity to the Convergence names after the folder rename; task **AMN2-T14** (blocked on **GG-T2260**).
+
+### Interfaces
+- **AMN2-T6** exposes a single resolved browser path (env default + fallback) that the rest of automjnav consumes; takes only the standard Apps deploy layout.
+- **AMN2-T7** exposes canonical repo path/name strings in README/docs; nothing runtime reads them—other parts only stay consistent with those names.
+- **AMN2-T26** exposes updated GridGame/Convergence identifiers in docs and examples; takes the post-rename names from **GG-T2260**. No part-of runtime coupling between T6, T7, and T26—only shared doc/path conventions.
+
+### Data
+- Browser exe path string: owned by this repo’s config default (`AUTOMJNAV_BROWSER`); binary itself owned by **MindAttic.Browser** under `R:\MindAttic\Apps\…`.
+- Repo folder path/name (`D:\Projects\MindAttic\Auto.MidjourneyNav`, `Auto.MidjourneyNav`): owned by this repo’s docs/README; not a platform store.
+- Game/project names (Convergence vs GridGame.Unity): owned by GridGame’s rename (**GG-T2260**); this repo only stores references in docs/examples.
+- No credentials, tickets DB, or cross-app message payloads in this container.
+
+### Order
+1. **AMN2-T6** (**AMN2-T10**) — browser default is independent and unblocks local runs.
+2. **AMN2-T7** (**AMN2-T11**) — doc/repo naming is independent of browser and game; can proceed in parallel with T6 but after or beside it is fine.
+3. **AMN2-T26** (**AMN2-T14**) — last; **requires** **GG-T2260** so docs do not lock in old GridGame.Unity paths.
+
+### Risks
+- Browser path wrong or deploy layout drifts → automjnav fails to start the browser; tell early by resolving the default on a clean machine and checking `R:\MindAttic\Apps\MindAttic.Browser\Release\MindAttic.Browser.exe` exists (and `C:\Apps` fallback).
+- Docs still say the wrong repo folder → onboarding and links break; tell early by grepping README/docs for old folder names before merge.
+- **AMN2-T14** lands before **GG-T2260** or misses a reference → examples point at dead paths; tell early by gating T14 on GG-T2260 and grepping for `GridGame.Unity` / old names.
+- Fallback to `C:\Apps` hides a broken R: deploy; tell early by logging which root was used.
+
+### Owners
+- Browser, media, voice, face → **MindAttic.Browser** (path only; no re-implement)
+- Shipping → **MindAttic.Deploy** + repo `run.ps1` (Apps layout under `R:\MindAttic\Apps\…`)
+- Documentation hub → **MindAttic.Docs** + **MindAttic.Docs.Wiki** (this repo’s `docs/` content only)
+- Automation drivers → **Auto.MidjourneyNav** (this product)
+- Credentials and settings → none
+- Model calls → none
+- The plan → none
+- Agent execution / Agent standard / Sessions / Scheduled jobs → none
+- App-to-app messages → none
+- Notifications / Logging / telemetry → none
+- Files / documents → none
+- Small shared helpers / UI controls / Sign-in → none
+- Engine kits / Scholarly writing / Art pipeline → none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190683, 'AMN2-T5', '2026-12-01T08:40:34Z', 'description', NULL, '## Design
+
+### Parts
+- **AMN2-T8** — Set `pyproject.toml` to 1.0.0 and create tag `v1.0.0` once the path work is in (AMN2-T12).
+- **AMN2-T9** — Add a check-it-works section to `docs/setup.md` so the owner can sign off 1.0 with one real imagine job (AMN2-T13).
+
+### Interfaces
+- **AMN2-T8** exposes a versioned package and `v1.0.0` tag; it takes a green path (prior path tasks landed) and writes nothing into the smoke doc.
+- **AMN2-T9** exposes the owner-facing smoke procedure (log in → one imagine job → open gallery); it takes the runnable app from the same repo/revision that **AMN2-T8** labels 1.0.0 and does not change version or tags.
+- Sign-off of **AMN2-T5** is both parts together: tagged 1.0.0 plus owner completion of the documented one-job check.
+
+### Data
+- **Version identity** — `pyproject.toml` version `1.0.0` and git tag `v1.0.0`; owned by this repo (**AMN2-T8** / AMN2-T12).
+- **Smoke procedure** — `docs/setup.md` check-it-works section (steps, note that it costs one real job, sign-off expectation); owned by this repo (**AMN2-T9** / AMN2-T13).
+- **Runtime secrets for the check** — login/session material resolved at run time through Vault; not stored in this repo’s env, config, or docs.
+- **Passed between parts** — only the release revision: tag/version from **AMN2-T8** is what the owner runs while following **AMN2-T9**.
+
+### Order
+1. **AMN2-T8** (AMN2-T12) — version and tag only after path tasks have landed; otherwise 1.0.0 marks unfinished work.
+2. **AMN2-T9** (AMN2-T13) — doc the one-job check against that release; owner sign-off closes **AMN2-T5**.
+
+### Risks
+- Tagging **AMN2-T8** before path work is actually done → early signal: tag/commit history vs open path tickets; refuse `v1.0.0` until those are closed.
+- Smoke doc drift (steps don’t match UI or cost) → early signal: owner dry-read of `docs/setup.md` before spending the job; first real run fails at login, imagine, or gallery.
+- Accidental extra Midjourney jobs during sign-off → early signal: doc states one-job budget; stop after first successful gallery open.
+- Version file and tag disagree → early signal: CI or release script checks `pyproject.toml` == `v1.0.0`.
+
+### Owners
+- Credentials and settings — MindAttic.Vault (smoke login/keys; no keys in repo)
+- Sign-in — MindAttic.Authentication (if the app’s user login path is used in the check)
+- Shipping — MindAttic.Deploy + this repo’s `run.ps1` (how the tagged app is run for sign-off)
+- Documentation hub — MindAttic.Docs + MindAttic.Docs.Wiki (`docs/setup.md` flows to the wiki; this repo does not edit the wiki)
+- Logging / telemetry — MindAttic.Log / MindAttic.Telemetry (any run output from the smoke job)
+- Automation drivers — Auto.MidjourneyNav (this repo; the product under test)
+- Model calls, the plan, agent execution, agent standard, sessions, scheduled jobs, app-to-app messages, notifications, files/documents, helpers, UI controls, browser/media/voice/face, engine kits, scholarly writing, art pipeline — none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190684, 'M.TIX-T539', '2026-12-01T08:46:21Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190685, 'M.TIX-T539', '2026-12-01T08:46:21Z', 'ref', '—', '427aa83');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190686, 'M.TIX-T538', '2026-12-01T08:46:21Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190687, 'M.TIX-T538', '2026-12-01T08:46:21Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190688, 'M.TIX-T538', '2026-12-01T08:46:21Z', 'rollup', NULL, 'M.TIX-T539');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -209024,6 +209107,7 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33160, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33161, 'MP-T15', 'ryand', '2026-12-01T08:23:33Z', 'Handoff: built in 3857db3. docs/REAL-EYE-CHECK.md is the owner''s MS-1 session: smoke gate, webcam (gaze lab report + a level won per scheme), phone, then ''tickets milestone check result MS-1 1 pass|fail --evidence ...'' with the accuracy figure. Linked from docs/overview.md, not README.md (README is the generated wiki pointer). After that run, MP-T23 closes with --ref naming the evidence, which rolls up MP-T11.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33162, 'MP-T13', 'ryand', '2026-12-01T08:23:34Z', 'Handoff: done through MP-T15 (3857db3). The guide exists; the owner''s run itself is membrane MP-T23.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33163, 'M.TIX-T631', 'ryand', '2026-12-01T08:24:24Z', 'Handoff: CodeLedger.Build gained a resolveId parameter (Func<string,string>, wired to db.CurrentId from LedgerCommand/PlanCheckCommand) applied when extracting ticket IDs from commit subjects, so a former-prefix citation resolves instead of counting unseated. New credit sources checked before the history scan: (1) a closed ticket''s Ref containing ''built: <files>'' (CodeLedger.BuiltRefPrefix) credits those files directly, how=''ref''; (2) a seated ticket whose title (camelCase-split filename vs title, TicketSimilarity.Score >= CodeLedger.NameMatchThreshold 0.5) names the file, how=''name''. History tie-break changed: among seated candidates, the one with fewest distinct files across its own subject-matched commits wins (idFileCounts tally, built in the same git-log pass), before falling back to level depth - so a repo-wide sweep task no longer always beats a dedicated story just for being a task. Tests: CodeLedgerCreditTests.cs (real git fixtures via Process). Commit f7bc6e2.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33164, 'M.TIX-T539', 'ryand', '2026-12-01T08:46:20Z', 'Handoff: new TicketsDb.EnsureIntakeFeature(repo)/SeatInIntake(repo, id) (TicketsDb.Intake.cs): a repo''s first unparented filing auto-creates an ''Intake'' epic + feature (both labelled TicketsDb.IntakeLabel=''intake''); the ticket is linked part-of the feature and labelled TicketsDb.NeedsParentLabel=''needs-parent''. Wired into TicketNewCommand.Execute (DB path only - the legacy pre-migration StoryFile fallback is unchanged) when --parent is omitted and --level isn''t epic, with a stderr-only warning (stdout stays just the new ID, so scripts parsing it aren''t affected); and into GitHubIntake.FileNew(TicketsDb,...) for CI-failure/GitHub-issue intake. MembranesCommand and gaps --apply already always linked a parent, so they needed no change. Tests: IntakeSeatingTests.cs (real CLI process, migrated workspace). Commit 427aa83.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -209513,6 +209597,84 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T3', 'E
 4. When nothing confirmed is left, close this ticket with a one-line count of bugs found and fixed.
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T06:59:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T4', '## Design
+
+### Parts
+- **AMN2-T6**: Locates the MindAttic.Browser binary so automjnav can launch it from the real deploy path (`AUTOMJNAV_BROWSER` → `R:\MindAttic\Apps\MindAttic.Browser\Release\…`, fallback `C:\Apps`); task **AMN2-T10**.
+- **AMN2-T7**: Makes README and docs name this repo’s folder as `Auto.MidjourneyNav` at `D:\Projects\MindAttic\Auto.MidjourneyNav`; task **AMN2-T11**.
+- **AMN2-T26**: Retargets docs and examples from GridGame.Unity to the Convergence names after the folder rename; task **AMN2-T14** (blocked on **GG-T2260**).
+
+### Interfaces
+- **AMN2-T6** exposes a single resolved browser path (env default + fallback) that the rest of automjnav consumes; takes only the standard Apps deploy layout.
+- **AMN2-T7** exposes canonical repo path/name strings in README/docs; nothing runtime reads them—other parts only stay consistent with those names.
+- **AMN2-T26** exposes updated GridGame/Convergence identifiers in docs and examples; takes the post-rename names from **GG-T2260**. No part-of runtime coupling between T6, T7, and T26—only shared doc/path conventions.
+
+### Data
+- Browser exe path string: owned by this repo’s config default (`AUTOMJNAV_BROWSER`); binary itself owned by **MindAttic.Browser** under `R:\MindAttic\Apps\…`.
+- Repo folder path/name (`D:\Projects\MindAttic\Auto.MidjourneyNav`, `Auto.MidjourneyNav`): owned by this repo’s docs/README; not a platform store.
+- Game/project names (Convergence vs GridGame.Unity): owned by GridGame’s rename (**GG-T2260**); this repo only stores references in docs/examples.
+- No credentials, tickets DB, or cross-app message payloads in this container.
+
+### Order
+1. **AMN2-T6** (**AMN2-T10**) — browser default is independent and unblocks local runs.
+2. **AMN2-T7** (**AMN2-T11**) — doc/repo naming is independent of browser and game; can proceed in parallel with T6 but after or beside it is fine.
+3. **AMN2-T26** (**AMN2-T14**) — last; **requires** **GG-T2260** so docs do not lock in old GridGame.Unity paths.
+
+### Risks
+- Browser path wrong or deploy layout drifts → automjnav fails to start the browser; tell early by resolving the default on a clean machine and checking `R:\MindAttic\Apps\MindAttic.Browser\Release\MindAttic.Browser.exe` exists (and `C:\Apps` fallback).
+- Docs still say the wrong repo folder → onboarding and links break; tell early by grepping README/docs for old folder names before merge.
+- **AMN2-T14** lands before **GG-T2260** or misses a reference → examples point at dead paths; tell early by gating T14 on GG-T2260 and grepping for `GridGame.Unity` / old names.
+- Fallback to `C:\Apps` hides a broken R: deploy; tell early by logging which root was used.
+
+### Owners
+- Browser, media, voice, face → **MindAttic.Browser** (path only; no re-implement)
+- Shipping → **MindAttic.Deploy** + repo `run.ps1` (Apps layout under `R:\MindAttic\Apps\…`)
+- Documentation hub → **MindAttic.Docs** + **MindAttic.Docs.Wiki** (this repo’s `docs/` content only)
+- Automation drivers → **Auto.MidjourneyNav** (this product)
+- Credentials and settings → none
+- Model calls → none
+- The plan → none
+- Agent execution / Agent standard / Sessions / Scheduled jobs → none
+- App-to-app messages → none
+- Notifications / Logging / telemetry → none
+- Files / documents → none
+- Small shared helpers / UI controls / Sign-in → none
+- Engine kits / Scholarly writing / Art pipeline → none', '2026-12-01T08:40:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T5', '## Design
+
+### Parts
+- **AMN2-T8** — Set `pyproject.toml` to 1.0.0 and create tag `v1.0.0` once the path work is in (AMN2-T12).
+- **AMN2-T9** — Add a check-it-works section to `docs/setup.md` so the owner can sign off 1.0 with one real imagine job (AMN2-T13).
+
+### Interfaces
+- **AMN2-T8** exposes a versioned package and `v1.0.0` tag; it takes a green path (prior path tasks landed) and writes nothing into the smoke doc.
+- **AMN2-T9** exposes the owner-facing smoke procedure (log in → one imagine job → open gallery); it takes the runnable app from the same repo/revision that **AMN2-T8** labels 1.0.0 and does not change version or tags.
+- Sign-off of **AMN2-T5** is both parts together: tagged 1.0.0 plus owner completion of the documented one-job check.
+
+### Data
+- **Version identity** — `pyproject.toml` version `1.0.0` and git tag `v1.0.0`; owned by this repo (**AMN2-T8** / AMN2-T12).
+- **Smoke procedure** — `docs/setup.md` check-it-works section (steps, note that it costs one real job, sign-off expectation); owned by this repo (**AMN2-T9** / AMN2-T13).
+- **Runtime secrets for the check** — login/session material resolved at run time through Vault; not stored in this repo’s env, config, or docs.
+- **Passed between parts** — only the release revision: tag/version from **AMN2-T8** is what the owner runs while following **AMN2-T9**.
+
+### Order
+1. **AMN2-T8** (AMN2-T12) — version and tag only after path tasks have landed; otherwise 1.0.0 marks unfinished work.
+2. **AMN2-T9** (AMN2-T13) — doc the one-job check against that release; owner sign-off closes **AMN2-T5**.
+
+### Risks
+- Tagging **AMN2-T8** before path work is actually done → early signal: tag/commit history vs open path tickets; refuse `v1.0.0` until those are closed.
+- Smoke doc drift (steps don’t match UI or cost) → early signal: owner dry-read of `docs/setup.md` before spending the job; first real run fails at login, imagine, or gallery.
+- Accidental extra Midjourney jobs during sign-off → early signal: doc states one-job budget; stop after first successful gallery open.
+- Version file and tag disagree → early signal: CI or release script checks `pyproject.toml` == `v1.0.0`.
+
+### Owners
+- Credentials and settings — MindAttic.Vault (smoke login/keys; no keys in repo)
+- Sign-in — MindAttic.Authentication (if the app’s user login path is used in the check)
+- Shipping — MindAttic.Deploy + this repo’s `run.ps1` (how the tagged app is run for sign-off)
+- Documentation hub — MindAttic.Docs + MindAttic.Docs.Wiki (`docs/setup.md` flows to the wiki; this repo does not edit the wiki)
+- Logging / telemetry — MindAttic.Log / MindAttic.Telemetry (any run output from the smoke job)
+- Automation drivers — Auto.MidjourneyNav (this repo; the product under test)
+- Model calls, the plan, agent execution, agent standard, sessions, scheduled jobs, app-to-app messages, notifications, files/documents, helpers, UI controls, browser/media/voice/face, engine kits, scholarly writing, art pipeline — none', '2026-12-01T08:40:34Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AUTO-T10', 'AutoGamePlay.Adapters.Source1 over the Windows backends: launch a configured game exe with args, issue console commands (command line +cmds, console keystrokes, or exec of a cfg written into a folder the adapter owns; never into a read-only/original install), read position/angles via getpos/console log (con_logfile), timescale via host_timescale, save/load via console, screenshots via the engine or WGC. Main use: drive the original Bloodlines from the owned install for visual-parity viewpoints and behaviour comparison. docs/ENGINES/source1.md.
 
 ## Context
@@ -283094,8 +283256,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T08:05:37Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 5ef2a35');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T08:05:37Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 5ef2a35');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T08:41:01Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 86ef1e4');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T08:41:01Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 86ef1e4');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:52:17Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:52:18Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
@@ -285856,6 +286018,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (24
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2481, 'MS-32', '2026-12-01T07:59:45Z', 'check-result', '#2 fail', '#2 fail (pool.json isn''t in KnowYourMech on main at de18702)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2482, 'MS-165', '2026-12-01T08:05:37Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 5ef2a35)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2483, 'MS-165', '2026-12-01T08:05:37Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 5ef2a35)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2484, 'MS-165', '2026-12-01T08:41:01Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 86ef1e4)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2485, 'MS-165', '2026-12-01T08:41:01Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 86ef1e4)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
