@@ -83,7 +83,7 @@ public sealed partial class TicketsDb
                     var work = Work(after.Id);
                     var restored = work with { Login = before.Login, Session = before.Session, Since = before.Login is null && before.Session is null ? null : work.Since ?? Now() };
                     SaveWork(after.Id, restored);
-                    Event(after.Id, "working", work.Identity, restored.Identity);
+                    Event(after.Id, "working", work.Described, restored.Described);
                 }
             }
             foreach (var l in change.Added)

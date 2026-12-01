@@ -34,6 +34,14 @@ public sealed record TicketWork(string? Assignee, long Reserved, string? Login, 
     }
 
     /// <summary>
+    /// How its <c>working</c> history names it: the login first, then the rest of its <see cref="Identity"/> in parentheses
+    /// ("agent@example.com (implementer #3 (claude-sonnet-5-5) sess-abc)"), so the activity feed's short "who"
+    /// (<see cref="ActivityEvent.WorkerName"/>) stays the login; with no login (or nothing past it), just the <see cref="Identity"/>. Null when
+    /// nobody is working it.
+    /// </summary>
+    public string? Described => Login is { } l && (this with { Login = null }).Identity is { } rest ? $"{l} ({rest})" : Identity;
+
+    /// <summary>
     /// Whether this claim has gone quiet long enough (<see cref="TicketsDb.StaleAfter"/> since <see cref="Since"/>) that
     /// its session is presumed gone (M.TIX-T670): this repo has no way to ask the Orchestrator whether an arbitrary
     /// session is still alive, so age is the only signal it has of its own. False for a ticket nobody is working.
@@ -163,7 +171,7 @@ public sealed partial class TicketsDb
                     ? $"Claim lapsed: {work.Identity} hadn't renewed it since {work.Since}, so {next.Identity} took over {t.Id}."
                     : $"Claim handed off: {next.Identity} took over {t.Id} from {work.Identity} (claimed since {work.Since}).");
             SaveWork(t.Id, next);
-            Event(t.Id, "working", work.Identity, next.Identity);
+            Event(t.Id, "working", work.Described, next.Described);
         });
     }
 
@@ -174,7 +182,7 @@ public sealed partial class TicketsDb
         var work = Work(t.Id);
         if (!work.IsWorking) return;
         SaveWork(t.Id, work with { Login = null, Session = null, Role = null, Subagent = null, Model = null, Since = null });
-        Event(t.Id, "working", work.Identity, null);
+        Event(t.Id, "working", work.Described, null);
     });
 
     private void SaveWork(string id, TicketWork w)
