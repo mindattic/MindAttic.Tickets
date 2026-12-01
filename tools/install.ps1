@@ -57,7 +57,10 @@ $clean = Join-Path ([IO.Path]::GetTempPath()) $stamp
 try {
     git -C $repo archive --format=zip -o $zip HEAD
     if ($LASTEXITCODE -ne 0) { throw 'git archive HEAD failed; not packing.' }
-    Expand-Archive -Path $zip -DestinationPath $clean -Force
+    # Not Expand-Archive: on Windows PowerShell 5.1 it took 30-60 minutes for this ~500 MB, ~1000-file export
+    # (20-40 files a minute), long enough that fixes never reached the installed tool (M.TIX-T708).
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $clean)
 
     # Build, never test: the suite runs only when asked for (/test), not on every install (M.TIX-T409).
     dotnet build (Join-Path $clean 'MindAttic.Tickets.slnx') --configuration Release --nologo
