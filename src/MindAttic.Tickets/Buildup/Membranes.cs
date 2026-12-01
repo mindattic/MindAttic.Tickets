@@ -27,7 +27,7 @@ public static class Membranes
 {
     public const string Label = "membrane";
 
-    /// <summary>Every open feature or epic in <paramref name="tickets"/> with two or more parts (wont-do ones aside) and no membrane.</summary>
+    /// <summary>Every open feature or epic in <paramref name="tickets"/> with two or more OPEN parts and no membrane.</summary>
     public static IReadOnlyList<MissingMembrane> Missing(IReadOnlyList<PlanTicket> tickets)
     {
         var kids = tickets.Where(t => t.Parent is not null && t.Status != TicketRules.WontDo)
@@ -35,6 +35,6 @@ public static class Membranes
         return [.. tickets
             .Where(c => c.IsOpen && c.Level is TicketsDb.LevelFeature or TicketsDb.LevelEpic)
             .Select(c => new MissingMembrane(c, [.. kids[c.Id]]))
-            .Where(m => m.Parts.Count >= 2 && !m.Parts.Any(p => p.HasLabel(Label)))];
+            .Where(m => m.OpenParts.Count >= 2 && !m.Parts.Any(p => p.HasLabel(Label)))];
     }
 }

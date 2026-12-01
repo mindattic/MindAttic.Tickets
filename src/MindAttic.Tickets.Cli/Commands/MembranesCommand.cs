@@ -7,7 +7,7 @@ using Spectre.Console.Cli;
 namespace MindAttic.Tickets.Cli.Commands;
 
 /// <summary>
-/// <c>tickets membranes &lt;REPO&gt; [--apply]</c> (M.TIX-T551): every open feature or epic with two or more parts and no
+/// <c>tickets membranes &lt;REPO&gt; [--apply]</c> (M.TIX-T551): every open feature or epic with two or more open parts and no
 /// <c>membrane</c> child; --apply files a skeleton membrane story for each (see <see cref="Membranes"/>): level:story,
 /// label membrane, part-of the container, requiring every open sibling, named "&lt;container&gt; works as one". The agent
 /// who works it rewrites the summary to say which parts meet and how.
@@ -28,7 +28,7 @@ public sealed class MembranesCommand : Command<MembranesCommand.Settings>
         var missing = Membranes.Missing(PlanTicket.Load(db, repo.Name));
         if (missing.Count == 0)
         {
-            Console.WriteLine($"{repo.Name}: every open feature and epic with two or more parts has its membrane.");
+            Console.WriteLine($"{repo.Name}: every open feature and epic with two or more open parts has its membrane.");
             return 0;
         }
         foreach (var m in missing)
