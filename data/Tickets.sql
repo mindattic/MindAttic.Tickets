@@ -4670,6 +4670,13 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T35', 'Android.Emulator.Suite', 35, '2026-11-30', 'feature', 'open', 'Docs current, Release redeployed and the owner signs off the finished suite', '—', 34, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T36', 'Android.Emulator.Suite', 36, '2026-11-30', 'feature', 'open', 'As the owner, I want the suite redeployed with the published specs and the docs current, so that the finished suite is signed off', '—', 35, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T37', 'Android.Emulator.Suite', 37, '2026-11-30', 'feature', 'closed', 'Pick app, device and emulator, press Launch: the emulator boots shaped like the device, installs the APK and starts the app', 'built: src/EmulatorSuite (c2d8507, 1f5373e)', 36, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T38', 'Android.Emulator.Suite', 38, '2026-12-01', 'chore', 'closed', 'As the owner, I want the suite on the shared run menu, so that Redeploy fills R: with the app, its play folder and a Desktop shortcut', 'f346797 (run.ps1)', 37, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T39', 'Android.Emulator.Suite', 39, '2026-12-01', 'chore', 'closed', 'Built membrane (R13, R17): the WPF shell (App, MainWindow) joins E1 (emulators, launch, gallery) and E2 (flagship cutouts) in one window', 'c2d8507, 66bad37, ae83e77 (App.xaml, App.xaml.cs, MainWindow.xaml)', 38, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T40', 'Android.Emulator.Suite', 40, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the launch session (install, start, reset, stop, aapt, cutout overlay) out of MainWindow.xaml.cs into its own classes; the window only binds', '—', 39, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T41', 'Android.Emulator.Suite', 41, '2026-12-01', 'chore', 'open', 'Abstract and rebuild Models.cs as one file per feature''s types: catalog and cutouts, app registry, settings, display spec, paths', '—', 40, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T42', 'Android.Emulator.Suite', 42, '2026-12-01', 'feature', 'open', 'Launch and deploy works as one: wire its features together and prove the epic''s acceptance end to end', '—', 41, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T43', 'Android.Emulator.Suite', 43, '2026-12-01', 'feature', 'open', 'Registered apps point at real builds works as one: wire its stories together and prove the feature''s acceptance end to end', '—', 42, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T44', 'Android.Emulator.Suite', 44, '2026-12-01', 'feature', 'open', 'Published flagship specs works as one: wire its features together and prove the epic''s acceptance end to end', '—', 43, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T1', 'AssetForge', 1, '2026-11-30', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T2', 'AssetForge', 2, '2026-11-30', 'feature', 'closed', 'Portraits and sprites come out with clean alpha and consistent framing', 'built: c209afd', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T3', 'AssetForge', 3, '2026-11-30', 'feature', 'closed', 'Background removed from art, with a per-file override where line work defeats the heuristic', 'built: c209afd', 2, NULL);
@@ -11640,6 +11647,10 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T21', 'MindAttic.Docs', 21, '2026-11-30', 'feature', 'wont-do', 'MS-165 check #1 (exists) fails: The wiki page MindAttic.Docs exists', 'build-up plan: covered by the milestone''s own task MAD-T14 (hub docs reach the wiki page); the check passes when it is done (RN-T25, MAU-T34 precedent)', 20, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T22', 'MindAttic.Docs', 22, '2026-11-30', 'feature', 'wont-do', 'MS-165 check #2 (exists) fails: The hub front page links ECOSYSTEM and the waterfall', 'build-up plan: covered by the milestone''s own task MAD-T16 (ECOSYSTEM and waterfall linked from the front page); the check passes when it is done', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T23', 'MindAttic.Docs', 23, '2026-11-30', 'fix', 'closed', 'tools/build-hub.ps1 (Rebuild hub aggregation, MAT-T352, commit f1b64a3) deletes MindAttic.Docs'' own docs/SPEC.md, RELEASE.md, overview.md and USER_STORIES.md that MAT-T476 wrote in 908c40a; the rebuild must leave the hub''s own docs/ alone (or the hub''s docs must live where the rebuild never writes), then restore them from 908c40a and land the two local MAT-T478 commits', 'e4f7966 (also landed MAT-T478 eee9ffb, a6ce385, eafa100, 747d7c7)', 22, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T24', 'MindAttic.Docs', 24, '2026-12-01', 'feature', 'closed', 'As a reader, I want the hub''s front page to show every public repo as a card grouped by the portfolio''s categories, with the same groups in the top nav, so the whole ecosystem reads at a glance', '4440b00 (tools/build-hub.ps1 step 6, tools/hub-template/public/hub.css)', 23, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T25', 'MindAttic.Docs', 25, '2026-12-01', 'chore', 'closed', 'Built membrane (R13, R17): tools/build-hub.ps1 is one pipeline joining E1 (aggregation, secret scan, homepage) and E2 (incremental restage) into one DocFX site', '4440b00, b4b9518 (tools/build-hub.ps1)', 24, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T26', 'MindAttic.Docs', 26, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the hub''s secret scan: drop Protect-Secrets and its pattern table from build-hub.ps1 and call the owner repo''s shared scanner in redact mode (one of three drifted copies, R35)', '—', 25, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAD-T27', 'MindAttic.Docs', 27, '2026-12-01', 'feature', 'open', 'Membrane of MAD-T12: the hub''s own docs (MAD-T13), the source pages (MAD-T15) and the coverage report (MAD-T17) meet in one full rebuild and one front page; the owner''s sign-off follows it', '—', 26, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T1', 'MindAttic.Docs.Wiki', 1, '2026-11-30', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T2', 'MindAttic.Docs.Wiki', 2, '2026-11-30', 'feature', 'closed', 'https://mindattic.com/wiki/docs/ serves every repo''s docs, themed, readable by people and machines', 'built: 410984a (MAT-T353)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T3', 'MindAttic.Docs.Wiki', 3, '2026-11-30', 'feature', 'closed', 'Its own MediaWiki with the Cyberspace theme, logo and /wiki/ routing', 'built: 410984a', 2, NULL);
@@ -194503,6 +194514,231 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191438, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191439, 'MAD-T22', '2026-12-01T12:21:20Z', 'status', 'open', 'wont-do');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191440, 'MAD-T22', '2026-12-01T12:21:20Z', 'ref', '—', 'build-up plan: covered by the milestone''s own task MAD-T16 (ECOSYSTEM and waterfall linked from the front page); the check passes when it is done');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191441, 'M.TIX-T636', '2026-12-01T12:21:56Z', 'ref', 'staged', '8a09428');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191442, 'MAD-T24', '2026-12-01T12:23:36Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191443, 'MAD-T24', '2026-12-01T12:23:36Z', 'name', NULL, 'Hub homepage and nav');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191444, 'MAD-T24', '2026-12-01T12:23:36Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191445, 'MAD-T24', '2026-12-01T12:23:37Z', 'link', NULL, 'part-of MAD-T3');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191446, 'MAD-T3', '2026-12-01T12:23:37Z', 'link', NULL, 'MAD-T24 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191447, 'MAD-T25', '2026-12-01T12:23:38Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191448, 'MAD-T25', '2026-12-01T12:23:38Z', 'name', NULL, 'Hub pipeline joins both epics');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191449, 'MAD-T25', '2026-12-01T12:23:38Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191450, 'MAD-T25', '2026-12-01T12:23:39Z', 'link', NULL, 'part-of MAD-T2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191451, 'MAD-T2', '2026-12-01T12:23:39Z', 'link', NULL, 'MAD-T25 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191452, 'MAD-T26', '2026-12-01T12:23:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191453, 'MAD-T26', '2026-12-01T12:23:41Z', 'name', NULL, 'Secret scan from one owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191454, 'MAD-T26', '2026-12-01T12:23:42Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191455, 'MAD-T26', '2026-12-01T12:23:42Z', 'link', NULL, 'part-of MAD-T6');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191456, 'MAD-T6', '2026-12-01T12:23:42Z', 'link', NULL, 'MAD-T26 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191457, 'MAD-T26', '2026-12-01T12:23:42Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191458, 'MAD-T25', '2026-12-01T12:23:44Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191459, 'MAD-T26', '2026-12-01T12:23:46Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191460, 'MAD-T24', '2026-12-01T12:23:47Z', 'description', '## Why
+The comb (MAT-T484) found the hub''s own homepage and top-level nav with no story: `tools/build-hub.ps1` step 6 renders `index.md` (hero, stat strip, card grid) and `toc.yml` grouped by the category tables of the workspace `docs/PORTFOLIO.md` (snapshot `tools/PORTFOLIO.snapshot.md` for CI, a trailing "Other" group for unlisted repos), styled by `tools/hub-template/public/hub.css` appended to Agency''s shared `main.css`.
+
+## Acceptance
+Given a rebuild, when the hub''s front page opens, then every included public repo appears once as a card in its PORTFOLIO.md group (or "Other"), the stat strip counts repos and pages, and the top-level nav follows the same groups. Evidence: 4440b00.', '## Why
+
+The comb found the hub''s homepage and nav built with no story; the front page is what makes the ecosystem legible, so it is recorded as built.
+
+## Acceptance
+Given a rebuild, when the hub''s front page opens, then every included public repo appears once as a card in its PORTFOLIO.md group (or "Other"), the stat strip counts repos and pages, and the top-level nav follows the same groups. Evidence: 4440b00.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191461, 'MAD-T25', '2026-12-01T12:23:49Z', 'description', '## Why
+The comb (MAT-T484) found `tools/build-hub.ps1` joining both closed epics: E1''s aggregation (copy front page and docs, secret scan, private repos left out, homepage and nav) and E2''s incremental restage (only repos whose docs signature moved, `tools/sources.json`), with one pipeline and one docfx.json for the whole site. No story under either epic owns the pipeline, so by R13/R17 it is recorded as the built membrane under the core epic. Its secret scanner is debt (one of three copies, filed separately).
+
+## Acceptance
+Given a docs change in one public repo, when the docs workflow runs, then only that repo is restaged (E2), its pages are scanned and written with links and images intact (E1), the homepage and nav still list every included repo, and one DocFX site builds. Joins E1 (MAD-T2) and E2 (MAD-T9). Evidence: 4440b00, b4b9518.', '## Why
+
+build-hub.ps1 serves both epics with one pipeline; R17 records such a composition root as the core epic''s built membrane.
+
+## Acceptance
+Given a docs change in one public repo, when the docs workflow runs, then only that repo is restaged (E2), its pages are scanned and written with links and images intact (E1), the homepage and nav still list every included repo, and one DocFX site builds. Joins E1 (MAD-T2) and E2 (MAD-T9). Evidence: 4440b00, b4b9518.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191462, 'MAD-T26', '2026-12-01T12:23:50Z', 'description', '## Why
+The comb (MAT-T484) found three credential scanners in three repos, each with its own pattern list, already drifted (e.g. this one''s Anthropic pattern takes 10+ characters, md2wiki.py''s 20+): `Protect-Secrets` in `tools/build-hub.ps1` (redacts), `build-brochure.ps1` in MindAttic.Agency `shared/brochure/` (refuses), and `engine/md2wiki.py` in MindAttic.Docs.Wiki (Python). ECOSYSTEM''s house rule is "no credential in any file", but no repo owns the scanner, so the copies are ownerless (R35): reported to the coordinator for an owner-repo story.
+
+## What to abstract and rebuild
+Once the owner repo has the shared scanner (one pattern list, a redact mode and a refuse mode, callable from PowerShell; the Python copy reads the same pattern data), `build-hub.ps1` drops `Protect-Secrets` and its pattern table and calls the shared one in redact mode. This story requires that owner-repo story (the coordinator links it).
+
+## Acceptance
+Given a staged page holding a token of each known shape and a placeholder, when the hub rebuilds, then every token is redacted exactly as before, the placeholder is left alone, and `build-hub.ps1` holds no pattern list of its own.', '## Why
+
+Three credential scanners in three repos with drifted patterns; the house rule needs one owner so a pattern added once protects every published surface (R14, R35).
+
+## What to abstract and rebuild
+Once the owner repo has the shared scanner (one pattern list, a redact mode and a refuse mode, callable from PowerShell; the Python copy reads the same pattern data), `build-hub.ps1` drops `Protect-Secrets` and its pattern table and calls the shared one in redact mode. This story requires that owner-repo story (the coordinator links it).
+
+## Acceptance
+Given a staged page holding a token of each known shape and a placeholder, when the hub rebuilds, then every token is redacted exactly as before, the placeholder is left alone, and `build-hub.ps1` holds no pattern list of its own.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191463, 'MAD-T27', '2026-12-01T12:24:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191464, 'MAD-T27', '2026-12-01T12:24:19Z', 'name', NULL, 'The hub explains the whole ecosystem works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191465, 'MAD-T27', '2026-12-01T12:24:19Z', 'link', NULL, 'part-of MAD-T12');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191466, 'MAD-T12', '2026-12-01T12:24:20Z', 'link', NULL, 'MAD-T27 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191467, 'MAD-T27', '2026-12-01T12:24:20Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191468, 'MAD-T27', '2026-12-01T12:24:20Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191469, 'MAD-T27', '2026-12-01T12:24:21Z', 'link', NULL, 'requires MAD-T13');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191470, 'MAD-T13', '2026-12-01T12:24:21Z', 'link', NULL, 'MAD-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191471, 'MAD-T27', '2026-12-01T12:24:22Z', 'link', NULL, 'requires MAD-T15');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191472, 'MAD-T15', '2026-12-01T12:24:22Z', 'link', NULL, 'MAD-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191473, 'MAD-T27', '2026-12-01T12:24:24Z', 'link', NULL, 'requires MAD-T17');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191474, 'MAD-T17', '2026-12-01T12:24:24Z', 'link', NULL, 'MAD-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191475, 'MAD-T27', '2026-12-01T12:24:25Z', 'link', NULL, 'requires MAD-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191476, 'MAD-T19', '2026-12-01T12:24:25Z', 'link', NULL, 'MAD-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191477, 'MAD-T27', '2026-12-01T12:24:58Z', 'link', 'requires MAD-T19', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191478, 'MAD-T19', '2026-12-01T12:24:58Z', 'link', 'MAD-T27 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191479, 'MAD-T20', '2026-12-01T12:24:59Z', 'link', NULL, 'requires MAD-T27');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191480, 'MAD-T27', '2026-12-01T12:24:59Z', 'link', NULL, 'MAD-T20 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191481, 'MAD-T27', '2026-12-01T12:25:00Z', 'description', NULL, '## How the parts meet
+F3.1 (MAD-T13, task MAD-T14) writes the hub''s own overview, architecture and operations pages; F3.2 (MAD-T15, task MAD-T16) has `build-hub.ps1` copy the workspace `docs/ECOSYSTEM.md` and `docs/waterfall/WATERFALL.md` into the hub and link them from the front page; F3.3 (MAD-T17, task MAD-T18) makes the build report public wip repos with no front page or docs. They meet in one rebuild and one front page: the rebuild must stage the hub''s own docs (kept since MAD-T23), the source pages and every repo, and its coverage report must agree with the homepage''s cards (the homepage, MAD-T24, is where all three show). The owner''s sign-off (F3.4, MAD-T20) comes after this membrane and accepts what it proves.
+
+## Acceptance
+Given a full rebuild (workflow_dispatch `full`), when it finishes and the wiki syncs, then the front page links ECOSYSTEM and the waterfall, the MindAttic.Docs page shows the hub''s own overview, architecture and operations, and every public wip repo is either a homepage card or named in the coverage report, never both and never neither. Evidence: the run''s build stats and the page checks in the close note (R9).
+
+## Why
+Each feature can pass in its own run while the hub as a whole still hides a repo, loses its own docs on rebuild, or links pages that were not staged; MS-165''s promise is one hub that explains the ecosystem.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191482, 'MAD-T27', '2026-12-01T12:25:02Z', 'summary', 'The hub explains the whole ecosystem works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of MAD-T12: the hub''s own docs (MAD-T13), the source pages (MAD-T15) and the coverage report (MAD-T17) meet in one full rebuild and one front page; the owner''s sign-off follows it (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191483, 'MAD-T27', '2026-12-01T12:25:03Z', 'description', '## How the parts meet
+F3.1 (MAD-T13, task MAD-T14) writes the hub''s own overview, architecture and operations pages; F3.2 (MAD-T15, task MAD-T16) has `build-hub.ps1` copy the workspace `docs/ECOSYSTEM.md` and `docs/waterfall/WATERFALL.md` into the hub and link them from the front page; F3.3 (MAD-T17, task MAD-T18) makes the build report public wip repos with no front page or docs. They meet in one rebuild and one front page: the rebuild must stage the hub''s own docs (kept since MAD-T23), the source pages and every repo, and its coverage report must agree with the homepage''s cards (the homepage, MAD-T24, is where all three show). The owner''s sign-off (F3.4, MAD-T20) comes after this membrane and accepts what it proves.
+
+## Acceptance
+Given a full rebuild (workflow_dispatch `full`), when it finishes and the wiki syncs, then the front page links ECOSYSTEM and the waterfall, the MindAttic.Docs page shows the hub''s own overview, architecture and operations, and every public wip repo is either a homepage card or named in the coverage report, never both and never neither. Evidence: the run''s build stats and the page checks in the close note (R9).
+
+## Why
+Each feature can pass in its own run while the hub as a whole still hides a repo, loses its own docs on rebuild, or links pages that were not staged; MS-165''s promise is one hub that explains the ecosystem.', '## How the parts meet
+F3.1 (MAD-T13, task MAD-T14) writes the hub''s own overview, architecture and operations pages; F3.2 (MAD-T15, task MAD-T16) has `build-hub.ps1` copy the workspace `docs/ECOSYSTEM.md` and `docs/waterfall/WATERFALL.md` into the hub and link them from the front page; F3.3 (MAD-T17, task MAD-T18) makes the build report public wip repos with no front page or docs. They meet in one rebuild and one front page: the rebuild must stage the hub''s own docs (kept since MAD-T23), the source pages and every repo, and its coverage report must agree with the homepage''s cards (the homepage, MAD-T24, is where all three show). The owner''s sign-off (F3.4, MAD-T20) comes after this membrane and accepts what it proves.
+
+## Acceptance
+Given a full rebuild (workflow_dispatch `full`), when it finishes and the wiki syncs, then the front page links ECOSYSTEM and the waterfall, the MindAttic.Docs page shows the hub''s own overview, architecture and operations, and every public wip repo is either a homepage card or named in the coverage report, never both and never neither. Evidence: the run''s build stats and the page checks in the close note (R9).
+
+## Why
+
+Each feature can pass in its own run while the hub as a whole hides a repo, loses its own docs, or links pages never staged; MS-165 promises one hub.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191484, 'MAD-T27', '2026-12-01T12:25:04Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191485, 'AES-T38', '2026-12-01T12:31:12Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191486, 'AES-T38', '2026-12-01T12:31:12Z', 'name', NULL, 'Deployed from the run menu');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191487, 'AES-T38', '2026-12-01T12:31:12Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191488, 'AES-T38', '2026-12-01T12:31:13Z', 'link', NULL, 'part-of AES-T9');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191489, 'AES-T9', '2026-12-01T12:31:13Z', 'link', NULL, 'AES-T38 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191490, 'AES-T38', '2026-12-01T12:31:13Z', 'priority', '0', '380');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191491, 'AES-T39', '2026-12-01T12:31:14Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191492, 'AES-T39', '2026-12-01T12:31:14Z', 'name', NULL, 'The window joins both epics');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191493, 'AES-T39', '2026-12-01T12:31:14Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191494, 'AES-T39', '2026-12-01T12:31:15Z', 'link', NULL, 'part-of AES-T37');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191495, 'AES-T37', '2026-12-01T12:31:15Z', 'link', NULL, 'AES-T39 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191496, 'AES-T40', '2026-12-01T12:31:18Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191497, 'AES-T40', '2026-12-01T12:31:18Z', 'name', NULL, 'Launch session out of the window');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191498, 'AES-T40', '2026-12-01T12:31:18Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191499, 'AES-T40', '2026-12-01T12:31:19Z', 'link', NULL, 'part-of AES-T28');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191500, 'AES-T28', '2026-12-01T12:31:19Z', 'link', NULL, 'AES-T40 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191501, 'AES-T40', '2026-12-01T12:31:19Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191502, 'AES-T41', '2026-12-01T12:31:21Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191503, 'AES-T41', '2026-12-01T12:31:21Z', 'name', NULL, 'One file per model');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191504, 'AES-T41', '2026-12-01T12:31:21Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191505, 'AES-T41', '2026-12-01T12:31:22Z', 'link', NULL, 'part-of AES-T37');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191506, 'AES-T37', '2026-12-01T12:31:22Z', 'link', NULL, 'AES-T41 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191507, 'AES-T41', '2026-12-01T12:31:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191508, 'AES-T39', '2026-12-01T12:31:25Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191509, 'AES-T40', '2026-12-01T12:31:26Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191510, 'AES-T41', '2026-12-01T12:31:28Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191511, 'AES-T38', '2026-12-01T12:31:29Z', 'description', '## Why
+The comb (MAT-T484) found `run.ps1` (the shared run menu over `deploy-lib.ps1`, with this repo''s override: the dotnet plan for `EmulatorSuite.csproj` and a PostBuild that writes `play\` with `play.ps1`/`play.bat`, `README.txt` and the Desktop shortcut) credited only to the cross-repo rollout ticket MAT-T310, with no story in this tree.
+
+## Acceptance
+Given `run.ps1 -Redeploy`, when it finishes, then `R:\MindAttic\Apps\Android.Emulator.Suite\{Debug,Release}` hold `AndroidEmulatorSuite.exe` with `play\` (play.ps1, play.bat), `README.txt`, and the Release copy has a Desktop shortcut. Evidence: f346797.', '## Why
+
+run.ps1 had only a cross-repo rollout credit (MAT-T310); the deploy is a behaviour the product keeps, so it is recorded as built.
+
+## Acceptance
+Given `run.ps1 -Redeploy`, when it finishes, then `R:\MindAttic\Apps\Android.Emulator.Suite\{Debug,Release}` hold `AndroidEmulatorSuite.exe` with `play\` (play.ps1, play.bat), `README.txt`, and the Release copy has a Desktop shortcut. Evidence: f346797.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191512, 'AES-T39', '2026-12-01T12:31:31Z', 'description', '## Why
+The comb (MAT-T484) found the WPF shell (`App.xaml`, `App.xaml.cs`, `MainWindow.xaml`) joining both closed epics: E1''s three emulators, launch and registry and the device gallery, and E2''s flagship profiles with cutout overlays, in one window. No story under either epic owns the window, so by R13/R17 it is recorded as the built membrane under the core epic. The window''s code-behind (`MainWindow.xaml.cs`) also holds the launch session itself; that is debt, filed separately.
+
+## Acceptance
+Given the window, when an app, a flagship device with a cutout and an emulator are picked and Launch is pressed, then E1 shapes the emulator, installs and starts the app, and E2''s nearest cutout overlay is enabled. Joins E1 (AES-T37) and E2 (AES-T5). Evidence: c2d8507, 66bad37, ae83e77.', '## Why
+
+The window serves both epics; R17 records such a composition root as the core epic''s built membrane.
+
+## Acceptance
+Given the window, when an app, a flagship device with a cutout and an emulator are picked and Launch is pressed, then E1 shapes the emulator, installs and starts the app, and E2''s nearest cutout overlay is enabled. Joins E1 (AES-T37) and E2 (AES-T5). Evidence: c2d8507, 66bad37, ae83e77.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191513, 'AES-T40', '2026-12-01T12:31:33Z', 'description', '## Why
+The comb (MAT-T484) found the launch session written inside the window''s code-behind: `MainWindow.xaml.cs` (416 lines) holds the session flow (stop other emulators, start the chosen one, install when missing or newer with the stamp kept in settings, start the app), `aapt dump badging` parsing for Add APK, Build APK, and the cutout-overlay selection of E2 (AES-T8), beside the UI bindings and the command-line arguments. One file, several reasons to change across two epics (R7); and `tools/play.ps1` cannot share the session because it lives in a window.
+
+## What to abstract and rebuild
+A `LaunchSession` (or similar) class in `src/EmulatorSuite` owning launch, reinstall, reset and stop over `IEmulator` and `Adb`, with `Cutouts.Apply(Adb, Cutout?)` beside the catalog types and `Aapt.Badging(apk)` beside `Sdk`; the window binds choices and calls them. No behaviour change.
+
+## Acceptance
+Given each emulator installed here, when Launch, Reinstall APK, Reset to native and Stop are used on a flagship with a cutout, then the log and the emulator behave as before, `MainWindow.xaml.cs` holds no adb, aapt or overlay commands, and the project builds.', '## Why
+
+The launch session, aapt parsing and the cutout overlay of E2 live in the window''s code-behind: several reasons to change in one file across two epics (R7).
+
+## What to abstract and rebuild
+A `LaunchSession` (or similar) class in `src/EmulatorSuite` owning launch, reinstall, reset and stop over `IEmulator` and `Adb`, with `Cutouts.Apply(Adb, Cutout?)` beside the catalog types and `Aapt.Badging(apk)` beside `Sdk`; the window binds choices and calls them. No behaviour change.
+
+## Acceptance
+Given each emulator installed here, when Launch, Reinstall APK, Reset to native and Stop are used on a flagship with a cutout, then the log and the emulator behave as before, `MainWindow.xaml.cs` holds no adb, aapt or overlay commands, and the project builds.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191514, 'AES-T41', '2026-12-01T12:31:35Z', 'description', '## Why
+The comb (MAT-T484) found `Models.cs` holding the types of several features in one file: `Device`, `Cutout` and the catalog loader (F1.3 gallery, F2.1 cutouts), `AppProfile` and its user-apps file (F1.2 registry), `Settings` (F1.2 remembered choices), `DisplaySpec` (F1.1 shaping) and `Paths`. It changes for each of them (R7).
+
+## What to abstract and rebuild
+One file per concern: `Catalog.cs` (Device, Cutout, Ratio, LoadCatalog), `AppRegistry.cs` (AppProfile, Load, SaveUserApps), `Settings.cs`, `DisplaySpec.cs`, `Paths.cs`. Pure moves, no behaviour change.
+
+## Acceptance
+Given the split, when the project builds and the window opens, then the catalog, registered apps and remembered settings load as before, and each file holds one feature''s types.', '## Why
+
+Models.cs holds the types of four features and changes for each (R7).
+
+## What to abstract and rebuild
+One file per concern: `Catalog.cs` (Device, Cutout, Ratio, LoadCatalog), `AppRegistry.cs` (AppProfile, Load, SaveUserApps), `Settings.cs`, `DisplaySpec.cs`, `Paths.cs`. Pure moves, no behaviour change.
+
+## Acceptance
+Given the split, when the project builds and the window opens, then the catalog, registered apps and remembered settings load as before, and each file holds one feature''s types.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191515, 'AES-T40', '2026-12-01T12:31:37Z', 'link', NULL, 'requires AES-T41');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191516, 'AES-T41', '2026-12-01T12:31:38Z', 'link', NULL, 'AES-T40 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191517, 'AES-T36', '2026-12-01T12:31:55Z', 'description', NULL, '## Acceptance
+Given the Release deploy redeployed after AES-T13, when the owner launches GridGame on the published iPhone 18 and Pixel 11 Pro XL profiles from `play\`, then it plays correctly, and `docs/` describe the published values (no "approx" where a maker source exists).
+
+## Why
+The estimates were placeholders until Apple and Google publish; the finished suite is only finished when its flagship profiles match the real devices and the owner has played on them.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191518, 'AES-T36', '2026-12-01T12:31:55Z', 'description', '## Acceptance
+Given the Release deploy redeployed after AES-T13, when the owner launches GridGame on the published iPhone 18 and Pixel 11 Pro XL profiles from `play\`, then it plays correctly, and `docs/` describe the published values (no "approx" where a maker source exists).
+
+## Why
+The estimates were placeholders until Apple and Google publish; the finished suite is only finished when its flagship profiles match the real devices and the owner has played on them.', '## Acceptance
+Given the Release deploy redeployed after AES-T13, when the owner launches GridGame on the published iPhone 18 and Pixel 11 Pro XL profiles from `play\`, then it plays correctly, and `docs/` describe the published values (no "approx" where a maker source exists).
+
+## Why
+
+The flagship profiles were estimates until Apple and Google publish; the finished suite needs real values and the owner''s play on them.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191519, 'AES-T42', '2026-12-01T12:32:00Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191520, 'AES-T42', '2026-12-01T12:32:00Z', 'name', NULL, 'Launch and deploy works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191521, 'AES-T42', '2026-12-01T12:32:00Z', 'link', NULL, 'part-of AES-T16');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191522, 'AES-T16', '2026-12-01T12:32:00Z', 'link', NULL, 'AES-T42 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191523, 'AES-T42', '2026-12-01T12:32:01Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191524, 'AES-T42', '2026-12-01T12:32:01Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191525, 'AES-T42', '2026-12-01T12:32:01Z', 'link', NULL, 'requires AES-T18');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191526, 'AES-T18', '2026-12-01T12:32:01Z', 'link', NULL, 'AES-T42 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191527, 'AES-T42', '2026-12-01T12:32:03Z', 'link', NULL, 'requires AES-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191528, 'AES-T19', '2026-12-01T12:32:03Z', 'link', NULL, 'AES-T42 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191529, 'AES-T43', '2026-12-01T12:32:04Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191530, 'AES-T43', '2026-12-01T12:32:04Z', 'name', NULL, 'Registered apps point at real builds works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191531, 'AES-T43', '2026-12-01T12:32:05Z', 'link', NULL, 'part-of AES-T18');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191532, 'AES-T18', '2026-12-01T12:32:05Z', 'link', NULL, 'AES-T43 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191533, 'AES-T43', '2026-12-01T12:32:05Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191534, 'AES-T43', '2026-12-01T12:32:06Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191535, 'AES-T43', '2026-12-01T12:32:07Z', 'link', NULL, 'requires AES-T21');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191536, 'AES-T21', '2026-12-01T12:32:08Z', 'link', NULL, 'AES-T43 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191537, 'AES-T43', '2026-12-01T12:32:09Z', 'link', NULL, 'requires AES-T23');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191538, 'AES-T23', '2026-12-01T12:32:10Z', 'link', NULL, 'AES-T43 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191539, 'AES-T44', '2026-12-01T12:32:10Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191540, 'AES-T44', '2026-12-01T12:32:10Z', 'name', NULL, 'Published flagship specs works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191541, 'AES-T44', '2026-12-01T12:32:11Z', 'link', NULL, 'part-of AES-T34');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191542, 'AES-T34', '2026-12-01T12:32:11Z', 'link', NULL, 'AES-T44 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191543, 'AES-T44', '2026-12-01T12:32:11Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191544, 'AES-T44', '2026-12-01T12:32:12Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191545, 'AES-T44', '2026-12-01T12:32:13Z', 'link', NULL, 'requires AES-T11');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191546, 'AES-T11', '2026-12-01T12:32:13Z', 'link', NULL, 'AES-T44 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191547, 'AES-T44', '2026-12-01T12:32:14Z', 'link', NULL, 'requires AES-T35');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191548, 'AES-T35', '2026-12-01T12:32:15Z', 'link', NULL, 'AES-T44 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191549, 'AES-T37', '2026-12-01T12:33:22Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191550, 'AES-T37', '2026-12-01T12:33:22Z', 'label', NULL, 'epic');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -194522,6 +194758,9 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T34', 'approved', 700, '2026-11-30T17:16:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T35', 'approved', 780, '2026-11-30T17:17:01Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T36', 'approved', 780, '2026-11-30T17:17:01Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T38', 'proposed', 380, '2026-12-01T12:31:13Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T40', 'approved', 0, '2026-12-01T12:31:19Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T41', 'approved', 0, '2026-12-01T12:31:23Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T5', 'proposed', 300, '2026-11-24T19:47:15Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T6', 'proposed', 390, '2026-11-24T19:47:16Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T7', 'proposed', 390, '2026-11-24T19:47:17Z', NULL);
@@ -200904,6 +201143,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T21', 'rejected', 0, '2026-12-01T12:21:19Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T22', 'rejected', 0, '2026-12-01T12:21:20Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T23', 'approved', 900, '2026-11-30T19:55:27Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T26', 'approved', 0, '2026-12-01T12:23:42Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAD-T27', 'approved', 0, '2026-12-01T12:25:04Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T101', 'rejected', 0, '2026-11-06T16:55:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T107', 'approved', 980, '2026-11-27T09:57:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T11', 'approved', 960, '2026-11-27T09:57:26Z', NULL);
@@ -210421,6 +210662,24 @@ Repo: D:\Projects\MindAttic\Android.Emulator.Suite (5 references per the epic no
 - Shared checkout with other live sessions: run `git status` first, stage only your own paths (never `git add -A` / `commit -a`), never commit someone else''s hunks; temp-index commits are based on fetched origin/main.
 - Any artifact or design page is also saved as html/css/js under `docs/design/<name>/`.
 - Story words follow the Prose convention: local seeds via `tools/prose_text.py`, drafts to Prose, agents never publish (RFC 0009, docs/PROSE.md).', '2026-11-29T21:05:35Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T36', '## Acceptance
+Given the Release deploy redeployed after AES-T13, when the owner launches GridGame on the published iPhone 18 and Pixel 11 Pro XL profiles from `play\`, then it plays correctly, and `docs/` describe the published values (no "approx" where a maker source exists).
+
+## Why
+
+The flagship profiles were estimates until Apple and Google publish; the finished suite needs real values and the owner''s play on them.', '2026-12-01T12:31:55Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T38', '## Why
+
+run.ps1 had only a cross-repo rollout credit (MAT-T310); the deploy is a behaviour the product keeps, so it is recorded as built.
+
+## Acceptance
+Given `run.ps1 -Redeploy`, when it finishes, then `R:\MindAttic\Apps\Android.Emulator.Suite\{Debug,Release}` hold `AndroidEmulatorSuite.exe` with `play\` (play.ps1, play.bat), `README.txt`, and the Release copy has a Desktop shortcut. Evidence: f346797.', '2026-12-01T12:31:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T39', '## Why
+
+The window serves both epics; R17 records such a composition root as the core epic''s built membrane.
+
+## Acceptance
+Given the window, when an app, a flagship device with a cutout and an emulator are picked and Launch is pressed, then E1 shapes the emulator, installs and starts the app, and E2''s nearest cutout overlay is enabled. Joins E1 (AES-T37) and E2 (AES-T5). Evidence: c2d8507, 66bad37, ae83e77.', '2026-12-01T12:31:31Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T4', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -210429,6 +210688,24 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T4', 'Ex
 4. When nothing confirmed is left, close this ticket with a one-line count of bugs found and fixed.
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T06:58:47Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T40', '## Why
+
+The launch session, aapt parsing and the cutout overlay of E2 live in the window''s code-behind: several reasons to change in one file across two epics (R7).
+
+## What to abstract and rebuild
+A `LaunchSession` (or similar) class in `src/EmulatorSuite` owning launch, reinstall, reset and stop over `IEmulator` and `Adb`, with `Cutouts.Apply(Adb, Cutout?)` beside the catalog types and `Aapt.Badging(apk)` beside `Sdk`; the window binds choices and calls them. No behaviour change.
+
+## Acceptance
+Given each emulator installed here, when Launch, Reinstall APK, Reset to native and Stop are used on a flagship with a cutout, then the log and the emulator behave as before, `MainWindow.xaml.cs` holds no adb, aapt or overlay commands, and the project builds.', '2026-12-01T12:31:33Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T41', '## Why
+
+Models.cs holds the types of four features and changes for each (R7).
+
+## What to abstract and rebuild
+One file per concern: `Catalog.cs` (Device, Cutout, Ratio, LoadCatalog), `AppRegistry.cs` (AppProfile, Load, SaveUserApps), `Settings.cs`, `DisplaySpec.cs`, `Paths.cs`. Pure moves, no behaviour change.
+
+## Acceptance
+Given the split, when the project builds and the window opens, then the catalog, registered apps and remembered settings load as before, and each file holds one feature''s types.', '2026-12-01T12:31:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T28', 'Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine''s scale and facing with a clean root, identically for every project.', '2026-11-30T19:29:30Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T29', 'Filed by the milestone steward for acceptance check #2 of MS-164 (AssetForge 1.0: the one art pipeline).
 
@@ -229690,6 +229967,36 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T22', 'F
 - Evidence: https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 908c40a
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-165.', '2026-11-30T19:31:25Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T24', '## Why
+
+The comb found the hub''s homepage and nav built with no story; the front page is what makes the ecosystem legible, so it is recorded as built.
+
+## Acceptance
+Given a rebuild, when the hub''s front page opens, then every included public repo appears once as a card in its PORTFOLIO.md group (or "Other"), the stat strip counts repos and pages, and the top-level nav follows the same groups. Evidence: 4440b00.', '2026-12-01T12:23:47Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T25', '## Why
+
+build-hub.ps1 serves both epics with one pipeline; R17 records such a composition root as the core epic''s built membrane.
+
+## Acceptance
+Given a docs change in one public repo, when the docs workflow runs, then only that repo is restaged (E2), its pages are scanned and written with links and images intact (E1), the homepage and nav still list every included repo, and one DocFX site builds. Joins E1 (MAD-T2) and E2 (MAD-T9). Evidence: 4440b00, b4b9518.', '2026-12-01T12:23:49Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T26', '## Why
+
+Three credential scanners in three repos with drifted patterns; the house rule needs one owner so a pattern added once protects every published surface (R14, R35).
+
+## What to abstract and rebuild
+Once the owner repo has the shared scanner (one pattern list, a redact mode and a refuse mode, callable from PowerShell; the Python copy reads the same pattern data), `build-hub.ps1` drops `Protect-Secrets` and its pattern table and calls the shared one in redact mode. This story requires that owner-repo story (the coordinator links it).
+
+## Acceptance
+Given a staged page holding a token of each known shape and a placeholder, when the hub rebuilds, then every token is redacted exactly as before, the placeholder is left alone, and `build-hub.ps1` holds no pattern list of its own.', '2026-12-01T12:23:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T27', '## How the parts meet
+F3.1 (MAD-T13, task MAD-T14) writes the hub''s own overview, architecture and operations pages; F3.2 (MAD-T15, task MAD-T16) has `build-hub.ps1` copy the workspace `docs/ECOSYSTEM.md` and `docs/waterfall/WATERFALL.md` into the hub and link them from the front page; F3.3 (MAD-T17, task MAD-T18) makes the build report public wip repos with no front page or docs. They meet in one rebuild and one front page: the rebuild must stage the hub''s own docs (kept since MAD-T23), the source pages and every repo, and its coverage report must agree with the homepage''s cards (the homepage, MAD-T24, is where all three show). The owner''s sign-off (F3.4, MAD-T20) comes after this membrane and accepts what it proves.
+
+## Acceptance
+Given a full rebuild (workflow_dispatch `full`), when it finishes and the wiki syncs, then the front page links ECOSYSTEM and the waterfall, the MindAttic.Docs page shows the hub''s own overview, architecture and operations, and every public wip repo is either a homepage card or named in the coverage report, never both and never neither. Evidence: the run''s build stats and the page checks in the close note (R9).
+
+## Why
+
+Each feature can pass in its own run while the hub as a whole hides a repo, loses its own docs, or links pages never staged; MS-165 promises one hub.', '2026-12-01T12:25:03Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T100', 'Child of MAT-T93/MAT-T98. MAT-T94 confirmed PreToolUse/PostToolUse/Stop/SessionStart/UserPromptSubmit fire correctly for Codex with Claude-shaped payloads, using an isolated CODEX_HOME scratch directory technique (don''t touch the real concurrently-running codex.exe config). SubagentStart/SubagentStop/Notification were left UNVERIFIED -- Codex may not even have a literal subagent concept (its ''agents''/''app-server'' subsystem may differ from Claude''s Task-tool subagents), so first determine whether these event names even apply to Codex at all before trying to fire them; if they don''t map onto any real Codex mechanism, document that honestly as NOT-APPLICABLE rather than forcing a test. Update docs/hook-contract-matrix.md''s Codex section (merge, don''t overwrite). Commit with MAT-T100.', '2026-11-06T16:55:33Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T101', 'Child of MAT-T93/MAT-T98. Today, after MAT-T94/95/96, a future change to shared/abilities/*.md or shared/hooks/*.py only reaches Codex/Kimi/agy/Claude if someone remembers to manually rerun render-abilities.ps1 and install-hooks.ps1 (mindattic-agent-standard/). That is the one piece still missing from the user''s explicit ask: ''going forward any enhancement to any CLI''s abilities are shared amongst all compatible CLIs'' -- automatically, not by hand.
 
@@ -237915,7 +238222,14 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T34', 'Publishe
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T35', 'Polish and release 1.1', '2026-11-30T17:09:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T36', 'Release 1.1 signed off', '2026-11-30T17:09:13Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T37', 'Shaped emulator launcher', '2026-11-30T17:10:39Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T38', 'Deployed from the run menu', '2026-12-01T12:31:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T39', 'The window joins both epics', '2026-12-01T12:31:14Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T4', 'Exhaustive bughunt', '2026-11-24T06:58:47Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T40', 'Launch session out of the window', '2026-12-01T12:31:18Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T41', 'One file per model', '2026-12-01T12:31:21Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T42', 'Launch and deploy works as one', '2026-12-01T12:32:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T43', 'Registered apps point at real builds works as one', '2026-12-01T12:32:04Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T44', 'Published flagship specs works as one', '2026-12-01T12:32:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T5', 'Flagship profiles + play menu', '2026-11-24T19:46:25Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T6', 'Flagship profiles + cutouts', '2026-11-24T19:46:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AES-T7', 'Flagship catalog entries', '2026-11-24T19:46:30Z');
@@ -243594,6 +243908,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T19', 'Polish a
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T2', 'Every repo docs in one hub', '2026-11-30T19:04:30Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T20', 'Owner sign-off: the hub', '2026-11-30T19:06:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T23', 'Hub rebuild keeps the hub''s own docs', '2026-11-30T19:55:25Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T24', 'Hub homepage and nav', '2026-12-01T12:23:36Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T25', 'Hub pipeline joins both epics', '2026-12-01T12:23:38Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T26', 'Secret scan from one owner', '2026-12-01T12:23:41Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T27', 'The hub explains the whole ecosystem works as one', '2026-12-01T12:24:19Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T3', 'Aggregation', '2026-11-30T19:04:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T4', 'One front page per repo', '2026-11-30T19:04:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T5', 'Docs copied with links and images', '2026-11-30T19:04:40Z');
@@ -246578,7 +246896,22 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T34', 'epic', '
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T34', 'level:epic', '2026-11-30T17:08:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T35', 'level:feature', '2026-11-30T17:09:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T36', 'level:story', '2026-11-30T17:09:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T37', 'epic', '2026-12-01T12:33:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T37', 'level:epic', '2026-12-01T12:33:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T38', 'level:story', '2026-12-01T12:31:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T39', 'level:story', '2026-12-01T12:31:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T39', 'membrane', '2026-12-01T12:31:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T4', 'level:story', '2026-11-24T06:58:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T40', 'debt', '2026-12-01T12:31:26Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T40', 'level:story', '2026-12-01T12:31:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T41', 'debt', '2026-12-01T12:31:28Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T41', 'level:story', '2026-12-01T12:31:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T42', 'level:story', '2026-12-01T12:32:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T42', 'membrane', '2026-12-01T12:32:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T43', 'level:story', '2026-12-01T12:32:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T43', 'membrane', '2026-12-01T12:32:06Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T44', 'level:story', '2026-12-01T12:32:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T44', 'membrane', '2026-12-01T12:32:12Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T5', 'epic', '2026-11-24T19:46:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T5', 'level:epic', '2026-11-24T19:46:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AES-T6', 'level:feature', '2026-11-24T19:46:27Z');
@@ -253371,6 +253704,13 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T21', 'steward'
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T22', 'milestone-check:ms-165/2', '2026-11-30T19:31:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T22', 'steward', '2026-11-30T19:31:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T23', 'level:task', '2026-11-30T19:55:26Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T24', 'level:story', '2026-12-01T12:23:36Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T25', 'level:story', '2026-12-01T12:23:38Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T25', 'membrane', '2026-12-01T12:23:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T26', 'debt', '2026-12-01T12:23:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T26', 'level:story', '2026-12-01T12:23:42Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T27', 'level:story', '2026-12-01T12:24:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T27', 'membrane', '2026-12-01T12:24:20Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T3', 'level:feature', '2026-11-30T19:04:32Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T4', 'level:story', '2026-11-30T19:04:38Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAD-T5', 'level:story', '2026-11-30T19:04:41Z');
@@ -260605,6 +260945,20 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T35', 'AES-T34', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T13', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T35', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T38', 'AES-T9', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T39', 'AES-T37', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T40', 'AES-T28', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T40', 'AES-T41', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T41', 'AES-T37', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T16', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T18', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T19', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T43', 'AES-T18', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T43', 'AES-T21', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T43', 'AES-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T44', 'AES-T11', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T44', 'AES-T34', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T44', 'AES-T35', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T6', 'AES-T5', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T7', 'AES-T6', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T8', 'AES-T6', 'part-of', NULL);
@@ -271668,9 +272022,17 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T20', 'MAD-T14', 're
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T20', 'MAD-T16', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T20', 'MAD-T18', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T20', 'MAD-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T20', 'MAD-T27', 'requires', 'build-up: the owner''s sign-off accepts the joined hub the membrane proves, so it comes after it');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T21', 'MAD-T12', 'part-of', 'MAT-T478: auto-filed without a parent; seated under its repo tree (re-parent only)');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T22', 'MAD-T12', 'part-of', 'MAT-T478: auto-filed without a parent; seated under its repo tree (re-parent only)');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T23', 'MAD-T12', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T24', 'MAD-T3', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T25', 'MAD-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T26', 'MAD-T6', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T27', 'MAD-T12', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T27', 'MAD-T13', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T27', 'MAD-T15', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T27', 'MAD-T17', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T3', 'MAD-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T4', 'MAD-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T5', 'MAD-T3', 'part-of', NULL);
@@ -285027,8 +285389,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T12:00:44Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at ec277f3');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T12:00:45Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at ec277f3');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T12:26:24Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 1112c52');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T12:26:24Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 1112c52');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T11:11:07Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T11:11:08Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
@@ -287853,6 +288215,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2545, 'MS-64', '2026-12-01T12:11:12Z', 'check-result', '#1 pass', '#1 pass (CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at e50d9b3)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2546, 'MS-64', '2026-12-01T12:14:28Z', 'check-result', '#1 pass', '#1 pass (CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at ad2d574)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2547, 'MS-57', '2026-12-01T12:17:19Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at a997cb4)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2548, 'MS-165', '2026-12-01T12:26:24Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 1112c52)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2549, 'MS-165', '2026-12-01T12:26:24Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 1112c52)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
