@@ -204,7 +204,7 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
         public string Id { get; init; } = "";
 
         [CommandOption("--ref <TEXT>")]
-        [Description("Story ID, test name and/or commit hash. Keeps the existing Ref when omitted.")]
+        [Description("Story ID, test name and/or commit hash. Keeps the existing Ref when omitted. 'staged' or 'HEAD' (any case, M.TIX-T635) also folds the regenerated docs/USER_STORIES.md into that same commit: 'staged' stages it for whatever commit you make next; 'HEAD' stages it and amends the current commit (refused instead, left staged, if HEAD is already on its remote tracking branch). 'HEAD' is also resolved to the real commit hash as the Ref, not stored as the word 'HEAD'.")]
         public string? Ref { get; init; }
 
         [CommandOption("--wont-do")]
@@ -242,17 +242,41 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
         using (var db = TicketsDb.OpenIfMigrated(settings.Workspace.Root))
             if (db is not null)
             {
-                // Ticket IDs are unique across the workspace, so --repo isn't needed (an agent in a worktree may not be in one).
-                // Every ticket it closed, children and rolled-up parents included (M.TIX-T364).
-                var (closed, withheld) = db.CloseTree(settings.Id, status, settings.Ref, settings.WithChildren);
+                // M.TIX-T635 (R21/R33): a repo path, for folding the regenerated view into this close's own commit,
+                // found before closing (the ticket's own repo, not --repo: a ticket ID is unique across the workspace).
+                var repoName = db.Ticket(settings.Id)?.Repo;
+                var repoPath = repoName is not null ? settings.Workspace.Find(repoName)?.Path : null;
+                var foldMode = settings.Ref is { Length: > 0 } r && (r.Equals("staged", StringComparison.OrdinalIgnoreCase) || r.Equals("HEAD", StringComparison.OrdinalIgnoreCase)) ? r : null;
+                var foldRequested = foldMode is not null && repoPath is not null;
+                // "staged"/"HEAD" is never the Ref itself: the real value (a resolved commit hash, or "staged") is set
+                // further down, once any fold is done - amending HEAD changes its hash, so resolving it any earlier
+                // would record a hash the amend immediately orphans.
+                var (closed, withheld) = db.CloseTree(settings.Id, status, foldRequested ? null : settings.Ref, settings.WithChildren);
                 if (settings.Handoff is { Length: > 0 } handoff)
                     db.AddNote(settings.Id, TicketNoteCommand.DefaultAuthor(), "Handoff: " + handoff);
-                Db.Rerender(db, settings);
+                // db.Render directly, not the void-returning Db.Rerender helper: M.TIX-T635 needs to know which repos
+                // actually changed, to fold only a real change into a commit (and not waste an empty amend).
+                var rewritten = db.Render(settings.Workspace);
                 foreach (var c in closed)
                     Console.WriteLine(c.Ref == TicketsDb.ChildrenDoneRef ? $"{c.Id} {c.Status} ({TicketsDb.ChildrenDoneRef})" : $"{c.Id} {c.Status}");
                 // A container's last part closed, but it stays open: no membrane among its parts yet (M.TIX-T630).
                 foreach (var w in withheld)
                     Console.WriteLine($"{w.Id} stays open: {w.Reason}");
+                if (foldRequested)
+                {
+                    var fold = rewritten.Contains(repoName, StringComparer.OrdinalIgnoreCase)
+                        ? CloseCommitFold.Apply(repoPath!, foldMode!, ["docs/USER_STORIES.md"])
+                        : new CloseCommitFold(CloseCommitOutcome.Unchanged);
+                    var finalRef = CloseCommitFold.ResolveReference(repoPath!, foldMode!);
+                    db.SetRef(settings.Id, finalRef);
+                    switch (fold.Outcome)
+                    {
+                        case CloseCommitOutcome.Staged: Console.WriteLine($"{repoName}'s regenerated docs/USER_STORIES.md is staged for your next commit."); break;
+                        case CloseCommitOutcome.Amended: Console.WriteLine($"{repoName}'s regenerated docs/USER_STORIES.md is folded into its commit ({finalRef}); no second commit needed."); break;
+                        case CloseCommitOutcome.Refused: Console.Error.WriteLine($"{repoName}'s regenerated docs/USER_STORIES.md couldn't be folded into its commit: {fold.Reason}. It's an ordinary uncommitted change instead."); break;
+                        case CloseCommitOutcome.Unchanged: break;
+                    }
+                }
                 return 0;
             }
         var repo = settings.ResolveRepo();
