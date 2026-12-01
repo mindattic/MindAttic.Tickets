@@ -110,7 +110,7 @@ public sealed class WorkTests
         db.ReassignTicketId("AL-T1", "AL-T10", "test");
         Assert.That(db.Work("AL-T10").Assignee, Is.EqualTo("a@b.co"));
         Assert.That(db.Work("AL-T1").Assignee, Is.EqualTo("a@b.co"), "the old id still resolves");
-        Assert.That(db.Dump(), Does.Contain("INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('AL-T10', 'a@b.co', 0, NULL, NULL, NULL, '"));
+        Assert.That(db.Dump(), Does.Contain("INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('AL-T10', 'a@b.co', 0, NULL, NULL, NULL, '"));
     }
 
     [Test]
