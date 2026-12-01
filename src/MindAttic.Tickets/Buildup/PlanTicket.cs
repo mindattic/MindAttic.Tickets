@@ -8,7 +8,7 @@ namespace MindAttic.Tickets.Buildup;
 /// labels, level and first part-of parent.
 /// </summary>
 public sealed record PlanTicket(string Repo, string Id, string? Name, string Status, string Summary, string Ref,
-    IReadOnlyList<string> Labels, string? Level, string? Parent)
+    IReadOnlyList<string> Labels, string? Level, string? Parent, string? ParentRepo = null)
 {
     public bool IsOpen => Status == TicketRules.Open;
 
@@ -20,6 +20,10 @@ public sealed record PlanTicket(string Repo, string Id, string? Name, string Sta
     /// <summary>Seated: it has a level and sits in its repo's tree (an epic, or a ticket with a parent).</summary>
     public bool Seated => Level is not null && (Level == TicketsDb.LevelEpic || Parent is not null);
 
+    /// <summary>Cross-repo-seated (M.TIX-T673): seated (it has a parent), but that parent belongs to a different repo,
+    /// so it actually sits in that repo's rollout tree, not its own - a distinct warning from being fully unseated.</summary>
+    public bool CrossRepoSeated => Parent is not null && ParentRepo is not null && !string.Equals(ParentRepo, Repo, StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Every ticket (of one repo, or of the workspace) with its labels, level and first parent.</summary>
     public static IReadOnlyList<PlanTicket> Load(TicketsDb db, string? repo = null)
     {
@@ -29,8 +33,9 @@ public sealed record PlanTicket(string Repo, string Id, string? Name, string Sta
         return [.. db.Tickets(repo).Select(x =>
         {
             var l = labels.TryGetValue(x.Ticket.Id, out var found) ? found : [];
+            var parent = graph.Parents(x.Ticket.Id).FirstOrDefault();
             return new PlanTicket(x.Repo, x.Ticket.Id, names.GetValueOrDefault(x.Ticket.Id), x.Ticket.Status, x.Ticket.Summary,
-                x.Ticket.Ref, l, TicketsDb.LevelOf(l), graph.Parents(x.Ticket.Id).FirstOrDefault()?.Id);
+                x.Ticket.Ref, l, TicketsDb.LevelOf(l), parent?.Id, parent?.Repo);
         })];
     }
 }

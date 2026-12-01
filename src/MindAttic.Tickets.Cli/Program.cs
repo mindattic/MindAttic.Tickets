@@ -154,7 +154,7 @@ app.Configure(config =>
     config.AddBranch("plan", p =>
     {
         p.SetDescription("Checks on a repo's plan before it is built up (MAT-T484).");
-        p.AddCommand<PlanCheckCommand>("check").WithDescription("What <REPO>'s plan still lacks: stories without acceptance or a why, open containers with no parts, single-part epics, containers missing a membrane, a container whose children don't cover its acceptance clauses (M.TIX-T628), a code ledger below 100%; exits 1 when anything is found (--json) (M.TIX-T554).");
+        p.AddCommand<PlanCheckCommand>("check").WithDescription("What <REPO>'s plan still lacks: stories without acceptance or a why, open containers with no parts, single-part epics, containers missing a membrane, a container whose children don't cover its acceptance clauses (M.TIX-T628), an open ticket whose only part-of parent is in another repo (M.TIX-T673), a code ledger below 100%; exits 1 when anything is found (--json) (M.TIX-T554).");
     });
     config.AddBranch("spec", s =>
     {

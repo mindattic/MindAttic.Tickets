@@ -12,12 +12,14 @@ public sealed record PlanFinding(string Kind, string? Id, string Detail);
 /// (MAT-T484). Open stories without acceptance (Given/When/Then, an "Acceptance:" line or an "## Acceptance" section in
 /// the description) or without a why ("## Why"); open epics and features with no parts; epics with a single part;
 /// containers with two or more parts and no membrane; a container whose children don't cover its acceptance clauses
-/// (M.TIX-T628); and a code ledger below 100%. No model and no writes.
+/// (M.TIX-T628); an open ticket whose only part-of parent belongs to another repo, so it sits in that repo's tree
+/// instead of its own (M.TIX-T673); and a code ledger below 100%. No model and no writes.
 /// </summary>
 public static partial class PlanCheck
 {
     public const string NoAcceptance = "no-acceptance", NoWhy = "no-why", EmptyContainer = "empty-container",
-        SingleFeatureEpic = "single-feature-epic", NoMembrane = "no-membrane", NoCoverage = "no-coverage", LedgerIncomplete = "ledger-incomplete";
+        SingleFeatureEpic = "single-feature-epic", NoMembrane = "no-membrane", NoCoverage = "no-coverage", LedgerIncomplete = "ledger-incomplete",
+        CrossRepoSeated = "cross-repo-seated";
 
     /// <summary>How alike a clause and a child's summary/description must be (Dice coefficient of significant words,
     /// <see cref="TicketSimilarity.Score(string, string)"/>) to call the clause covered: looser than duplicate detection's
@@ -86,6 +88,12 @@ public static partial class PlanCheck
                 if (parts == 0) findings.Add(new(EmptyContainer, t.Id, $"{t.Level} '{t.Title}' is open with no parts"));
                 else if (parts == 1 && t.Level == TicketsDb.LevelEpic) findings.Add(new(SingleFeatureEpic, t.Id, $"epic '{t.Title}' has a single part: fold it into its feature, or plan the rest"));
             }
+
+            // M.TIX-T673: seated only checks it HAS a part-of parent, never that the parent is of its own repo; a
+            // ticket whose only parent sits in another repo's rollout tree is distinct from being fully unseated.
+            if (t.CrossRepoSeated)
+                findings.Add(new(CrossRepoSeated, t.Id,
+                    $"{t.Level ?? "ticket"} '{t.Title}' is part-of {t.Parent} in {t.ParentRepo}, not its own repo ({t.Repo})"));
 
             // M.TIX-T628: a container's acceptance is a promise its children must keep between them; a clause none of
             // them addresses (by summary or their own acceptance/description) is a gap the plan check surfaces, not
