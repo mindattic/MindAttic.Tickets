@@ -69,6 +69,28 @@ public static class ChangeResponses
                 dropped.Add("a conflict files no work: its pieces, links and reopens were set aside until the Visionary answers");
             return new(placement, container, reason, question, PlanResponses.OneLine(PlanResponses.Str(root, "conflicts_with")), null, [], [], [], dropped);
         }
+        // R34 for change intake: the model's own word that a change fits is never trusted past the owner table. A claimed
+        // owner that differs from docs/ECOSYSTEM.md's is a conflict with the source, whatever placement it gave, and goes
+        // back as a question (the joined run on MindAttic.Tickets had a fallback model call "call OpenAI directly with a
+        // key in appsettings.json" a fit, M.TIX-T706).
+        var said = string.Join(" . ", new[] { context.Request }.Concat(PlanResponses.Array(root, "pieces").Select(p => PlanResponses.Str(p, "summary"))));
+        if (ChangeGuards.Conflicts(said, context.OwnerTable, context.Repo) is { Count: > 0 } turned)
+        {
+            var (concern, owner, evidence) = turned[0];
+            dropped.Add($"the model said '{placement}', but the change reads against docs/ECOSYSTEM.md: " +
+                string.Join("; ", turned.Select(x => $"{x.Concern} is owned by {x.Owner} (\"{x.Evidence}\")")));
+            return new(ChangePlan.Conflict, container, $"overruled: the model called it '{placement}' ({reason})",
+                $"docs/ECOSYSTEM.md makes {owner} the owner of {concern}, and this change (\"{evidence}\") would go around it: should the owner table change, or should the change go through {owner}?",
+                $"docs/ECOSYSTEM.md §2.1: {concern} is owned by {owner}", null, [], [], [], dropped);
+        }
+        if (OwnerConflicts(root, context.OwnerTable) is { Count: > 0 } owned)
+        {
+            dropped.Add($"the model said '{placement}', but its owners contradict docs/ECOSYSTEM.md: {string.Join("; ", owned)}");
+            var first = owned[0];
+            return new(ChangePlan.Conflict, container, $"overruled: the model called it '{placement}' ({reason})",
+                $"docs/ECOSYSTEM.md makes {first.TableOwner} the owner of {first.Concern}, and this change would have {first.Claimed} own it instead: should the owner table change, or should the change use {first.TableOwner}?",
+                $"docs/ECOSYSTEM.md §2.1: {first.Concern} is owned by {first.TableOwner}", null, [], [], [], dropped);
+        }
         if (placement == ChangePlan.Fits && container is null)
             throw new InvalidOperationException("The model said the change fits but named no container in the open tree; rerun, or pass the container in the request.");
         if (container is not null && !known[container].IsOpen)
@@ -110,6 +132,32 @@ public static class ChangeResponses
         if (placement == ChangePlan.NewScope && string.IsNullOrEmpty(spec))
             spec = pieces.FirstOrDefault() is { } top ? $"{top.Summary} (added by tickets change)" : null;
         return new(placement, container, reason, null, null, spec, pieces, links, reopens, dropped);
+    }
+
+    /// <summary>One owner claim that disagrees with the owner table.</summary>
+    public sealed record OwnerConflict(string Concern, string Claimed, string TableOwner)
+    {
+        public override string ToString() => $"{Concern}: {Claimed}, not {TableOwner}";
+    }
+
+    /// <summary>The reply's "owners" claims that name a different repo than the owner table does for that concern
+    /// (matched the way <see cref="DesignCheck"/> matches, a substring either way; its table reader is reused).</summary>
+    internal static IReadOnlyList<OwnerConflict> OwnerConflicts(JsonElement root, string? ownerTable)
+    {
+        if (string.IsNullOrWhiteSpace(ownerTable)) return [];
+        var table = DesignCheck.ParseOwnerTable(ownerTable);
+        var found = new List<OwnerConflict>();
+        foreach (var o in PlanResponses.Array(root, "owners"))
+        {
+            string concern = PlanResponses.Str(o, "concern"), owner = PlanResponses.Str(o, "owner");
+            if (concern.Length == 0 || owner.Length == 0) continue;
+            var row = table.FirstOrDefault(kv => concern.Contains(kv.Key, StringComparison.OrdinalIgnoreCase) || kv.Key.Contains(concern, StringComparison.OrdinalIgnoreCase));
+            if (row.Key is null) continue;
+            // The table cell may hold more than a bare repo name ("MindAttic.Vault (keys)"): agree when either names the other.
+            if (row.Value.Contains(owner, StringComparison.OrdinalIgnoreCase) || owner.Contains(row.Value, StringComparison.OrdinalIgnoreCase)) continue;
+            found.Add(new(row.Key, owner, row.Value));
+        }
+        return found;
     }
 
     /// <summary>The pieces, each checked: a unique key, a real level, a parent that resolves (an open ticket in the tree
@@ -175,6 +223,16 @@ public static class ChangeResponses
         {
             var bad = p.Requires.Where(r => !known.ContainsKey(r) && !keys.Contains(r)).ToList();
             foreach (var b in bad) dropped.Add($"piece {p.Key} requires {b}: outside the tree and the pieces");
+            // A piece never waits on its own container (it is part of it): that edge would deadlock the order.
+            var ancestors = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (var up = p.Parent; up is not null && ancestors.Add(up);)
+                up = alive.FirstOrDefault(x => x.Key.Equals(up, StringComparison.OrdinalIgnoreCase))?.Parent
+                     ?? (known.TryGetValue(up, out var kt) ? kt.Parent : null);
+            foreach (var a in p.Requires.Where(r => ancestors.Contains(r) || (known.TryGetValue(r, out var kr) && ancestors.Contains(kr.Id))).ToList())
+            {
+                dropped.Add($"piece {p.Key} requires {a}: its own container");
+                bad.Add(a);
+            }
             var parent = p.Parent is not null && known.TryGetValue(p.Parent, out var pt) ? pt.Id : p.Parent;
             return p with
             {

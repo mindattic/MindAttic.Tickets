@@ -22,14 +22,17 @@ public static class ChangePrompts
         "'gap' for a piece that answers a gap in the original logic the change exposes. Keep pieces few and concrete; a " +
         "story names its acceptance in its summary. Also propose requires links between existing tickets and new pieces " +
         "(the membrane tissue the change creates), and name any finished (closed) ticket the change invalidates, with why; " +
-        "never reopen something the change does not truly undo. Reply with JSON only, no prose, in this shape:\n" +
+        "never reopen something the change does not truly undo. Finally list every platform concern from the owner table the " +
+        "change would use or implement, with the repo that would own it once the change is built (an owner that differs from " +
+        "the table is a conflict, so check before answering fits). Reply with JSON only, no prose, in this shape:\n" +
         "{\"placement\":\"fits|conflict|new-scope\",\"container\":\"ID or null\",\"reason\":\"why this placement\"," +
         "\"question\":\"only for conflict\",\"conflicts_with\":\"only for conflict: the vision or spec text it contradicts\"," +
         "\"spec_line\":\"only for new-scope: one line for docs/SPEC.md section 4\"," +
         "\"pieces\":[{\"key\":\"p1\",\"level\":\"story\",\"kind\":\"work|gap\",\"name\":\"two to four words\",\"summary\":\"one line\"," +
         "\"parent\":\"ID or key\",\"requires\":[\"ID or key\"],\"reason\":\"why it is needed\"}]," +
         "\"links\":[{\"from\":\"ID or key\",\"requires\":\"ID or key\",\"reason\":\"...\"}]," +
-        "\"reopen\":[{\"id\":\"ID\",\"reason\":\"what the change invalidates\"}]}\n" +
+        "\"reopen\":[{\"id\":\"ID\",\"reason\":\"what the change invalidates\"}]," +
+        "\"owners\":[{\"concern\":\"a concern from the owner table\",\"owner\":\"repo that owns it after the change\"}]}\n" +
         "Use only ticket IDs shown in the tree.",
         Body(c));
 
