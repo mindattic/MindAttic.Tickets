@@ -1,0 +1,18 @@
+{
+  "$comment": "What counts as source for the comb (ledger), the build order and the plan check (M.TIX-T627, build-up MAT-T484). One shared setting instead of regex text spread across CodeLedger.cs, BuildOrder.cs and PlanCheck.cs: all three read it through SourceFiles.IsSource/Tracked. Embedded into the MindAttic.Tickets library at build time (see MindAttic.Tickets.csproj); edit this file, not generated regex. vendorPatterns are vendor-looking folders and generated/built output, excluded unless productPatterns says the path is really first-party product (a game's install layout under bin/ or Plugins/, build-up R16/R20): add a new repo's own exception there, with its refinement number in a comment on this file's history, not here (JSON has no comments on individual array entries).",
+  "extensions": [
+    "cs", "xaml", "axaml", "razor", "cshtml", "ps1", "psm1", "py", "js", "mjs", "ts", "tsx", "jsx", "vue", "svelte",
+    "css", "scss", "html", "htm", "cpp", "cc", "c", "h", "hpp", "kt", "kts", "java", "swift", "go", "rs", "lua", "gd",
+    "shader", "hlsl", "uss", "uxml", "sql", "props", "targets", "reds"
+  ],
+  "extensionlessNames": ["pre-commit", "commit-msg", "pre-push", "post-commit", "post-merge"],
+  "vendorPatterns": [
+    "(^|/)(ThirdParty|Plugins|vendor|node_modules|Packages|Library|External|Assets/(Plugins|ThirdParty|Store|AssetStore|TextMesh Pro))/",
+    "\\.min\\.(js|css)$",
+    "(^|/)(wwwroot/lib|dist|build|bin|obj)/"
+  ],
+  "productPatterns": [
+    "(^|/)bin/x64/plugins/cyber_engine_tweaks/mods/",
+    "(^|/)Plugins/MindAttic[^/]*/"
+  ]
+}

@@ -18,6 +18,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- What counts as source for the comb (ledger), the build order and the plan check (M.TIX-T627): one shared,
+         documented setting SourceFiles reads, not regex text spread across the build-up code. -->
+    <EmbeddedResource Include="Buildup\source-patterns.json" LogicalName="buildup/source-patterns.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.9" />
     <!-- The ticket database on SQL Server (M.TIX-T131). Its own Pkcs (9.0.x) has known vulnerabilities, which the build refuses. -->
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.7" />

@@ -35,22 +35,40 @@ public sealed record PlanTicket(string Repo, string Id, string? Name, string Sta
     }
 }
 
-/// <summary>The source files the comb accounts for: tracked code, not vendored, generated or built (MAT-T484).</summary>
+/// <summary>
+/// The source files the comb accounts for: tracked code, not vendored, generated or built (MAT-T484). What counts (file
+/// extensions and extensionless hook names, vendor-looking paths, and the product exceptions that override them, build-up
+/// R16/R20) is one shared, documented setting (M.TIX-T627) read here, not regex text duplicated across the ledger, the
+/// build order and the plan check: <c>Buildup/source-patterns.json</c>, embedded into this library at build time.
+/// </summary>
 public static class SourceFiles
 {
+    private sealed record Patterns(string[] Extensions, string[] ExtensionlessNames, string[] VendorPatterns, string[] ProductPatterns);
+
+    private const string ResourceName = "buildup/source-patterns.json";
+
+    private static readonly Patterns Loaded = Load();
+
+    private static Patterns Load()
+    {
+        using var stream = typeof(SourceFiles).Assembly.GetManifestResourceStream(ResourceName)
+            ?? throw new InvalidOperationException($"{ResourceName} isn't embedded in MindAttic.Tickets.dll.");
+        return System.Text.Json.JsonSerializer.Deserialize<Patterns>(stream, new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException($"{ResourceName} is empty or malformed.");
+    }
+
     private static readonly System.Text.RegularExpressions.Regex Source = new(
-        @"\.(cs|xaml|axaml|razor|cshtml|ps1|psm1|py|js|mjs|ts|tsx|jsx|vue|svelte|css|scss|html|htm|cpp|cc|c|h|hpp|kt|kts|java|swift|go|rs|lua|gd|shader|hlsl|uss|uxml|sql|props|targets|reds)$|(^|/)(pre-commit|commit-msg|pre-push|post-commit|post-merge)$",
+        @"\.(" + string.Join('|', Loaded.Extensions.Select(System.Text.RegularExpressions.Regex.Escape)) + ")$|(^|/)(" +
+        string.Join('|', Loaded.ExtensionlessNames.Select(System.Text.RegularExpressions.Regex.Escape)) + ")$",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     private static readonly System.Text.RegularExpressions.Regex Vendor = new(
-        @"(^|/)(ThirdParty|Plugins|vendor|node_modules|Packages|Library|External|Assets/(Plugins|ThirdParty|Store|AssetStore|TextMesh Pro))/|\.min\.(js|css)$|(^|/)(wwwroot/lib|dist|build|bin|obj)/",
-        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        string.Join('|', Loaded.VendorPatterns), System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     /// <summary>A game's install layout is the product, not vendor, though it sits under bin/ and plugins/ (build-up R16),
     /// and so is a MindAttic-named Unreal plugin under Plugins/ (R20).</summary>
     private static readonly System.Text.RegularExpressions.Regex Product = new(
-        @"(^|/)bin/x64/plugins/cyber_engine_tweaks/mods/|(^|/)Plugins/MindAttic[^/]*/",
-        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        string.Join('|', Loaded.ProductPatterns), System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     public static bool IsSource(string path) => Source.IsMatch(path) && (!Vendor.IsMatch(path) || Product.IsMatch(path));
 
