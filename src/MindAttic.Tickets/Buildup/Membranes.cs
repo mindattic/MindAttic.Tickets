@@ -27,10 +27,16 @@ public static class Membranes
 {
     public const string Label = "membrane";
 
+    /// <summary>The epic's own wrap-up feature (docs/SPEC.md's "Polish and release ..."): it isn't one of the things the
+    /// membrane joins, so it never counts as a part - its own docs story requires the membrane instead (M.TIX-T681).</summary>
+    private const string PolishPrefix = "Polish and release";
+
+    private static bool IsPolish(PlanTicket t) => t.Title.StartsWith(PolishPrefix, StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Every open feature or epic in <paramref name="tickets"/> with two or more OPEN parts and no membrane.</summary>
     public static IReadOnlyList<MissingMembrane> Missing(IReadOnlyList<PlanTicket> tickets)
     {
-        var kids = tickets.Where(t => t.Parent is not null && t.Status != TicketRules.WontDo)
+        var kids = tickets.Where(t => t.Parent is not null && t.Status != TicketRules.WontDo && !IsPolish(t))
             .ToLookup(t => t.Parent!, StringComparer.OrdinalIgnoreCase);
         return [.. tickets
             .Where(c => c.IsOpen && c.Level is TicketsDb.LevelFeature or TicketsDb.LevelEpic)
