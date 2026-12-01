@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Log;
 
 namespace MindAttic.Tickets.Buildup;
 
@@ -15,12 +16,16 @@ public sealed record LedgerAssignment(string Path, string Ticket, string Note);
 /// The comb (MAT-T484): accounts for every tracked source file in a repo against a ticket in its tree, written to
 /// <c>docs/CODE_LEDGER.md</c>. Code no ticket accounts for is tech debt.
 /// <para>
-/// A file is placed by, in order: an <c>assigned</c> row in the existing ledger (a path, or a folder ending in <c>/</c>
-/// covering every file under it unless a longer row overrides it; kept verbatim on every regeneration); then its history,
-/// every commit that touched it matched to tickets by the ticket ID in the commit subject or by the commit hash in a
-/// ticket's ref. A subject match wins; a ref-only match (often a large first commit) counts only when nothing else does.
-/// The ticket found must be seated (<see cref="PlanTicket.Seated"/>); among several, the deepest (task, story, feature)
-/// is picked.
+/// A file is placed by, in order (M.TIX-T631 added the three after the first): an <c>assigned</c> row in the existing
+/// ledger (a path, or a folder ending in <c>/</c> covering every file under it unless a longer row overrides it; kept
+/// verbatim on every regeneration); a closed container's <c>ref: built: &lt;files&gt;</c> note naming it directly; a
+/// seated ticket whose title names the file's behaviour (its name, camelCase split, reads like the title); then its
+/// history, every commit that touched it matched to tickets by the ticket ID in the commit subject (resolved through a
+/// repo recode's former prefix, so an old-prefix citation isn't counted unseated) or by the commit hash in a ticket's
+/// ref. A subject match wins; a ref-only match (often a large first commit) counts only when nothing else does. The
+/// ticket found must be seated (<see cref="PlanTicket.Seated"/>); among several, the one that touched the fewest files
+/// across its own commits wins (a repo-wide sweep - rename, bughunt, reformat - never outranks a dedicated story just
+/// for being a task), then the deepest level (task, story, feature).
 /// </para>
 /// </summary>
 public sealed partial class CodeLedger
@@ -44,11 +49,23 @@ public sealed partial class CodeLedger
     private CodeLedger(string repo, IReadOnlyList<LedgerRow> rows, IReadOnlyList<LedgerAssignment> assigned, IReadOnlyList<string> warnings) =>
         (Repo, Rows, Assigned, Warnings) = (repo, rows, assigned, warnings);
 
+    /// <summary>How alike a file's name and a seated ticket's title must be (Dice coefficient of their significant
+    /// words, <see cref="TicketSimilarity.Score(string, string)"/>, camelCase split first) to credit the file to it
+    /// ahead of any history match (M.TIX-T631: "a seated story naming the file's behaviour beats any history match").</summary>
+    public const double NameMatchThreshold = 0.5;
+
+    /// <summary>The ref prefix a closed container's note uses to credit files directly (M.TIX-T631), e.g.
+    /// <c>built: src/Foo.cs, src/Bar.cs</c>.</summary>
+    public const string BuiltRefPrefix = "built:";
+
     [GeneratedRegex(@"\b[A-Z][A-Z0-9]*(\.[A-Z0-9]+)*-T\d+\b")]
     private static partial Regex SubjectId();
 
     [GeneratedRegex(@"\b[0-9a-f]{7,40}\b")]
     private static partial Regex Hash();
+
+    [GeneratedRegex(@"(?<=[a-z0-9])(?=[A-Z])")]
+    private static partial Regex CamelBoundary();
 
     // The How column is captured, not fixed to "assigned": a row with any other text there (a typo, or "comb" left from
     // editing, M.TIX-T633) still names a path and a ticket, so it's still kept as an assignment, just warned about. The
@@ -56,17 +73,25 @@ public sealed partial class CodeLedger
     [GeneratedRegex(@"^\|\s*`?([^|`]+?)`?\s*\|\s*([A-Z][A-Z0-9.]*-T\d+)\s*\|\s*([^|]*?)\s*\|\s*(.*?)\s*\|\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex AssignedRow();
 
-    /// <summary>Builds the ledger of <paramref name="repoDir"/> from its history, its existing ledger's assigned rows and its tickets.</summary>
-    public static CodeLedger Build(string repo, string repoDir, IReadOnlyList<PlanTicket> tickets)
+    /// <summary>
+    /// Builds the ledger of <paramref name="repoDir"/> from its history, its existing ledger's assigned rows and its
+    /// tickets. <paramref name="resolveId"/> resolves a ticket ID cited in a commit subject to the one the plan now
+    /// knows it by (M.TIX-T631: a repo recode's former prefix no longer counts a citation unseated); default: itself.
+    /// </summary>
+    public static CodeLedger Build(string repo, string repoDir, IReadOnlyList<PlanTicket> tickets, Func<string, string>? resolveId = null)
     {
+        var resolve = resolveId ?? (id => id);
         var byId = tickets.ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
         bool Seated(string id) => byId.TryGetValue(id, out var t) && t.Seated;
         var refCommit = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var t in tickets)
             foreach (Match m in Hash().Matches(t.Ref ?? "")) refCommit[m.Value] = t.Id;
 
-        // One pass over history: file -> tickets ("ref:" marks a match by a ticket's ref, which a subject match beats).
+        // One pass over history: file -> tickets ("ref:" marks a match by a ticket's ref, which a subject match beats),
+        // and (M.TIX-T631) how many distinct files each subject-matched ticket touched, so a repo-wide sweep (rename,
+        // bughunt, reformat) can be told apart from a dedicated story that happens to share a file with one.
         var fileTickets = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        var idFileCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var cur = new List<string>();
         foreach (var line in Git.Run(repoDir, TimeSpan.FromMinutes(10), "log", "--name-only", "--format=@@%H%x09%s").Lines)
         {
@@ -74,14 +99,19 @@ public sealed partial class CodeLedger
             {
                 var parts = line[2..].Split('\t', 2);
                 var hash = parts[0];
-                cur = [.. SubjectId().Matches(parts.Length > 1 ? parts[1] : "").Select(m => m.Value)];
+                cur = [.. SubjectId().Matches(parts.Length > 1 ? parts[1] : "").Select(m => resolve(m.Value))];
                 if (cur.Count == 0)
                     foreach (var (k, id) in refCommit)
                         if (hash.StartsWith(k, StringComparison.Ordinal)) cur.Add("ref:" + id);
                 continue;
             }
             if (!fileTickets.TryGetValue(line, out var set)) fileTickets[line] = set = [];
-            foreach (var id in cur) if (!set.Contains(id)) set.Add(id);
+            foreach (var id in cur)
+                if (!set.Contains(id))
+                {
+                    set.Add(id);
+                    if (!id.StartsWith("ref:", StringComparison.Ordinal)) idFileCounts[id] = idFileCounts.GetValueOrDefault(id) + 1;
+                }
         }
 
         var (assigned, warnings) = ReadAssigned(Path.Combine(repoDir, RelativePath));
@@ -91,12 +121,44 @@ public sealed partial class CodeLedger
             .OrderByDescending(a => a.Path.Length).FirstOrDefault();
         static int Depth(string? level) => level switch { TicketsDb.LevelTask => 0, TicketsDb.LevelStory => 1, TicketsDb.LevelFeature => 2, _ => 3 };
 
+        // M.TIX-T631: a closed container's "ref: built: <files>" note credits those files directly, one per path (comma
+        // or whitespace separated), the deepest such container when more than one claims the same file.
+        var builtCredits = new Dictionary<string, List<PlanTicket>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var t in tickets)
+        {
+            if (t.IsOpen) continue;
+            var at = (t.Ref ?? "").IndexOf(BuiltRefPrefix, StringComparison.OrdinalIgnoreCase);
+            if (at < 0) continue;
+            foreach (var path in t.Ref![(at + BuiltRefPrefix.Length)..].Split([',', ' ', '\t'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (!builtCredits.TryGetValue(path, out var claimants)) builtCredits[path] = claimants = [];
+                claimants.Add(t);
+            }
+        }
+
+        // M.TIX-T631: a seated ticket whose title names the file's behaviour (its name, camelCase split, reads like the
+        // title) beats any history match - a bug-hunt fix that happened to touch the file doesn't outrank the story that
+        // actually describes it.
+        bool NamesFile(PlanTicket t, string fileWords) => TicketSimilarity.Score(fileWords, t.Title) >= NameMatchThreshold;
+
         var rows = new List<LedgerRow>();
         foreach (var f in SourceFiles.Tracked(repoDir))
         {
             if (AssignmentOf(f) is { } a)
             {
                 rows.Add(new(f, Seated(a.Ticket) ? Accounted : Unseated, a.Ticket, "assigned", ""));
+                continue;
+            }
+            if (builtCredits.TryGetValue(f, out var claimants))
+            {
+                var pick = claimants.OrderBy(t => Depth(t.Level)).First();
+                rows.Add(new(f, Accounted, pick.Id, "ref", string.Join(' ', claimants.Select(c => c.Id))));
+                continue;
+            }
+            var fileWords = CamelBoundary().Replace(Path.GetFileNameWithoutExtension(f), " ");
+            if (tickets.Where(t => t.Seated && NamesFile(t, fileWords)).OrderBy(t => Depth(t.Level)).FirstOrDefault() is { } named)
+            {
+                rows.Add(new(f, Accounted, named.Id, "name", ""));
                 continue;
             }
             var raw = fileTickets.TryGetValue(f, out var r) ? r : [];
@@ -106,7 +168,9 @@ public sealed partial class CodeLedger
                 seated = [.. raw.Where(x => x.StartsWith("ref:", StringComparison.Ordinal)).Select(x => x[4..]).Where(Seated).Distinct(StringComparer.OrdinalIgnoreCase)];
             if (seated.Count > 0)
             {
-                var pick = seated.OrderBy(id => Depth(byId[id].Level)).First();
+                // The most dedicated candidate (fewest files its own commits ever touched) wins; a repo-wide sweep's
+                // huge file count never outranks a dedicated story just because it happens to be a task (M.TIX-T631).
+                var pick = seated.OrderBy(id => idFileCounts.GetValueOrDefault(id, int.MaxValue)).ThenBy(id => Depth(byId[id].Level)).First();
                 rows.Add(new(f, Accounted, pick, "history", string.Join(' ', seated)));
             }
             else if (ids.Count > 0) rows.Add(new(f, Unseated, "", "history", string.Join(' ', ids)));

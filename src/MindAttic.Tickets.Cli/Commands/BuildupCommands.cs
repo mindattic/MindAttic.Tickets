@@ -46,7 +46,7 @@ public sealed class LedgerCommand : Command<LedgerCommand.Settings>
     {
         var repo = settings.ResolveRepo();
         using var db = Db.Open(settings);
-        var ledger = CodeLedger.Build(repo.Name, repo.Path, PlanTicket.Load(db, repo.Name));
+        var ledger = CodeLedger.Build(repo.Name, repo.Path, PlanTicket.Load(db, repo.Name), db.CurrentId);
         if (settings.Out is { } path) SourceFiles.WriteLf(Path.GetFullPath(path), ledger.Markdown());
         else ledger.Write(repo.Path);
         if (settings.Json) Console.WriteLine(JsonSerializer.Serialize(ledger.Rows, BuildupJson.Options));

@@ -23,7 +23,7 @@ public sealed class PlanCheckCommand : Command<PlanCheckCommand.Settings>
         var repo = settings.ResolveRepo();
         using var db = Db.Open(settings);
         var tickets = PlanTicket.Load(db, repo.Name);
-        var findings = PlanCheck.Run(tickets, db.Description, CodeLedger.Build(repo.Name, repo.Path, tickets));
+        var findings = PlanCheck.Run(tickets, db.Description, CodeLedger.Build(repo.Name, repo.Path, tickets, db.CurrentId));
         if (settings.Json) Console.WriteLine(JsonSerializer.Serialize(findings, BuildupJson.Options));
         else
         {
