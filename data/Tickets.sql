@@ -11662,6 +11662,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T20', 'MindAttic.Docs.Wiki', 20, '2026-12-01', 'chore', 'closed', 'Abstract and rebuild the site deploy: deploy.py/deploy.ps1 are a drifted fork of Prose.Wiki.GLMZ''s; the wiki-site owner keeps one deploy that takes a site folder (--site, default this repo) and GLMZ''s logo-as-File-page mode as a site.json option, so a universe wiki''s site repo calls it instead of carrying a copy', 'dbc55ad', 19, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T21', 'MindAttic.Docs.Wiki', 21, '2026-12-01', 'feature', 'closed', 'Built membrane of E1 (R13, R17): mediawiki/LocalSettings.docs.php is the wiki''s one settings block and joins its three features: F1.1 (logo, subpages, the Cyberspace-only skin choice), F1.2 (uploads and administrator-only edits the sync account relies on, public editing off) and F1.3 (robots index,follow, anonymous raw and API reads from any origin)', '410984a', 20, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T22', 'MindAttic.Docs.Wiki', 22, '2026-12-01', 'feature', 'open', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) describe that engine as the one in use; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every public repo', '—', 21, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T23', 'MindAttic.Docs.Wiki', 23, '2026-12-01', 'fix', 'open', 'sync-docs-wiki.ps1 depends on the calling shell: ''tar'' resolves to Git''s GNU tar under Git Bash, which reads ''C:'' as a remote host (could not unpack origin/main), and Windows PowerShell 5.1 strips the double quotes inside gh''s --jq filter (function not defined: completed/0), so the in-flight rebuild count is always 0 and a running MindAttic.Docs rebuild is never seen; call Windows'' own tar.exe by path and count run statuses in PowerShell', '—', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T1', 'MindAttic.Export', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.EXPT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T2', 'MindAttic.Export', 2, '2026-10-16', 'chore', 'closed', 'install.ps1 adds this repo''s 15 .prose/commands stubs for the shared global commands, so any LLM client finds them', 'mindattic-agent-standard/install.ps1 run 2026-10-16', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T3', 'MindAttic.Export', 3, '2026-10-16', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', '6054a7f; pass 4 clean', 2, NULL);
@@ -193877,6 +193878,18 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191108, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191109, 'GES-T41', '2026-12-01T10:02:51Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191110, 'DW-T19', '2026-12-01T10:03:43Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191111, 'DW-T19', '2026-12-01T10:03:43Z', 'ref', '—', '9bc3b09 491d5ab');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191112, 'DW-T23', '2026-12-01T10:14:57Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191113, 'DW-T23', '2026-12-01T10:14:57Z', 'name', NULL, 'Sync runs from any shell');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191114, 'DW-T23', '2026-12-01T10:14:57Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191115, 'DW-T23', '2026-12-01T10:14:58Z', 'link', NULL, 'part-of DW-T11');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191116, 'DW-T11', '2026-12-01T10:14:58Z', 'link', NULL, 'DW-T23 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191117, 'DW-T23', '2026-12-01T10:14:58Z', 'priority', '0', '990');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191118, 'DW-T23', '2026-12-01T10:14:59Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191119, 'DW-T23', '2026-12-01T10:15:10Z', 'working', NULL, 'eda188a9-e423-4922-adff-557d7f2948c8');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191120, 'DW-T23', '2026-12-01T10:15:14Z', 'link', 'part-of DW-T11', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191121, 'DW-T11', '2026-12-01T10:15:14Z', 'link', 'DW-T23 part-of', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191122, 'DW-T23', '2026-12-01T10:15:15Z', 'link', NULL, 'part-of DW-T7');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191123, 'DW-T7', '2026-12-01T10:15:15Z', 'link', NULL, 'DW-T23 part-of');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -194257,6 +194270,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T19', 'approved', 0, '2026-12-01T09:29:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T20', 'approved', 0, '2026-12-01T09:30:04Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T22', 'approved', 0, '2026-12-01T09:33:55Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T23', 'approved', 990, '2026-12-01T10:14:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T12', 'approved', 871, '2026-11-20T22:53:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T13', 'approved', 870, '2026-11-20T22:53:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T14', 'approved', 869, '2026-11-20T22:53:54Z', NULL);
@@ -203856,6 +203870,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('US-T998', 'approved', 570, '2026-11-30T13:44:25Z', NULL);
 
 -- ticket_work
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('DW-T23', NULL, 0, NULL, 'eda188a9-e423-4922-adff-557d7f2948c8', '2026-12-01T10:15:10Z', '2026-12-01T10:15:10Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1115', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:36Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1123', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:32Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1127', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:51:54Z');
@@ -237576,6 +237591,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T2', 'The docs w
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T20', 'One deploy for every wiki', '2026-12-01T09:30:02Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T21', 'Wiki settings root', '2026-12-01T09:31:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T22', 'The docs wiki stands on its own works as one', '2026-12-01T09:32:47Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T23', 'Sync runs from any shell', '2026-12-01T10:14:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T3', 'Site and theme', '2026-11-30T19:07:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T4', 'Themed wiki at /wiki/docs', '2026-11-30T19:07:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T5', 'Settings deploy with rollback', '2026-11-30T19:07:11Z');
@@ -246403,6 +246419,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T21', 'level:sto
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T21', 'membrane', '2026-12-01T09:31:07Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'level:story', '2026-12-01T09:32:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'membrane', '2026-12-01T09:32:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T23', 'level:task', '2026-12-01T10:14:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T3', 'level:feature', '2026-11-30T19:07:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T4', 'level:story', '2026-11-30T19:07:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T5', 'level:story', '2026-11-30T19:07:11Z');
@@ -260552,6 +260569,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'DW-T10', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'DW-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'DW-T13', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'PRS-T1411', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T23', 'DW-T7', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T3', 'DW-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T4', 'DW-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T5', 'DW-T3', 'part-of', NULL);
@@ -284126,11 +284144,11 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T09:46:33Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 78eff0a');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T09:46:33Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 78eff0a');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T10:15:39Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at b2f52a9');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T10:15:40Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at b2f52a9');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T10:04:41Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 40e16d6');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T10:04:41Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 40e16d6');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T10:15:40Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 24f20e3');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T10:15:40Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 24f20e3');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 3, 'signoff', 'Owner searches the wiki and finds what a repo docs say', 'MindAttic.Docs.Wiki', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-167', 1, 'build', 'MindAttic.Legion builds clean on main', 'MindAttic.Legion', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-167', 2, 'signoff', 'Owner generates speech through Legion from a device', 'MindAttic.Legion', NULL, 'unknown', NULL, NULL);
@@ -286929,6 +286947,12 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2522, 'MS-166', '2026-12-01T10:03:40Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 491d5ab)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2523, 'MS-166', '2026-12-01T10:04:41Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 40e16d6)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2524, 'MS-166', '2026-12-01T10:04:41Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 40e16d6)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2525, 'MS-165', '2026-12-01T10:12:40Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at e434ca5)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2526, 'MS-165', '2026-12-01T10:12:40Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at e434ca5)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2527, 'MS-165', '2026-12-01T10:15:39Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at b2f52a9)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2528, 'MS-165', '2026-12-01T10:15:40Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at b2f52a9)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2529, 'MS-166', '2026-12-01T10:15:40Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 24f20e3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2530, 'MS-166', '2026-12-01T10:15:40Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 24f20e3)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
