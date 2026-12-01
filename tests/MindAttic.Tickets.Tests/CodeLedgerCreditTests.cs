@@ -23,7 +23,11 @@ public sealed class CodeLedgerCreditTests
     }
 
     [TearDown]
-    public void TearDown() => Directory.Delete(repoDir, recursive: true);
+    public void TearDown()
+    {
+        foreach (var f in Directory.EnumerateFiles(repoDir, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
+        Directory.Delete(repoDir, recursive: true);
+    }
 
     private void Git(params string[] args)
     {
@@ -43,8 +47,9 @@ public sealed class CodeLedgerCreditTests
         Git("-c", "user.email=test@example.com", "-c", "user.name=Test", "commit", "-q", "-m", subject);
     }
 
+    // Seated under a parent (PlanTicket.Seated): name and history credit only go to a seated ticket.
     private static PlanTicket T(string id, string summary, string status = "open", string? name = null, string? level = "story", string? @ref = "—") =>
-        new("Alpha", id, name, status, summary, @ref ?? "—", [], level, null);
+        new("Alpha", id, name, status, summary, @ref ?? "—", [], level, "AL-T100");
 
     [Test]
     public void A_closed_containers_built_ref_credits_its_files_directly()
