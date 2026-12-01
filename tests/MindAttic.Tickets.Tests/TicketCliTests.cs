@@ -489,7 +489,9 @@ public sealed class TicketCliTests
         Assert.That(Run("ticket", "correct", "AA-T1", "--reason", "x").Code, Is.Not.Zero, "something to correct is required");
         Assert.That(File.ReadAllText(Path.Combine(root, "A", "docs", "USER_STORIES.md")), Does.Contain("| AA-T1 | 2026-10-01 | fix | open | fresh wording | — |"), "the view follows");
 
-        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "two", "--description", "Body **two**.").Out.Trim(), Is.EqualTo("AA-T2"));
+        // AA-T2 is seated under A's Intake (M.TIX-T539, since this call names no --parent), which prints a
+        // seating notice as a second output line.
+        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "two", "--description", "Body **two**.").Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T2"));
         Assert.That(RunWithInput("# Heading\nline\n", "ticket", "describe", "AA-T1", "--stdin").Out.Trim(), Is.EqualTo("AA-T1 description set"));
         Assert.That(Run("ticket", "describe", "AA-T1", "--text", "x", "--clear").Code, Is.Not.Zero, "one of --text, --file, --stdin or --clear");
 
