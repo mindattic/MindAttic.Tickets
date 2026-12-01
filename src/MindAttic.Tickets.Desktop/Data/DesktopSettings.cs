@@ -60,6 +60,14 @@ public sealed class DesktopSettings
     [SettingRange(0, 1)]
     public double RoadmapWorkingCredit { get; set; } = 0.5;
 
+    [Setting("Live refresh delay (ms)", Group = "Roadmap", Order = 5, Help = "How long the open Roadmap waits after tickets stop changing before it reads itself again.")]
+    [SettingRange(100, 60000)]
+    public int RoadmapRefreshDebounceMs { get; set; } = 2000;
+
+    [Setting("Live refresh poll (s)", Group = "Roadmap", Order = 6, Help = "How often the open Roadmap reads itself again anyway, in case a change went unnoticed.")]
+    [SettingRange(10, 3600)]
+    public int RoadmapRefreshPollSeconds { get; set; } = 120;
+
     /// <summary>Where the Roadmap was left: the repo, then the opened ticket of each level under it.</summary>
     [SettingIgnore]
     public List<string> RoadmapSelection { get; set; } = [];

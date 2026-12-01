@@ -183,6 +183,13 @@ public sealed class RoadmapViewModel(string workspaceRoot, DesktopSettings setti
     /// <summary>What the last read said when it couldn't show the tree; empty once it has.</summary>
     public string Status { get => status; private set => Set(ref status, value); }
 
+    /// <summary>The ticket database the window watches to read itself again when tickets change (M.TIX-T615).</summary>
+    public string DbPath => TicketsDb.DefaultPath(workspaceRoot);
+
+    /// <summary>How long tickets must stop changing before the open window reads itself again, and how often it does anyway.</summary>
+    public TimeSpan RefreshDebounce => TimeSpan.FromMilliseconds(settings.RoadmapRefreshDebounceMs);
+    public TimeSpan RefreshPoll => TimeSpan.FromSeconds(settings.RoadmapRefreshPollSeconds);
+
     /// <summary>The width of each column, the repos' too.</summary>
     public double ColumnWidth => settings.RoadmapColumnWidthPx;
 

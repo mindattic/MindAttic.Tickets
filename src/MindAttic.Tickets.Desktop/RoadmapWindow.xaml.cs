@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
+using MindAttic.Tickets.Desktop.Data;
 using MindAttic.Tickets.Desktop.ViewModels;
 
 namespace MindAttic.Tickets.Desktop;
@@ -11,7 +12,7 @@ namespace MindAttic.Tickets.Desktop;
 /// <summary>
 /// The Roadmap (M.TIX-T541, moved here from the Orchestrator's page): drill-down columns, the repos then one list per opened
 /// row, side by side. One window, opened from the main window's command palette or Ctrl+Shift+M, or by another app at a repo
-/// or ticket; it reads the tree again whenever it's brought forward.
+/// or ticket; it reads the tree again whenever it's brought forward, and while open whenever tickets change.
 /// </summary>
 public partial class RoadmapWindow : Window
 {
@@ -26,7 +27,17 @@ public partial class RoadmapWindow : Window
         DataContext = model;
         model.Drilled += ScrollToNewest;
         Activated += (_, _) => model.Load();
-        Closed += (_, _) => model.Drilled -= ScrollToNewest;
+        // Tickets change all the time (M.TIX-T615): follow the database as the main window does, reading the tree again once
+        // the changes settle; a minimized window waits for Activated instead.
+        var watch = new DatabaseWatch(model.DbPath, model.RefreshDebounce, model.RefreshPoll, () => Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+        {
+            if (IsVisible && WindowState != WindowState.Minimized) model.Load();
+        }));
+        Closed += (_, _) =>
+        {
+            watch.Dispose();
+            model.Drilled -= ScrollToNewest;
+        };
     }
 
     /// <summary>After a click opens a column, brings the newest column into view once it's laid out; with none open, scrolls
