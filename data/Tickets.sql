@@ -11762,6 +11762,10 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T39', 'MindAttic.Helpers', 39, '2026-11-30', 'feature', 'closed', 'As a web app, AbstractArtGenerator.DataUri(seed) returns the same SVG art as mindattic.com for the same seed', 'built: MindAttic.Helpers/AbstractArtGenerator.cs', 38, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T40', 'MindAttic.Helpers', 40, '2026-11-30', 'feature', 'closed', 'As a caller, PiHelper.Calculate(n) returns pi to n places with a best-effort memory guard', 'built: MindAttic.Helpers/PiHelper.cs', 39, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T41', 'MindAttic.Helpers', 41, '2026-11-30', 'feature', 'closed', 'Text alignment, charts and mockups', 'built', 40, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T42', 'MindAttic.Helpers', 42, '2026-11-30', 'feature', 'open', 'End-to-end: both MindAttic.Helpers 1.0.0 and ascii-align land on C:\LocalNuGet and a consumer restores/installs them from that feed only.', '—', 41, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T43', 'MindAttic.Helpers', 43, '2026-12-01', 'feature', 'closed', 'Build settings, run menu and the Codex docs pipeline that keep the repo buildable and documented', 'built: Directory.Build.props, run.ps1, tools/codex.ps1, .claude/hooks/inject-digest.ps1', 42, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T44', 'MindAttic.Helpers', 44, '2026-12-01', 'feature', 'closed', 'As a developer, Directory.Build.props sets shared build settings (nullable, warnings-as-errors, package metadata) and run.ps1/run.bat give the repo the standard Redeploy/Run Debug/Run Release menu', 'built: Directory.Build.props, run.ps1', 43, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.HELP-T45', 'MindAttic.Helpers', 45, '2026-12-01', 'feature', 'closed', 'As an agent, tools/codex.ps1 doctor validates the Codex canon and tools/codex.ps1 digest regenerates docs/BIBLE.digest.md, which .claude/hooks/inject-digest.ps1 injects as authoritative SessionStart context', 'built: tools/codex.ps1, .claude/hooks/inject-digest.ps1', 44, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T1', 'MindAttic.Launcher', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.LNCH-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T2', 'MindAttic.Launcher', 2, '2026-10-12', 'fix', 'closed', 'Archived repos still tagged work-in-progress: strip the stale topic on GitHub, and tell the user once (instead of retrying silently) when the token can''t edit topics', 'M.LNCH-US-E5, `FetchAsync_stops_stripping_after_github_refuses_and_flags_it`', 1, '| M.LNCH-T2 | 2026-10-12 | fix | closed | Archived repos still tagged work-in-progress: strip the stale topic on GitHub, and tell the user once (instead of retrying silently) when the token can''t edit topics | M.LNCH-US-E5, `FetchAsync_stops_stripping_after_github_refuses_and_flags_it` |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T3', 'MindAttic.Launcher', 3, '2026-10-12', 'docs', 'closed', 'Document the work-in-progress roster topic filter in README and as stories', 'M.LNCH-US-E4, M.LNCH-US-E5', 2, '| M.LNCH-T3 | 2026-10-12 | docs | closed | Document the work-in-progress roster topic filter in README and as stories | M.LNCH-US-E4, M.LNCH-US-E5 |');
@@ -15726,8 +15730,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T28', 'MindAttic.Telemetry', 28, '2026-11-26', 'fix', 'closed', 'Telemetry.Begin throws UnauthorizedAccessException when the orphan sweep hits an inaccessible subfolder; only IOException is caught', '69c0ad6dfcea169c42e786c3997132e83d0ff7d3', 27, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T29', 'MindAttic.Telemetry', 29, '2026-11-26', 'fix', 'closed', 'RecordTurn throws into the game when the events enumerable throws while being enumerated', '72c4c9e141070a7ac8daff8f1d31f204c699fef3', 28, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T30', 'MindAttic.Telemetry', 30, '2026-11-27', 'feature', 'open', 'Unity games record telemetry with the same core as .NET apps, proven in a real game session', '—', 29, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T31', 'MindAttic.Telemetry', 31, '2026-11-27', 'feature', 'open', 'The Unity plugin DLL is rebuilt from current src', '—', 30, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T32', 'MindAttic.Telemetry', 32, '2026-11-27', 'chore', 'open', 'Run tools/update-unity-plugin.ps1 so unity/com.mindattic.telemetry/Runtime/Plugins/MindAttic.Telemetry.dll (and .xml) carry the M.TELE-T28 orphan-sweep and M.TELE-T29 RecordTurn fixes; the DLL was last refreshed in bb9829c, before them', '—', 31, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T31', 'MindAttic.Telemetry', 31, '2026-11-27', 'feature', 'closed', 'The Unity plugin DLL is rebuilt from current src', 'children done', 30, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T32', 'MindAttic.Telemetry', 32, '2026-11-27', 'chore', 'closed', 'Run tools/update-unity-plugin.ps1 so unity/com.mindattic.telemetry/Runtime/Plugins/MindAttic.Telemetry.dll (and .xml) carry the M.TELE-T28 orphan-sweep and M.TELE-T29 RecordTurn fixes; the DLL was last refreshed in bb9829c, before them', 'f1b83aa', 31, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T33', 'MindAttic.Telemetry', 33, '2026-11-27', 'feature', 'open', 'GridGame records a session with the refreshed plugin', '—', 32, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T34', 'MindAttic.Telemetry', 34, '2026-11-27', 'chore', 'open', 'After the plugin refresh, run one GridGame.Unity editor battle and confirm a .ndjson session lands under R:\Telemetry\GridGameGaiden with SessionStart, Turn and SessionEnd lines that TelemetryReader.Flatten reads; record the path in --ref', '—', 33, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T35', 'MindAttic.Telemetry', 35, '2026-11-29', 'feature', 'closed', 'Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356)', 'ef359e9', 34, NULL);
@@ -15744,6 +15748,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T46', 'MindAttic.Telemetry', 46, '2026-11-30', 'feature', 'open', 'Refreshed plugin DLL is handed into a GridGame editor battle that writes .ndjson TelemetryReader flattens, proving Unity telemetry end to end.', '—', 45, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T47', 'MindAttic.Telemetry', 47, '2026-11-30', 'feature', 'open', 'Consumer verification works as one: after Telemetry''s references follow the Convergence rename (M.TELE-T36), one GridGame.Unity editor battle against the refreshed plugin (M.TELE-T34) writes a .ndjson session under R:\Telemetry\GridGameGaiden with SessionStart/Turn/SessionEnd that TelemetryReader.Flatten reads, proving the feature''s acceptance end to end', '—', 46, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T48', 'MindAttic.Telemetry', 48, '2026-11-30', 'feature', 'closed', 'Unity games call TelemetryUnity.Begin/RecordTurn/RecordEvent/Finish, backed by NewtonsoftTelemetryJson (dictionary keys verbatim) and UnityTelemetryLog (routes to Debug.Log), compiled against netstandard2.1 via the IsExternalInit polyfill so records compile for Unity', 'built: unity/com.mindattic.telemetry/Runtime/TelemetryUnity.cs, UnitySupport.cs, src/MindAttic.Telemetry/Internal/IsExternalInit.cs, 57ff529', 47, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TELE-T49', 'MindAttic.Telemetry', 49, '2026-11-30', 'feature', 'closed', 'Recording (M.TELE-T39) and Reading and Unity (M.TELE-T44) meet in one shared contract: Directory.Build.props compiles both under the same language rules, and TelemetrySessionTests.cs drives Telemetry.Begin through RecordTurn/RecordEvent/FinishAsync/orphan-recovery and reads the result back with TelemetryReader.Read/Flatten, proving the on-disk session format both features produce and consume', 'built: tests/MindAttic.Telemetry.Tests/TelemetrySessionTests.cs, Directory.Build.props, 57ff529', 48, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T1', 'MindAttic.Tickets', 1, '2026-10-12', 'feature', 'closed', 'Bootstrap MindAttic.Workflow: ticket engine (new/close/list/verify, codes check) and workspace jobs (status, prune, rollout)', 'M.FLOW-US-A1..A5, M.FLOW-US-B1..B3', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T2', 'MindAttic.Tickets', 2, '2026-10-12', 'fix', 'closed', 'Fake GitHub handler matched ''page=1'' inside ''per_page=100'', so a pagination test looped forever', '`FetchAsync_paginates_and_records_archived_and_topics_by_lowercased_slug`', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T3', 'MindAttic.Tickets', 3, '2026-10-12', 'fix', 'closed', 'Dependency scan skipped Unity''s Packages folder (case-insensitive ''packages'' skip), missing GridGameGaiden → MindAttic.Telemetry', '`Scan_finds_unity_manifest_project_reference_and_slnx_paths_into_sibling_repos`', 2, NULL);
@@ -16373,6 +16378,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T627', 'MindAttic.Tickets', 627, '2026-11-30', 'feature', 'open', 'What counts as source (extensions, product folders under vendor-looking paths, extensionless hooks) is one shared, documented setting the ledger, order and plan check all read, not regex text in code', '—', 626, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T628', 'MindAttic.Tickets', 628, '2026-11-30', 'feature', 'open', 'tickets plan check reports a container whose children do not cover it: parent acceptance clauses no child''s acceptance or summary addresses', '—', 627, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T629', 'MindAttic.Tickets', 629, '2026-11-30', 'fix', 'open', 'A CLI''s claim on a ticket outside its window''s repo strands it: the claimant''s repo-scope hook refuses the close and the commit gate refuses everyone else. A claim ends when its CLI exits or releases it (tickets ticket working <ID> --clear works from any window for the claimant), and a CLI cannot claim a ticket its window may not close', '—', 628, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T630', 'MindAttic.Tickets', 630, '2026-11-30', 'feature', 'open', 'Closing the last part of an open container with two or more parts does not roll the container up closed unless it has a closed membrane child; the roll-up says the membrane is missing instead (pyramid order enforced, not just checked)', '—', 629, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -192455,6 +192461,357 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190235, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190236, 'M.TELE-T48', '2026-12-01T05:53:02Z', 'label', NULL, 'level:story');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190237, 'M.TELE-T48', '2026-12-01T05:53:03Z', 'link', NULL, 'part-of M.TELE-T44');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190238, 'M.TELE-T44', '2026-12-01T05:53:03Z', 'link', NULL, 'M.TELE-T48 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190239, 'M.TELE-T49', '2026-12-01T05:53:20Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190240, 'M.TELE-T49', '2026-12-01T05:53:20Z', 'name', NULL, 'Session format proven end to end');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190241, 'M.TELE-T49', '2026-12-01T05:53:21Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190242, 'M.TELE-T49', '2026-12-01T05:53:21Z', 'link', NULL, 'part-of M.TELE-T38');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190243, 'M.TELE-T38', '2026-12-01T05:53:21Z', 'link', NULL, 'M.TELE-T49 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190244, 'M.TELE-T49', '2026-12-01T05:53:26Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190245, 'M.TELE-T49', '2026-12-01T05:53:27Z', 'link', NULL, 'requires M.TELE-T39');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190246, 'M.TELE-T39', '2026-12-01T05:53:27Z', 'link', NULL, 'M.TELE-T49 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190247, 'M.TELE-T49', '2026-12-01T05:53:28Z', 'link', NULL, 'requires M.TELE-T44');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190248, 'M.TELE-T44', '2026-12-01T05:53:28Z', 'link', NULL, 'M.TELE-T49 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190249, 'M.TIX-T630', '2026-12-01T05:53:33Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190250, 'M.TIX-T630', '2026-12-01T05:53:33Z', 'name', NULL, 'No roll-up without membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190251, 'M.TIX-T630', '2026-12-01T05:53:33Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190252, 'M.TIX-T630', '2026-12-01T05:53:34Z', 'link', NULL, 'part-of M.TIX-T547');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190253, 'M.TIX-T547', '2026-12-01T05:53:34Z', 'link', NULL, 'M.TIX-T630 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190254, 'M.TIX-T630', '2026-12-01T05:53:35Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190255, 'M.TIX-T630', '2026-12-01T05:53:35Z', 'priority', '0', '490');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190256, 'M.TELE-T2', '2026-12-01T05:54:23Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190257, 'M.TELE-T3', '2026-12-01T05:54:24Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190258, 'M.TELE-T4', '2026-12-01T05:54:25Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190259, 'M.TELE-T5', '2026-12-01T05:54:26Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190260, 'M.TELE-T2', '2026-12-01T05:54:27Z', 'link', NULL, 'part-of M.TELE-T45');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190261, 'M.TELE-T45', '2026-12-01T05:54:27Z', 'link', NULL, 'M.TELE-T2 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190262, 'M.TELE-T3', '2026-12-01T05:54:29Z', 'link', NULL, 'part-of M.TELE-T39');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190263, 'M.TELE-T39', '2026-12-01T05:54:29Z', 'link', NULL, 'M.TELE-T3 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190264, 'M.TELE-T4', '2026-12-01T05:54:31Z', 'link', NULL, 'part-of M.TELE-T40');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190265, 'M.TELE-T40', '2026-12-01T05:54:31Z', 'link', NULL, 'M.TELE-T4 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190266, 'M.TELE-T5', '2026-12-01T05:54:33Z', 'link', NULL, 'part-of M.TELE-T43');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190267, 'M.TELE-T43', '2026-12-01T05:54:33Z', 'link', NULL, 'M.TELE-T5 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190268, 'M.TELE-T3', '2026-12-01T05:54:43Z', 'link', NULL, 'part-of M.TELE-T42');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190269, 'M.TELE-T42', '2026-12-01T05:54:44Z', 'link', NULL, 'M.TELE-T3 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190270, 'M.TELE-T3', '2026-12-01T05:54:57Z', 'link', 'part-of M.TELE-T39', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190271, 'M.TELE-T39', '2026-12-01T05:54:58Z', 'link', 'M.TELE-T3 part-of', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190272, 'M.TELE-T46', '2026-12-01T05:55:41Z', 'description', 'Proposed by `tickets gaps M.TELE-T30` (membrane): Container has two children and no membrane-labelled child; one joining story must wire plugin output into the consumer path and prove the feature acceptance in a real session.', 'Refreshed plugin DLL is handed into a GridGame editor battle that writes .ndjson TelemetryReader flattens, proving Unity telemetry end to end.
+
+## Acceptance
+Given the Unity plugin DLL has been rebuilt from current src (M.TELE-T31) and Telemetry''s references follow the Convergence names (M.TELE-T33/M.TELE-T36)
+When one GridGame.Unity editor battle runs a session against that plugin
+Then a .ndjson file lands under R:\Telemetry\GridGameGaiden with SessionStart, Turn and SessionEnd lines, and TelemetryReader.Flatten reads it without error');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190273, 'M.TELE-T46', '2026-12-01T05:55:42Z', 'description', 'Refreshed plugin DLL is handed into a GridGame editor battle that writes .ndjson TelemetryReader flattens, proving Unity telemetry end to end.
+
+## Acceptance
+Given the Unity plugin DLL has been rebuilt from current src (M.TELE-T31) and Telemetry''s references follow the Convergence names (M.TELE-T33/M.TELE-T36)
+When one GridGame.Unity editor battle runs a session against that plugin
+Then a .ndjson file lands under R:\Telemetry\GridGameGaiden with SessionStart, Turn and SessionEnd lines, and TelemetryReader.Flatten reads it without error', 'Refreshed plugin DLL is handed into a GridGame editor battle that writes .ndjson TelemetryReader flattens, proving Unity telemetry end to end.
+
+## Acceptance
+Given the Unity plugin DLL has been rebuilt from current src (M.TELE-T31) and Telemetry''s references follow the Convergence names (M.TELE-T33/M.TELE-T36)
+When one GridGame.Unity editor battle runs a session against that plugin
+Then a .ndjson file lands under R:\Telemetry\GridGameGaiden with SessionStart, Turn and SessionEnd lines, and TelemetryReader.Flatten reads it without error
+
+## Why
+
+Unity games are a first-class telemetry consumer per M.TELE-T30; a refreshed plugin that only compiles proves nothing — the epic closes only once a real engine session is recorded and read back, catching stale DLLs, broken renames and unreadable sinks before a game ships on them.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190274, 'M.TELE-T47', '2026-12-01T05:55:49Z', 'description', NULL, 'Consumer verification works as one: after Telemetry''s references follow the Convergence rename (M.TELE-T36), one GridGame.Unity editor battle against the refreshed plugin (M.TELE-T34) writes a .ndjson session under R:\Telemetry\GridGameGaiden with SessionStart/Turn/SessionEnd that TelemetryReader.Flatten reads, proving the feature''s acceptance end to end
+
+## Acceptance
+Given Telemetry''s references follow the Convergence names (M.TELE-T36) and the plugin DLL is refreshed (M.TELE-T31/M.TELE-T32, which M.TELE-T34 requires)
+When the GridGame.Unity editor battle (M.TELE-T34) runs one session
+Then it writes to the correctly-named GridGameGaiden path and TelemetryReader.Flatten reads the resulting .ndjson without error');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190275, 'M.TELE-T47', '2026-12-01T05:55:50Z', 'description', 'Consumer verification works as one: after Telemetry''s references follow the Convergence rename (M.TELE-T36), one GridGame.Unity editor battle against the refreshed plugin (M.TELE-T34) writes a .ndjson session under R:\Telemetry\GridGameGaiden with SessionStart/Turn/SessionEnd that TelemetryReader.Flatten reads, proving the feature''s acceptance end to end
+
+## Acceptance
+Given Telemetry''s references follow the Convergence names (M.TELE-T36) and the plugin DLL is refreshed (M.TELE-T31/M.TELE-T32, which M.TELE-T34 requires)
+When the GridGame.Unity editor battle (M.TELE-T34) runs one session
+Then it writes to the correctly-named GridGameGaiden path and TelemetryReader.Flatten reads the resulting .ndjson without error', 'Consumer verification works as one: after Telemetry''s references follow the Convergence rename (M.TELE-T36), one GridGame.Unity editor battle against the refreshed plugin (M.TELE-T34) writes a .ndjson session under R:\Telemetry\GridGameGaiden with SessionStart/Turn/SessionEnd that TelemetryReader.Flatten reads, proving the feature''s acceptance end to end
+
+## Acceptance
+Given Telemetry''s references follow the Convergence names (M.TELE-T36) and the plugin DLL is refreshed (M.TELE-T31/M.TELE-T32, which M.TELE-T34 requires)
+When the GridGame.Unity editor battle (M.TELE-T34) runs one session
+Then it writes to the correctly-named GridGameGaiden path and TelemetryReader.Flatten reads the resulting .ndjson without error
+
+## Why
+
+T36 (renamed references) and T34 (the editor battle) each cover one half of the feature''s acceptance; nothing else proves the renamed consumer path and the live battle actually work together, so GridGame could still fail to record even with both tasks individually done.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190276, 'M.HELP-T29', '2026-12-01T05:56:17Z', 'description', NULL, '## Design
+
+### Parts
+- **M.HELP-T30** — Ships `MindAttic.Helpers` 1.0.0 (with XML docs) as a NuGet package onto `C:\LocalNuGet` so consuming apps reference one shared helpers library (**M.HELP-T31**).
+- **M.HELP-T32** — Ships the `ascii-align` .NET global tool to the same local feed and documents install/usage in `docs/overview.md` (**M.HELP-T33**).
+
+### Interfaces
+- **M.HELP-T30** exposes package id `MindAttic.Helpers` 1.0.0 + XML doc file on `C:\LocalNuGet`; takes nothing from **M.HELP-T32**.
+- **M.HELP-T32** exposes tool package `ascii-align` on `C:\LocalNuGet` and install steps via `dotnet tool install --global --add-source C:\LocalNuGet`; may reference the helpers library APIs if the tool needs them, otherwise only shares the feed path/convention with **M.HELP-T30**.
+- Consumers (apps/authors) bind only to the feed packages, not to project outputs.
+
+### Data
+- **NuGet packages** (`MindAttic.Helpers.1.0.0` + XML, `ascii-align` tool nupkg) — produced by this repo; stored on `C:\LocalNuGet` (local feed layout).
+- **Package metadata** (id, version 1.0.0, tool entry point) — owned by MindAttic.Helpers pack configuration.
+- **`docs/overview.md`** — owned by this repo; states how to install/run `ascii-align` from the local feed.
+- No credentials, plan, or cross-app message data in this container.
+
+### Order
+1. **M.HELP-T30** / **M.HELP-T31** first — library package must pack and land on `C:\LocalNuGet` with docs so the feed and versioning path are proven.
+2. **M.HELP-T32** / **M.HELP-T33** second — tool package uses the same feed; install + overview docs verified after the feed already serves a package.
+
+### Risks
+- Feed path missing or not a NuGet source → restore/install fails; detect with a clean `dotnet add package` / `dotnet tool install --add-source C:\LocalNuGet` on a throwaway project.
+- XML docs absent or not packed → IntelliSense empty; detect by inspecting the nupkg and a consumer IDE/build.
+- Tool manifest/entry point wrong → install succeeds but command missing; detect by running `ascii-align` after global install.
+- Version or id clash on the local feed → wrong asset restored; detect by listing feed packages and locking 1.0.0 in the acceptance reference.
+
+### Owners
+- Small shared helpers — MindAttic.Helpers
+- Shipping — MindAttic.Deploy + this repo’s `run.ps1` (local feed drop)
+- Documentation hub — MindAttic.Docs (content) + MindAttic.Docs.Wiki (site) for `docs/` flow; overview text authored here
+- All other platform concerns — none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190277, 'M.HELP-T42', '2026-12-01T05:56:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190278, 'M.HELP-T42', '2026-12-01T05:56:29Z', 'name', NULL, 'Local feed consumption');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190279, 'M.HELP-T42', '2026-12-01T05:56:30Z', 'link', NULL, 'part-of M.HELP-T29');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190280, 'M.HELP-T29', '2026-12-01T05:56:30Z', 'link', NULL, 'M.HELP-T42 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190281, 'M.HELP-T42', '2026-12-01T05:56:30Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190282, 'M.HELP-T42', '2026-12-01T05:56:30Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190283, 'M.HELP-T42', '2026-12-01T05:56:31Z', 'link', NULL, 'requires M.HELP-T30');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190284, 'M.HELP-T30', '2026-12-01T05:56:31Z', 'link', NULL, 'M.HELP-T42 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190285, 'M.HELP-T42', '2026-12-01T05:56:32Z', 'link', NULL, 'requires M.HELP-T32');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190286, 'M.HELP-T32', '2026-12-01T05:56:32Z', 'link', NULL, 'M.HELP-T42 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190287, 'M.HELP-T42', '2026-12-01T05:56:33Z', 'priority', '0', '900');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190288, 'M.HELP-T42', '2026-12-01T05:56:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190289, 'JFP-T32', '2026-12-01T05:57:05Z', 'description', NULL, '## Design
+
+### Parts
+- **JFP-T34** — Chooses which Jellyfin library to refresh when several share a collection type: configured name + type first, then first type match, then name match (story **JFP-T14**).
+- **JFP-T35** — Makes **MindAttic.Scheduler** job `JellyFinPoster.Refresh` the only runner; removes the Windows task, `scripts/register_scheduled_task.ps1`, setup steps, and bootstrap registration (story **JFP-T8**).
+
+### Interfaces
+- **JFP-T34** takes configured library name and collection type; exposes the chosen library id/handle to the refresh path.
+- **JFP-T35** takes no library logic from **JFP-T34**; it exposes a single Scheduler entrypoint that invokes the same refresh path **JFP-T34** feeds. Bootstrap/`Start.bat` no longer registers or assumes a Windows task.
+- Refresh runtime depends on **JFP-T34** for target selection and on **JFP-T35** for who may start it (Scheduler only).
+
+### Data
+- Configured library name and related settings: owned by **MindAttic.Vault**; read at selection time, not stored in env or local app config.
+- Jellyfin library list (type, name, id): read from Jellyfin at refresh; transient in-process; selection result is the library id passed into the update call.
+- Scheduler job declaration `JellyFinPoster.Refresh`: owned by **MindAttic.Scheduler** manifest; this repo does not keep its own schedule store.
+- Windows task `\MindAttic\JellyFinPoster`: removed, not migrated as data.
+
+### Order
+1. **JFP-T34** (and **JFP-T14**) first — selection must be correct before the only remaining runner calls refresh; pytest in `tests/` locks the three match cases.
+2. **JFP-T35** (and **JFP-T8**) second — point Scheduler at the fixed refresh path, then delete ps1/setup/bootstrap task registration so a fresh `Start.bat` leaves no `\MindAttic\JellyFinPoster` task.
+
+### Risks
+- Wrong library when two `movies` (e.g. Movies vs 4K Movies) share a type — catch with the three-case pytest under `tests/` before hand-off.
+- Dual runners (Scheduler + leftover Windows task) causing double refresh — catch by fresh `Start.bat` acceptance: no `\MindAttic\JellyFinPoster` task; confirm only `JellyFinPoster.Refresh` fires.
+- Bootstrap or docs still telling owners to register a task — catch by grepping setup/bootstrap for task registration after **JFP-T8**.
+- Vault name missing or mismatched — selection falls through to type/name rules; assert configured-name case in tests.
+
+### Owners
+- Scheduled jobs — **MindAttic.Scheduler**
+- Credentials and settings — **MindAttic.Vault**
+- Logging / telemetry — **MindAttic.Log** / **MindAttic.Telemetry** (if refresh emits run outcome; otherwise none beyond existing sink use)
+- All other platform concerns — none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190290, 'JFP-T33', '2026-12-01T05:57:21Z', 'description', NULL, '## Design
+
+### Parts
+- **JFP-T36** — Make JellyFinPoster install and run the standard MindAttic way (shared run menu / deploy folders, or an explicit non-deploy decision).
+- **JFP-T31** — Author `.agent/publish.json`: either package the script to `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` with the shared run menu, or record `kind none` with reason; `Get-Plan` must return that plan.
+- **JFP-T37** — Bring README/BIBLE-facing docs in line with the shipped script.
+- **JFP-T6** — Update `docs/overview.md` (and BIBLE) so Vault settings, Scheduler job, library pick rule, and the deploy decision match the code.
+
+### Interfaces
+- **JFP-T31 → Deploy / run path**: exposes the publish plan (`publish.json`) that Deploy and `run.ps1` consume; if deploying, Redeploy must leave a launching exe in Debug and Release.
+- **JFP-T31 → JFP-T6**: hands the settled deploy decision (package vs `kind none` + reason) so docs can state it accurately.
+- **JFP-T6 → readers / BIBLE**: exposes the current description of Vault usage, Scheduler job, library pick rule, and ship path; takes facts only from the landed script and JFP-T31 decision—no new behavior.
+- **JFP-T36 / JFP-T37**: no direct runtime API between them; JFP-T37 depends on JFP-T36’s decision being fixed before docs freeze.
+
+### Data
+- **`.agent/publish.json`** — owned by this repo (JFP-T31); plan shape for Get-Plan / Deploy (`kind`, targets under `R:\MindAttic\Apps\JellyFinPoster\…`, or `kind none` + reason).
+- **Deployed app folders** — owned by Deploy layout; this repo only populates them when the plan says so.
+- **Vault settings** (keys/config the script resolves) — owned by MindAttic.Vault; JellyFinPoster only references them.
+- **Scheduler job declaration** — owned by MindAttic.Scheduler manifest; script/docs describe the job, do not redefine scheduling elsewhere.
+- **`docs/overview.md` / BIBLE copy** — owned by this repo (JFP-T6); describes Vault, Scheduler, library pick rule, deploy decision as they are.
+
+### Order
+1. **JFP-T31** — ship path must be decided and wired before anything can “ship like every app” or be documented.
+2. **JFP-T36** — closes when JFP-T31’s plan works end-to-end (Get-Plan + Redeploy behavior if deploying).
+3. **JFP-T6** — docs after the deploy decision and script behavior are stable.
+4. **JFP-T37** — closes when overview/BIBLE match the landed code.
+5. **JFP-T33** — epic done when JFP-T36 and JFP-T37 are done.
+
+### Risks
+- **Ambiguous ship kind** — plan half-deploy / half-`none`; tell early: `Get-Plan` output and missing or unexpected exes after Redeploy.
+- **Docs drift** — overview still describes old paths or invents settings; tell early: diff overview against actual Vault keys, Scheduler manifest entry, and `publish.json`.
+- **Non-standard install** — bypassing Deploy folders or shared run menu; tell early: launch path not under `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` when kind is deploy.
+- **Scheduler/Vault implied in-repo** — job or secrets redefined locally; tell early: any new cron/secret store outside Scheduler/Vault.
+
+### Owners
+- **Shipping** — MindAttic.Deploy + this repo’s `run.ps1` / `.agent/publish.json` (JFP-T31)
+- **Credentials and settings** — MindAttic.Vault (documented/used, not re-implemented)
+- **Scheduled jobs** — MindAttic.Scheduler (job described/declared there)
+- **Documentation hub** — MindAttic.Docs + MindAttic.Docs.Wiki (repo `docs/` flows upstream; no wiki edits here)
+- **All other platform concerns** — none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190291, 'JFP-T34', '2026-12-01T05:57:33Z', 'description', NULL, '## Design
+
+### Parts
+- **JFP-T14** — Fix `get_library_item_id` so library lookup prefers a VirtualFolder that matches both `CollectionType` and the configured name, then first type match, then name-only match; add a pytest in `tests/` for all three cases (T3.1.1 / MS-35).
+
+### Interfaces
+- **JFP-T14** exposes the corrected lookup used by poster update paths: input is collection type plus configured library name; output is the chosen VirtualFolder / item id. It takes VirtualFolder list and type/name from the Jellyfin side and the configured name from settings (Vault-backed `JF_*_LIBRARY_NAME` / Vault library name). No other container children.
+
+### Data
+- **Configured library name** — owned by settings via **MindAttic.Vault** (`JF_*_LIBRARY_NAME` / Vault library name); read-only here.
+- **VirtualFolders** (CollectionType, name, ids) — from Jellyfin at call time; not stored by this feature.
+- **Selected library item id** — returned by `get_library_item_id` to callers; ephemeral, owned by JellyFinPoster runtime.
+
+### Order
+1. **JFP-T14** — sole child; implements the preference order and the three-case pytest. Nothing else in JFP-T34 depends on a prior sibling.
+
+### Risks
+- Wrong folder still chosen when names partially overlap or type strings differ in casing/format — catch with the three pytest cases (both-match, type-only, name-only) and a real dual-`movies` library pair.
+- Config name missing or empty falls through unexpectedly — assert fallback order in tests and log which match rule fired.
+- Call sites assuming “first type wins” break — grep callers of `get_library_item_id` after the change; run existing poster update paths against two same-type libraries.
+
+### Owners
+- Credentials and settings → **MindAttic.Vault** (configured library names).
+- All other platform concerns → none.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190292, 'JFP-T35', '2026-12-01T05:57:45Z', 'description', NULL, '## Design
+
+### Parts
+- **JFP-T8**: Remove `scripts/register_scheduled_task.ps1`, its README/setup steps, and any bootstrap path that registers `\MindAttic\JellyFinPoster`, so the only runner is the Scheduler job `JellyFinPoster.Refresh` (delivered by **M.SCHD-T7**).
+
+### Interfaces
+- **JFP-T8 → bootstrap / `Start.bat`**: stops calling task registration; fresh start must leave no Windows task.
+- **JFP-T8 → docs/README**: drops scheduled-task setup instructions; points operators at Scheduler, not local PS1.
+- **JFP-T8 ← M.SCHD-T7**: depends on the Scheduler manifest job existing; this container does not declare or re-implement the job.
+
+### Data
+- **Windows task `\MindAttic\JellyFinPoster`**: must not be created; ownership of schedule moves to Scheduler (not this repo).
+- **Script `scripts/register_scheduled_task.ps1`**: deleted; no remaining registration payload in JellyFinPoster.
+- **No app credentials/settings or job state** stored here for scheduling; recurrence lives in MindAttic.Scheduler’s manifest.
+
+### Order
+1. **M.SCHD-T7** (required first): Scheduler job `JellyFinPoster.Refresh` must exist before local registration is removed.
+2. **JFP-T8**: retire script, README steps, and bootstrap registration once the Scheduler job is the runner.
+3. **JFP-T35** closes when **JFP-T8** meets acceptance (fresh `Start.bat` → no `\MindAttic\JellyFinPoster` task).
+
+### Risks
+- Removing registration before **M.SCHD-T7** ships → refresh never runs; tell early by checking Scheduler manifest/job presence before merge.
+- Bootstrap or docs still mention/register the task → acceptance fails; tell early with a clean-machine `Start.bat` run and task-store query for `\MindAttic\JellyFinPoster`.
+- Orphaned script left in tree → operators reintroduce the old path; tell early by repo search for `register_scheduled_task` and task-registration calls.
+
+### Owners
+- Scheduled jobs → **MindAttic.Scheduler**
+- Shipping (`run.ps1` / Start bootstrap behavior only as touched by removal) → **MindAttic.Deploy** + this repo’s `run.ps1` / Start path
+- Credentials and settings → none
+- Model calls → none
+- The plan → none
+- Agent execution / standard / sessions → none
+- App-to-app messages → none
+- Notifications → none
+- Logging / telemetry → none
+- Files / documents → none
+- Other platform concerns in the table → none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190293, 'JFP-T36', '2026-12-01T05:58:00Z', 'description', NULL, '## Design
+
+### Parts
+- **JFP-T31** — Decide and wire JellyFinPoster’s deploy plan: either a `.agent\publish.json` that packages the Python entry (`jellyfin_poster.py` / Start.bat) into `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` with the shared run menu, or `kind none` with the reason recorded, so Get-Plan and Redeploy behave like every other MindAttic app.
+
+### Interfaces
+- **JFP-T31** takes the shared deploy templates and library (`Write-RunPs1` / `Write-RunBat`, `Invoke-AppRun` in deploy-lib) and the Get-Plan / Redeploy contract from the shipping platform; it exposes a resolvable plan to Get-Plan and, if deploying, Debug/Release launch paths plus menu actions Run Debug / Run Release.
+- **JFP-T36** exposes only the outcome that JellyFinPoster installs and runs the standard way; it takes no product APIs from other JellyFinPoster features.
+
+### Data
+- **Owned by this repo:** `.agent\publish.json` (kind, package recipe or explicit `none` + reason), `run.ps1` / `run.bat`, and any override block when Get-Plan cannot detect a project; noted exe paths on JFP-T31 after Redeploy.
+- **Owned by shipping platform:** layout under `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}\`, shared run menu behavior, plan schema returned by Get-Plan.
+- **Passed, not stored here:** Redeploy / DryRun flags; no credentials, ticket graph, or app domain data.
+
+### Order
+1. **JFP-T31** first and only — nothing else in JFP-T36 can be verified until Get-Plan returns the plan and, if kind deploys, Redeploy leaves a launching artifact in both folders and Run Debug/Release start it.
+- Why: JFP-T36 is the feature envelope; JFP-T31 is the sole concrete work (SPEC T4.1.1). Downstream path repoints and path notes depend on a proven R: layout. Old `C:\Apps` cleanup stays outside (requires this, separate ticket).
+
+### Risks
+- Get-Plan still finds no project → plan missing or wrong kind; detect with `.\run.ps1 -Redeploy -DryRun` and inspect returned plan before real Redeploy.
+- PyInstaller (or chosen packager) produces a non-launching exe → Run Debug/Release fail; detect by menu launch and immediate quit smoke only.
+- Hand-rolled or `C:\Apps`-era run.ps1 left in place → dual layouts; detect by path notes on JFP-T31 and by confirming only `R:\MindAttic\Apps\JellyFinPoster\...` is used.
+- Accidental touch of Capture/Media/Preview or deleting old `C:\Apps` copies here → out of scope; do not perform those steps on this ticket.
+
+### Owners
+- **Shipping** — MindAttic.Deploy + this repo’s `run.ps1` (JFP-T31 adopts templates and standard R: layout).
+- All other platform concerns — none.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190294, 'JFP-T37', '2026-12-01T05:58:16Z', 'description', NULL, '## Design
+
+### Parts
+- **JFP-T6** — Bring `docs/overview.md` (and BIBLE) in line with the landed code: Vault settings/key (`.env` import-once/fallback), nightly run as MindAttic.Scheduler job `JellyFinPoster.Refresh` (no Windows task/register script after JFP-T8), library pick rule (JFP-T14), and deploy decision (JFP-T31).
+
+### Interfaces
+- **JFP-T6** takes finished behavior and decisions from **JFP-T8**, **JFP-T14**, and **JFP-T31** (read-only: how settings resolve, how the job is declared/run, pick rule, deploy path). Exposes updated `docs/overview.md` / BIBLE text to humans and to the docs→wiki pipeline; no runtime API to other product parts.
+
+### Data
+- **Owned by this repo:** `docs/overview.md` and BIBLE prose (descriptions only; not live config).
+- **Referenced, not owned:** Vault key/settings resolution (MindAttic.Vault); job name/manifest entry `JellyFinPoster.Refresh` (MindAttic.Scheduler); library pick rule and deploy layout from JFP-T14 / JFP-T31 (product decisions already made).
+- Nothing new is stored at runtime; no credentials or settings values are copied into docs beyond how they are obtained.
+
+### Order
+1. **JFP-T6** last among its dependencies — requires **JFP-T8**, **JFP-T14**, **JFP-T31** so the overview describes the script as built, not as planned. Only child in **JFP-T37**, so container order is that single task once the three requires are done.
+
+### Risks
+- Docs drift if JFP-T8/T14/T31 behavior changed after those tickets closed — tell early by diffing overview claims against Vault usage, Scheduler manifest job `JellyFinPoster.Refresh`, pick-rule code, and deploy/`run.ps1` layout before merge.
+- Stale “Windows task / register script” language left in — grep overview/BIBLE for task-scheduler/register wording after JFP-T8.
+- Wiki/hub still shows old README content — confirm `docs/overview.md` is the source the pointer/README path expects and that the docs pipeline picks it up.
+- Over-documenting secrets (real keys in prose) — review that only resolution path (Vault / `.env` once) is described.
+
+### Owners
+- Credentials and settings → **MindAttic.Vault**
+- Scheduled jobs → **MindAttic.Scheduler**
+- Shipping → **MindAttic.Deploy** + this repo’s `run.ps1`
+- Documentation hub → **MindAttic.Docs** (content) + **MindAttic.Docs.Wiki** (site)
+- Model calls, plan, agent execution/standard, sessions, relay, notifications, logging/telemetry, files/export, helpers, UI, sign-in, browser/media/voice, automation, engines, scholarly, art → **none**');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190295, 'M.TELE-T32', '2026-12-01T05:59:32Z', 'working', NULL, '052149cb-a0ff-46fa-ad62-be9f9ab66203');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190296, 'JFP-T35', '2026-12-01T05:59:43Z', 'link', NULL, 'requires JFP-T34');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190297, 'JFP-T34', '2026-12-01T05:59:43Z', 'link', NULL, 'JFP-T35 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190298, 'JFP-T37', '2026-12-01T05:59:45Z', 'link', NULL, 'requires JFP-T36');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190299, 'JFP-T36', '2026-12-01T05:59:45Z', 'link', NULL, 'JFP-T37 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190300, 'M.TELE-T32', '2026-12-01T06:00:55Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190301, 'M.TELE-T32', '2026-12-01T06:00:55Z', 'ref', '—', 'f1b83aa');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190302, 'M.TELE-T31', '2026-12-01T06:00:55Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190303, 'M.TELE-T31', '2026-12-01T06:00:55Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190304, 'M.TELE-T31', '2026-12-01T06:00:55Z', 'rollup', NULL, 'M.TELE-T32');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190305, 'M.TELE-T32', '2026-12-01T06:01:00Z', 'working', '052149cb-a0ff-46fa-ad62-be9f9ab66203', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190306, 'M.HELP-T43', '2026-12-01T06:01:12Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190307, 'M.HELP-T43', '2026-12-01T06:01:12Z', 'name', NULL, 'Repo tooling');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190308, 'M.HELP-T43', '2026-12-01T06:01:12Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190309, 'M.HELP-T43', '2026-12-01T06:01:13Z', 'link', NULL, 'part-of M.HELP-T37');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190310, 'M.HELP-T37', '2026-12-01T06:01:13Z', 'link', NULL, 'M.HELP-T43 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190311, 'M.HELP-T44', '2026-12-01T06:01:20Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190312, 'M.HELP-T44', '2026-12-01T06:01:20Z', 'name', NULL, 'Build settings and run menu');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190313, 'M.HELP-T44', '2026-12-01T06:01:21Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190314, 'M.HELP-T44', '2026-12-01T06:01:21Z', 'link', NULL, 'part-of M.HELP-T43');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190315, 'M.HELP-T43', '2026-12-01T06:01:21Z', 'link', NULL, 'M.HELP-T44 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190316, 'M.HELP-T45', '2026-12-01T06:01:22Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190317, 'M.HELP-T45', '2026-12-01T06:01:22Z', 'name', NULL, 'Codex documentation pipeline');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190318, 'M.HELP-T45', '2026-12-01T06:01:23Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190319, 'M.HELP-T45', '2026-12-01T06:01:23Z', 'link', NULL, 'part-of M.HELP-T43');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190320, 'M.HELP-T43', '2026-12-01T06:01:24Z', 'link', NULL, 'M.HELP-T45 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190321, 'M.HELP-T42', '2026-12-01T06:02:17Z', 'description', 'Proposed by `tickets gaps M.HELP-T29` (membrane): Container acceptance needs one joining story that shares the feed layout, pack-to-consume flow, and proves library plus tool are consumable together; no child is labelled membrane.', 'Proposed by `tickets gaps M.HELP-T29` (membrane): Container acceptance needs one joining story that shares the feed layout, pack-to-consume flow, and proves library plus tool are consumable together; no child is labelled membrane.
+
+## Why
+
+E2 has two features (library package, ascii-align tool) and no story proves they are both actually consumable from the same local feed; without this, each could pack cleanly yet still fail for a real consumer (wrong feed path, missing dependency, id mismatch) with nothing catching it.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190322, 'M.HELP-T42', '2026-12-01T06:02:42Z', 'description', 'Proposed by `tickets gaps M.HELP-T29` (membrane): Container acceptance needs one joining story that shares the feed layout, pack-to-consume flow, and proves library plus tool are consumable together; no child is labelled membrane.
+
+## Why
+
+E2 has two features (library package, ascii-align tool) and no story proves they are both actually consumable from the same local feed; without this, each could pack cleanly yet still fail for a real consumer (wrong feed path, missing dependency, id mismatch) with nothing catching it.', 'Proposed by `tickets gaps M.HELP-T29` (membrane): Container acceptance needs one joining story that shares the feed layout, pack-to-consume flow, and proves library plus tool are consumable together; no child is labelled membrane.
+
+## Why
+
+E2 has two features (library package, ascii-align tool) and no story proves they are both actually consumable from the same local feed; without this, each could pack cleanly yet still fail for a real consumer (wrong feed path, missing dependency, id mismatch) with nothing catching it.
+
+## Acceptance
+
+Given MindAttic.Helpers 1.0.0 and ascii-align are both packed to C:\LocalNuGet, when a consuming app adds a PackageReference to MindAttic.Helpers 1.0.0 and an author runs `dotnet tool install --global --add-source C:\LocalNuGet MindAttic.Helpers.Ascii.Tool`, then the app builds with IntelliSense docs and the `ascii-align` command runs, using only that local feed.');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -196714,6 +197071,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T35', 'approved', 0, '2026-11-29T20:23:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T36', 'approved', 0, '2026-11-29T21:16:09Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T4', 'approved', 5, '2026-10-21T04:35:35Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T42', 'approved', 900, '2026-12-01T05:56:47Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T5', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T6', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.HELP-T7', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
@@ -198544,6 +198902,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T628', 'approved', 0, '2026-12-01T05:44:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T629', 'proposed', 490, '2026-12-01T05:51:56Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T63', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T630', 'approved', 490, '2026-12-01T05:53:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T66', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T67', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T68', 'approved', 0, '2026-10-25T21:04:39Z', NULL);
@@ -208186,6 +208545,8 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33121, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33122, 'DNHA-T45', 'ryand', '2026-12-01T05:46:57Z', 'Drafted PART2_LOG.md entry (append under L13, in Dissertation.NestedHierarchyAbstraction, commit by path under DNHA-T38, in that repo''s own window):  **L14. Repo 9, Unstuck: a repo already finished by the time its own build-up CLI opened.** A subagent of the coordinating session had already run the comb and build before this CLI started (everything pushed): ledger before 0 of 24 (no ledger had existed), filed and closed in one pass as built stories UNS-T53 (`Directory.Build.props` and `run.ps1`, the shared R: deploy) and UNS-T54 (the installed tray app keeps its own Start Menu shortcut and removes the pre-Scheduler logon task versions). Debt UNS-T56 split a `StartupRegistrar` test out of the hotkey gesture tests into its own file, one feature per test file. Two membranes: UNS-T55 recorded `App.xaml`/`App.xaml.cs`, already the tray app''s single-instance composition root joining its hotkeys/settings, recovery runner and startup housekeeping, as epic E2''s built membrane under R13/R17 (a pre-existing entry point, no fresh run needed); UNS-T57 built and closed epic ''R: cutover'' on a recorded joined-flow run â€” the installed exe''s running pid confirmed on R:, a check-mode run of `unstuck.ps1 -Check -NoLog` logging nothing, and a fixed-string repo search finding `C:\Apps\Unstuck` only in the installer''s own v1 cleanup and status prose (R9''s evidence bar). Ledger after: 24 of 24. This CLI''s own work, once it opened: re-ran `tickets ledger`/`plan check`/`membranes` honestly (R12) and found nothing left to comb, reason about, or build â€” zero open containers, zero open leaves, every container with two or more parts already membraned. The one thing stale was `docs/USER_STORIES.md`: UNS-T40 and UNS-T57 had closed in the ticket database without a regenerated copy riding in the same commit, so the checked-in file still showed them open. Filed and closed UNS-T58 to resync it (and `docs/CODE_LEDGER.md`''s regen-command text) in its own commit, 2d5d470. Owner step left: MS-75 check #2 (signoff) â€” press Ctrl+Alt+U once and see the recovery report, with C:\Apps\Unstuck already gone. Refinement (R20): closing a ticket must regenerate `docs/USER_STORIES.md` in the same commit, or the generated file drifts from the ticket database''s own closed/open state and needs a follow-up sync chore to catch it back up, as it did here. Also confirms, from the near-miss: a repo can arrive at its own build-up CLI already done by another session''s subagent working ahead of it; the method''s answer is the same honest re-check (ledger, plan check, membranes) rather than trusting the hand-off, and it cost nothing beyond this one stale-file catch.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33123, 'DNHA-T44', 'ryand', '2026-12-01T05:51:29Z', 'Done: L14 9b803f6; ch10 section 10.9 Scoped CLIs and assembly 6faf4d3; root docs/MASTER_PLAN.md + ECOSYSTEM link e5881ce (MAT-T486); export V2 (57,399 words) 26d387e. Left for coordinator: one-line MASTER_PLAN link in mindattic-agent-standard/AGENTS.md.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33124, 'MAT-T485', 'ryand', '2026-12-01T05:53:09Z', 'Started repo CLIs 12 MindAttic.Helpers, 13 MindPuck.Web, 14 JellyFinPoster (brief e84b05a).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33125, 'M.TELE-T32', 'ryand', '2026-12-01T06:00:51Z', 'The plugin DLL/XML were rebuilt from current src via tools/update-unity-plugin.ps1, now carrying the M.TELE-T28 orphan-sweep and M.TELE-T29 RecordTurn fixes; interface: unity/com.mindattic.telemetry/Runtime/Plugins/MindAttic.Telemetry.dll + .xml, loaded by any Unity project referencing this package by path; built at commit f1b83aa; the next tier (M.TELE-T34/M.TELE-T46/M.TELE-T47, which verify a real GridGame.Unity session with this refreshed plugin) can now proceed');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33126, 'M.HELP-T42', 'ryand', '2026-12-01T06:02:17Z', 'Acceptance: Given MindAttic.Helpers 1.0.0 and ascii-align are both packed to C:\LocalNuGet, when a consuming app adds a PackageReference to MindAttic.Helpers 1.0.0 and an author runs dotnet tool install --global --add-source C:\LocalNuGet MindAttic.Helpers.Ascii.Tool, then the app builds with IntelliSense docs and the ascii-align command runs, using only that local feed.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -219785,6 +220146,194 @@ Steps:
 5. Note the two exe paths on this ticket. If an old copy of this repo''s build exists anywhere other than R:\MindAttic\Apps (beyond what a cleanup ticket already covers), say so in that note.
 
 Do not delete any old C:\Apps copy here. That is the separate cleanup ticket under MAT-T261, which requires this one, so nothing is removed before the R:\ copy is proven. Never touch R:\MindAttic\Capture, \Media or \Preview. Verification is build-and-launch only, with no test suites. Commit in this repo by path, with this ticket''s ID.', '2026-11-27T00:02:38Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JFP-T32', '## Design
+
+### Parts
+- **JFP-T34** — Chooses which Jellyfin library to refresh when several share a collection type: configured name + type first, then first type match, then name match (story **JFP-T14**).
+- **JFP-T35** — Makes **MindAttic.Scheduler** job `JellyFinPoster.Refresh` the only runner; removes the Windows task, `scripts/register_scheduled_task.ps1`, setup steps, and bootstrap registration (story **JFP-T8**).
+
+### Interfaces
+- **JFP-T34** takes configured library name and collection type; exposes the chosen library id/handle to the refresh path.
+- **JFP-T35** takes no library logic from **JFP-T34**; it exposes a single Scheduler entrypoint that invokes the same refresh path **JFP-T34** feeds. Bootstrap/`Start.bat` no longer registers or assumes a Windows task.
+- Refresh runtime depends on **JFP-T34** for target selection and on **JFP-T35** for who may start it (Scheduler only).
+
+### Data
+- Configured library name and related settings: owned by **MindAttic.Vault**; read at selection time, not stored in env or local app config.
+- Jellyfin library list (type, name, id): read from Jellyfin at refresh; transient in-process; selection result is the library id passed into the update call.
+- Scheduler job declaration `JellyFinPoster.Refresh`: owned by **MindAttic.Scheduler** manifest; this repo does not keep its own schedule store.
+- Windows task `\MindAttic\JellyFinPoster`: removed, not migrated as data.
+
+### Order
+1. **JFP-T34** (and **JFP-T14**) first — selection must be correct before the only remaining runner calls refresh; pytest in `tests/` locks the three match cases.
+2. **JFP-T35** (and **JFP-T8**) second — point Scheduler at the fixed refresh path, then delete ps1/setup/bootstrap task registration so a fresh `Start.bat` leaves no `\MindAttic\JellyFinPoster` task.
+
+### Risks
+- Wrong library when two `movies` (e.g. Movies vs 4K Movies) share a type — catch with the three-case pytest under `tests/` before hand-off.
+- Dual runners (Scheduler + leftover Windows task) causing double refresh — catch by fresh `Start.bat` acceptance: no `\MindAttic\JellyFinPoster` task; confirm only `JellyFinPoster.Refresh` fires.
+- Bootstrap or docs still telling owners to register a task — catch by grepping setup/bootstrap for task registration after **JFP-T8**.
+- Vault name missing or mismatched — selection falls through to type/name rules; assert configured-name case in tests.
+
+### Owners
+- Scheduled jobs — **MindAttic.Scheduler**
+- Credentials and settings — **MindAttic.Vault**
+- Logging / telemetry — **MindAttic.Log** / **MindAttic.Telemetry** (if refresh emits run outcome; otherwise none beyond existing sink use)
+- All other platform concerns — none', '2026-12-01T05:57:05Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JFP-T33', '## Design
+
+### Parts
+- **JFP-T36** — Make JellyFinPoster install and run the standard MindAttic way (shared run menu / deploy folders, or an explicit non-deploy decision).
+- **JFP-T31** — Author `.agent/publish.json`: either package the script to `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` with the shared run menu, or record `kind none` with reason; `Get-Plan` must return that plan.
+- **JFP-T37** — Bring README/BIBLE-facing docs in line with the shipped script.
+- **JFP-T6** — Update `docs/overview.md` (and BIBLE) so Vault settings, Scheduler job, library pick rule, and the deploy decision match the code.
+
+### Interfaces
+- **JFP-T31 → Deploy / run path**: exposes the publish plan (`publish.json`) that Deploy and `run.ps1` consume; if deploying, Redeploy must leave a launching exe in Debug and Release.
+- **JFP-T31 → JFP-T6**: hands the settled deploy decision (package vs `kind none` + reason) so docs can state it accurately.
+- **JFP-T6 → readers / BIBLE**: exposes the current description of Vault usage, Scheduler job, library pick rule, and ship path; takes facts only from the landed script and JFP-T31 decision—no new behavior.
+- **JFP-T36 / JFP-T37**: no direct runtime API between them; JFP-T37 depends on JFP-T36’s decision being fixed before docs freeze.
+
+### Data
+- **`.agent/publish.json`** — owned by this repo (JFP-T31); plan shape for Get-Plan / Deploy (`kind`, targets under `R:\MindAttic\Apps\JellyFinPoster\…`, or `kind none` + reason).
+- **Deployed app folders** — owned by Deploy layout; this repo only populates them when the plan says so.
+- **Vault settings** (keys/config the script resolves) — owned by MindAttic.Vault; JellyFinPoster only references them.
+- **Scheduler job declaration** — owned by MindAttic.Scheduler manifest; script/docs describe the job, do not redefine scheduling elsewhere.
+- **`docs/overview.md` / BIBLE copy** — owned by this repo (JFP-T6); describes Vault, Scheduler, library pick rule, deploy decision as they are.
+
+### Order
+1. **JFP-T31** — ship path must be decided and wired before anything can “ship like every app” or be documented.
+2. **JFP-T36** — closes when JFP-T31’s plan works end-to-end (Get-Plan + Redeploy behavior if deploying).
+3. **JFP-T6** — docs after the deploy decision and script behavior are stable.
+4. **JFP-T37** — closes when overview/BIBLE match the landed code.
+5. **JFP-T33** — epic done when JFP-T36 and JFP-T37 are done.
+
+### Risks
+- **Ambiguous ship kind** — plan half-deploy / half-`none`; tell early: `Get-Plan` output and missing or unexpected exes after Redeploy.
+- **Docs drift** — overview still describes old paths or invents settings; tell early: diff overview against actual Vault keys, Scheduler manifest entry, and `publish.json`.
+- **Non-standard install** — bypassing Deploy folders or shared run menu; tell early: launch path not under `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` when kind is deploy.
+- **Scheduler/Vault implied in-repo** — job or secrets redefined locally; tell early: any new cron/secret store outside Scheduler/Vault.
+
+### Owners
+- **Shipping** — MindAttic.Deploy + this repo’s `run.ps1` / `.agent/publish.json` (JFP-T31)
+- **Credentials and settings** — MindAttic.Vault (documented/used, not re-implemented)
+- **Scheduled jobs** — MindAttic.Scheduler (job described/declared there)
+- **Documentation hub** — MindAttic.Docs + MindAttic.Docs.Wiki (repo `docs/` flows upstream; no wiki edits here)
+- **All other platform concerns** — none', '2026-12-01T05:57:21Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JFP-T34', '## Design
+
+### Parts
+- **JFP-T14** — Fix `get_library_item_id` so library lookup prefers a VirtualFolder that matches both `CollectionType` and the configured name, then first type match, then name-only match; add a pytest in `tests/` for all three cases (T3.1.1 / MS-35).
+
+### Interfaces
+- **JFP-T14** exposes the corrected lookup used by poster update paths: input is collection type plus configured library name; output is the chosen VirtualFolder / item id. It takes VirtualFolder list and type/name from the Jellyfin side and the configured name from settings (Vault-backed `JF_*_LIBRARY_NAME` / Vault library name). No other container children.
+
+### Data
+- **Configured library name** — owned by settings via **MindAttic.Vault** (`JF_*_LIBRARY_NAME` / Vault library name); read-only here.
+- **VirtualFolders** (CollectionType, name, ids) — from Jellyfin at call time; not stored by this feature.
+- **Selected library item id** — returned by `get_library_item_id` to callers; ephemeral, owned by JellyFinPoster runtime.
+
+### Order
+1. **JFP-T14** — sole child; implements the preference order and the three-case pytest. Nothing else in JFP-T34 depends on a prior sibling.
+
+### Risks
+- Wrong folder still chosen when names partially overlap or type strings differ in casing/format — catch with the three pytest cases (both-match, type-only, name-only) and a real dual-`movies` library pair.
+- Config name missing or empty falls through unexpectedly — assert fallback order in tests and log which match rule fired.
+- Call sites assuming “first type wins” break — grep callers of `get_library_item_id` after the change; run existing poster update paths against two same-type libraries.
+
+### Owners
+- Credentials and settings → **MindAttic.Vault** (configured library names).
+- All other platform concerns → none.', '2026-12-01T05:57:33Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JFP-T35', '## Design
+
+### Parts
+- **JFP-T8**: Remove `scripts/register_scheduled_task.ps1`, its README/setup steps, and any bootstrap path that registers `\MindAttic\JellyFinPoster`, so the only runner is the Scheduler job `JellyFinPoster.Refresh` (delivered by **M.SCHD-T7**).
+
+### Interfaces
+- **JFP-T8 → bootstrap / `Start.bat`**: stops calling task registration; fresh start must leave no Windows task.
+- **JFP-T8 → docs/README**: drops scheduled-task setup instructions; points operators at Scheduler, not local PS1.
+- **JFP-T8 ← M.SCHD-T7**: depends on the Scheduler manifest job existing; this container does not declare or re-implement the job.
+
+### Data
+- **Windows task `\MindAttic\JellyFinPoster`**: must not be created; ownership of schedule moves to Scheduler (not this repo).
+- **Script `scripts/register_scheduled_task.ps1`**: deleted; no remaining registration payload in JellyFinPoster.
+- **No app credentials/settings or job state** stored here for scheduling; recurrence lives in MindAttic.Scheduler’s manifest.
+
+### Order
+1. **M.SCHD-T7** (required first): Scheduler job `JellyFinPoster.Refresh` must exist before local registration is removed.
+2. **JFP-T8**: retire script, README steps, and bootstrap registration once the Scheduler job is the runner.
+3. **JFP-T35** closes when **JFP-T8** meets acceptance (fresh `Start.bat` → no `\MindAttic\JellyFinPoster` task).
+
+### Risks
+- Removing registration before **M.SCHD-T7** ships → refresh never runs; tell early by checking Scheduler manifest/job presence before merge.
+- Bootstrap or docs still mention/register the task → acceptance fails; tell early with a clean-machine `Start.bat` run and task-store query for `\MindAttic\JellyFinPoster`.
+- Orphaned script left in tree → operators reintroduce the old path; tell early by repo search for `register_scheduled_task` and task-registration calls.
+
+### Owners
+- Scheduled jobs → **MindAttic.Scheduler**
+- Shipping (`run.ps1` / Start bootstrap behavior only as touched by removal) → **MindAttic.Deploy** + this repo’s `run.ps1` / Start path
+- Credentials and settings → none
+- Model calls → none
+- The plan → none
+- Agent execution / standard / sessions → none
+- App-to-app messages → none
+- Notifications → none
+- Logging / telemetry → none
+- Files / documents → none
+- Other platform concerns in the table → none', '2026-12-01T05:57:45Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JFP-T36', '## Design
+
+### Parts
+- **JFP-T31** — Decide and wire JellyFinPoster’s deploy plan: either a `.agent\publish.json` that packages the Python entry (`jellyfin_poster.py` / Start.bat) into `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}` with the shared run menu, or `kind none` with the reason recorded, so Get-Plan and Redeploy behave like every other MindAttic app.
+
+### Interfaces
+- **JFP-T31** takes the shared deploy templates and library (`Write-RunPs1` / `Write-RunBat`, `Invoke-AppRun` in deploy-lib) and the Get-Plan / Redeploy contract from the shipping platform; it exposes a resolvable plan to Get-Plan and, if deploying, Debug/Release launch paths plus menu actions Run Debug / Run Release.
+- **JFP-T36** exposes only the outcome that JellyFinPoster installs and runs the standard way; it takes no product APIs from other JellyFinPoster features.
+
+### Data
+- **Owned by this repo:** `.agent\publish.json` (kind, package recipe or explicit `none` + reason), `run.ps1` / `run.bat`, and any override block when Get-Plan cannot detect a project; noted exe paths on JFP-T31 after Redeploy.
+- **Owned by shipping platform:** layout under `R:\MindAttic\Apps\JellyFinPoster\{Debug,Release}\`, shared run menu behavior, plan schema returned by Get-Plan.
+- **Passed, not stored here:** Redeploy / DryRun flags; no credentials, ticket graph, or app domain data.
+
+### Order
+1. **JFP-T31** first and only — nothing else in JFP-T36 can be verified until Get-Plan returns the plan and, if kind deploys, Redeploy leaves a launching artifact in both folders and Run Debug/Release start it.
+- Why: JFP-T36 is the feature envelope; JFP-T31 is the sole concrete work (SPEC T4.1.1). Downstream path repoints and path notes depend on a proven R: layout. Old `C:\Apps` cleanup stays outside (requires this, separate ticket).
+
+### Risks
+- Get-Plan still finds no project → plan missing or wrong kind; detect with `.\run.ps1 -Redeploy -DryRun` and inspect returned plan before real Redeploy.
+- PyInstaller (or chosen packager) produces a non-launching exe → Run Debug/Release fail; detect by menu launch and immediate quit smoke only.
+- Hand-rolled or `C:\Apps`-era run.ps1 left in place → dual layouts; detect by path notes on JFP-T31 and by confirming only `R:\MindAttic\Apps\JellyFinPoster\...` is used.
+- Accidental touch of Capture/Media/Preview or deleting old `C:\Apps` copies here → out of scope; do not perform those steps on this ticket.
+
+### Owners
+- **Shipping** — MindAttic.Deploy + this repo’s `run.ps1` (JFP-T31 adopts templates and standard R: layout).
+- All other platform concerns — none.', '2026-12-01T05:58:00Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JFP-T37', '## Design
+
+### Parts
+- **JFP-T6** — Bring `docs/overview.md` (and BIBLE) in line with the landed code: Vault settings/key (`.env` import-once/fallback), nightly run as MindAttic.Scheduler job `JellyFinPoster.Refresh` (no Windows task/register script after JFP-T8), library pick rule (JFP-T14), and deploy decision (JFP-T31).
+
+### Interfaces
+- **JFP-T6** takes finished behavior and decisions from **JFP-T8**, **JFP-T14**, and **JFP-T31** (read-only: how settings resolve, how the job is declared/run, pick rule, deploy path). Exposes updated `docs/overview.md` / BIBLE text to humans and to the docs→wiki pipeline; no runtime API to other product parts.
+
+### Data
+- **Owned by this repo:** `docs/overview.md` and BIBLE prose (descriptions only; not live config).
+- **Referenced, not owned:** Vault key/settings resolution (MindAttic.Vault); job name/manifest entry `JellyFinPoster.Refresh` (MindAttic.Scheduler); library pick rule and deploy layout from JFP-T14 / JFP-T31 (product decisions already made).
+- Nothing new is stored at runtime; no credentials or settings values are copied into docs beyond how they are obtained.
+
+### Order
+1. **JFP-T6** last among its dependencies — requires **JFP-T8**, **JFP-T14**, **JFP-T31** so the overview describes the script as built, not as planned. Only child in **JFP-T37**, so container order is that single task once the three requires are done.
+
+### Risks
+- Docs drift if JFP-T8/T14/T31 behavior changed after those tickets closed — tell early by diffing overview claims against Vault usage, Scheduler manifest job `JellyFinPoster.Refresh`, pick-rule code, and deploy/`run.ps1` layout before merge.
+- Stale “Windows task / register script” language left in — grep overview/BIBLE for task-scheduler/register wording after JFP-T8.
+- Wiki/hub still shows old README content — confirm `docs/overview.md` is the source the pointer/README path expects and that the docs pipeline picks it up.
+- Over-documenting secrets (real keys in prose) — review that only resolution path (Vault / `.env` once) is described.
+
+### Owners
+- Credentials and settings → **MindAttic.Vault**
+- Scheduled jobs → **MindAttic.Scheduler**
+- Shipping → **MindAttic.Deploy** + this repo’s `run.ps1`
+- Documentation hub → **MindAttic.Docs** (content) + **MindAttic.Docs.Wiki** (site)
+- Model calls, plan, agent execution/standard, sessions, relay, notifications, logging/telemetry, files/export, helpers, UI, sign-in, browser/media/voice, automation, engines, scholarly, art → **none**', '2026-12-01T05:58:16Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JF-T22', 'Slide 7 said Four lock-ups and showed only a CSS chip demo, but the repo ships six logo SVGs. Replaced the demo with a 3x2 (2-col on phone) grid of .card tiles showing the real joycefit-logo-primary/reversed/onecolor/stacked and joycefit-mark/mark-ink SVGs; text now says Six lock-ups. Verified with headless Chrome at 1440x900, 1280x720, 390x844 and 360x640. Commit d9334cc.', '2026-11-03T06:06:33Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JF-T24', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:04:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('JF-T26', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
@@ -220800,6 +221349,38 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.HELP-T28',
 4. When nothing confirmed is left, close this ticket with a one-line count of bugs found and fixed.
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T07:00:41Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.HELP-T29', '## Design
+
+### Parts
+- **M.HELP-T30** — Ships `MindAttic.Helpers` 1.0.0 (with XML docs) as a NuGet package onto `C:\LocalNuGet` so consuming apps reference one shared helpers library (**M.HELP-T31**).
+- **M.HELP-T32** — Ships the `ascii-align` .NET global tool to the same local feed and documents install/usage in `docs/overview.md` (**M.HELP-T33**).
+
+### Interfaces
+- **M.HELP-T30** exposes package id `MindAttic.Helpers` 1.0.0 + XML doc file on `C:\LocalNuGet`; takes nothing from **M.HELP-T32**.
+- **M.HELP-T32** exposes tool package `ascii-align` on `C:\LocalNuGet` and install steps via `dotnet tool install --global --add-source C:\LocalNuGet`; may reference the helpers library APIs if the tool needs them, otherwise only shares the feed path/convention with **M.HELP-T30**.
+- Consumers (apps/authors) bind only to the feed packages, not to project outputs.
+
+### Data
+- **NuGet packages** (`MindAttic.Helpers.1.0.0` + XML, `ascii-align` tool nupkg) — produced by this repo; stored on `C:\LocalNuGet` (local feed layout).
+- **Package metadata** (id, version 1.0.0, tool entry point) — owned by MindAttic.Helpers pack configuration.
+- **`docs/overview.md`** — owned by this repo; states how to install/run `ascii-align` from the local feed.
+- No credentials, plan, or cross-app message data in this container.
+
+### Order
+1. **M.HELP-T30** / **M.HELP-T31** first — library package must pack and land on `C:\LocalNuGet` with docs so the feed and versioning path are proven.
+2. **M.HELP-T32** / **M.HELP-T33** second — tool package uses the same feed; install + overview docs verified after the feed already serves a package.
+
+### Risks
+- Feed path missing or not a NuGet source → restore/install fails; detect with a clean `dotnet add package` / `dotnet tool install --add-source C:\LocalNuGet` on a throwaway project.
+- XML docs absent or not packed → IntelliSense empty; detect by inspecting the nupkg and a consumer IDE/build.
+- Tool manifest/entry point wrong → install succeeds but command missing; detect by running `ascii-align` after global install.
+- Version or id clash on the local feed → wrong asset restored; detect by listing feed packages and locking 1.0.0 in the acceptance reference.
+
+### Owners
+- Small shared helpers — MindAttic.Helpers
+- Shipping — MindAttic.Deploy + this repo’s `run.ps1` (local feed drop)
+- Documentation hub — MindAttic.Docs (content) + MindAttic.Docs.Wiki (site) for `docs/` flow; overview text authored here
+- All other platform concerns — none', '2026-12-01T05:56:17Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.HELP-T34', 'Filed by the milestone steward for acceptance check #2 of MS-53 (MindAttic.Helpers 1.0 published).
 
 - Check: exists: MindAttic.Helpers.1.0.0.nupkg in C:\LocalNuGet
@@ -220808,6 +221389,15 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.HELP-T34',
 - Evidence: C:\LocalNuGet\MindAttic.Helpers.1.0.0.nupkg doesn''t exist
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-53.', '2026-11-27T10:50:20Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.HELP-T42', 'Proposed by `tickets gaps M.HELP-T29` (membrane): Container acceptance needs one joining story that shares the feed layout, pack-to-consume flow, and proves library plus tool are consumable together; no child is labelled membrane.
+
+## Why
+
+E2 has two features (library package, ascii-align tool) and no story proves they are both actually consumable from the same local feed; without this, each could pack cleanly yet still fail for a real consumer (wrong feed path, missing dependency, id mismatch) with nothing catching it.
+
+## Acceptance
+
+Given MindAttic.Helpers 1.0.0 and ascii-align are both packed to C:\LocalNuGet, when a consuming app adds a PackageReference to MindAttic.Helpers 1.0.0 and an author runs `dotnet tool install --global --add-source C:\LocalNuGet MindAttic.Helpers.Ascii.Tool`, then the app builds with IntelliSense docs and the `ascii-align` command runs, using only that local feed.', '2026-12-01T06:02:42Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T133', 'Given two Vault keys for a provider, the first revoked, when an app calls Legion, then the call succeeds on the second key and the first is reported to Vault''s health record.', '2026-11-30T19:16:08Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T135', 'Given an app configured with the fake provider, when its tests drive a vote or a chat, then Legion returns the scripted answers through its normal API and no real provider is called.', '2026-11-30T19:16:15Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LEGN-T138', 'Given an app needing narration or a video clip, when it asks Legion with a provider and a prompt, then Legion returns the audio or video using the Vault key, and the call shows in the LLM Health Dashboard.', '2026-11-30T19:16:24Z');
@@ -226090,7 +226680,26 @@ Repo: D:\Projects\MindAttic\MindAttic.Telemetry (7 references per the epic note)
 - Shared checkout with other live sessions: run `git status` first, stage only your own paths (never `git add -A` / `commit -a`), never commit someone else''s hunks; temp-index commits are based on fetched origin/main.
 - Any artifact or design page is also saved as html/css/js under `docs/design/<name>/`.
 - Story words follow the Prose convention: local seeds via `tools/prose_text.py`, drafts to Prose, agents never publish (RFC 0009, docs/PROSE.md).', '2026-11-29T21:05:32Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TELE-T46', 'Proposed by `tickets gaps M.TELE-T30` (membrane): Container has two children and no membrane-labelled child; one joining story must wire plugin output into the consumer path and prove the feature acceptance in a real session.', '2026-12-01T05:40:25Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TELE-T46', 'Refreshed plugin DLL is handed into a GridGame editor battle that writes .ndjson TelemetryReader flattens, proving Unity telemetry end to end.
+
+## Acceptance
+Given the Unity plugin DLL has been rebuilt from current src (M.TELE-T31) and Telemetry''s references follow the Convergence names (M.TELE-T33/M.TELE-T36)
+When one GridGame.Unity editor battle runs a session against that plugin
+Then a .ndjson file lands under R:\Telemetry\GridGameGaiden with SessionStart, Turn and SessionEnd lines, and TelemetryReader.Flatten reads it without error
+
+## Why
+
+Unity games are a first-class telemetry consumer per M.TELE-T30; a refreshed plugin that only compiles proves nothing — the epic closes only once a real engine session is recorded and read back, catching stale DLLs, broken renames and unreadable sinks before a game ships on them.', '2026-12-01T05:55:42Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TELE-T47', 'Consumer verification works as one: after Telemetry''s references follow the Convergence rename (M.TELE-T36), one GridGame.Unity editor battle against the refreshed plugin (M.TELE-T34) writes a .ndjson session under R:\Telemetry\GridGameGaiden with SessionStart/Turn/SessionEnd that TelemetryReader.Flatten reads, proving the feature''s acceptance end to end
+
+## Acceptance
+Given Telemetry''s references follow the Convergence names (M.TELE-T36) and the plugin DLL is refreshed (M.TELE-T31/M.TELE-T32, which M.TELE-T34 requires)
+When the GridGame.Unity editor battle (M.TELE-T34) runs one session
+Then it writes to the correctly-named GridGameGaiden path and TelemetryReader.Flatten reads the resulting .ndjson without error
+
+## Why
+
+T36 (renamed references) and T34 (the editor battle) each cover one half of the feature''s acceptance; nothing else proves the renamed consumer path and the live battle actually work together, so GridGame could still fail to record even with both tasks individually done.', '2026-12-01T05:55:50Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T171', 'MainWindow.xaml had ~36 lines of double-encoded UTF-8 (e.g. Content="Rejectâ€¦" instead of "Reject…"), decoded back to the correct code points (verified the cp1252->UTF-8 round trip recovers the original characters) and rewritten in place. Confirmed via repo-wide grep that no other source file carries the same corruption, and data/Tickets.sql''s ''â€™''/''â€”'' occurrences are historical ticket text quoting an unrelated Orchestrator encoding bug (M.ORCH-T708/T695), not corruption here. Separately, Theme/Styles.xaml hardcoded FontFamily="Segoe MDL2 Assets" for the ComboBox dropdown chevron (&#xE70D;) and CheckBox checkmark (&#xE73E;), which renders as an empty box (tofu) when that font isn''t present; added "Segoe Fluent Icons, Segoe MDL2 Assets" as a fallback list since both fonts share these glyph code points.', '2026-10-27T14:35:45Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T172', 'Replaces the old Test-Stale (installed exe vs. source file mtimes) with: fetch origin, pick the newer of main/origin-main (origin-main when diverged, warning if main has unpushed build-input changes), stamp staleness by the git tree ids of the build inputs at that commit (so a ticket-db sync doesn''t trigger a republish), and dotnet publish from a temporary --detach worktree of that commit (cleaned up in a finally), so a dirty working tree or stale bin/obj never reach the install.', '2026-10-27T15:22:15Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T173', '**Moved to M.RLY-T26** in MindAttic.Relay (2026-10-27): the hub-and-spoke epic was rewritten on MindAttic.Relay (NATS + JetStream; docs/design/relay.md). Work it there; this text is the pre-Relay plan, kept for reference, and where it conflicts the Relay design wins.
@@ -239042,6 +239651,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T38', 'Gener
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T39', 'Abstract art generator', '2026-11-30T17:02:21Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T40', 'Pi to n places', '2026-11-30T17:02:25Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T41', 'ASCII toolkit', '2026-11-30T17:02:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T42', 'Local feed consumption', '2026-12-01T05:56:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T43', 'Repo tooling', '2026-12-01T06:01:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T44', 'Build settings and run menu', '2026-12-01T06:01:20Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.HELP-T45', 'Codex documentation pipeline', '2026-12-01T06:01:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T100', 'Psychometric vote analysis', '2026-11-30T07:40:48Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T101', 'legion.exe CLI', '2026-11-30T07:40:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LEGN-T102', 'Command line', '2026-11-30T07:40:51Z');
@@ -240257,6 +240870,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TELE-T45', 'Reade
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TELE-T46', 'Unity session proof', '2026-12-01T05:40:25Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TELE-T47', 'Consumer verification works as one', '2026-12-01T05:43:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TELE-T48', 'Unity records sessions', '2026-12-01T05:53:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TELE-T49', 'Session format proven end to end', '2026-12-01T05:53:20Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T335', 'Milestones in the ticket store', '2026-11-17T04:57:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T336', 'Milestones view in Tickets Desktop', '2026-11-17T04:57:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T345', 'Install gate: one test fails', '2026-11-17T21:19:05Z');
@@ -240387,6 +241001,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T626', 'Hando
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T627', 'Source pattern as one setting', '2026-12-01T05:44:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T628', 'Plan check: coverage of parent', '2026-12-01T05:44:08Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T629', 'Claims don''t strand tickets', '2026-12-01T05:48:11Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T630', 'No roll-up without membrane', '2026-12-01T05:53:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -248330,6 +248945,11 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T39', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T4', 'level:task', '2026-11-22T05:48:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T40', 'level:story', '2026-11-30T17:02:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T41', 'level:feature', '2026-11-30T17:02:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T42', 'level:story', '2026-12-01T05:56:30Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T42', 'membrane', '2026-12-01T05:56:30Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T43', 'level:feature', '2026-12-01T06:01:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T44', 'level:story', '2026-12-01T06:01:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T45', 'level:story', '2026-12-01T06:01:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T5', 'level:task', '2026-11-22T05:48:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T6', 'level:task', '2026-11-22T05:48:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.HELP-T7', 'level:task', '2026-11-22T05:48:06Z');
@@ -249709,11 +250329,13 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T98', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T99', 'level:story', '2026-11-30T08:22:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T10', 'level:task', '2026-11-22T05:49:44Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T18', 'level:story', '2026-11-30T17:03:09Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T2', 'level:task', '2026-12-01T05:54:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T24', 'level:story', '2026-11-24T07:01:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T25', 'epic', '2026-11-24T16:17:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T25', 'level:epic', '2026-11-24T16:17:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T26', 'level:task', '2026-11-24T16:17:51Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T29', 'level:story', '2026-11-30T17:03:02Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T3', 'level:task', '2026-12-01T05:54:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T30', 'epic', '2026-11-27T10:31:27Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T30', 'level:epic', '2026-11-27T10:31:27Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T31', 'level:feature', '2026-11-27T10:31:34Z');
@@ -249725,6 +250347,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T37', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T38', 'epic', '2026-11-30T17:02:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T38', 'level:epic', '2026-11-30T17:02:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T39', 'level:feature', '2026-11-30T17:02:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T4', 'level:task', '2026-12-01T05:54:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T40', 'level:story', '2026-11-30T17:02:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T41', 'level:story', '2026-11-30T17:02:55Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T42', 'level:story', '2026-11-30T17:02:57Z');
@@ -249736,6 +250359,9 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T46', 'membr
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T47', 'level:story', '2026-12-01T05:43:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T47', 'membrane', '2026-12-01T05:43:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T48', 'level:story', '2026-12-01T05:53:02Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T49', 'level:story', '2026-12-01T05:53:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T49', 'membrane', '2026-12-01T05:53:26Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T5', 'level:task', '2026-12-01T05:54:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T7', 'level:task', '2026-11-22T05:49:40Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T8', 'level:task', '2026-11-22T05:49:41Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TELE-T9', 'level:task', '2026-11-22T05:49:43Z');
@@ -249961,6 +250587,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T627', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T628', 'level:story', '2026-12-01T05:44:08Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T629', 'level:story', '2026-12-01T05:48:12Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T63', 'level:feature', '2026-11-30T06:44:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T630', 'level:story', '2026-12-01T05:53:33Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T64', 'level:story', '2026-11-30T06:44:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T65', 'level:story', '2026-11-30T06:43:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T66', 'level:story', '2026-11-30T06:44:04Z');
@@ -264208,8 +264835,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T32', 'MS-35', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T33', 'MS-35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T34', 'JFP-T32', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T35', 'JFP-T32', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T35', 'JFP-T34', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T36', 'JFP-T33', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T37', 'JFP-T33', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T37', 'JFP-T36', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T38', 'MAT-T356', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T39', 'MAT-T355', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('JFP-T41', 'JFP-T40', 'part-of', NULL);
@@ -265331,6 +265960,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T38', 'M.HELP-T37
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T39', 'M.HELP-T38', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T40', 'M.HELP-T38', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T41', 'M.HELP-T37', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T42', 'M.HELP-T29', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T42', 'M.HELP-T30', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T42', 'M.HELP-T32', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T43', 'M.HELP-T37', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T44', 'M.HELP-T43', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-T45', 'M.HELP-T43', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-US-A1', 'M.HELP-EPIC-A', 'part-of', 'migrated: story under its epic');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-US-A2', 'M.HELP-EPIC-A', 'part-of', 'migrated: story under its epic');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.HELP-US-A3', 'M.HELP-EPIC-A', 'part-of', 'migrated: story under its epic');
@@ -267406,10 +268041,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T96', 'MAT-T352',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T98', 'M.SCHD-T97', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T99', 'M.SCHD-T98', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T18', 'M.TELE-T44', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T2', 'M.TELE-T45', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T25', 'M.CAPT-T167', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T26', 'M.CAPT-T179', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T26', 'M.TELE-T25', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T29', 'M.TELE-T39', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T3', 'M.TELE-T42', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T30', 'MS-65', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T31', 'M.TELE-T30', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T32', 'M.TELE-T31', 'part-of', NULL);
@@ -267424,6 +268061,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T36', 'GG-T2261',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T36', 'M.TELE-T33', 'part-of', 'MAT-T360: seated in its own repo''s tree');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T37', 'MAT-T355', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T39', 'M.TELE-T38', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T4', 'M.TELE-T40', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T40', 'M.TELE-T39', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T41', 'M.TELE-T39', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T42', 'M.TELE-T39', 'part-of', NULL);
@@ -267437,6 +268075,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T47', 'M.TELE-T33
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T47', 'M.TELE-T34', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T47', 'M.TELE-T36', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T48', 'M.TELE-T44', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T49', 'M.TELE-T38', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T49', 'M.TELE-T39', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T49', 'M.TELE-T44', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TELE-T5', 'M.TELE-T43', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1', 'M.TIX-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1', 'M.TIX-US-A1', 'implements', 'migrated: story named in ticket');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1', 'M.TIX-US-B1', 'implements', 'migrated: story named in ticket');
@@ -267907,6 +268549,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T628', 'M.TIX-T547
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T628', 'M.TIX-T554', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T629', 'M.TIX-T624', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T63', 'M.TIX-T520', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T630', 'M.TIX-T547', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-T63', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-US-G1', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-T510', 'part-of', NULL);
