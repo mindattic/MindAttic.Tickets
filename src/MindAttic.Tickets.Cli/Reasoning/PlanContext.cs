@@ -26,8 +26,8 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var spec = ReadSpec(ws, repo);
         var container = Item(db, ticket);
-        return new(repo, container, children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws),
-            SubtreeRequiresOf(db, ticket.Id), spec is null ? null : InterfacesSection(spec), KnownIdsOf(db, container, children));
+        return new(repo, container, children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? BeforeInterfaces(spec), specChars),
+            ReadOwnerTable(ws), SubtreeRequiresOf(db, ticket.Id), spec is null ? null : InterfacesSection(spec), KnownIdsOf(db, container, children));
     }
 
     /// <summary>
@@ -56,8 +56,8 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(t => Item(db, t.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var spec = ReadSpec(ws, name);
         // No one container to root a subtree at (a repo isn't a ticket); each epic's own requires already shows per-item.
-        return new(name, null, epics, spec is null ? null : Cap(spec, specChars), ReadOwnerTable(ws), [], spec is null ? null : InterfacesSection(spec),
-            KnownIdsOf(db, null, epics));
+        return new(name, null, epics, spec is null ? null : Cap(BeforeInterfaces(spec), specChars), ReadOwnerTable(ws), [],
+            spec is null ? null : InterfacesSection(spec), KnownIdsOf(db, null, epics));
     }
 
     /// <summary>
@@ -130,6 +130,16 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
         var end = start + 1;
         while (end < lines.Length && (HeadingLevel(lines[end]) is 0 || HeadingLevel(lines[end]) > 2)) end++;
         return string.Join('\n', lines[start..end]).Trim();
+    }
+
+    /// <summary>Everything in <paramref name="spec"/> before its "## 6." interfaces section, so a generic fallback
+    /// excerpt never duplicates that section or bleeds in whatever comes after it (M.TIX-T656); the whole spec when
+    /// there's no such section.</summary>
+    private static string BeforeInterfaces(string spec)
+    {
+        var lines = spec.Replace("\r\n", "\n").Split('\n');
+        var start = Array.FindIndex(lines, l => HeadingLevel(l) == 2 && System.Text.RegularExpressions.Regex.IsMatch(l.TrimEnd(), @"^##\s+6\."));
+        return start < 0 ? spec : string.Join('\n', lines[..start]).Trim();
     }
 
     /// <summary>
