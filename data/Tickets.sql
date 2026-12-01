@@ -4705,7 +4705,12 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T26', 'AssetForge', 26, '2026-11-30', 'feature', 'open', 'As a project pipeline, I want one AssetForge step that removes a background (edge-connected flood fill with calculated tolerance, colour-to-alpha unmixing), trims whitespace and cuts and centres a portrait into its frame, so that GridGame.Studio''s remove_bg.py and portrait_cut.py and any other project call AssetForge instead of keeping their own copies', '—', 25, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T27', 'AssetForge', 27, '2026-11-30', 'feature', 'open', 'One AssetForge step reparents, rescales and re-yaws meshes for any engine, so no project keeps its own import fix-ups', '—', 26, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T28', 'AssetForge', 28, '2026-11-30', 'feature', 'open', 'As a game''s import pipeline, I want AssetForge to reparent, rescale and re-yaw a mesh to my engine''s conventions, so that I keep no mesh fix-up code of my own', '—', 27, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T29', 'AssetForge', 29, '2026-11-30', 'feature', 'open', 'MS-164 check #2 (exists) fails: assetforge installed at R:\MindAttic\Apps\AssetForge\Release', '—', 28, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T29', 'AssetForge', 29, '2026-11-30', 'feature', 'wont-do', 'MS-164 check #2 (exists) fails: assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AF-T19', 28, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T30', 'AssetForge', 30, '2026-12-01', 'feature', 'closed', 'Built membrane (R17): one Directory.Build.props gives the library, the CLI and the tests one language, warning and licence policy', 'c209afd, e4b5a29; comb MAT-T484', 29, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T31', 'AssetForge', 31, '2026-12-01', 'chore', 'open', 'Abstract and rebuild alpha bounds: AlphaBoundingBox moves out of BackgroundCleaner into a shared image helper that cleanup and portrait framing both call', '—', 30, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T32', 'AssetForge', 32, '2026-12-01', 'chore', 'open', 'Abstract and rebuild mesh normalisation: the bounds measure and translate-scale-rotate transform, written twice, computed once for the Assimp and glTF paths', '—', 31, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T33', 'AssetForge', 33, '2026-12-01', 'feature', 'open', 'Every project art through one pipeline works as one: wire its features together and prove the epic''s acceptance end to end', '—', 32, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T34', 'AssetForge', 34, '2026-12-01', 'feature', 'open', 'Polish and release 1.0 works as one: wire its stories together and prove the feature''s acceptance end to end', '—', 33, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T1', 'Auto.GamePlay', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T2', 'Auto.GamePlay', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T3', 'Auto.GamePlay', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: open-ended bughunt; real bugs get their own fix tickets', 2, NULL);
@@ -12648,6 +12653,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T97', 'MindAttic.Media.Viewer', 97, '2026-12-01', 'chore', 'open', 'Remove code with no caller: StageView.VideoLayer, StageView.IsFit, ThumbItem.Invalidate', '—', 96, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T98', 'MindAttic.Media.Viewer', 98, '2026-12-01', 'chore', 'open', 'Remove run.ps1''s removal of the old C:\Apps and pre-rename installs, done once by M.MVIEW-T40', '—', 97, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T99', 'MindAttic.Media.Viewer', 99, '2026-12-01', 'chore', 'open', 'Abstract and rebuild MediaKinds and PreviewManifest: consume MindAttic.Media.Capture.Sets, the owner of mindattic.preview/1, instead of local copies', '—', 98, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MVIEW-T100', 'MindAttic.Media.Viewer', 100, '2026-12-01', 'feature', 'open', 'Membrane of E6: the settings and collection suites meet in one test project in the solution, sharing its csproj, slnx entry and temp-folder helper; proven by the build and one /test run', '—', 99, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T1', 'MindAttic.Orchestrator', 1, '2026-10-13', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.ORCH-T1 | 2026-10-13 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2', 'MindAttic.Orchestrator', 2, '2026-10-13', 'feature', 'closed', 'Status dashboard (WPF on MindAttic.Components.Wpf) + CLI: repos grouped Needs you / Working / Open tickets / Quiet from Workflow tickets, Launcher host pipes and Claude transcripts; toast + taskbar flash when an agent finishes a turn', 'TranscriptReaderTests, MatchingTests', 1, '| M.ORCH-T2 | 2026-10-13 | feature | closed | Status dashboard (WPF on MindAttic.Components.Wpf) + CLI: repos grouped Needs you / Working / Open tickets / Quiet from Workflow tickets, Launcher host pipes and Claude transcripts; toast + taskbar flash when an agent finishes a turn | TranscriptReaderTests, MatchingTests |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T3', 'MindAttic.Orchestrator', 3, '2026-10-13', 'feature', 'closed', 'Session control: start a Claude/Codex/Gemini/Kimi Launcher tab for any repo (prompt pre-filled, never sent) and type replies into a live Launcher tab', 'MatchingTests.Start_arguments_escape_semicolons_for_windows_terminal', 2, '| M.ORCH-T3 | 2026-10-13 | feature | closed | Session control: start a Claude/Codex/Gemini/Kimi Launcher tab for any repo (prompt pre-filled, never sent) and type replies into a live Launcher tab | MatchingTests.Start_arguments_escape_semicolons_for_windows_terminal |');
@@ -195286,6 +195292,82 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191969, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191970, 'M.TIX-T670', '2026-12-01T14:58:19Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191971, 'M.TIX-T670', '2026-12-01T14:58:33Z', 'link', NULL, 'follow-up-of M.TIX-T629');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191972, 'M.TIX-T629', '2026-12-01T14:58:34Z', 'link', NULL, 'M.TIX-T670 follow-up-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191973, 'M.MVIEW-T100', '2026-12-01T14:59:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191974, 'M.MVIEW-T100', '2026-12-01T14:59:19Z', 'name', NULL, 'Viewer behaviour proven works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191975, 'M.MVIEW-T100', '2026-12-01T14:59:20Z', 'link', NULL, 'part-of M.MVIEW-T45');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191976, 'M.MVIEW-T45', '2026-12-01T14:59:20Z', 'link', NULL, 'M.MVIEW-T100 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191977, 'M.MVIEW-T100', '2026-12-01T14:59:20Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191978, 'M.MVIEW-T100', '2026-12-01T14:59:20Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191979, 'M.MVIEW-T100', '2026-12-01T14:59:21Z', 'link', NULL, 'requires M.MVIEW-T48');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191980, 'M.MVIEW-T48', '2026-12-01T14:59:21Z', 'link', NULL, 'M.MVIEW-T100 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191981, 'M.MVIEW-T100', '2026-12-01T14:59:21Z', 'link', NULL, 'requires M.MVIEW-T49');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191982, 'M.MVIEW-T49', '2026-12-01T14:59:22Z', 'link', NULL, 'M.MVIEW-T100 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191983, 'M.MVIEW-T100', '2026-12-01T15:00:13Z', 'description', NULL, '## Why
+
+E6 has two features that meet in one place: F6.1 stands up `tests/MindAttic.Media.Viewer.Tests` in the solution, F6.2 adds the collection cases to that same project. The tissue between them is the shared test project (its csproj references, the temp-folder fixture both suites need, the slnx `/tests/` entry) and the one run that proves the epic: the solution builds with both suites in one assembly. Neither feature owns that joint (R6).
+
+## Acceptance
+
+Given the solution, when it builds, then one test assembly `MindAttic.Media.Viewer.Tests` holds both the settings-cog fixture (M.MVIEW-T41) and the MediaCollection fixture (M.MVIEW-T50), sharing one temp-folder helper; and when the owner runs `/test`, both pass. Evidence (R9): the build plus a recorded listing of the assembly''s fixtures; the `/test` run is the owner''s (agents never run tests), so this stays open as an owner step until it is made.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191984, 'M.MVIEW-T100', '2026-12-01T15:00:15Z', 'summary', 'Viewer behaviour proven works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E6: the settings and collection suites meet in one test project in the solution, sharing its csproj, slnx entry and temp-folder helper; proven by the build and one /test run (corrected: R51 step: say which parts meet and how (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191985, 'M.MVIEW-T100', '2026-12-01T15:00:15Z', 'name', 'Viewer behaviour proven works as one', 'Viewer tests as one project');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191986, 'M.MVIEW-T100', '2026-12-01T15:00:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191987, 'RTB-T276', '2026-12-01T15:02:06Z', 'working', NULL, 'pdftransferjr@mindattic.com');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191988, 'RTB-T276', '2026-12-01T15:02:09Z', 'working', 'pdftransferjr@mindattic.com', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191989, 'AF-T30', '2026-12-01T15:04:07Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191990, 'AF-T30', '2026-12-01T15:04:07Z', 'name', NULL, 'Library, CLI and tests build as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191991, 'AF-T30', '2026-12-01T15:04:07Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191992, 'AF-T30', '2026-12-01T15:04:08Z', 'link', NULL, 'part-of AF-T2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191993, 'AF-T2', '2026-12-01T15:04:08Z', 'link', NULL, 'AF-T30 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191994, 'AF-T31', '2026-12-01T15:04:09Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191995, 'AF-T31', '2026-12-01T15:04:09Z', 'name', NULL, 'Alpha bounds as one helper');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191996, 'AF-T31', '2026-12-01T15:04:09Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191997, 'AF-T31', '2026-12-01T15:04:10Z', 'link', NULL, 'part-of AF-T2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191998, 'AF-T2', '2026-12-01T15:04:10Z', 'link', NULL, 'AF-T31 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191999, 'AF-T31', '2026-12-01T15:04:11Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192000, 'AF-T31', '2026-12-01T15:04:13Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192001, 'AF-T32', '2026-12-01T15:04:28Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192002, 'AF-T32', '2026-12-01T15:04:28Z', 'name', NULL, 'One normalize transform for both mesh paths');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192003, 'AF-T32', '2026-12-01T15:04:29Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192004, 'AF-T32', '2026-12-01T15:04:31Z', 'link', NULL, 'part-of AF-T8');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192005, 'AF-T8', '2026-12-01T15:04:31Z', 'link', NULL, 'AF-T32 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192006, 'AF-T32', '2026-12-01T15:04:31Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192007, 'AF-T32', '2026-12-01T15:04:39Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192008, 'AF-T26', '2026-12-01T15:04:49Z', 'link', NULL, 'requires AF-T31');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192009, 'AF-T31', '2026-12-01T15:04:49Z', 'link', NULL, 'AF-T26 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192010, 'AF-T28', '2026-12-01T15:04:50Z', 'link', NULL, 'requires AF-T32');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192011, 'AF-T32', '2026-12-01T15:04:50Z', 'link', NULL, 'AF-T28 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192012, 'AF-T23', '2026-12-01T15:04:52Z', 'link', NULL, 'requires AF-T28');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192013, 'AF-T28', '2026-12-01T15:04:53Z', 'link', NULL, 'AF-T23 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192014, 'AF-T29', '2026-12-01T15:04:57Z', 'status', 'open', 'wont-do');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192015, 'AF-T29', '2026-12-01T15:04:57Z', 'ref', '—', 'AF-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192016, 'AF-T33', '2026-12-01T15:06:00Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192017, 'AF-T33', '2026-12-01T15:06:00Z', 'name', NULL, 'Every project art through one pipeline works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192018, 'AF-T33', '2026-12-01T15:06:00Z', 'link', NULL, 'part-of AF-T17');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192019, 'AF-T17', '2026-12-01T15:06:00Z', 'link', NULL, 'AF-T33 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192020, 'AF-T33', '2026-12-01T15:06:01Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192021, 'AF-T33', '2026-12-01T15:06:01Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192022, 'AF-T33', '2026-12-01T15:06:01Z', 'link', NULL, 'requires AF-T18');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192023, 'AF-T18', '2026-12-01T15:06:02Z', 'link', NULL, 'AF-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192024, 'AF-T33', '2026-12-01T15:06:02Z', 'link', NULL, 'requires AF-T20');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192025, 'AF-T20', '2026-12-01T15:06:02Z', 'link', NULL, 'AF-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192026, 'AF-T33', '2026-12-01T15:06:03Z', 'link', NULL, 'requires AF-T22');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192027, 'AF-T22', '2026-12-01T15:06:03Z', 'link', NULL, 'AF-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192028, 'AF-T33', '2026-12-01T15:06:04Z', 'link', NULL, 'requires AF-T25');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192029, 'AF-T25', '2026-12-01T15:06:04Z', 'link', NULL, 'AF-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192030, 'AF-T33', '2026-12-01T15:06:06Z', 'link', NULL, 'requires AF-T27');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192031, 'AF-T27', '2026-12-01T15:06:06Z', 'link', NULL, 'AF-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192032, 'AF-T34', '2026-12-01T15:06:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192033, 'AF-T34', '2026-12-01T15:06:06Z', 'name', NULL, 'Polish and release 1.0 works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192034, 'AF-T34', '2026-12-01T15:06:08Z', 'link', NULL, 'part-of AF-T22');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192035, 'AF-T22', '2026-12-01T15:06:08Z', 'link', NULL, 'AF-T34 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192036, 'AF-T34', '2026-12-01T15:06:08Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192037, 'AF-T34', '2026-12-01T15:06:08Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192038, 'AF-T34', '2026-12-01T15:06:10Z', 'link', NULL, 'requires AF-T23');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192039, 'AF-T23', '2026-12-01T15:06:10Z', 'link', NULL, 'AF-T34 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192040, 'AF-T34', '2026-12-01T15:06:12Z', 'link', NULL, 'requires AF-T24');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192041, 'AF-T24', '2026-12-01T15:06:12Z', 'link', NULL, 'AF-T34 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192042, 'AF-T33', '2026-12-01T15:06:45Z', 'link', 'requires AF-T22', NULL);
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -195328,6 +195410,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T26', 'approved', 985, '2026-11-30T19:12:48Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T27', 'approved', 900, '2026-11-30T19:29:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T28', 'approved', 900, '2026-11-30T19:29:32Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T31', 'approved', 0, '2026-12-01T15:04:11Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T32', 'approved', 0, '2026-12-01T15:04:31Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T10', 'approved', 0, '2026-10-28T03:55:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T11', 'approved', 0, '2026-10-28T03:55:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T12', 'approved', 0, '2026-10-28T03:55:08Z', NULL);
@@ -199795,6 +199879,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T8', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MDIA-T9', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T10', 'approved', 0, '2026-11-24T14:33:31Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T100', 'approved', 0, '2026-12-01T15:00:45Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T11', 'approved', 0, '2026-11-24T14:48:37Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T12', 'approved', 0, '2026-11-24T14:49:16Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.MVIEW-T13', 'approved', 0, '2026-11-24T15:36:35Z', NULL);
@@ -205694,6 +205779,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T244', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T12:16:52Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T245', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T12:21:41Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T246', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T12:22:17Z');
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T276', NULL, 0, 'pdftransferjr@mindattic.com', 'eda188a9-e423-4922-adff-557d7f2948c8', '2026-12-01T15:02:09Z', '2026-12-01T15:02:09Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T4', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:26Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T6', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:27Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('RTB-T7', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:26:27Z');
@@ -211253,6 +211339,7 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33226, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33227, 'MAU-T42', 'ryand', '2026-12-01T14:52:55Z', 'Handoff: built in 94031e5. New owner Unity.Shared.Core.SessionSwitches (Runtime/Core/SessionSwitches.cs): Muted {get;set;}, MuteRequested(), MuteRequested(args, env), ApplyMuteRequest(), IsTruthy(v), HasSwitch(args, params switches), CommandLineArgs(); constants MutedEnvironmentVariable (MINDATTIC_CLI_MUTED) and MutedCommandLineSwitch (-muted). Headless.Requested and Profiles.OverrideRoot read it; CommonSettings and HeadlessBootstrap read SessionSwitches.Muted. Unity side: Runtime/SessionSwitchesBootstrap.cs applies the mute at SubsystemRegistration and on editor load; ProfilesBootstrap now only roots the store; UnityColorExtensions is its own file (new .meta GUIDs). Obsolete forwarders on Profiles (SessionMuted, MutedOverride, ApplyMutedOverride, MutedEnvironmentVariable, MutedCommandLineSwitch) stay for release 2; no consumer game under D:\Projects\MindAttic\*\Assets references them (grep), so removal after release 2 is safe. Tier above: MAU-T31/T45 consumer compile should see no break (forwarders keep source compatibility; a consumer with warnings-as-errors would see CS0618); MAU-T32 changelog: add SessionSwitches and the deprecations. Verified by build only: Core.Build (warnings as errors), Core.Tests compiled, Runtime compiled against Unity 6000.4.3f1 CoreModule DLLs with UNITY_EDITOR. Ledger 23/23.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33228, 'M.MVIEW-T85', 'ryand', '2026-12-01T14:57:04Z', 'Comb (MAT-T484): the old-root code is ViewerSettings.cs LegacyPreviewRoot (line 18) and SetRoots (lines 90-96, both marked LEGACY-ROOT); MainWindow.xaml.cs root watchers over SetRoots() (lines 44-49) and RecentSets.Scan(settings.SetRoots()) (line 396); RecentSets.cs lines 20-35 (the multi-root merge exists only for the old root, 2193079) collapse to the single-root Scan, today unused. UpgradeLegacyRoot (lines 82-87) is S2.2.3''s upgrade of a saved old default and stays. With this done, ViewerSettings.cs holds no preview-set logic beyond its own setting.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33229, 'M.MVIEW-T41', 'ryand', '2026-12-01T14:57:06Z', 'Comb (MAT-T484): ViewerSettings.OpenSettings is a one-line static call into MindAttic.Vault.Launch.VaultSettings.Open; check that VaultSettings.Launcher (the fake-launcher seam this task names) exists in the referenced Vault package before writing the test, else the test would start Vault.Desktop. ViewerSettings.Load() uses the real %LOCALAPPDATA% store, so tests must not call it. The slnx holds one WinExe with a custom StartupObject: the test project targets net10.0-windows and references it.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33230, 'AF-T29', 'ryand', '2026-12-01T15:04:56Z', 'Build-up plan (MAT-T484, R52): this steward check is the acceptance of AF-T19 (assetforge on R:), which installs exactly that path; closed wont-do as covered by AF-T19 so the epic''s parts are its features.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -211360,6 +211447,35 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T29', 'Fi
 - Evidence: R:\MindAttic\Apps\AssetForge\Release doesn''t exist
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-164.', '2026-11-30T19:31:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T30', '## Why
+
+The comb (MAT-T484) read `Directory.Build.props`: it sets the language, nullable, warnings-as-errors and the accepted ImageSharp advisories (with the reason the library stays on the last Apache-2.0 release) for every project, so it joins the three built epics (E1 Clean, framed 2D art AF-T2; E2 Normalised 3D meshes AF-T8; E3 One command for every project AF-T14). History credited it to AF-T6 (portrait framing), which it does not describe (R12). Nothing sits above an epic, so it is a built membrane under the core epic (R13, R17).
+
+## Acceptance
+
+Given the solution, when it builds, then the library, CLI and tests compile under the same settings with warnings as errors, and the ImageSharp advisories are the only ones accepted, for the reason written beside them.', '2026-12-01T15:04:07Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T31', '## Why
+
+The comb (MAT-T484) found `Background/BackgroundCleaner.cs` serving two features: background cleanup (F1.1 AF-T3) and, through `AlphaBoundingBox`, portrait framing (F1.2 AF-T6), whose `PortraitCropper` reaches into the cleaner''s class for it. The cleaner changes for cleanup reasons and for framing reasons (R7). AF-T26 will change both features again.
+
+## What to abstract and rebuild
+
+Move `AlphaBoundingBox` (and the trim that uses it) into one image helper in the library, called by `BackgroundCleaner` and `PortraitCropper`. No behaviour change.
+
+## Acceptance
+
+Given the same portraits, when `assetforge clean` and `assetforge crop --kind Face|Figure` run, then the outputs are byte-identical to before, and `PortraitCropper` no longer references `BackgroundCleaner`.', '2026-12-01T15:04:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T32', '## Why
+
+The comb (MAT-T484) found the normalise transform written twice: `Mesh/MeshNormalizer.cs` (Assimp path, F2.1 AF-T9) and `Mesh/GltfMeshNormalizer.cs` (glTF path, F2.2 AF-T12) each measure the extent by axis and build translate, scale and yaw in the same order, with two matrix libraries. `MeshNormalizer.cs` also holds the options contract and the dispatch that serve both features. A change to how a mesh is normalised (AF-T28''s engine profiles) would have to be made twice and kept in step (R7).
+
+## What to abstract and rebuild
+
+One place computes the transform from bounds and `MeshNormalizeOptions` (axis, target length, recenter, yaw); the options and dispatch live apart from the Assimp pipeline; each path only measures its bounds and applies the result in its own matrix type. No behaviour change.
+
+## Acceptance
+
+Given a static FBX and a skinned, animated glTF, when `assetforge mesh normalize` runs with the same options, then each output is the same as before (bounds, facing, clip count), and the axis-and-order logic exists once.', '2026-12-01T15:04:28Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AGP-T10', 'AutoGamePlay.Bugs: fingerprint findings (kind + location cell + normalized message + script step), dedupe within a run and against open tickets (tickets ticket list --json for the configured repo), build an evidence bundle directory (configured outside any repo, e.g. the game repo''s work/), and file via IBugSink: TicketsCliSink (tickets ticket new --type fix --summary ''... (found by autoplay)'' with a markdown repro: map, position, save name, PlayScript to reproduce, evidence path) and FileSink for other users. Rate-limit filings per run. docs/BUGS.md. Tests with a fake sink.
 
 ## Context
@@ -224713,6 +224829,13 @@ Do:
 - Dark theme by default, a light theme, switchable at runtime (a toggle in the toolbar and/or a menu entry), saved in ViewerSettings and restored on start. Follow how other MindAttic WPF apps switch themes with the library (look at MindAttic.Orchestrator / MindAttic.Components docs); upgrade the Components package if a newer version carries the theme support.
 - Check both themes: every toolbar control, the drop-down popups, filmstrip, captions, status line, dialogs (delete confirm).
 Verify by build; capture both themes with /preview.', '2026-11-24T14:33:30Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T100', '## Why
+
+E6 has two features that meet in one place: F6.1 stands up `tests/MindAttic.Media.Viewer.Tests` in the solution, F6.2 adds the collection cases to that same project. The tissue between them is the shared test project (its csproj references, the temp-folder fixture both suites need, the slnx `/tests/` entry) and the one run that proves the epic: the solution builds with both suites in one assembly. Neither feature owns that joint (R6).
+
+## Acceptance
+
+Given the solution, when it builds, then one test assembly `MindAttic.Media.Viewer.Tests` holds both the settings-cog fixture (M.MVIEW-T41) and the MediaCollection fixture (M.MVIEW-T50), sharing one temp-folder helper; and when the owner runs `/test`, both pass. Evidence (R9): the build plus a recorded listing of the assembly''s fixtures; the `/test` run is the owner''s (agents never run tests), so this stays open as an owner step until it is made.', '2026-12-01T15:00:13Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.MVIEW-T11', 'Owner: "need to have a Autoplay toggle so you can choose whether to immediately play video/sounds; for video without autoplay cycle through frames at intervals equal to 10% of total video (settings changeable) so you could preview an entire movie by seeing 10 separate frames; skip first and last frames cause they''re probably black; so you would start like 5% in and stop 5% from end, then clip frames in 10% segments between those two spots"
 
 Do:
@@ -239036,6 +239159,11 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T26', 'Clean up 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T27', 'Mesh normalisation for every engine', '2026-11-30T19:29:27Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T28', 'Normalise meshes for any engine', '2026-11-30T19:29:30Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T3', 'Background cleanup', '2026-11-30T19:02:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T30', 'Library, CLI and tests build as one', '2026-12-01T15:04:07Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T31', 'Alpha bounds as one helper', '2026-12-01T15:04:09Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T32', 'One normalize transform for both mesh paths', '2026-12-01T15:04:28Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T33', 'Every project art through one pipeline works as one', '2026-12-01T15:06:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T34', 'Polish and release 1.0 works as one', '2026-12-01T15:06:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T4', 'Remove a background automatically', '2026-11-30T19:02:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T5', 'Choose the cleanup mode per file', '2026-11-30T19:02:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T6', 'Portrait framing', '2026-11-30T19:02:15Z');
@@ -243277,7 +243405,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T57', 'Consu
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MDIA-T58', 'One storage package works as one', '2026-12-01T12:15:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T1', 'MediaViewer app', '2026-11-24T06:50:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T10', 'Light and dark themes', '2026-11-24T14:33:28Z');
-INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T100', 'Viewer behaviour proven works as one', '2026-12-01T14:59:19Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T100', 'Viewer tests as one project', '2026-12-01T15:00:15Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T11', 'Autoplay and frame preview', '2026-11-24T14:48:30Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T12', 'Optional loop', '2026-11-24T14:49:15Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.MVIEW-T13', 'Autoplay toggle persists, themed', '2026-11-24T15:35:31Z');
@@ -247748,6 +247876,15 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T28', 'level:sto
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T29', 'milestone-check:ms-164/2', '2026-11-30T19:31:09Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T29', 'steward', '2026-11-30T19:31:09Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T3', 'level:feature', '2026-11-30T19:02:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T30', 'level:story', '2026-12-01T15:04:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T31', 'debt', '2026-12-01T15:04:13Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T31', 'level:story', '2026-12-01T15:04:09Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T32', 'debt', '2026-12-01T15:04:39Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T32', 'level:story', '2026-12-01T15:04:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T33', 'level:story', '2026-12-01T15:06:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T33', 'membrane', '2026-12-01T15:06:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T34', 'level:story', '2026-12-01T15:06:08Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T34', 'membrane', '2026-12-01T15:06:08Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T4', 'level:story', '2026-11-30T19:02:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T5', 'level:story', '2026-11-30T19:02:12Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AF-T6', 'level:feature', '2026-11-30T19:02:15Z');
@@ -252816,6 +252953,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T8', 'level:
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MDIA-T9', 'level:task', '2026-11-22T05:48:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T1', 'epic', '2026-11-24T06:50:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T1', 'level:epic', '2026-11-24T06:50:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T100', 'level:story', '2026-12-01T14:59:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T100', 'membrane', '2026-12-01T14:59:20Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T13', 'level:task', '2026-11-24T15:35:32Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T17', 'epic', '2026-11-24T16:14:07Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.MVIEW-T17', 'level:epic', '2026-11-24T16:14:07Z');
@@ -261816,16 +261955,30 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T19', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T21', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T26', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T28', 'requires', 'gaps (MAT-T484): 1.0 docs must describe the engine profiles; taken at leaf level');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T23', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T25', 'AF-T17', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'AF-T25', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'AF-T31', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'GGS-T50', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'GGS-T9', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T27', 'AF-T17', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T28', 'AF-T27', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T28', 'AF-T32', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T29', 'AF-T17', 'part-of', 'MAT-T478: auto-filed without a parent; seated under its repo tree (re-parent only)');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T3', 'AF-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T30', 'AF-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T31', 'AF-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T32', 'AF-T8', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T17', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T18', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T20', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T25', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T27', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T34', 'AF-T22', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T34', 'AF-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T34', 'AF-T24', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T4', 'AF-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T5', 'AF-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T6', 'AF-T2', 'part-of', NULL);
@@ -270096,6 +270249,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T57', 'M.MDIA-T35
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T58', 'M.MDIA-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T58', 'M.MDIA-T53', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MDIA-T58', 'M.MDIA-T55', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T100', 'M.MVIEW-T45', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T100', 'M.MVIEW-T48', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T100', 'M.MVIEW-T49', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T12', 'M.MVIEW-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T13', 'M.MVIEW-T10', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.MVIEW-T14', 'M.MVIEW-T13', 'requires', NULL);
