@@ -49,3 +49,28 @@ public sealed class LedgerCommand : Command<LedgerCommand.Settings>
         return settings.Check && !ledger.Complete ? 1 : 0;
     }
 }
+
+/// <summary>
+/// <c>tickets order [--out DIR]</c> (M.TIX-T553): the build order. Ranks every repo of the workspace simplest first and
+/// writes BUILD_ORDER.md and build-order.json to &lt;root&gt;/docs/buildup; see <see cref="BuildOrder"/>.
+/// </summary>
+public sealed class OrderCommand : Command<OrderCommand.Settings>
+{
+    public sealed class Settings : WorkspaceSettings
+    {
+        [CommandOption("--out <DIR>")]
+        [Description("Write the two files here instead of <root>/docs/buildup (a dry run).")]
+        public string? Out { get; init; }
+    }
+
+    public override int Execute(CommandContext context, Settings settings)
+    {
+        using var db = Db.Open(settings);
+        var order = BuildOrder.Build(settings.Workspace.Repos(), PlanTicket.Load(db),
+            BuildOrder.ArchivedOnGitHub(MindAttic.Tickets.Repos.GitHubIntake.Gh));
+        var dir = settings.Out ?? Path.Combine(settings.Workspace.Root, BuildOrder.RelativeDir);
+        order.Write(dir, BuildupJson.Options, DateTime.Now);
+        Console.WriteLine($"Build order: {order.Rows.Count(r => r.Place is not null)} repos -> {Path.Combine(dir, "BUILD_ORDER.md")}");
+        return 0;
+    }
+}
