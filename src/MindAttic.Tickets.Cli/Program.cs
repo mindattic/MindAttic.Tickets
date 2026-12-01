@@ -151,6 +151,11 @@ app.Configure(config =>
     config.AddCommand<LedgerCommand>("ledger").WithDescription("The comb (MAT-T484): write <REPO>/docs/CODE_LEDGER.md, every tracked source file and the seated ticket that accounts for it (assigned rows kept; --json prints the rows, --check exits 1 below 100%).");
     config.AddCommand<OrderCommand>("order").WithDescription("The build order (MAT-T484): every repo ranked simplest first (KLOC of tracked source + open leaves; Prose, Gadfly, GridGame, SpaceGod pinned last), written to <root>/docs/buildup/BUILD_ORDER.md and build-order.json (--out DIR writes elsewhere) (M.TIX-T553).");
     config.AddCommand<MembranesCommand>("membranes").WithDescription("Open features and epics of <REPO> with two or more parts and no 'membrane' child, the story that makes the parts work as one; --apply files a skeleton membrane for each (level:story, requires every open sibling) (M.TIX-T551).");
+    config.AddBranch("membrane", m =>
+    {
+        m.SetDescription("A membrane's own checks (M.TIX-T669).");
+        m.AddCommand<MembraneCrossreadCommand>("crossread").WithDescription("For a membrane joining documents (no build to run): follow <PAGE...>'s links to their headings and check every inline code span against real names in its repo's src tree, recording the combined report as a 'Crossread:' note on <ID>; exits 1 when anything didn't resolve.");
+    });
     config.AddBranch("plan", p =>
     {
         p.SetDescription("Checks on a repo's plan before it is built up (MAT-T484).");

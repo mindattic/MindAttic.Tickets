@@ -1,7 +1,9 @@
 using System.ComponentModel;
+using System.Globalization;
 using MindAttic.Tickets.Buildup;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Log;
+using Spectre.Console;
 using Spectre.Console.Cli;
 
 namespace MindAttic.Tickets.Cli.Commands;
@@ -46,6 +48,76 @@ public sealed class MembranesCommand : Command<MembranesCommand.Settings>
         }
         if (settings.Apply) Db.Rerender(db, settings);
         return 0;
+    }
+}
+
+/// <summary>
+/// <c>tickets membrane crossread &lt;ID&gt; &lt;PAGE...&gt;</c> (M.TIX-T669, M.TIX-T685/686/687): a membrane joining
+/// documents has no build to run as its acceptance proof, so this runs by hand what a build would otherwise prove -
+/// follow every page's links to their headings (<see cref="CrossreadLinks"/>) and check every inline code span
+/// against real names read from the repo's own src tree (<see cref="CrossreadIdentifiers"/>). The combined report is
+/// recorded as a "Crossread:" note on &lt;ID&gt;, the same way <c>ticket close --handoff</c> records a "Handoff:" one.
+/// Exits 1 when anything didn't resolve.
+/// </summary>
+public sealed class MembraneCrossreadCommand : Command<MembraneCrossreadCommand.Settings>
+{
+    public sealed class Settings : WorkspaceSettings
+    {
+        [CommandArgument(0, "<ID>")]
+        [Description("The membrane ticket to record the run against.")]
+        public string Id { get; init; } = "";
+
+        [CommandArgument(1, "[PAGE]")]
+        [Description("One or more pages to crossread, repo-relative (e.g. docs/SPEC.md).")]
+        public string[] Pages { get; init; } = [];
+
+        public override ValidationResult Validate() =>
+            Pages.Length == 0 ? ValidationResult.Error("At least one PAGE is required.") : ValidationResult.Success();
+    }
+
+    public override int Execute(CommandContext context, Settings settings)
+    {
+        using var db = Db.Open(settings);
+        var found = db.Ticket(settings.Id) ?? throw new InvalidOperationException($"No ticket '{settings.Id}'.");
+        var repoPath = settings.Workspace.Find(found.Repo)?.Path
+            ?? throw new InvalidOperationException($"No repo named '{found.Repo}' under {settings.Workspace.Root}.");
+
+        var names = CrossreadIdentifiers.SourceIdentifiers(repoPath);
+        var lines = new List<string>();
+        int totalLinks = 0, brokenLinks = 0, totalSpans = 0, badSpans = 0;
+        foreach (var page in settings.Pages)
+        {
+            var full = Path.Combine(repoPath, page.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(full))
+            {
+                lines.Add($"- `{page}`: doesn't exist under {found.Repo}.");
+                Console.WriteLine($"{page}: doesn't exist under {found.Repo}.");
+                continue;
+            }
+            var markdown = File.ReadAllText(full);
+            var links = CrossreadLinks.Links(markdown);
+            var linkIssues = CrossreadLinks.Check(repoPath, page);
+            var spans = CrossreadIdentifiers.Spans(markdown).Where(s => CrossreadIdentifiers.IsSymbolShaped(s.Text)).ToList();
+            var spanIssues = CrossreadIdentifiers.Check(repoPath, page, names);
+            totalLinks += links.Count; brokenLinks += linkIssues.Count;
+            totalSpans += spans.Count; badSpans += spanIssues.Count;
+
+            lines.Add($"- `{page}`: {links.Count} link(s) followed ({linkIssues.Count} broken), {spans.Count} code span(s) checked ({spanIssues.Count} not in src).");
+            foreach (var i in linkIssues) lines.Add($"  - line {i.Line}: link `{i.Target}` - {i.Detail}");
+            foreach (var i in spanIssues) lines.Add($"  - line {i.Line}: span `{i.Text}` - {i.Detail}");
+
+            Console.WriteLine($"{page}: {links.Count} link(s) ({linkIssues.Count} broken), {spans.Count} code span(s) ({spanIssues.Count} not in src)");
+            foreach (var i in linkIssues) Console.WriteLine($"  line {i.Line}: link '{i.Target}' - {i.Detail}");
+            foreach (var i in spanIssues) Console.WriteLine($"  line {i.Line}: span '{i.Text}' - {i.Detail}");
+        }
+
+        var summary = $"Crossread: {settings.Pages.Length} page(s) read, {totalLinks} link(s) followed ({brokenLinks} broken), " +
+            $"{totalSpans} code span(s) checked against src ({badSpans} not found).";
+        var report = string.Join('\n', new[] { summary }.Concat(lines));
+        var note = db.AddNote(settings.Id, TicketNoteCommand.DefaultAuthor(), report);
+        Console.WriteLine($"{note.TicketId} note {note.Seq.ToString(CultureInfo.InvariantCulture)} by {note.Author} at {note.At}");
+
+        return brokenLinks == 0 && badSpans == 0 ? 0 : 1;
     }
 }
 
