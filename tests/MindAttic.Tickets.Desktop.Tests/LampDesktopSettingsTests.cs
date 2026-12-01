@@ -108,6 +108,72 @@ public class LampDesktopSettingsTests
     }
 
     [Test]
+    public void Setting_RoadmapColumnWidthPx_ImportsRoundTripsAndIsTheRoadmapColumnWidth()
+    {
+        WriteToday("""{ "RoadmapColumnWidthPx": 360 }""");
+        Assert.That(DesktopSettings.Load().RoadmapColumnWidthPx, Is.EqualTo(360));
+        var s = Reload();
+        s.RoadmapColumnWidthPx = 500;
+        s.Save();
+        Assert.That(Model(Reload()).Roadmap.ColumnWidth, Is.EqualTo(500));
+    }
+
+    [Test]
+    public void Setting_RoadmapDescriptionLines_ImportsAndRoundTrips()
+    {
+        WriteToday("""{ "RoadmapDescriptionLines": 3 }""");
+        Assert.That(DesktopSettings.Load().RoadmapDescriptionLines, Is.EqualTo(3), "each Roadmap row trims its description to it");
+        var s = Reload();
+        s.RoadmapDescriptionLines = 10;
+        s.Save();
+        Assert.That(Reload().RoadmapDescriptionLines, Is.EqualTo(10));
+    }
+
+    [Test]
+    public void Setting_RoadmapClosedEpicDays_ImportsAndRoundTrips()
+    {
+        WriteToday("""{ "RoadmapClosedEpicDays": 7 }""");
+        Assert.That(DesktopSettings.Load().RoadmapClosedEpicDays, Is.EqualTo(7), "the Roadmap read keeps closed epics that long");
+        var s = Reload();
+        s.RoadmapClosedEpicDays = 30;
+        s.Save();
+        Assert.That(Reload().RoadmapClosedEpicDays, Is.EqualTo(30));
+    }
+
+    [Test]
+    public void Setting_RoadmapWorkingCredit_ImportsAndRoundTrips()
+    {
+        WriteToday("""{ "RoadmapWorkingCredit": 0.25 }""");
+        Assert.That(DesktopSettings.Load().RoadmapWorkingCredit, Is.EqualTo(0.25), "the Roadmap read credits a worked task with it");
+        var s = Reload();
+        s.RoadmapWorkingCredit = 0.75;
+        s.Save();
+        Assert.That(Reload().RoadmapWorkingCredit, Is.EqualTo(0.75));
+    }
+
+    [Test]
+    public void Setting_RoadmapRefreshDebounceMs_ImportsRoundTripsAndIsTheRefreshDelay()
+    {
+        WriteToday("""{ "RoadmapRefreshDebounceMs": 500 }""");
+        Assert.That(DesktopSettings.Load().RoadmapRefreshDebounceMs, Is.EqualTo(500));
+        var s = Reload();
+        s.RoadmapRefreshDebounceMs = 3000;
+        s.Save();
+        Assert.That(Model(Reload()).Roadmap.RefreshDebounce, Is.EqualTo(TimeSpan.FromMilliseconds(3000)));
+    }
+
+    [Test]
+    public void Setting_RoadmapRefreshPollSeconds_ImportsRoundTripsAndIsTheRefreshPoll()
+    {
+        WriteToday("""{ "RoadmapRefreshPollSeconds": 60 }""");
+        Assert.That(DesktopSettings.Load().RoadmapRefreshPollSeconds, Is.EqualTo(60));
+        var s = Reload();
+        s.RoadmapRefreshPollSeconds = 300;
+        s.Save();
+        Assert.That(Model(Reload()).Roadmap.RefreshPoll, Is.EqualTo(TimeSpan.FromSeconds(300)));
+    }
+
+    [Test]
     public void EverySettingHasItsOwnTest()
     {
         var tested = GetType().GetMethods().Select(m => m.Name).Where(n => n.StartsWith("Setting_")).ToList();
