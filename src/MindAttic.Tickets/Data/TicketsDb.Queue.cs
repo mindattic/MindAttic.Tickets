@@ -117,12 +117,14 @@ public sealed partial class TicketsDb
         Rows("SELECT approval, priority FROM ticket_queue WHERE ticket_id = $id", r => (r.GetString(0), r.GetInt64(1)), ("$id", id))
             .DefaultIfEmpty((Proposed, 0L)).First();
 
-    /// <summary>Approves an open ticket for work.</summary>
-    public void Approve(string id) => InWrite(() => SetApprovalCore(RequireOpen(id).Id, Approved));
+    /// <summary>Approves a ticket for work; closed and wont-do tickets can be approved too (M.TIX-T679): approval
+    /// tracks whether the work was sanctioned, not whether the ticket is still open.</summary>
+    public void Approve(string id) => InWrite(() => SetApprovalCore(RequireTicket(id).Id, Approved));
 
-    /// <summary>Approves an open ticket and, with <paramref name="cascade"/>, every open ticket part-of it at any depth
-    /// (M.TIX-T388), in one transaction; returns the IDs approved, the ticket itself first.</summary>
-    public IReadOnlyList<string> Approve(string id, bool cascade) => SetApproval(RequireOpen(id).Id, Approved, cascade);
+    /// <summary>Approves a ticket and, with <paramref name="cascade"/>, every open ticket part-of it at any depth
+    /// (M.TIX-T388), in one transaction; returns the IDs approved, the ticket itself first. Closed and wont-do
+    /// tickets can be approved too (M.TIX-T679).</summary>
+    public IReadOnlyList<string> Approve(string id, bool cascade) => SetApproval(RequireTicket(id).Id, Approved, cascade);
 
     /// <summary>Puts a ticket back to proposed and, with <paramref name="cascade"/>, every open ticket part-of it at any depth
     /// (M.TIX-T388); returns the IDs changed, the ticket itself first.</summary>

@@ -93,8 +93,6 @@ public sealed class TicketApproveCommand : Command<TicketApproveCommand.Settings
         var ids = settings.Ids.Select(i => i.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (ids.Where(i => db.Ticket(i) is null).ToList() is { Count: > 0 } unknown)
             throw new KeyNotFoundException($"No ticket {string.Join(", ", unknown)}; nothing was changed.");
-        if (!settings.Undo && ids.Where(i => db.Ticket(i)!.Value.Ticket.Status != Log.TicketRules.Open).ToList() is { Count: > 0 } shut)
-            throw new InvalidOperationException($"{string.Join(", ", shut)} {(shut.Count == 1 ? "isn't" : "aren't")} open; nothing was changed.");
         foreach (var id in ids)
             foreach (var changed in settings.Undo ? db.Unapprove(id, settings.Cascade) : db.Approve(id, settings.Cascade))
                 Console.WriteLine($"{changed} {db.QueueState(changed).Approval}");

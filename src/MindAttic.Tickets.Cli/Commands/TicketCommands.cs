@@ -99,7 +99,7 @@ public sealed class TicketNewCommand : Command<TicketNewCommand.Settings>
                     Console.Error.WriteLine($"{newId} filed with no --parent: seated under {repo.Name}'s Intake feature and labelled '{TicketsDb.NeedsParentLabel}'. " +
                         $"Move it with 'tickets ticket link {newId} part-of <ID>' and 'tickets ticket label remove {newId} {TicketsDb.NeedsParentLabel}'.");
                 }
-                if (settings.Approved && settings.Status == TicketRules.Open) db.Approve(newId);
+                if (settings.Approved) db.Approve(newId);
                 Console.WriteLine(newId);
                 Db.Rerender(db, settings);
                 return 0;
