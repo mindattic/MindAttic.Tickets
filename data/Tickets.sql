@@ -10333,6 +10333,11 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T34', 'KnowYourMech', 34, '2026-11-30', 'feature', 'closed', '63 MW2-MW5 chassis, multiple choice from the same weight class, reveal, scoring, ranks and service record', 'built: 27c241c, 3732baf', 33, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T35', 'KnowYourMech', 35, '2026-11-30', 'feature', 'closed', 'Harvested pictures per chassis across sources, text-blurred, drawn from a shuffle bag, off-franchise images excluded', 'built: 599236b, 5ce134e, 0ecdb2c', 34, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T36', 'KnowYourMech', 36, '2026-11-30', 'feature', 'closed', 'A static site that runs from any host or file://, deployed to mindattic.com/knowyourmech through MindAttic.Deploy', 'built: e9582af, d80c8a6', 35, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T37', 'KnowYourMech', 37, '2026-12-01', 'chore', 'closed', 'Abstract and rebuild picture picking (live sources, candidates, shuffle bag) out of app.js into pictures.js, so app.js holds only the quiz', 'pictures.js; measured render of dist/site at 1280 and 390 px: 4 views 4 distinct pictures rotating source, answer, idk, record, reset empties the bag; no page errors', 36, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T38', 'KnowYourMech', 38, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the picture-source rules (game, miniature and skip patterns) into one sources.json read by both tools/harvest.py and the live picker, instead of two drifting copies', '—', 37, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T39', 'KnowYourMech', 39, '2026-12-01', 'feature', 'closed', 'index.html is the recognition quiz''s one page: it joins the deck and quiz (F1.1), the picture pool and live option (F1.2) and the static build''s data.js (F1.3) into one flow (built membrane, R13/R17)', 'built: index.html (the one page joining F1.1 quiz, F1.2 picture pool and F1.3 static build)', 38, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T40', 'KnowYourMech', 40, '2026-12-01', 'feature', 'open', 'Live site membrane: the deploy of main (KYM-T22) hands the live URL to the live play check (KYM-T23); proven by one recorded run: the live files hash-match dist/site and a full quiz plays on that same deployed build at desktop and phone width', '—', 39, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T41', 'KnowYourMech', 41, '2026-12-01', 'feature', 'open', 'Image pool membrane: the top-up harvest (KYM-T25) and the name-leak review (KYM-T26) meet in pool.json and the exclusion list; proven by one recorded run: a re-harvest of a reviewed chassis honours the exclusions and every ''Mech still holds 24 pictures', '—', 40, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MB-T1', 'MediaButler', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| MB-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MB-T2', 'MediaButler', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for LegionFallbackParser (MediaButler/Llm/LegionFallbackParser.cs), per RFC 0001: add an injectable transport seam (no live provider, no real credentials) and cover EnableLlmFallback=false returning null for ClassifyAsync and ClassifyFileAsync, ExtractJsonObject pulling the first balanced object out of code fences, prose and an echoed schema, braces and escaped quotes inside string values (Spinal Tap {Live}), unterminated or missing object returning null, kind mapping (movie, tv_season, unknown, titleless returns null), tv_episode only actionable when season AND episode are present, non-numeric year/season ignored, title trimmed, and provider exceptions swallowed to null - the MB-LAW-6 never-rename-wrong contract (MB-US-F1 is still unproven).', 'MediaButler.Tests/LegionFallbackParserTests.cs (commit 5017ae8)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MB-T3', 'MediaButler', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for SeasonMerger (MediaButler/Pipeline/SeasonMerger.cs) as a unit, not only via the pipeline fixtures: MergeFiles collisions by file name and by parsed episode number, sample videos and junk extensions never merged, subtitle sidecars merged, KeepLargest replacing the smaller existing copy vs discarding an equal-or-smaller incoming copy (with duplicate-replace/duplicate-discard audit ops), Flag counting conflicts and recording one NeedsManual entry, dry-run returning the same Moved/Conflicts counts with nothing touched on disk; TryDeleteShell refusing on a non-sample video, a sample-named video above SampleMaxBytes, and junk above EmptyDeleteSafetyBytes (check refuseReason text), returning true for a missing folder, and not deleting in dry-run - this is the code that deletes user files.', 'a30b4c5', 2, NULL);
@@ -16802,6 +16807,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T19', 'MindPuck.Web', 19, '2026-11-30', 'feature', 'closed', 'The gaze-driven air-hockey puzzle: solver-proven levels, three control schemes, camera, phone or pointer input', 'built: MP-T2..T7', 18, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T20', 'MindPuck.Web', 20, '2026-11-30', 'feature', 'closed', 'Polygon collisions, drag, procedural levels proven winnable by the solver bot, three.js table, camera/phone/pointer input', 'built: 87b9097 (MP-T2)', 19, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T21', 'MindPuck.Web', 21, '2026-11-30', 'feature', 'closed', 'Magnetic, steer (anchored to the puck) and repulsor, stepped with F1; calibration over the play window', 'built: 8f6aadc, 9bf0504, 67e8725, e28d3e8', 20, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T22', 'MindPuck.Web', 22, '2026-12-01', 'feature', 'closed', 'src/main.ts with index.html and style.css is the game shell that joins Table, physics and levels (MP-T20: generateLevel, PuckSim, SolverBot, TableRenderer) with Control schemes (MP-T21: the F1 mode switch, steer anchoring, calibration over the play window) and MindAttic.Webcam''s gaze sources: one page, one loop, the epic''s built membrane', 'built membrane; joins MP-T20 and MP-T21; comb MAT-T484 (built: 87b9097, 8f6aadc, 9bf0504, 67e8725, e28d3e8)', 21, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MP-T23', 'MindPuck.Web', 23, '2026-12-01', 'feature', 'open', 'The owner follows docs/REAL-EYE-CHECK.md (MP-T13) on the /play/ path the fake-camera smoke proved (MP-T12): webcam then phone, calibrate, gaze-lab accuracy report, a level won in magnetic, steer and repulsor, and the accuracy figure recorded where the guide says; closes on that recorded real-camera run (MS-1 check #1)', '—', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T1', 'Mods.Cyberpunk2077.ShootDodge', 1, '2026-11-01', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T2', 'Mods.Cyberpunk2077.ShootDodge', 2, '2026-11-01', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T3', 'Mods.Cyberpunk2077.ShootDodge', 3, '2026-11-01', 'chore', 'closed', 'Scaffold new repo: Cyberpunk 2077 mod for Max Payne 2 style Shootdodge (dive, bullet-time, prone/get-up) plus twin pistols + trench coat loadout', '7fd712eebb5ef5b40fe6e6e1b5120afbf0c4e96e', 2, NULL);
@@ -192975,6 +192982,125 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190474, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190475, 'M.TIX-T546', '2026-12-01T07:23:55Z', 'rollup', NULL, 'M.TIX-T613');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190476, 'M.LNCH-T230', '2026-12-01T07:24:05Z', 'working', NULL, 'eda188a9-e423-4922-adff-557d7f2948c8');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190477, 'M.LNCH-T230', '2026-12-01T07:24:53Z', 'working', 'eda188a9-e423-4922-adff-557d7f2948c8', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190478, 'KYM-T21', '2026-12-01T07:27:39Z', 'description', NULL, '## Design
+
+### Parts
+- **KYM-T22** — Ship current `main` via MindAttic.Deploy so live files at mindattic.com/knowyourmech match `dist/site/`.
+- **KYM-T23** — Verify a full live quiz works at desktop and phone width (filters, Another view, idk, scoring, service record, reset).
+
+### Interfaces
+- **KYM-T22 → live host** — Deploy publishes `dist/site/` through MindAttic.Deploy; live origin serves those files only.
+- **KYM-T23 ← live host** — Play-check consumes the deployed site over HTTPS; no product API beyond the static/app bundle already in `dist/site/`.
+- **KYM-T23 ← KYM-T22** — Check runs only against the revision KYM-T22 just shipped (KYM-T28 requires KYM-T27).
+
+### Data
+- **`dist/site/`** — Build output owned by KnowYourMech; Deploy copies it; live tree must match it byte-for-path after KYM-T27.
+- **Live URL (mindattic.com/knowyourmech)** — Served artifact owned by Deploy/hosting; KnowYourMech does not write it except through Deploy.
+- **Quiz runtime state** (filters, answers, scores, service record) — Ephemeral in-browser during KYM-T28; no new server store in this container.
+- **Owner sign-off** — Pass/fail on KYM-T28 acceptance; recorded on the ticket, not in app data.
+
+### Order
+1. **KYM-T22** (KYM-T27) first — live must match `dist/site/` before any play-check; KYM-T27 also waits on KYM-T29 and KYM-T30 (finished pool / prior work outside this container).
+2. **KYM-T23** (KYM-T28) second — full quiz at desktop and phone width only after deploy; sign-off closes the epic.
+
+### Risks
+- **Stale or partial deploy** — Live drifts from `dist/site/`. Tell early: post-deploy file/hash diff vs local `dist/site/` before KYM-T28.
+- **Viewport-only bugs** — Desktop pass, phone fail (or reverse) on filters, Another view, idk, scoring, service record, reset. Tell early: same scripted path at both widths in KYM-T28.
+- **Blocked on KYM-T29/KYM-T30** — KYM-T22 cannot start. Tell early: ticket gates red; no Deploy run until those close.
+- **False confidence on cache/CDN** — Browser or edge serves old assets. Tell early: hard-refresh / cache-bypass check that live assets match the just-deployed build.
+
+### Owners
+- **Shipping** — MindAttic.Deploy (+ KnowYourMech `run.ps1` / site publish path)
+- **All other platform concerns** — none');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190479, 'KYM-T23', '2026-12-01T07:27:40Z', 'link', NULL, 'requires KYM-T22');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190480, 'KYM-T22', '2026-12-01T07:27:40Z', 'link', NULL, 'KYM-T23 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190481, 'KYM-T26', '2026-12-01T07:27:41Z', 'link', NULL, 'requires KYM-T25');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190482, 'KYM-T25', '2026-12-01T07:27:41Z', 'link', NULL, 'KYM-T26 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190483, 'KYM-T37', '2026-12-01T07:27:53Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190484, 'KYM-T37', '2026-12-01T07:27:53Z', 'name', NULL, 'Picture picking out of app.js');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190485, 'KYM-T37', '2026-12-01T07:27:53Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190486, 'KYM-T37', '2026-12-01T07:27:54Z', 'link', NULL, 'part-of KYM-T35');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190487, 'KYM-T35', '2026-12-01T07:27:54Z', 'link', NULL, 'KYM-T37 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190488, 'KYM-T37', '2026-12-01T07:27:54Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190489, 'KYM-T38', '2026-12-01T07:27:55Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190490, 'KYM-T38', '2026-12-01T07:27:55Z', 'name', NULL, 'One source rule set');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190491, 'KYM-T38', '2026-12-01T07:27:55Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190492, 'KYM-T38', '2026-12-01T07:27:56Z', 'link', NULL, 'part-of KYM-T35');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190493, 'KYM-T35', '2026-12-01T07:27:56Z', 'link', NULL, 'KYM-T38 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190494, 'KYM-T38', '2026-12-01T07:27:56Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190495, 'MP-T22', '2026-12-01T07:27:56Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190496, 'MP-T22', '2026-12-01T07:27:56Z', 'name', NULL, 'Shell is the composition root');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190497, 'MP-T22', '2026-12-01T07:27:57Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190498, 'KYM-T39', '2026-12-01T07:27:57Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190499, 'KYM-T39', '2026-12-01T07:27:57Z', 'name', NULL, 'Quiz page built membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190500, 'MP-T22', '2026-12-01T07:27:57Z', 'link', NULL, 'part-of MP-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190501, 'MP-T19', '2026-12-01T07:27:57Z', 'link', NULL, 'MP-T22 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190502, 'KYM-T39', '2026-12-01T07:27:58Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190503, 'KYM-T39', '2026-12-01T07:27:58Z', 'link', NULL, 'part-of KYM-T33');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190504, 'KYM-T33', '2026-12-01T07:27:58Z', 'link', NULL, 'KYM-T39 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190505, 'KYM-T37', '2026-12-01T07:28:04Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190506, 'KYM-T38', '2026-12-01T07:28:05Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190507, 'KYM-T39', '2026-12-01T07:28:05Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190508, 'KYM-T38', '2026-12-01T07:28:06Z', 'link', NULL, 'requires KYM-T37');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190509, 'KYM-T37', '2026-12-01T07:28:07Z', 'link', NULL, 'KYM-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190510, 'MP-T22', '2026-12-01T07:28:07Z', 'link', NULL, 'requires MP-T20');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190511, 'MP-T20', '2026-12-01T07:28:07Z', 'link', NULL, 'MP-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190512, 'MP-T22', '2026-12-01T07:28:08Z', 'link', NULL, 'requires MP-T21');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190513, 'MP-T21', '2026-12-01T07:28:08Z', 'link', NULL, 'MP-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190514, 'MP-T22', '2026-12-01T07:28:15Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190515, 'KYM-T40', '2026-12-01T07:28:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190516, 'KYM-T40', '2026-12-01T07:28:17Z', 'name', NULL, 'Live site works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190517, 'KYM-T40', '2026-12-01T07:28:18Z', 'link', NULL, 'part-of KYM-T21');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190518, 'KYM-T21', '2026-12-01T07:28:18Z', 'link', NULL, 'KYM-T40 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190519, 'KYM-T40', '2026-12-01T07:28:18Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190520, 'KYM-T40', '2026-12-01T07:28:18Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190521, 'KYM-T40', '2026-12-01T07:28:19Z', 'link', NULL, 'requires KYM-T22');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190522, 'KYM-T22', '2026-12-01T07:28:19Z', 'link', NULL, 'KYM-T40 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190523, 'KYM-T40', '2026-12-01T07:28:20Z', 'link', NULL, 'requires KYM-T23');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190524, 'KYM-T23', '2026-12-01T07:28:20Z', 'link', NULL, 'KYM-T40 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190525, 'KYM-T41', '2026-12-01T07:28:20Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190526, 'KYM-T41', '2026-12-01T07:28:20Z', 'name', NULL, 'Image pool works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190527, 'KYM-T41', '2026-12-01T07:28:21Z', 'link', NULL, 'part-of KYM-T24');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190528, 'KYM-T24', '2026-12-01T07:28:21Z', 'link', NULL, 'KYM-T41 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190529, 'KYM-T41', '2026-12-01T07:28:21Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190530, 'KYM-T41', '2026-12-01T07:28:22Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190531, 'KYM-T41', '2026-12-01T07:28:22Z', 'link', NULL, 'requires KYM-T25');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190532, 'KYM-T25', '2026-12-01T07:28:22Z', 'link', NULL, 'KYM-T41 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190533, 'KYM-T41', '2026-12-01T07:28:23Z', 'link', NULL, 'requires KYM-T26');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190534, 'KYM-T26', '2026-12-01T07:28:23Z', 'link', NULL, 'KYM-T41 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190535, 'KYM-T40', '2026-12-01T07:28:30Z', 'summary', 'Live site works as one: wire its features together and prove the epic''s acceptance end to end', 'Live site membrane: the deploy of main (KYM-T22) hands the live URL to the live play check (KYM-T23); proven by one recorded run: the live files hash-match dist/site and a full quiz plays on that same deployed build at desktop and phone width (corrected: build-up: say which parts meet and how (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190536, 'KYM-T41', '2026-12-01T07:28:31Z', 'summary', 'Image pool works as one: wire its features together and prove the epic''s acceptance end to end', 'Image pool membrane: the top-up harvest (KYM-T25) and the name-leak review (KYM-T26) meet in pool.json and the exclusion list; proven by one recorded run: a re-harvest of a reviewed chassis honours the exclusions and every ''Mech still holds 24 pictures (corrected: build-up: say which parts meet and how (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190537, 'KYM-T40', '2026-12-01T07:28:32Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190538, 'KYM-T41', '2026-12-01T07:28:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190539, 'KYM-T27', '2026-12-01T07:28:42Z', 'link', NULL, 'requires KYM-T37');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190540, 'KYM-T37', '2026-12-01T07:28:42Z', 'link', NULL, 'KYM-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190541, 'KYM-T27', '2026-12-01T07:28:43Z', 'link', NULL, 'requires KYM-T38');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190542, 'KYM-T38', '2026-12-01T07:28:44Z', 'link', NULL, 'KYM-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190543, 'MP-T23', '2026-12-01T07:29:25Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190544, 'MP-T23', '2026-12-01T07:29:26Z', 'name', NULL, 'Real-eye play on the web works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190545, 'MP-T23', '2026-12-01T07:29:26Z', 'link', NULL, 'part-of MP-T11');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190546, 'MP-T11', '2026-12-01T07:29:26Z', 'link', NULL, 'MP-T23 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190547, 'MP-T23', '2026-12-01T07:29:26Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190548, 'MP-T23', '2026-12-01T07:29:27Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190549, 'MP-T23', '2026-12-01T07:29:27Z', 'link', NULL, 'requires MP-T12');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190550, 'MP-T12', '2026-12-01T07:29:28Z', 'link', NULL, 'MP-T23 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190551, 'MP-T23', '2026-12-01T07:29:28Z', 'link', NULL, 'requires MP-T13');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190552, 'MP-T13', '2026-12-01T07:29:28Z', 'link', NULL, 'MP-T23 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190553, 'MP-T23', '2026-12-01T07:29:38Z', 'summary', 'Real-eye play on the web works as one: wire its features together and prove the epic''s acceptance end to end', 'The owner follows docs/REAL-EYE-CHECK.md (MP-T13) on the /play/ path the fake-camera smoke proved (MP-T12): webcam then phone, calibrate, gaze-lab accuracy report, a level won in magnetic, steer and repulsor, and the accuracy figure recorded where the guide says; closes on that recorded real-camera run (MS-1 check #1) (corrected: membrane rewritten to name how the parts meet (build-up step 3, MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190554, 'MP-T23', '2026-12-01T07:29:39Z', 'description', NULL, '## Why
+
+MS-1''s sign-off is a real person reaching the goal with their own camera; the smoke and the guide are only worth something once the owner''s run joins them. A fake camera cannot close this (R9).');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190555, 'MP-T23', '2026-12-01T07:29:39Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190556, 'MP-T23', '2026-12-01T07:29:57Z', 'description', '## Why
+
+MS-1''s sign-off is a real person reaching the goal with their own camera; the smoke and the guide are only worth something once the owner''s run joins them. A fake camera cannot close this (R9).', 'Joins MP-T12 (the /play/ path proven on a fake camera) and MP-T13 (the owner''s guide written against that same path).
+
+Acceptance: Given the smoke in MP-T14 is green and docs/REAL-EYE-CHECK.md exists, when the owner follows the guide with this computer''s webcam and then a phone camera, then they calibrate, copy a gaze-lab accuracy report, win a level in magnetic, steer and repulsor, and record the accuracy figure where the guide says (MS-1 check #1 signoff).
+
+## Why
+MS-1''s sign-off is a real person reaching the goal with their own camera; the smoke and the guide are only worth something once the owner''s run joins them. A fake camera cannot close this (R9).');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190557, 'KYM-T37', '2026-12-01T07:35:45Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190558, 'KYM-T37', '2026-12-01T07:35:45Z', 'ref', '—', 'pictures.js; measured render of dist/site at 1280 and 390 px: 4 views 4 distinct pictures rotating source, answer, idk, record, reset empties the bag; no page errors');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -196801,6 +196927,10 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T28', 'approved', 880, '2026-11-30T12:50:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T29', 'approved', 990, '2026-11-30T12:50:37Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T30', 'approved', 980, '2026-11-30T12:50:38Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T37', 'approved', 0, '2026-12-01T07:27:54Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T38', 'approved', 0, '2026-12-01T07:27:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T40', 'approved', 0, '2026-12-01T07:28:32Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('KYM-T41', 'approved', 0, '2026-12-01T07:28:33Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T10', 'approved', 970, '2026-11-27T10:04:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T107', 'approved', 700, '2026-11-30T08:12:33Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.AUTH-T108', 'approved', 790, '2026-11-30T08:12:36Z', NULL);
@@ -199675,6 +199805,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MP-T19', 'approved', 0, '2026-11-30T07:25:09Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MP-T20', 'approved', 0, '2026-11-30T07:25:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MP-T21', 'approved', 0, '2026-11-30T07:25:13Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MP-T23', 'approved', 0, '2026-12-01T07:29:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MPU-T10', 'approved', 990, '2026-11-27T10:33:48Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MPU-T11', 'approved', 900, '2026-11-27T10:34:31Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MPU-T12', 'approved', 990, '2026-11-27T10:34:24Z', NULL);
@@ -208754,6 +208885,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33147, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33148, 'M.TIX-T612', 'ryand', '2026-12-01T07:23:52Z', 'Handoff: PlanModel.AskAsync (src/MindAttic.Tickets.Cli/Reasoning/PlanModel.cs) runs MindAttic.Legion''s LlmHealthCheck.CheckOneAsync on each candidate provider before the real call; a non-OK Status is treated like a missing key (skipped, recorded in the error chain) rather than attempted for real. When a later provider in the chain answers after an earlier one was skipped for health, a stderr line names which were skipped. (provider, model) is still returned and printed by reason/gaps as before. No automated test (needs a live Legion/Vault call); verify manually with ''tickets reason <ID> --dry-run''. Commit d60eb0a.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33149, 'M.TIX-T613', 'ryand', '2026-12-01T07:23:54Z', 'Handoff: PlanResponses.ParseGaps (src/MindAttic.Tickets.Cli/Reasoning/PlanResponses.cs) now runs every story''s summary through OneLine() (collapses all whitespace/newlines) and its name through StoryName() (kept only if 2-4 words; else re-derived from the one-line summary via TicketsDb.ProposeName(summary, maxWords: 4), a new optional parameter on the existing 2-6-word namer used by ''tickets ticket names''). Tests: PlanResponsesTests.cs. Commit f2a828e.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33150, 'M.TIX-T631', 'ryand', '2026-12-01T07:24:36Z', 'Also (Browser, L20, R29): read a closed container''s ''ref: built: <files>'' note as a credit for those files.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33151, 'M.TIX-T620', 'ryand', '2026-12-01T07:26:13Z', 'Code landed (commit b32ece9): install.ps1 packs from a clean git archive HEAD and only reinstalls the global tool when no tickets process is running. The actual repack+reinstall run itself stalled under heavy machine contention (many concurrent dotnet.exe builds from other sessions) for a very long time with zero output; stopped per coordinator guidance. Reinstall is pending a quiet moment: ''powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1'' from this repo''s root.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33152, 'MP-T22', 'ryand', '2026-12-01T07:29:17Z', 'Handoff: comb recorded at 9b13076. The shell (src/main.ts, index.html, src/style.css) is E1''s built membrane: it wires generateLevel/PuckSim/SolverBot/TableRenderer (F1.1) to the F1 mode switch, steer anchoring and calibration (F1.2) and to MindAttic.Webcam''s EyeTracker/RemoteGazeSource/MouseGazeSource. Steer anchoring lives in the shell by DESIGN.md''s own decision (input correction, not a rule the solver needs), so it is not debt. The ?auto=camera|phone|mouse and ?bot=1 query flags are the automation hooks E2''s smoke uses.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33153, 'KYM-T37', 'ryand', '2026-12-01T07:35:46Z', 'Handoff: picture picking now lives in pictures.js as window.KYMPictures (init({store, wantsLive}), setPool, poolStats, probeLive, isLive, prefetch, candidatesFor, choose, remember, reset). app.js holds only the quiz and calls that interface; index.html loads pictures.js after data.js and before app.js; tools/build-site.py copies it into dist/site. KYM-T38 moves the GAME/MINI/SKIP patterns in pictures.js and tools/harvest.py into one sources.json. Verified by a measured render (no test suite): views rotate source without repeats, reset empties kym.drawn. The render first caught a dropped safeHref helper (fixed before commit).');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -220613,6 +220747,36 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KP-T41', 'Pa
 
 First confirm the folder is this repo''s MindAttic deploy output (its exe names match the R:\ copy), and that no shortcut, scheduled task, startup entry, PATH entry or other app''s exe path still points into it. Repoint any that do at R:\MindAttic\Apps\<repo>\Release (file a ticket in the owning repo if it is another repo''s code). Never touch anything else under C:\Apps, never do a blanket wipe, and never touch R:\MindAttic\Capture, \Media or \Preview. Note on this ticket what was deleted and its size.', '2026-11-27T00:02:57Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KP-T84', 'Given a book goes live on Kindle, when KdpPublish records it, then a book-published message with its ASIN is on the Relay bus and survives a restart through the outbox.', '2026-11-30T19:14:58Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T21', '## Design
+
+### Parts
+- **KYM-T22** — Ship current `main` via MindAttic.Deploy so live files at mindattic.com/knowyourmech match `dist/site/`.
+- **KYM-T23** — Verify a full live quiz works at desktop and phone width (filters, Another view, idk, scoring, service record, reset).
+
+### Interfaces
+- **KYM-T22 → live host** — Deploy publishes `dist/site/` through MindAttic.Deploy; live origin serves those files only.
+- **KYM-T23 ← live host** — Play-check consumes the deployed site over HTTPS; no product API beyond the static/app bundle already in `dist/site/`.
+- **KYM-T23 ← KYM-T22** — Check runs only against the revision KYM-T22 just shipped (KYM-T28 requires KYM-T27).
+
+### Data
+- **`dist/site/`** — Build output owned by KnowYourMech; Deploy copies it; live tree must match it byte-for-path after KYM-T27.
+- **Live URL (mindattic.com/knowyourmech)** — Served artifact owned by Deploy/hosting; KnowYourMech does not write it except through Deploy.
+- **Quiz runtime state** (filters, answers, scores, service record) — Ephemeral in-browser during KYM-T28; no new server store in this container.
+- **Owner sign-off** — Pass/fail on KYM-T28 acceptance; recorded on the ticket, not in app data.
+
+### Order
+1. **KYM-T22** (KYM-T27) first — live must match `dist/site/` before any play-check; KYM-T27 also waits on KYM-T29 and KYM-T30 (finished pool / prior work outside this container).
+2. **KYM-T23** (KYM-T28) second — full quiz at desktop and phone width only after deploy; sign-off closes the epic.
+
+### Risks
+- **Stale or partial deploy** — Live drifts from `dist/site/`. Tell early: post-deploy file/hash diff vs local `dist/site/` before KYM-T28.
+- **Viewport-only bugs** — Desktop pass, phone fail (or reverse) on filters, Another view, idk, scoring, service record, reset. Tell early: same scripted path at both widths in KYM-T28.
+- **Blocked on KYM-T29/KYM-T30** — KYM-T22 cannot start. Tell early: ticket gates red; no Deploy run until those close.
+- **False confidence on cache/CDN** — Browser or edge serves old assets. Tell early: hard-refresh / cache-bypass check that live assets match the just-deployed build.
+
+### Owners
+- **Shipping** — MindAttic.Deploy (+ KnowYourMech `run.ps1` / site publish path)
+- **All other platform concerns** — none', '2026-12-01T07:27:39Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T31', 'Filed by the milestone steward for acceptance check #1 of MS-32 (KnowYourMech 1.0 live on mindattic.com).
 
 - Check: exists: https://mindattic.com/knowyourmech/ serves the build of main (dist/site)
@@ -220629,6 +220793,16 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T32', 'F
 - Evidence: pool.json isn''t in KnowYourMech on main at 2287455
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-32.', '2026-11-27T10:50:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T37', '## Why
+The comb (MAT-T484) found app.js serving two features: F1.1 (deck, quiz, scoring, record) and F1.2 (picture sources and the shuffle bag). One file, two reasons to change (R7).
+
+## Acceptance
+Given the built site, when a card is shown, Another view is pressed and the record is reset, then pictures still rotate by source without repeats and the reset clears the bag, with picture picking living only in pictures.js and app.js calling its interface.', '2026-12-01T07:27:53Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('KYM-T38', '## Why
+The comb (MAT-T484) found the GAME/MINI/SKIP patterns copied in app.js and tools/harvest.py, already drifted (harvest adds ''battletech game''). The shuffle bag rotates by source kind, so pool and live pictures must be classified by one rule.
+
+## Acceptance
+Given sources.json, when harvest.py runs and when the site classifies a live picture, then both read the same patterns from that one file.', '2026-12-01T07:27:55Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.AUTH-T124', 'Given an admin invites an address, when the invitee opens the emailed link before it expires, then they set their own password and the invitation cannot be used again.', '2026-11-30T19:17:19Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.AUTH-T127', 'Given a host configured with an institution''s SAML or OIDC settings, when a user chooses their institution, then they return signed in with their account linked, and the institution''s logout ends the session.', '2026-11-30T19:17:28Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.AUTH-T23', 'LAMP migration for **MindAttic.Authentication** (plan: MindAttic.Vault/docs/rfc/0003-lamp.md, Rollout step 5).
@@ -228122,6 +228296,12 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MP-T10', 'Ex
 4. When nothing confirmed is left, close this ticket with a one-line count of bugs found and fixed.
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T07:01:17Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MP-T23', 'Joins MP-T12 (the /play/ path proven on a fake camera) and MP-T13 (the owner''s guide written against that same path).
+
+Acceptance: Given the smoke in MP-T14 is green and docs/REAL-EYE-CHECK.md exists, when the owner follows the guide with this computer''s webcam and then a phone camera, then they calibrate, copy a gaze-lab accuracy report, win a level in magnetic, steer and repulsor, and record the accuracy figure where the guide says (MS-1 check #1 signoff).
+
+## Why
+MS-1''s sign-off is a real person reaching the goal with their own camera; the smoke and the guide are only worth something once the owner''s run joins them. A fake camera cannot close this (R9).', '2026-12-01T07:29:57Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MPU-T15', 'Filed by the milestone steward for acceptance check #4 of MS-1 (MindPuck real-eye verification).
 
 - Check: exists: MindPuck.Unity and MindPuck.Unreal Release builds on R:\MindAttic\Apps via the run menu
@@ -239418,6 +239598,11 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T33', 'Recognit
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T34', 'Deck and quiz', '2026-11-30T12:50:09Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T35', 'Image pool', '2026-11-30T12:50:24Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T36', 'Static site and deploy', '2026-11-30T12:50:31Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T37', 'Picture picking out of app.js', '2026-12-01T07:27:53Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T38', 'One source rule set', '2026-12-01T07:27:55Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T39', 'Quiz page built membrane', '2026-12-01T07:27:57Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T40', 'Live site works as one', '2026-12-01T07:28:17Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('KYM-T41', 'Image pool works as one', '2026-12-01T07:28:20Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T100', 'First-run admin bootstrap', '2026-11-30T07:46:42Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T101', 'User administration', '2026-11-30T07:46:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.AUTH-T102', 'Open-redirect-safe return URLs', '2026-11-30T07:47:10Z');
@@ -241998,6 +242183,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T19', 'MindPuck 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T2', 'MindPuck web game', '2026-11-19T23:21:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T20', 'Table, physics and levels', '2026-11-30T07:25:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T21', 'Control schemes', '2026-11-30T07:25:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T22', 'Shell is the composition root', '2026-12-01T07:27:56Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T23', 'Real-eye play on the web works as one', '2026-12-01T07:29:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T3', 'Rename repo to MindPuck.Web', '2026-11-20T02:09:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T4', 'Calibrate in the play window', '2026-11-20T02:16:02Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MP-T5', 'Magnetic mode and F1 toggle', '2026-11-20T02:23:37Z');
@@ -248493,7 +248680,17 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T33', 'level:ep
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T34', 'level:feature', '2026-11-30T12:50:09Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T35', 'level:feature', '2026-11-30T12:50:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T36', 'level:feature', '2026-11-30T12:50:31Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T37', 'debt', '2026-12-01T07:28:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T37', 'level:story', '2026-12-01T07:27:53Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T38', 'debt', '2026-12-01T07:28:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T38', 'level:story', '2026-12-01T07:27:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T39', 'level:story', '2026-12-01T07:27:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T39', 'membrane', '2026-12-01T07:28:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T4', 'level:story', '2026-11-30T12:50:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T40', 'level:story', '2026-12-01T07:28:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T40', 'membrane', '2026-12-01T07:28:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T41', 'level:story', '2026-12-01T07:28:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T41', 'membrane', '2026-12-01T07:28:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T5', 'level:story', '2026-11-30T12:50:32Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T7', 'level:story', '2026-11-30T12:50:25Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('KYM-T8', 'level:story', '2026-11-30T12:50:27Z');
@@ -251746,6 +251943,10 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T19', 'level:epi
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T2', 'level:story', '2026-11-30T07:25:15Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T20', 'level:feature', '2026-11-30T07:25:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T21', 'level:feature', '2026-11-30T07:25:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T22', 'level:story', '2026-12-01T07:27:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T22', 'membrane', '2026-12-01T07:28:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T23', 'level:story', '2026-12-01T07:29:26Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T23', 'membrane', '2026-12-01T07:29:27Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T4', 'level:story', '2026-11-30T07:25:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T5', 'level:story', '2026-11-30T07:25:16Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MP-T6', 'level:story', '2026-11-30T07:25:18Z');
@@ -265262,12 +265463,16 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T20', 'KYM-T34', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T21', 'MS-32', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T22', 'KYM-T21', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T23', 'KYM-T21', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T23', 'KYM-T22', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T24', 'MS-32', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T25', 'KYM-T24', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T26', 'KYM-T24', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T26', 'KYM-T25', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T27', 'KYM-T22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T27', 'KYM-T29', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T27', 'KYM-T30', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T27', 'KYM-T37', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T27', 'KYM-T38', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T28', 'KYM-T23', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T28', 'KYM-T27', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T29', 'KYM-T25', 'part-of', NULL);
@@ -265276,7 +265481,17 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T30', 'KYM-T26', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T34', 'KYM-T33', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T35', 'KYM-T33', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T36', 'KYM-T33', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T37', 'KYM-T35', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T38', 'KYM-T35', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T38', 'KYM-T37', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T39', 'KYM-T33', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T4', 'KYM-T34', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T40', 'KYM-T21', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T40', 'KYM-T22', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T40', 'KYM-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T41', 'KYM-T24', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T41', 'KYM-T25', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T41', 'KYM-T26', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T5', 'KYM-T36', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T7', 'KYM-T35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('KYM-T8', 'KYM-T35', 'part-of', NULL);
@@ -270024,6 +270239,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T18', 'MAT-T355', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T2', 'MP-T20', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T20', 'MP-T19', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T21', 'MP-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T22', 'MP-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T22', 'MP-T20', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T22', 'MP-T21', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T23', 'MP-T11', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T23', 'MP-T12', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T23', 'MP-T13', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T4', 'MP-T21', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T5', 'MP-T21', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MP-T6', 'MP-T21', 'part-of', NULL);
@@ -282737,8 +282958,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T07:25:20Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 95e6b5b');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T07:25:20Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 95e6b5b');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T07:35:44Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at ee78660');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T07:35:45Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at ee78660');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:52:17Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:52:18Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
@@ -282801,8 +283022,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 2, 'exists', '.publish-state.json records 7.0.0 as the last published version', 'Mods.MechWarrior5.SaveEditor', '.publish-state.json', 'pass', '2026-12-01T03:11:05Z', '.publish-state.json is in Mods.MechWarrior5.SaveEditor on main at 98043ef');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 3, 'signoff', 'Owner confirms both NexusMods pages serve 7.0.0, out of quarantine', 'Mods.MechWarrior5.SaveEditor', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 4, 'signoff', 'An editor-written save loads in MechWarrior 5: Mercenaries and in MechWarrior 5: Clans', 'Mods.MechWarrior5.SaveEditor', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 1, 'exists', 'https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'KnowYourMech', 'https://mindattic.com/knowyourmech/', 'fail', '2026-12-01T03:10:03Z', 'https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at 2a0271c');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 2, 'exists', 'pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'KnowYourMech', 'pool.json', 'fail', '2026-12-01T03:10:03Z', 'pool.json isn''t in KnowYourMech on main at 2a0271c');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 1, 'exists', 'https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'KnowYourMech', 'https://mindattic.com/knowyourmech/', 'fail', '2026-12-01T07:30:25Z', 'https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at c45ab00');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 2, 'exists', 'pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'KnowYourMech', 'pool.json', 'fail', '2026-12-01T07:30:25Z', 'pool.json isn''t in KnowYourMech on main at c45ab00');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 3, 'signoff', 'Owner plays a full quiz on the live site on desktop and phone', 'KnowYourMech', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-33', 1, 'build', 'MediaButler.slnx builds clean on main', 'MediaButler', NULL, 'pass', '2026-11-30T17:33:38Z', 'MediaButler on main at 7fc0bf2 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-33', 2, 'exists', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe and MediaButler.Wpf.exe', 'MediaButler', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe', 'pass', '2026-11-27T10:17:45Z', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe exists');
@@ -285483,6 +285704,12 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (24
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2465, 'MS-53', '2026-12-01T07:13:31Z', 'check-result', '#1 pass', '#1 pass (MindAttic.Helpers on main at 34c2741 builds (its main-line suite passed there))');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2466, 'MS-165', '2026-12-01T07:25:20Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 95e6b5b)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2467, 'MS-165', '2026-12-01T07:25:20Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 95e6b5b)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2468, 'MS-32', '2026-12-01T07:30:25Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at c45ab00)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2469, 'MS-32', '2026-12-01T07:30:25Z', 'check-result', '#2 fail', '#2 fail (pool.json isn''t in KnowYourMech on main at c45ab00)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2470, 'MS-165', '2026-12-01T07:30:39Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8d1b1d3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2471, 'MS-165', '2026-12-01T07:30:39Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8d1b1d3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2472, 'MS-165', '2026-12-01T07:35:44Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at ee78660)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2473, 'MS-165', '2026-12-01T07:35:45Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at ee78660)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
