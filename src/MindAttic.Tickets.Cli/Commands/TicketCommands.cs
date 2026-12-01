@@ -89,6 +89,16 @@ public sealed class TicketNewCommand : Command<TicketNewCommand.Settings>
                     db.AddLink(newId, parent, "part-of", null);
                     db.SetPriority(newId, db.QueueState(parent).Priority);
                 }
+                else if (TicketsDb.NormalizeLevel(settings.Level) != TicketsDb.LevelEpic)
+                {
+                    // M.TIX-T539: every non-epic ticket names its parent when filed; one that doesn't (by hand or by
+                    // automation that can't say which feature it belongs to) is seated under the repo's Intake feature
+                    // and flagged, not left an orphan the comb keeps finding.
+                    db.SeatInIntake(repo.Name, newId);
+                    // Stderr, not stdout: stdout stays just the new ID, which scripts (and WarnOfDuplicates' callers) parse.
+                    Console.Error.WriteLine($"{newId} filed with no --parent: seated under {repo.Name}'s Intake feature and labelled '{TicketsDb.NeedsParentLabel}'. " +
+                        $"Move it with 'tickets ticket link {newId} part-of <ID>' and 'tickets ticket label remove {newId} {TicketsDb.NeedsParentLabel}'.");
+                }
                 if (settings.Approved && settings.Status == TicketRules.Open) db.Approve(newId);
                 Console.WriteLine(newId);
                 Db.Rerender(db, settings);

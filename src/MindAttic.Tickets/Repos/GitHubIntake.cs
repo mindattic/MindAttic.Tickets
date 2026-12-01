@@ -121,8 +121,12 @@ public static partial class GitHubIntake
         {
             var marker = Marker(item);
             if (existing.Concat(filed).Any(t => marker.IsMatch(t.Summary))) continue;
-            filed.Add(dryRun ? new Ticket("(new)", TicketRules.Today(), item.Type, TicketRules.Open, item.Summary, item.Url)
-                : db.Add(repo, item.Type, TicketRules.Open, item.Summary, item.Url));
+            if (dryRun) { filed.Add(new Ticket("(new)", TicketRules.Today(), item.Type, TicketRules.Open, item.Summary, item.Url)); continue; }
+            var t = db.Add(repo, item.Type, TicketRules.Open, item.Summary, item.Url);
+            // M.TIX-T539: intake can't say which feature a CI failure or GitHub issue really belongs to, so it's seated
+            // under the repo's Intake feature and flagged, never left an orphan.
+            db.SeatInIntake(repo, t.Id);
+            filed.Add(t);
         }
         return filed;
     }

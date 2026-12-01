@@ -93,6 +93,7 @@ You should see every ticket in every repo under `D:\Projects\MindAttic`.
 
 ```text
 tickets ticket new     [--repo X] --type feature|fix|chore|docs|interview --summary "..." [--name "..."] [--ref ...] [--status open|closed|wont-do] [--template | --description "..." | --description-file F]
+                       # no --parent and not --level epic: seated under the repo's Intake feature and labelled needs-parent instead of left an orphan (M.TIX-T539)
 tickets ticket template feature|fix|chore|docs|interview   # print the type's description template
 tickets ticket close   <CODE-Tn> [--repo X] [--ref ...] [--wont-do] [--handoff "..."]   # --handoff records what the tier above needs to know (M.TIX-T626)
 tickets ticket reopen  <CODE-Tn> [--reason "..."] [--with-parents]
