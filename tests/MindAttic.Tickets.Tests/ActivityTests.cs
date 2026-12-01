@@ -54,12 +54,14 @@ public sealed class ActivityTests
         Assert.That(feed.Select(e => (e.TicketId, e.Repo, e.Field)), Is.EqualTo(new[]
         {
             ("AL-T3", "Alpha", "created"),
+            ("BE-T1", "Beta", "closedBy"),
             ("BE-T1", "Beta", "ref"),
             ("BE-T1", "Beta", "status"),
             ("AL-T1", "Alpha", "approval"),
         }).Or.EqualTo(new[]
         {
             ("AL-T3", "Alpha", "created"),
+            ("BE-T1", "Beta", "closedBy"),
             ("BE-T1", "Beta", "status"),
             ("BE-T1", "Beta", "ref"),
             ("AL-T1", "Alpha", "approval"),
