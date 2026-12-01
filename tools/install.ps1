@@ -5,20 +5,45 @@
 .DESCRIPTION
     The version comes from the csproj (HOUSE-LAW-1: whole numbers, major-only bumps). Packing the
     same version again overwrites the local package, so the tool is updated in place.
+
+    Packs from a clean export of HEAD, never the shared working tree (M.TIX-T620): this checkout is
+    shared with other agent sessions that may hold uncommitted edits under src\MindAttic.Tickets* at
+    any time, and those lines must never ship in the installed tool. `git archive HEAD` is exported to
+    a scratch folder and built/packed there instead.
+
+    The global tool is reinstalled only when no `tickets` process is running (M.TIX-T620): another
+    agent may be mid-call, and `dotnet tool uninstall` can't replace a locked exe anyway. Pass -Force
+    to reinstall regardless (the caller is certain nothing is using it).
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1
+.EXAMPLE
+    powershell -NoProfile -ExecutionPolicy Bypass -File tools\install.ps1 -Force
 #>
+param(
+    [switch]$Force
+)
 $ErrorActionPreference = 'Stop'
 $repo   = Resolve-Path (Join-Path $PSScriptRoot '..')
 $feed   = 'C:\LocalNuGet'
 
-# Build, never test: the suite runs only when asked for (/test), not on every install (M.TIX-T409).
-dotnet build (Join-Path $repo 'MindAttic.Tickets.slnx') --configuration Release --nologo
-if ($LASTEXITCODE -ne 0) { throw 'Build failed; not packing.' }
+# Pack from a clean export of HEAD, never the shared working tree: another session's uncommitted
+# edits to src\MindAttic.Tickets* must never reach the installed global tool (M.TIX-T620).
+$clean = Join-Path ([IO.Path]::GetTempPath()) "mindattic-tickets-clean-$([guid]::NewGuid().ToString('N'))"
+New-Item -ItemType Directory -Path $clean -Force | Out-Null
+try {
+    git -C $repo archive HEAD | tar -x -C $clean
+    if ($LASTEXITCODE -ne 0) { throw 'git archive HEAD failed; not packing.' }
 
-foreach ($proj in 'src\MindAttic.Tickets\MindAttic.Tickets.csproj', 'src\MindAttic.Tickets.Cli\MindAttic.Tickets.Cli.csproj') {
-    dotnet pack (Join-Path $repo $proj) --configuration Release --output $feed --nologo
-    if ($LASTEXITCODE -ne 0) { throw "Pack failed: $proj" }
+    # Build, never test: the suite runs only when asked for (/test), not on every install (M.TIX-T409).
+    dotnet build (Join-Path $clean 'MindAttic.Tickets.slnx') --configuration Release --nologo
+    if ($LASTEXITCODE -ne 0) { throw 'Build failed; not packing.' }
+
+    foreach ($proj in 'src\MindAttic.Tickets\MindAttic.Tickets.csproj', 'src\MindAttic.Tickets.Cli\MindAttic.Tickets.Cli.csproj') {
+        dotnet pack (Join-Path $clean $proj) --configuration Release --output $feed --nologo
+        if ($LASTEXITCODE -ne 0) { throw "Pack failed: $proj" }
+    }
+} finally {
+    Remove-Item $clean -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 # A same-version repack isn't picked up from the NuGet cache, so drop the cached copies first
@@ -26,6 +51,14 @@ foreach ($proj in 'src\MindAttic.Tickets\MindAttic.Tickets.csproj', 'src\MindAtt
 foreach ($id in 'mindattic.tickets.cli', 'mindattic.tickets') {
     $cache = Join-Path $env:USERPROFILE ".nuget\packages\$id"
     if (Test-Path $cache) { Remove-Item $cache -Recurse -Force }
+}
+
+# Reinstall only when safe: a running `tickets` process may be another agent mid-call, and the
+# uninstall below can't replace its locked exe anyway (M.TIX-T620). -Force skips this check.
+$busy = Get-Process -Name 'tickets' -ErrorAction SilentlyContinue
+if ($busy -and -not $Force) {
+    Write-Host "Packed to $feed, but skipped the global tool reinstall: tickets is running (PID $($busy.Id -join ', ')) - another agent may be mid-call. Rerun once it's idle, or pass -Force." -ForegroundColor Yellow
+    return
 }
 
 # `tool update` skips a same-version repack ("already installed"), so reinstall instead. The tool was
