@@ -32,13 +32,17 @@ public sealed partial class CodeLedger
     public IReadOnlyList<LedgerRow> Rows { get; }
     public IReadOnlyList<LedgerAssignment> Assigned { get; }
 
+    /// <summary>An assigned row the ledger kept but couldn't parse cleanly (M.TIX-T633): its How column wasn't literally
+    /// "assigned". Never silently dropped - an agent must see it, not lose the assignment unseen.</summary>
+    public IReadOnlyList<string> Warnings { get; }
+
     public int Total => Rows.Count;
     public int AccountedCount => Rows.Count(r => r.Status == Accounted);
     public double Percent => Total == 0 ? 100 : Math.Round(100.0 * AccountedCount / Total, 1);
     public bool Complete => AccountedCount == Total;
 
-    private CodeLedger(string repo, IReadOnlyList<LedgerRow> rows, IReadOnlyList<LedgerAssignment> assigned) =>
-        (Repo, Rows, Assigned) = (repo, rows, assigned);
+    private CodeLedger(string repo, IReadOnlyList<LedgerRow> rows, IReadOnlyList<LedgerAssignment> assigned, IReadOnlyList<string> warnings) =>
+        (Repo, Rows, Assigned, Warnings) = (repo, rows, assigned, warnings);
 
     [GeneratedRegex(@"\b[A-Z][A-Z0-9]*(\.[A-Z0-9]+)*-T\d+\b")]
     private static partial Regex SubjectId();
@@ -46,7 +50,10 @@ public sealed partial class CodeLedger
     [GeneratedRegex(@"\b[0-9a-f]{7,40}\b")]
     private static partial Regex Hash();
 
-    [GeneratedRegex(@"^\|\s*`?([^|`]+?)`?\s*\|\s*([A-Z][A-Z0-9.]*-T\d+)\s*\|\s*assigned\s*\|\s*(.*?)\s*\|\s*$", RegexOptions.IgnoreCase)]
+    // The How column is captured, not fixed to "assigned": a row with any other text there (a typo, or "comb" left from
+    // editing, M.TIX-T633) still names a path and a ticket, so it's still kept as an assignment, just warned about. The
+    // "## Every file" table's rows don't match: their second column is a status word, never a ticket ID shape.
+    [GeneratedRegex(@"^\|\s*`?([^|`]+?)`?\s*\|\s*([A-Z][A-Z0-9.]*-T\d+)\s*\|\s*([^|]*?)\s*\|\s*(.*?)\s*\|\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex AssignedRow();
 
     /// <summary>Builds the ledger of <paramref name="repoDir"/> from its history, its existing ledger's assigned rows and its tickets.</summary>
@@ -77,7 +84,7 @@ public sealed partial class CodeLedger
             foreach (var id in cur) if (!set.Contains(id)) set.Add(id);
         }
 
-        var assigned = ReadAssigned(Path.Combine(repoDir, RelativePath));
+        var (assigned, warnings) = ReadAssigned(Path.Combine(repoDir, RelativePath));
         LedgerAssignment? AssignmentOf(string path) => assigned
             .Where(a => a.Path.Equals(path, StringComparison.OrdinalIgnoreCase)
                 || (a.Path.EndsWith('/') && path.StartsWith(a.Path, StringComparison.OrdinalIgnoreCase)))
@@ -105,14 +112,32 @@ public sealed partial class CodeLedger
             else if (ids.Count > 0) rows.Add(new(f, Unseated, "", "history", string.Join(' ', ids)));
             else rows.Add(new(f, Unaccounted, "", "", ""));
         }
-        return new CodeLedger(repo, rows, assigned);
+        return new CodeLedger(repo, rows, assigned, warnings);
     }
 
-    /// <summary>The assigned rows of an existing ledger file; none when it doesn't exist.</summary>
-    public static IReadOnlyList<LedgerAssignment> ReadAssigned(string ledgerPath) =>
-        !File.Exists(ledgerPath) ? []
-        : [.. File.ReadAllLines(ledgerPath).Select(l => AssignedRow().Match(l)).Where(m => m.Success)
-            .Select(m => new LedgerAssignment(m.Groups[1].Value.Trim(), m.Groups[2].Value, m.Groups[3].Value))];
+    /// <summary>
+    /// The assigned rows of an existing ledger file (none when it doesn't exist), and a warning for each one kept
+    /// despite not parsing cleanly (M.TIX-T633): its How column wasn't literally "assigned" (a typo, or text left from
+    /// editing), so it still names a path and a ticket and is kept as an assignment rather than silently dropped.
+    /// </summary>
+    public static (IReadOnlyList<LedgerAssignment> Assigned, IReadOnlyList<string> Warnings) ReadAssigned(string ledgerPath)
+    {
+        if (!File.Exists(ledgerPath)) return ([], []);
+        var assigned = new List<LedgerAssignment>();
+        var warnings = new List<string>();
+        var lines = File.ReadAllLines(ledgerPath);
+        for (var i = 0; i < lines.Length; i++)
+        {
+            var m = AssignedRow().Match(lines[i]);
+            if (!m.Success) continue;
+            var path = m.Groups[1].Value.Trim();
+            var how = m.Groups[3].Value.Trim();
+            if (!how.Equals("assigned", StringComparison.OrdinalIgnoreCase))
+                warnings.Add($"{ledgerPath}:{i + 1}: the assigned row for '{path}' has How '{how}', not 'assigned' - kept as an assignment anyway; fix or confirm it by hand.");
+            assigned.Add(new LedgerAssignment(path, m.Groups[2].Value, m.Groups[4].Value));
+        }
+        return (assigned, warnings);
+    }
 
     /// <summary>The ledger as markdown: the summary line, the assigned rows, then every file (not accounted first).</summary>
     public string Markdown()

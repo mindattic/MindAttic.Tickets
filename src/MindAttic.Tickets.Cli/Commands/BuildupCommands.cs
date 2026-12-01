@@ -51,6 +51,8 @@ public sealed class LedgerCommand : Command<LedgerCommand.Settings>
         else ledger.Write(repo.Path);
         if (settings.Json) Console.WriteLine(JsonSerializer.Serialize(ledger.Rows, BuildupJson.Options));
         else Console.WriteLine($"{repo.Name} code ledger: {ledger.AccountedCount} of {ledger.Total} source files accounted ({ledger.Percent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%) -> {settings.Out ?? @"docs\CODE_LEDGER.md"}");
+        // An assigned row that's kept despite not parsing cleanly is never silent (M.TIX-T633): always printed, --json included.
+        foreach (var w in ledger.Warnings) Console.Error.WriteLine($"warning: {w}");
         return settings.Check && !ledger.Complete ? 1 : 0;
     }
 }
