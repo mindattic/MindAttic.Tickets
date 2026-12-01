@@ -205,7 +205,9 @@ public sealed class TicketReserveCommand : Command<TicketReserveCommand.Settings
 }
 
 /// <summary><c>tickets ticket working &lt;ID&gt; --login X [--session Y] | --clear</c>: the session working a ticket now, as the
-/// Orchestrator records it while it runs the work; Tickets Desktop links back to it.</summary>
+/// Orchestrator records it while it runs the work; Tickets Desktop links back to it. A CLI cannot claim a ticket outside
+/// its own window's repo (M.TIX-T629): its repo-scope hook would later refuse the close, and the claim would strand the
+/// ticket for everyone else. <c>--clear</c> is exempt, so a stray claim can always be released, from any window.</summary>
 public sealed class TicketWorkingCommand : Command<TicketWorkingCommand.Settings>
 {
     public sealed class Settings : WorkspaceSettings
@@ -234,8 +236,19 @@ public sealed class TicketWorkingCommand : Command<TicketWorkingCommand.Settings
     public override int Execute(CommandContext context, Settings settings)
     {
         using var db = Db.Open(settings);
-        if (settings.Clear) db.ClearWorking(settings.Id);
-        else db.SetWorking(settings.Id, settings.Login, settings.Session);
+        if (settings.Clear)
+        {
+            db.ClearWorking(settings.Id);
+        }
+        else
+        {
+            var (repo, _) = db.Ticket(settings.Id) ?? throw new KeyNotFoundException($"No ticket {settings.Id}.");
+            if (settings.Workspace.Containing(Environment.CurrentDirectory) is { } here && !here.Name.Equals(repo, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException(
+                    $"{settings.Id} belongs to {repo}; this window is {here.Name} and couldn't close it, so claiming it here would strand it. " +
+                    $"Work {repo}'s tickets in its own window, /allocate or the General session ('tickets ticket working {settings.Id} --clear' releases a stray claim from anywhere).");
+            db.SetWorking(settings.Id, settings.Login, settings.Session);
+        }
         var id = db.Ticket(settings.Id)!.Value.Ticket.Id;
         // The installed Orchestrator is the one tracking the default workspace's assignments (M.TIX-T337, M.ORCH-T1696): claiming
         // against some other --root would claim the wrong workspace's ticket, so this only fires for the real one.
