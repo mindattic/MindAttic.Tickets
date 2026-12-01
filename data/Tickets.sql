@@ -17085,6 +17085,17 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T75', 'Mods.Cyberpunk2077.WebSlinger', 75, '2026-11-30', 'feature', 'open', 'Fit and finish of the new moves, Nexus page and overview current, 2.0.0 zip uploaded and the owner''s in-game sign-off', '—', 74, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T76', 'Mods.Cyberpunk2077.WebSlinger', 76, '2026-11-30', 'feature', 'open', 'As a player, I want WebSlinger 2.0.0 on its Nexus page with every move documented, so that I can install the finished mod. Given the four moves work in game, when 2.0.0 is packaged and uploaded, then the page, changelog and docs/overview.md describe every move and the owner signs off in game.', '—', 75, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T77', 'Mods.Cyberpunk2077.WebSlinger', 77, '2026-11-30', 'feature', 'open', 'The rest of Spider-Man 2''s traversal on the game''s Jump: web zip, dive, web wings and corner whip, then the 2.0.0 Nexus release', '—', 76, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T78', 'Mods.Cyberpunk2077.WebSlinger', 78, '2026-12-01', 'feature', 'closed', 'As a player, I want an Enabled switch that starts off each session and, when turned off, lets go of every web, wall and camera state, so that the mod never leaves V stuck', '962a873, 3237266', 77, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T79', 'Mods.Cyberpunk2077.WebSlinger', 79, '2026-12-01', 'feature', 'closed', 'As a player, I want the WebSlinger window shown only while the CET overlay is open, including after Reload all mods, so that it never covers play', '33cdea8 (C2WS-T46), 3ffeb58 (C2WS-T47)', 78, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T80', 'Mods.Cyberpunk2077.WebSlinger', 80, '2026-12-01', 'feature', 'closed', 'Built membrane (R17): init.lua''s onInit, onUpdate frame order, onDraw, onShutdown and overlay seed join Web-swinging, Wall traversal and Install and first run', '0d46c3a; comb MAT-T484', 79, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T81', 'Mods.Cyberpunk2077.WebSlinger', 81, '2026-12-01', 'chore', 'open', 'Remove code the mod switched off (continuous reel-in, the pre-polish path, the old monowire anchor), the debug-only force-state buttons and counter, and comments describing removed behaviour', '—', 80, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T82', 'Mods.Cyberpunk2077.WebSlinger', 82, '2026-12-01', 'chore', 'open', 'Abstract and rebuild game reads: camera forward with its facing fallback (written three times), camera lookup, teleport and overlay check in one glue module', '—', 81, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T83', 'Mods.Cyberpunk2077.WebSlinger', 83, '2026-12-01', 'chore', 'open', 'Abstract and rebuild jump input: the two PlayerPuppet.OnAction listeners that both parse Jump become one input module the wall states share', '—', 82, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T84', 'Mods.Cyberpunk2077.WebSlinger', 84, '2026-12-01', 'chore', 'open', 'Abstract and rebuild init.lua: one 2,800-line file serving all three epics becomes modules per behaviour, each drawing its own settings section, with init.lua left as the composition root', '—', 83, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T85', 'Mods.Cyberpunk2077.WebSlinger', 85, '2026-12-01', 'feature', 'open', 'Membrane of E5: the Nexus page the owner creates and the file the publish uploads meet on the live listing', '—', 84, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T86', 'Mods.Cyberpunk2077.WebSlinger', 86, '2026-12-01', 'feature', 'open', 'Membrane of F5.1: the page text and the logo, header and screenshot list meet in one upload-ready page the owner can create from', '—', 85, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T87', 'Mods.Cyberpunk2077.WebSlinger', 87, '2026-12-01', 'feature', 'open', 'Membrane of F7.1: web zip, dive into swing, web wings and corner whip share one Jump dispatch, the post-release carry and the settings window, proven in one recorded run of all four', '—', 86, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T88', 'Mods.Cyberpunk2077.WebSlinger', 88, '2026-12-01', 'feature', 'open', 'Membrane of E7: the four moves (joined by C2WS-T87) and the 2.0 docs and package meet in the zip the owner signs off; the 2.0.0 release requires it', '—', 87, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.CTD-T1', 'Mods.GTFO.CrashTestDummies', 1, '2026-10-16', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.CTD-T2', 'Mods.GTFO.CrashTestDummies', 2, '2026-10-16', 'chore', 'closed', 'install.ps1 adds this repo''s 15 .prose/commands stubs, AGENTS.md pointer for the shared global commands, so any LLM client finds them', 'mindattic-agent-standard/install.ps1 run 2026-10-16', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.CTD-T3', 'Mods.GTFO.CrashTestDummies', 3, '2026-10-16', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', '47588d8', 2, NULL);
@@ -195569,6 +195580,193 @@ F2''s release feature has three parts that meet at one moment: the Shared pin (G
 ## Acceptance
 
 Given the four family listings published at 22.0.0, when an agent reads them, then each listing''s version and the GtfoEZ to AbsurdItems 22.0.0 pin match the repos, the zip GtfoEZ ships was built at the documented Shared pin, and `package/README.md` and `docs/overview.md` describe every setting the shipped `Plugin.cs` binds. Evidence (R9): that recorded cross-read in the close note; the publish itself uses the owner''s Thunderstore credentials.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192187, 'C2WS-T78', '2026-12-01T15:23:00Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192188, 'C2WS-T78', '2026-12-01T15:23:00Z', 'name', NULL, 'Master switch lets go');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192189, 'C2WS-T78', '2026-12-01T15:23:01Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192190, 'C2WS-T78', '2026-12-01T15:23:02Z', 'link', NULL, 'part-of C2WS-T69');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192191, 'C2WS-T69', '2026-12-01T15:23:02Z', 'link', NULL, 'C2WS-T78 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192192, 'C2WS-T79', '2026-12-01T15:23:04Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192193, 'C2WS-T79', '2026-12-01T15:23:04Z', 'name', NULL, 'Settings only with the CET overlay');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192194, 'C2WS-T79', '2026-12-01T15:23:04Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192195, 'C2WS-T79', '2026-12-01T15:23:05Z', 'link', NULL, 'part-of C2WS-T69');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192196, 'C2WS-T69', '2026-12-01T15:23:05Z', 'link', NULL, 'C2WS-T79 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192197, 'C2WS-T80', '2026-12-01T15:23:06Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192198, 'C2WS-T80', '2026-12-01T15:23:06Z', 'name', NULL, 'init.lua composes the mod');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192199, 'C2WS-T80', '2026-12-01T15:23:06Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192200, 'C2WS-T80', '2026-12-01T15:23:07Z', 'link', NULL, 'part-of C2WS-T63');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192201, 'C2WS-T63', '2026-12-01T15:23:07Z', 'link', NULL, 'C2WS-T80 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192202, 'C2WS-T81', '2026-12-01T15:23:09Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192203, 'C2WS-T81', '2026-12-01T15:23:09Z', 'name', NULL, 'Remove switched-off code and stale comments');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192204, 'C2WS-T81', '2026-12-01T15:23:09Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192205, 'C2WS-T81', '2026-12-01T15:23:09Z', 'link', NULL, 'part-of C2WS-T63');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192206, 'C2WS-T63', '2026-12-01T15:23:09Z', 'link', NULL, 'C2WS-T81 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192207, 'C2WS-T81', '2026-12-01T15:23:10Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192208, 'C2WS-T81', '2026-12-01T15:23:11Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192209, 'C2WS-T82', '2026-12-01T15:23:12Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192210, 'C2WS-T82', '2026-12-01T15:23:12Z', 'name', NULL, 'One game-reads glue');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192211, 'C2WS-T82', '2026-12-01T15:23:12Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192212, 'C2WS-T82', '2026-12-01T15:23:13Z', 'link', NULL, 'part-of C2WS-T63');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192213, 'C2WS-T63', '2026-12-01T15:23:13Z', 'link', NULL, 'C2WS-T82 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192214, 'C2WS-T82', '2026-12-01T15:23:13Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192215, 'C2WS-T82', '2026-12-01T15:23:15Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192216, 'C2WS-T83', '2026-12-01T15:23:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192217, 'C2WS-T83', '2026-12-01T15:23:17Z', 'name', NULL, 'One jump input');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192218, 'C2WS-T83', '2026-12-01T15:23:17Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192219, 'C2WS-T83', '2026-12-01T15:23:18Z', 'link', NULL, 'part-of C2WS-T67');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192220, 'C2WS-T67', '2026-12-01T15:23:18Z', 'link', NULL, 'C2WS-T83 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192221, 'C2WS-T83', '2026-12-01T15:23:18Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192222, 'C2WS-T83', '2026-12-01T15:23:28Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192223, 'C2WS-T84', '2026-12-01T15:23:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192224, 'C2WS-T84', '2026-12-01T15:23:29Z', 'name', NULL, 'init.lua split by epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192225, 'C2WS-T84', '2026-12-01T15:23:29Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192226, 'C2WS-T84', '2026-12-01T15:23:30Z', 'link', NULL, 'part-of C2WS-T63');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192227, 'C2WS-T63', '2026-12-01T15:23:31Z', 'link', NULL, 'C2WS-T84 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192228, 'C2WS-T84', '2026-12-01T15:23:31Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192229, 'C2WS-T84', '2026-12-01T15:23:35Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192230, 'C2WS-T84', '2026-12-01T15:23:53Z', 'link', NULL, 'requires C2WS-T81');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192231, 'C2WS-T81', '2026-12-01T15:23:53Z', 'link', NULL, 'C2WS-T84 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192232, 'C2WS-T84', '2026-12-01T15:23:55Z', 'link', NULL, 'requires C2WS-T82');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192233, 'C2WS-T82', '2026-12-01T15:23:55Z', 'link', NULL, 'C2WS-T84 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192234, 'C2WS-T84', '2026-12-01T15:23:57Z', 'link', NULL, 'requires C2WS-T83');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192235, 'C2WS-T83', '2026-12-01T15:23:57Z', 'link', NULL, 'C2WS-T84 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192236, 'C2WS-T21', '2026-12-01T15:23:59Z', 'link', NULL, 'part-of C2WS-T67');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192237, 'C2WS-T67', '2026-12-01T15:23:59Z', 'link', NULL, 'C2WS-T21 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192238, 'C2WS-T21', '2026-12-01T15:24:02Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192239, 'C2WS-T46', '2026-12-01T15:24:08Z', 'link', NULL, 'part-of C2WS-T79');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192240, 'C2WS-T79', '2026-12-01T15:24:09Z', 'link', NULL, 'C2WS-T46 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192241, 'C2WS-T47', '2026-12-01T15:24:11Z', 'link', NULL, 'part-of C2WS-T79');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192242, 'C2WS-T79', '2026-12-01T15:24:11Z', 'link', NULL, 'C2WS-T47 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192243, 'C2WS-T58', '2026-12-01T15:24:13Z', 'link', NULL, 'requires C2WS-T57');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192244, 'C2WS-T57', '2026-12-01T15:24:14Z', 'link', NULL, 'C2WS-T58 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192245, 'C2WS-T59', '2026-12-01T15:24:17Z', 'link', NULL, 'requires C2WS-T58');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192246, 'C2WS-T58', '2026-12-01T15:24:17Z', 'link', NULL, 'C2WS-T59 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192247, 'C2WS-T85', '2026-12-01T15:25:13Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192248, 'C2WS-T85', '2026-12-01T15:25:13Z', 'name', NULL, 'Nexus release works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192249, 'C2WS-T85', '2026-12-01T15:25:14Z', 'link', NULL, 'part-of C2WS-T54');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192250, 'C2WS-T54', '2026-12-01T15:25:14Z', 'link', NULL, 'C2WS-T85 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192251, 'C2WS-T85', '2026-12-01T15:25:14Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192252, 'C2WS-T85', '2026-12-01T15:25:15Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192253, 'C2WS-T85', '2026-12-01T15:25:15Z', 'link', NULL, 'requires C2WS-T55');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192254, 'C2WS-T55', '2026-12-01T15:25:15Z', 'link', NULL, 'C2WS-T85 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192255, 'C2WS-T85', '2026-12-01T15:25:17Z', 'link', NULL, 'requires C2WS-T56');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192256, 'C2WS-T56', '2026-12-01T15:25:17Z', 'link', NULL, 'C2WS-T85 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192257, 'C2WS-T86', '2026-12-01T15:25:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192258, 'C2WS-T86', '2026-12-01T15:25:17Z', 'name', NULL, 'Nexus page works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192259, 'C2WS-T86', '2026-12-01T15:25:18Z', 'link', NULL, 'part-of C2WS-T55');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192260, 'C2WS-T55', '2026-12-01T15:25:19Z', 'link', NULL, 'C2WS-T86 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192261, 'C2WS-T86', '2026-12-01T15:25:19Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192262, 'C2WS-T86', '2026-12-01T15:25:19Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192263, 'C2WS-T86', '2026-12-01T15:25:20Z', 'link', NULL, 'requires C2WS-T57');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192264, 'C2WS-T57', '2026-12-01T15:25:20Z', 'link', NULL, 'C2WS-T86 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192265, 'C2WS-T86', '2026-12-01T15:25:22Z', 'link', NULL, 'requires C2WS-T58');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192266, 'C2WS-T58', '2026-12-01T15:25:23Z', 'link', NULL, 'C2WS-T86 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192267, 'C2WS-T87', '2026-12-01T15:25:23Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192268, 'C2WS-T87', '2026-12-01T15:25:23Z', 'name', NULL, 'Advanced swing moves works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192269, 'C2WS-T87', '2026-12-01T15:25:25Z', 'link', NULL, 'part-of C2WS-T70');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192270, 'C2WS-T70', '2026-12-01T15:25:25Z', 'link', NULL, 'C2WS-T87 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192271, 'C2WS-T87', '2026-12-01T15:25:25Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192272, 'C2WS-T87', '2026-12-01T15:25:26Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192273, 'C2WS-T87', '2026-12-01T15:25:27Z', 'link', NULL, 'requires C2WS-T71');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192274, 'C2WS-T71', '2026-12-01T15:25:27Z', 'link', NULL, 'C2WS-T87 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192275, 'C2WS-T87', '2026-12-01T15:25:29Z', 'link', NULL, 'requires C2WS-T72');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192276, 'C2WS-T72', '2026-12-01T15:25:30Z', 'link', NULL, 'C2WS-T87 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192277, 'C2WS-T87', '2026-12-01T15:25:32Z', 'link', NULL, 'requires C2WS-T73');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192278, 'C2WS-T73', '2026-12-01T15:25:32Z', 'link', NULL, 'C2WS-T87 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192279, 'C2WS-T87', '2026-12-01T15:25:33Z', 'link', NULL, 'requires C2WS-T74');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192280, 'C2WS-T74', '2026-12-01T15:25:33Z', 'link', NULL, 'C2WS-T87 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192281, 'C2WS-T88', '2026-12-01T15:25:33Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192282, 'C2WS-T88', '2026-12-01T15:25:33Z', 'name', NULL, 'Spider-Man 2 move set works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192283, 'C2WS-T88', '2026-12-01T15:25:34Z', 'link', NULL, 'part-of C2WS-T77');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192284, 'C2WS-T77', '2026-12-01T15:25:35Z', 'link', NULL, 'C2WS-T88 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192285, 'C2WS-T88', '2026-12-01T15:25:35Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192286, 'C2WS-T88', '2026-12-01T15:25:35Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192287, 'C2WS-T88', '2026-12-01T15:25:37Z', 'link', NULL, 'requires C2WS-T70');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192288, 'C2WS-T70', '2026-12-01T15:25:37Z', 'link', NULL, 'C2WS-T88 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192289, 'C2WS-T88', '2026-12-01T15:25:38Z', 'link', NULL, 'requires C2WS-T75');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192290, 'C2WS-T75', '2026-12-01T15:25:38Z', 'link', NULL, 'C2WS-T88 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192291, 'C2WS-T88', '2026-12-01T15:26:14Z', 'link', 'requires C2WS-T75', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192292, 'C2WS-T75', '2026-12-01T15:26:14Z', 'link', 'C2WS-T88 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192293, 'C2WS-T88', '2026-12-01T15:26:15Z', 'link', NULL, 'requires C2WS-T87');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192294, 'C2WS-T87', '2026-12-01T15:26:16Z', 'link', NULL, 'C2WS-T88 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192295, 'C2WS-T76', '2026-12-01T15:26:17Z', 'link', NULL, 'requires C2WS-T88');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192296, 'C2WS-T88', '2026-12-01T15:26:18Z', 'link', NULL, 'C2WS-T76 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192297, 'C2WS-T85', '2026-12-01T15:26:20Z', 'link', NULL, 'requires C2WS-T86');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192298, 'C2WS-T86', '2026-12-01T15:26:20Z', 'link', NULL, 'C2WS-T85 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192299, 'C2WS-T87', '2026-12-01T15:26:24Z', 'description', NULL, '## Why
+
+The four moves meet on shared state: one Jump key (zip''s double tap against the existing mid-air sling, wings'' toggle), the post-release carry (wings and zip both start from it), the swing''s velocity hand-off (dive and whip), and the one settings window. Which move wins a press, and how each hands V to the next, belongs to no single move (R6).
+
+## Acceptance
+
+Given all four moves built, when V dives into a swing, whips a corner, releases, zips, and opens wings in one sequence, then each move starts from the previous one''s velocity, one press never triggers two moves, and disabling the mod lets go of all of them. Evidence (R9): the parse and zip build plus one recorded in-game run; the run is the owner''s, so this stays open as an owner step until made.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192300, 'C2WS-T87', '2026-12-01T15:26:26Z', 'summary', 'Advanced swing moves works as one: wire its stories together and prove the feature''s acceptance end to end', 'Membrane of F7.1: web zip, dive into swing, web wings and corner whip share one Jump dispatch, the post-release carry and the settings window, proven in one recorded run of all four (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192301, 'C2WS-T87', '2026-12-01T15:26:26Z', 'name', 'Advanced swing moves works as one', 'Four moves share Jump and the carry');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192302, 'C2WS-T86', '2026-12-01T15:26:28Z', 'description', NULL, '## Why
+
+F5.1''s two tasks write two halves of one page: `docs/NEXUS_PAGE.md` (text, requirements, changelog, the Images section, C2WS-T57) and the images and screenshot list that fill that section (C2WS-T58). The joint, a page whose every image reference exists and whose text matches `docs/overview.md` and the shipped version, is neither task''s (R6).
+
+## Acceptance
+
+Given both tasks done, when an agent cross-reads `docs/NEXUS_PAGE.md` against the repo, then every image it names exists in the repo at the size the page asks, the version and features match `docs/overview.md` and `init.lua`''s version string, and the BBCode renders in a Nexus preview. Evidence (R9): that recorded cross-read.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192303, 'C2WS-T86', '2026-12-01T15:26:31Z', 'summary', 'Nexus page works as one: wire its stories together and prove the feature''s acceptance end to end', 'Membrane of F5.1: the page text and the logo, header and screenshot list meet in one upload-ready page the owner can create from (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192304, 'C2WS-T86', '2026-12-01T15:26:32Z', 'name', 'Nexus page works as one', 'Nexus page ready to create');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192305, 'C2WS-T88', '2026-12-01T15:26:35Z', 'description', NULL, '## Why
+
+E7''s outcome is the move set in a player''s hands: the moves (F7.1) are only shippable when the package, the docs and the Peter Parker intro all describe them. The owner''s in-game sign-off lives in the release story C2WS-T76, which requires this membrane (R51).
+
+## Acceptance
+
+Given the 2.0 zip built by `tools/package.ps1`, when an agent installs it into a clean folder and cross-reads it, then it holds every module, `docs/overview.md`, the Nexus page and the intro text name all four moves with their settings, and the version reads 2.0.0. Evidence (R9): that recorded install and cross-read.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192306, 'C2WS-T88', '2026-12-01T15:26:37Z', 'summary', 'Spider-Man 2 move set works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E7: the four moves (joined by C2WS-T87) and the 2.0 docs and package meet in the zip the owner signs off; the 2.0.0 release requires it (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192307, 'C2WS-T88', '2026-12-01T15:26:37Z', 'name', 'Spider-Man 2 move set works as one', 'Spider-Man 2 set, end to end');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192308, 'C2WS-T85', '2026-12-01T15:26:40Z', 'description', NULL, '## Why
+
+E5 joins the page (F5.1, joined by C2WS-T86) and the upload (F5.2): the `nexus.json` mod and file ids must point at the page the owner created, and the uploaded zip must be the version the page describes. Neither feature owns that match (R6).
+
+## Acceptance
+
+Given the page created and the file uploaded, when an agent reads the live listing, then the file''s version equals `init.lua`''s, the zip''s contents equal `tools/package.ps1`''s output for that commit, and the page''s text is `docs/NEXUS_PAGE.md`''s. Evidence (R9): that recorded read of the live listing.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192309, 'C2WS-T85', '2026-12-01T15:26:42Z', 'summary', 'Nexus release works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E5: the Nexus page the owner creates and the file the publish uploads meet on the live listing (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192310, 'C2WS-T85', '2026-12-01T15:26:42Z', 'name', 'Nexus release works as one', 'Page and publish agree live');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192311, 'C2WS-T85', '2026-12-01T15:26:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192312, 'C2WS-T86', '2026-12-01T15:26:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192313, 'C2WS-T87', '2026-12-01T15:26:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192314, 'C2WS-T88', '2026-12-01T15:26:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192315, 'C2WS-T72', '2026-12-01T15:27:14Z', 'description', NULL, '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given V falls with the camera pitched down past the dive angle, when she shoots a web, then the swing keeps her dive speed.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192316, 'C2WS-T74', '2026-12-01T15:27:15Z', 'description', NULL, '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given the anchor sits on a corner edge, when V swings past it, then the rope wraps and V exits along the cross street without losing speed.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192317, 'C2WS-T76', '2026-12-01T15:27:15Z', 'description', NULL, '## Why
+
+The move set reaches players only as a release: packaged, described on the page and in the docs, and played once by the owner (SPEC S6.2.1).
+
+## Acceptance
+
+Given the four moves work in game, when 2.0.0 is packaged and uploaded, then the page, changelog and docs/overview.md describe every move and the owner signs off in game.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192318, 'C2WS-T71', '2026-12-01T15:27:16Z', 'description', NULL, '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given V is mid-air with no web, when jump is double-tapped in the window, then V dashes along her look heading and can shoot the next web at once.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192319, 'C2WS-T73', '2026-12-01T15:27:18Z', 'description', NULL, '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given V is mid-air with web wings on and no web, then she glides at a capped sink rate; a web shot ends the glide.');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -195823,6 +196021,14 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T76', 'approved', 780, '2026-11-30T17:24:41Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T77', 'approved', 700, '2026-11-30T17:10:32Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T8', 'approved', 0, '2026-11-01T20:41:12Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T81', 'approved', 0, '2026-12-01T15:23:10Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T82', 'approved', 0, '2026-12-01T15:23:13Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T83', 'approved', 0, '2026-12-01T15:23:18Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T84', 'approved', 0, '2026-12-01T15:23:31Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T85', 'approved', 0, '2026-12-01T15:26:45Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T86', 'approved', 0, '2026-12-01T15:26:45Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T87', 'approved', 0, '2026-12-01T15:26:45Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T88', 'approved', 0, '2026-12-01T15:26:45Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2WS-T9', 'approved', 0, '2026-11-01T20:41:12Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('CLA-T11', 'approved', 0, '2026-10-21T01:06:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('CLA-T22', 'approved', 0, '2026-10-31T14:50:52Z', NULL);
@@ -211552,6 +211758,17 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33230, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33231, 'G.EZ-T165', 'ryand', '2026-12-01T15:14:41Z', 'Comb (MAT-T484): Pure/GearJson.cs has no live caller at all (left from the dropped G.EZ-T111; its live original is AbsurdWeapons'' Pure/GearJson.cs), so delete the whole file, not only DisplayName. The 6 IsMine calls confirmed: DeployPickupHotkeys 1, FogClearPulse 2, FullAmmoOnDrop 1, TerminalPingPatch 2. The pin is at 3f4d61a; this story moves it past 3010be8 (Shared HEAD ad2d574). Migrations through ConfigDefaults are a separate debt, G.EZ-T180, which requires this one.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33232, 'G.EZ-T143', 'ryand', '2026-12-01T15:14:42Z', 'Comb (MAT-T484): order against G.EZ-T165 deliberately. T165 moves the Shared pin past 3f4d61a, the baseline GES-T20 settled for v22; if T165 lands before this release, v22 ships a newer Shared than the family was checked against. Plugin.VERSION and the manifest are still 21.0.0 with AbsurdItems pinned at 21.0.0; the CHANGELOG has an Unreleased section.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33233, 'G.EZ-T135', 'ryand', '2026-12-01T15:14:42Z', 'Comb (MAT-T484) found these stale in docs/overview.md: it says v20 (code is 21.0.0); it says RemoteEvents.cs is left out, but the csproj links it and TeamTurrets and TerminalPing use it; its KitLoot paragraph predates KitLoot leaving Shared (3f4d61a); ''level-shaping settings follow the host, other settings are each player''s own'' is wrong since G.EZ-T138 and T144 (per player now: Ammo, Friendly Fire, No-Air, Flashlight, Detection, Enemy Balance, Fog Clearing, Controls, Bots); Full Ammo On Drop is missing from Features and Artifact Spawns from the config sections; the manifest still advertises fog clearing, off by default since G.EZ-T115.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33234, 'C2WS-T27', 'ryand', '2026-12-01T15:24:19Z', 'Comb (MAT-T484), reading TryManualWallLatch (6d47017, C2WS-T21, now seated under C2WS-T67): three likely causes, none run. (1) Mod disabled: Enabled starts off every session and its checkbox shows only with the CET overlay open; a CET log with ''jump observed, queued'' but no ''jump dispatch'' confirms it. (2) Range, most likely the real defect: the head-on probe fires only at the instant of the jump press and reaches 1.5 m from chest height (slider max 2.0), so a running jump started further away never latches; nothing catches a wall mid-air after a plain jump (only wall-jump flights, updateWallJump, and swings, CheckWallCollisionDuringSwing, do). Fix: reuse the wall-jump catch for a plain airborne jump. (3) Inside corners: the side wall-run probe runs first with forward diagonals and can start a wall-run instead. The split debt C2WS-T84 rewrites the same code: land one before the other, not both at once.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33235, 'C2WS-T71', 'ryand', '2026-12-01T15:24:21Z', 'Comb (MAT-T484): a single mid-air tap already fires a web (TryJumpSling), so a double-tap window collides with it; T71 needs a dispatch rule (e.g. a second tap during the post-release carry zips instead of slinging) and should read Jump through the one input module (debt C2WS-T83). T72 is partly there: a web fired while falling starts with V''s velocity (tryAttach) and C2WS-T32''s momentum floor keeps it, capped at 40 m/s. T73''s natural hook is the post-release carry (carryTick), which hands back to native physics after 4 s. T74 has no base: the anchor is a fixed point with no rope wrapping.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33236, 'UNRE-T25', 'ryand', '2026-12-01T15:26:47Z', 'Run attempted again 2026-12-01 (repo 10 build-up finish, MAT-T484); still open as an owner step (R9). Cause of the 2026-11-30 stall found: the machine sets UE-LocalDataCachePath=R:\Cache\UnrealDDC, and BaseEngine.ini [Zen.AutoLaunch] LocalDataCachePathEnvOverride makes that the ZenServer data dir too (R:\Cache\UnrealDDC\Zen). Its 11-30 23:31 zenserver.log stops right after the config dump; R: measured 0% idle with a queue of about 7 today. Not a plugin fault.
+
+Run 1 (12-01 09:14): -DDC=NoZenLocalFallback avoided Zen; MindAtticShared mounted and the module logged `LogMindAtticHeadless: Display: Headless on (--headless); engine flags added: none (all already given)`, but the cold Local DDC (also on R:) rebuilt editor meshes (68 s for one) and the 300 s cap hit before the ready line; min free RAM 6.1 GB. Run 2 (09:24, a store-less DDC graph, 600 s cap) was aborted at 33 s by the 6 GB free-RAM floor. Both killed; no zenserver left.
+
+HostProject binaries (2026-11-06 22:46) are current: no commit has touched Plugins/ or tests/HostProject/Source since e192c42.
+
+To close: on a quiet machine (free RAM 8 GB or more, R: idle), run
+`D:\Projects\MindAttic\Unreal.Shared\tools\Start-Headless.ps1 -Project D:\Projects\MindAttic\Unreal.Shared\tests\HostProject\HostProject.uproject -NullRhi -Wait -StopAfterReady -TimeoutSeconds 900`
+(add `-LocalDataCachePath=<a folder on a fast disk>` to take Zen and the local DDC off R: if R: is still busy). Proof, in tests\HostProject\Saved\Logs\HostProject-Headless.log: the `Headless on (--headless)` line and exactly one line whose message is `MINDATTIC_HEADLESS_READY HostProject`. Record both lines in the close note.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -213647,6 +213864,55 @@ end
 - [ ] Verified with three logged scenarios (angle + chosen branch): (1) swinging straight into a flat
       wall face latches; (2) swinging past a wall at a shallow angle above minimum speed wall-runs;
       (3) the same shallow angle below minimum speed latches (fallback).', '2026-11-01T20:28:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T71', '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given V is mid-air with no web, when jump is double-tapped in the window, then V dashes along her look heading and can shoot the next web at once.', '2026-12-01T15:27:16Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T72', '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given V falls with the camera pitched down past the dive angle, when she shoots a web, then the swing keeps her dive speed.', '2026-12-01T15:27:14Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T73', '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given V is mid-air with web wings on and no web, then she glides at a capped sink rate; a web shot ends the glide.', '2026-12-01T15:27:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T74', '## Why
+
+The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155); the 1.0 mod swings, runs walls and climbs, but turning sharply, gaining speed, gliding and cornering between swings are what that game''s traversal adds.
+
+## Acceptance
+
+Given the anchor sits on a corner edge, when V swings past it, then the rope wraps and V exits along the cross street without losing speed.', '2026-12-01T15:27:15Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T76', '## Why
+
+The move set reaches players only as a release: packaged, described on the page and in the docs, and played once by the owner (SPEC S6.2.1).
+
+## Acceptance
+
+Given the four moves work in game, when 2.0.0 is packaged and uploaded, then the page, changelog and docs/overview.md describe every move and the owner signs off in game.', '2026-12-01T15:27:15Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T78', '## Why
+
+The comb (MAT-T484) read `bin/x64/plugins/cyber_engine_tweaks/mods/WebSlinger/init.lua` (the whole mod): the Enabled master switch and its let-go of every state are built (962a873, 3237266) and documented in the overview, but no story covered them.
+
+## Acceptance
+
+Given V mid-swing or on a wall, when Enabled is turned off, then the rope, wall state, god mode and camera effects are released at once; given a new session, then Enabled starts off.', '2026-12-01T15:23:00Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T79', '## Why
+
+The comb (MAT-T484) found this behaviour built by two fix tickets with no parent (C2WS-T46, T47; 33cdea8, 3ffeb58) and no story; they are seated under this one (R23).
+
+## Acceptance
+
+Given the CET overlay closed, when playing, then no WebSlinger window shows; given Reload all mods with the overlay open, then the window shows.', '2026-12-01T15:23:04Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T8', '## Story
 
 As V, I want to grab onto and climb a wall when I hit it head-on (or stop too slowly to wall-run), so that I''m not just bounced off every flat surface. This is a built-in ability of the mod, not gated behind any equipped cyberware -- it works for any player out of the box, no Mantis Blades or Monowire required in V''s actual loadout.
@@ -213658,6 +213924,77 @@ As V, I want to grab onto and climb a wall when I hit it head-on (or stop too sl
 - [ ] Directional input while `CLIMBING` moves V along the wall''s surface plane (up/down/strafe), and moving past the wall''s physical edge exits back to `NONE` instead of clipping through it.
 - [ ] Jump input while `CLIMBING` performs a climb-jump: exits `CLIMBING`, applies an outward+upward impulse, returns to `NONE` -- from there the player can either latch onto a facing wall again (chain, see C2WS-T11) or fire a new web-sling (C2WS-T6/T12).
 - [ ] Verified: climb at least 10m up a building face, strafe both directions without unintentionally sliding off, then climb-jump off cleanly into a normal fall -- with nothing equipped in V''s cyberware slots.', '2026-11-01T21:55:07Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T80', '## Why
+
+The comb (MAT-T484) read `bin/x64/plugins/cyber_engine_tweaks/mods/WebSlinger/init.lua`: its event handlers (`onInit`, the `onUpdate` frame order across swing, wall and camera states, `onDraw`, `onShutdown` restoring god mode, FOV and tilt with a retry for a stuck god-mode flag from the C2WS-T45 sweep, 0d46c3a, and the overlay-open seed) join all three built epics: C2WS-T63 Web-swinging, C2WS-T66 Wall traversal, C2WS-T68 Install and first run. Nothing sits above an epic, so the composition root is a built membrane under the core epic (R13, R17), as ShootDodge''s was (C2SD-T95). The rest of the file is debt (the split story).
+
+## Acceptance
+
+Given the mod loaded, when V swings, runs a wall and the mod shuts down, then each frame runs the states in one order and shutdown leaves no god mode, FOV or tilt behind.', '2026-12-01T15:23:06Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T81', '## Why
+
+The comb (MAT-T484) found in `bin/x64/plugins/cyber_engine_tweaks/mods/WebSlinger/init.lua`: continuous reel-in (`reelSpeed`, default 0 since C2WS-T32) and its slider; the `polish.Enabled=false` path restoring pre-C2WS-T13 behaviour; the `monowire.HandAnchor=false` path; the debug Force state buttons and the `slingWithoutNone` counter; a header still describing C2WS-T6''s hold-to-swing; a comment naming C2WS-T23''s `TryBoostLeap`, removed by C2WS-T30; `Stubs for now`; an onInit print saying web-sling base. Switched-off code keeps paths nobody plays alive (ShootDodge precedent C2SD-T100). Keep the wall-run teleport fallback: it is live.
+
+## Acceptance
+
+Given the removal, when every Lua file parses (Lua 5.1) and the package script builds the zip, then none of the listed paths, buttons or comments remain, and the default behaviour is unchanged. In-game check: owner.', '2026-12-01T15:23:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T82', '## Why
+
+The comb (MAT-T484) found the camera-forward read with its V-facing fallback written three times in `bin/x64/plugins/cyber_engine_tweaks/mods/WebSlinger/init.lua` (`aimHeading`, `aimForward`, `ropeCamera`) and other game reads scattered across the swing and wall code of two epics (R7). ShootDodge solved the same with `PlayerGlue.lua` (C2SD-T96); the two mods'' copies are a cross-repo duplication with no owner repo (R35, reported).
+
+## What to abstract and rebuild
+
+A `modules/PlayerGlue.lua` holds the game reads; swing and wall code call it. No behaviour change.
+
+## Acceptance
+
+Given the glue module, when every Lua file parses and the zip builds, then the camera-forward read exists once and each caller uses it.', '2026-12-01T15:23:12Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T83', '## Why
+
+The comb (MAT-T484) found two `PlayerPuppet.OnAction` listeners in `bin/x64/plugins/cyber_engine_tweaks/mods/WebSlinger/init.lua` (`observeClimbInput`, `observeWallRunJump`), both parsing Jump for different wall states, so one key press is read twice and their order decides which move wins (R7). The Spider-Man 2 moves (C2WS-T71 web zip on a double tap) add a third reader unless input has one home.
+
+## Acceptance
+
+Given one input module, when every Lua file parses and the zip builds, then Jump is read in one place and the climb and wall-run jumps behave as before.', '2026-12-01T15:23:17Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T84', '## Why
+
+The comb (MAT-T484) found the whole mod in one file, `bin/x64/plugins/cyber_engine_tweaks/mods/WebSlinger/init.lua` (2,797 lines): the state machine, raycasts, wall impact, climb, wall-run and wall jump (E2), sling physics, anchors, carry, camera effects, rope and monowire hand (E1), the Peter Parker intro (E3), and one overlay window holding every feature''s sliders. Every change touches the same file for a different reason (R7). The ledger could not even see it (it skips `bin/`; reported as a tool gap).
+
+## What to abstract and rebuild
+
+Modules under `modules/` per behaviour, as in ShootDodge: E2 (StateMachine, Raycast, WallImpact, Climb, WallRun, WallJump), E1 (Sling, Anchor, Carry, CameraFx, Rope), E3 (PeterText); each draws its own section of the window; `init.lua` keeps only the composition root (C2WS membrane story). Built after the removal, glue and input debts. No behaviour change.
+
+## Acceptance
+
+Given the split, when every Lua file parses (Lua 5.1) and the zip builds with every module in it, then `init.lua` holds only the event handlers and frame order, and no module serves two epics. In-game check: owner.', '2026-12-01T15:23:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T85', '## Why
+
+E5 joins the page (F5.1, joined by C2WS-T86) and the upload (F5.2): the `nexus.json` mod and file ids must point at the page the owner created, and the uploaded zip must be the version the page describes. Neither feature owns that match (R6).
+
+## Acceptance
+
+Given the page created and the file uploaded, when an agent reads the live listing, then the file''s version equals `init.lua`''s, the zip''s contents equal `tools/package.ps1`''s output for that commit, and the page''s text is `docs/NEXUS_PAGE.md`''s. Evidence (R9): that recorded read of the live listing.', '2026-12-01T15:26:40Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T86', '## Why
+
+F5.1''s two tasks write two halves of one page: `docs/NEXUS_PAGE.md` (text, requirements, changelog, the Images section, C2WS-T57) and the images and screenshot list that fill that section (C2WS-T58). The joint, a page whose every image reference exists and whose text matches `docs/overview.md` and the shipped version, is neither task''s (R6).
+
+## Acceptance
+
+Given both tasks done, when an agent cross-reads `docs/NEXUS_PAGE.md` against the repo, then every image it names exists in the repo at the size the page asks, the version and features match `docs/overview.md` and `init.lua`''s version string, and the BBCode renders in a Nexus preview. Evidence (R9): that recorded cross-read.', '2026-12-01T15:26:28Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T87', '## Why
+
+The four moves meet on shared state: one Jump key (zip''s double tap against the existing mid-air sling, wings'' toggle), the post-release carry (wings and zip both start from it), the swing''s velocity hand-off (dive and whip), and the one settings window. Which move wins a press, and how each hands V to the next, belongs to no single move (R6).
+
+## Acceptance
+
+Given all four moves built, when V dives into a swing, whips a corner, releases, zips, and opens wings in one sequence, then each move starts from the previous one''s velocity, one press never triggers two moves, and disabling the mod lets go of all of them. Evidence (R9): the parse and zip build plus one recorded in-game run; the run is the owner''s, so this stays open as an owner step until made.', '2026-12-01T15:26:24Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T88', '## Why
+
+E7''s outcome is the move set in a player''s hands: the moves (F7.1) are only shippable when the package, the docs and the Peter Parker intro all describe them. The owner''s in-game sign-off lives in the release story C2WS-T76, which requires this membrane (R51).
+
+## Acceptance
+
+Given the 2.0 zip built by `tools/package.ps1`, when an agent installs it into a clean folder and cross-reads it, then it holds every module, `docs/overview.md`, the Nexus page and the intro text name all four moves with their settings, and the version reads 2.0.0. Evidence (R9): that recorded install and cross-read.', '2026-12-01T15:26:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T9', '## Story
 
 As V, I want to keep running when I glance off a wall at an angle and I''m moving fast enough, so that traversal feels like Spider-Man 2''s wall-runs instead of just bouncing off. I also want a deliberate, player-initiated way to start a wall-run -- press the jump key while looking (or moving) toward a wall to my left or right and start running along it, Titanfall-style -- not just the automatic physics routing from a swing impact. This is a built-in ability, not gated behind any equipped cyberware.
@@ -239806,6 +240143,17 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T74', 'Corner 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T75', '2.0 polish and release', '2026-11-30T17:08:41Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T76', '2.0.0 on Nexus', '2026-11-30T17:08:42Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T77', 'Spider-Man 2 move set', '2026-11-30T17:09:43Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T78', 'Master switch lets go', '2026-12-01T15:23:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T79', 'Settings only with the CET overlay', '2026-12-01T15:23:04Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T80', 'init.lua composes the mod', '2026-12-01T15:23:06Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T81', 'Remove switched-off code and stale comments', '2026-12-01T15:23:09Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T82', 'One game-reads glue', '2026-12-01T15:23:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T83', 'One jump input', '2026-12-01T15:23:17Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T84', 'init.lua split by epic', '2026-12-01T15:23:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T85', 'Page and publish agree live', '2026-12-01T15:26:42Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T86', 'Nexus page ready to create', '2026-12-01T15:26:32Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T87', 'Four moves share Jump and the carry', '2026-12-01T15:26:26Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('C2WS-T88', 'Spider-Man 2 set, end to end', '2026-12-01T15:26:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('CLA-T27', 'Rename to Hardware.Claudia', '2026-11-22T02:56:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('CM-T33', 'Rename to Hardware.ChiMesh', '2026-11-22T02:51:17Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('COR-T20', 'Python scaffold and core', '2026-11-22T06:14:15Z');
@@ -248607,6 +248955,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T12', 'level:s
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T13', 'level:story', '2026-11-30T16:59:45Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T16', 'level:story', '2026-11-30T17:00:12Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T17', 'level:story', '2026-11-30T17:00:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T21', 'level:story', '2026-12-01T15:24:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T22', 'level:story', '2026-11-30T16:59:30Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T25', 'level:story', '2026-11-30T16:59:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T26', 'level:story', '2026-11-30T16:59:38Z');
@@ -248660,7 +249009,26 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T75', 'level:f
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T76', 'level:story', '2026-11-30T17:08:43Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T77', 'epic', '2026-11-30T17:09:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T77', 'level:epic', '2026-11-30T17:09:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T78', 'level:story', '2026-12-01T15:23:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T79', 'level:story', '2026-12-01T15:23:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T8', 'level:story', '2026-11-30T16:59:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T80', 'level:story', '2026-12-01T15:23:06Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T81', 'debt', '2026-12-01T15:23:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T81', 'level:task', '2026-12-01T15:23:09Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T82', 'debt', '2026-12-01T15:23:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T82', 'level:story', '2026-12-01T15:23:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T83', 'debt', '2026-12-01T15:23:28Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T83', 'level:story', '2026-12-01T15:23:17Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T84', 'debt', '2026-12-01T15:23:35Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T84', 'level:story', '2026-12-01T15:23:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T85', 'level:story', '2026-12-01T15:25:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T85', 'membrane', '2026-12-01T15:25:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T86', 'level:story', '2026-12-01T15:25:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T86', 'membrane', '2026-12-01T15:25:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T87', 'level:story', '2026-12-01T15:25:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T87', 'membrane', '2026-12-01T15:25:26Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T88', 'level:story', '2026-12-01T15:25:35Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T88', 'membrane', '2026-12-01T15:25:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('C2WS-T9', 'level:story', '2026-11-30T16:59:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('CLA-T27', 'level:task', '2026-11-22T05:49:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('CLA-T5', 'level:task', '2026-11-22T05:49:30Z');
@@ -262781,6 +263149,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T13', 'C2WS-T12', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T13', 'C2WS-T65', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T16', 'C2WS-T69', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T17', 'C2WS-T69', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T21', 'C2WS-T67', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T22', 'C2WS-T21', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T22', 'C2WS-T64', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T23', 'C2WS-T22', 'requires', NULL);
@@ -262812,6 +263181,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T4', 'C2WS-T67', 'p
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T40', 'C2WS-T31', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T42', 'C2WS-T35', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T43', 'C2WS-T69', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T46', 'C2WS-T79', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T47', 'C2WS-T79', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T5', 'C2WS-T4', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T5', 'C2WS-T67', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T52', 'MS-83', 'part-of', NULL);
@@ -262821,9 +263192,11 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T55', 'C2WS-T54', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T56', 'C2WS-T54', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T57', 'C2WS-T55', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T58', 'C2WS-T55', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T58', 'C2WS-T57', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T59', 'C2WS-T27', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T59', 'C2WS-T56', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T59', 'C2WS-T57', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T59', 'C2WS-T58', 'requires', 'gaps (MAT-T484): publish after the page and its images exist; taken at leaf level');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T6', 'C2WS-T4', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T6', 'C2WS-T5', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T6', 'C2WS-T64', 'part-of', NULL);
@@ -262849,9 +263222,35 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T74', 'C2WS-T70', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T75', 'C2WS-T77', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T76', 'C2WS-T70', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T76', 'C2WS-T75', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T76', 'C2WS-T88', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T77', 'MS-155', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T78', 'C2WS-T69', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T79', 'C2WS-T69', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T8', 'C2WS-T67', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T8', 'C2WS-T7', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T80', 'C2WS-T63', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T81', 'C2WS-T63', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T82', 'C2WS-T63', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T83', 'C2WS-T67', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T84', 'C2WS-T63', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T84', 'C2WS-T81', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T84', 'C2WS-T82', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T84', 'C2WS-T83', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T85', 'C2WS-T54', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T85', 'C2WS-T55', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T85', 'C2WS-T56', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T85', 'C2WS-T86', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T86', 'C2WS-T55', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T86', 'C2WS-T57', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T86', 'C2WS-T58', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T87', 'C2WS-T70', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T87', 'C2WS-T71', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T87', 'C2WS-T72', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T87', 'C2WS-T73', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T87', 'C2WS-T74', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T88', 'C2WS-T70', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T88', 'C2WS-T77', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T88', 'C2WS-T87', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T9', 'C2WS-T67', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-T9', 'C2WS-T7', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('C2WS-US-T1', 'C2WS-EPIC-T', 'part-of', 'story under its epic');
@@ -287017,7 +287416,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-51', 3, 'signoff', 'Owner: built column passes Build-page bring-up and a two-week empty run with no unexplained faults', 'Formicarium', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-51', 4, 'signoff', 'Owner: README, formicarium-project.md and docs/bom.md describe the column as built', 'Formicarium', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-52', 1, 'build', 'src\GTFO.EZ\GTFO.EZ.csproj builds clean with build.ps1 on main', 'Mods.GTFO.EZ', 'src\GTFO.EZ\GTFO.EZ.csproj', 'pass', '2026-11-30T17:35:59Z', 'Mods.GTFO.EZ on main at 7290f3b has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-52', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZ shows the milestone release', 'Mods.GTFO.EZ', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ/', 'fail', '2026-12-01T04:54:03Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ isn''t in Mods.GTFO.EZ on main at f806c99');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-52', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZ shows the milestone release', 'Mods.GTFO.EZ', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ/', 'fail', '2026-12-01T15:18:40Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ isn''t in Mods.GTFO.EZ on main at 86567cc');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-52', 3, 'signoff', 'Owner signoff: co-op drop with a client: level, toggles and turret counts match for every player', 'Mods.GTFO.EZ', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-53', 1, 'build', 'MindAttic.Helpers.slnx builds clean on main', 'MindAttic.Helpers', NULL, 'pass', '2026-12-01T07:13:31Z', 'MindAttic.Helpers on main at 34c2741 builds (its main-line suite passed there)');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-53', 2, 'exists', 'MindAttic.Helpers.1.0.0.nupkg in C:\LocalNuGet', 'MindAttic.Helpers', 'C:\LocalNuGet\MindAttic.Helpers.1.0.0.nupkg', 'pass', '2026-12-01T06:05:07Z', 'C:\LocalNuGet\MindAttic.Helpers.1.0.0.nupkg exists');
@@ -289749,6 +290148,7 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2581, 'MS-40', '2026-12-01T14:53:46Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at c4d06e4)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2582, 'MS-165', '2026-12-01T15:10:45Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6a53f03)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2583, 'MS-165', '2026-12-01T15:10:46Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6a53f03)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2584, 'MS-52', '2026-12-01T15:18:40Z', 'check-result', '#2 fail', '#2 fail (https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ isn''t in Mods.GTFO.EZ on main at 86567cc)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
