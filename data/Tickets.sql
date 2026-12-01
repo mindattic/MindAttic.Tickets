@@ -16408,6 +16408,9 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T632', 'MindAttic.Tickets', 632, '2026-12-01', 'fix', 'closed', 'A milestone whose tickets are all done and checks all pass stays active while a wont-do steward-proposed addition sits in its pending-additions queue; a wont-do addition should be dropped from the queue (or not count), so it never blocks the milestone (seen MS-53)', 'addefbc', 631, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T633', 'MindAttic.Tickets', 633, '2026-12-01', 'fix', 'closed', 'tickets ledger silently drops an assigned-table row it cannot parse (e.g. How = ''comb'' instead of ''assigned''); it must warn and keep the row, or refuse, so an agent never loses an assignment unseen (JellyFinPoster, L19)', 'bcb2259', 632, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T634', 'MindAttic.Tickets', 634, '2026-12-01', 'chore', 'closed', 'Sync the ticket database for changes that touched no ticket (story, epic or backlog edits)', '—', 633, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T635', 'MindAttic.Tickets', 635, '2026-12-01', 'feature', 'open', 'tickets ticket close can take the staged commit (or --ref HEAD after staging) and regenerates docs/USER_STORIES.md inside that commit, so a close never needs a second view-only commit (R21, R33)', '—', 634, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T636', 'MindAttic.Tickets', 636, '2026-12-01', 'feature', 'open', 'tickets reason and gaps put the container''s existing requires links (whole subtree) and the SPEC''s owner/interfaces lines into the prompt, and the design must not contradict them (R34)', '—', 635, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T637', 'MindAttic.Tickets', 637, '2026-12-01', 'feature', 'open', 'SPEC section 4 renderer preserving hand-written prose', '—', 636, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -193533,6 +193536,24 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190877, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190878, 'AMN2-T9', '2026-12-01T09:06:01Z', 'ref', '—', 'children done');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190879, 'AMN2-T9', '2026-12-01T09:06:01Z', 'rollup', NULL, 'AMN2-T13');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190880, 'AMN2-T13', '2026-12-01T09:06:06Z', 'working', 'pdftransferjr@mindattic.com (eda188a9-e423-4922-adff-557d7f2948c8)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190881, 'M.TIX-T635', '2026-12-01T09:12:04Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190882, 'M.TIX-T635', '2026-12-01T09:12:04Z', 'name', NULL, 'Close carries its own view');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190883, 'M.TIX-T635', '2026-12-01T09:12:05Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190884, 'M.TIX-T635', '2026-12-01T09:12:05Z', 'link', NULL, 'part-of M.TIX-T504');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190885, 'M.TIX-T504', '2026-12-01T09:12:06Z', 'link', NULL, 'M.TIX-T635 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190886, 'M.TIX-T636', '2026-12-01T09:12:07Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190887, 'M.TIX-T636', '2026-12-01T09:12:07Z', 'name', NULL, 'Reasoning reads links and owners');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190888, 'M.TIX-T636', '2026-12-01T09:12:07Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190889, 'M.TIX-T636', '2026-12-01T09:12:08Z', 'link', NULL, 'part-of M.TIX-T545');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190890, 'M.TIX-T545', '2026-12-01T09:12:09Z', 'link', NULL, 'M.TIX-T636 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190891, 'M.TIX-T635', '2026-12-01T09:12:10Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190892, 'M.TIX-T636', '2026-12-01T09:12:11Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190893, 'M.TIX-T637', '2026-12-01T09:17:10Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190894, 'M.TIX-T637', '2026-12-01T09:17:10Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190895, 'M.TIX-T637', '2026-12-01T09:17:11Z', 'link', NULL, 'part-of M.TIX-T531');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190896, 'M.TIX-T531', '2026-12-01T09:17:11Z', 'link', NULL, 'M.TIX-T637 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190897, 'M.TIX-T637', '2026-12-01T09:17:11Z', 'priority', '0', '575');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190898, 'M.TIX-T637', '2026-12-01T09:17:24Z', 'working', NULL, 'f1d28ccb-a12e-43c2-b360-acb8b6ca8d5b');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -199636,6 +199657,9 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T63', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T630', 'approved', 490, '2026-12-01T05:53:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T631', 'approved', 0, '2026-12-01T06:06:07Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T635', 'approved', 0, '2026-12-01T09:12:10Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T636', 'approved', 0, '2026-12-01T09:12:11Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T637', 'proposed', 575, '2026-12-01T09:17:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T66', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T67', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T68', 'approved', 0, '2026-10-25T21:04:39Z', NULL);
@@ -203685,6 +203709,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T48', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:58:57Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T49', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:58:57Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T50', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:58:58Z');
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T637', NULL, 0, NULL, 'f1d28ccb-a12e-43c2-b360-acb8b6ca8d5b', '2026-12-01T09:17:24Z', '2026-12-01T09:17:24Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T66', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T21:29:08Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T67', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T21:29:21Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('M.TIX-T68', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T21:32:47Z');
@@ -227889,6 +227914,16 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T534',
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T554', '## Why
 
 Build-up agents need one deterministic gate that says a repo''s plan is ready to build, instead of each agent eyeballing it.', '2026-12-01T04:07:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T637', 'Regenerate docs/SPEC.md''s ''## 4.'' section (epic/feature/story numbering, ticket ID, status) from the live tree on every change, like USER_STORIES.md, while preserving each story/task''s hand-written acceptance prose and each story''s short bold title, keyed by ticket ID - instead of the read-only drift check M.TIX-T535 landed first.
+
+Format notes from reading 4 repos'' SPEC.md (MindAttic.Tickets, KnowYourMech, Mods.GTFO.SkipDrop, MindAttic.Vault) before building the drift checker:
+- Consistent across all four: ''## 4. Requirements'' heading; ''### E{n}. {title} \xe2\x80\x94 {ID} \xe2\x80\x94 {status}'' epics; ''#### F{n}.{m} {title} \xe2\x80\x94 {ID} \xe2\x80\x94 {status}'' features; ''- **S{n}.{m}.{k} {short title}** \xe2\x80\x94 {ID} \xe2\x80\x94 {status}'' stories.
+- Varies between repos: prose after a story''s bold line is sometimes on the SAME line after ''. '' (MindAttic.Tickets), sometimes on the NEXT line entirely (KnowYourMech, Mods.GTFO.SkipDrop) - a renderer must detect and preserve whichever shape a repo already uses, not force one.
+- Bare ''Task''/''Story'' bullets (no bold S-number) appear directly under a feature when no story layer is needed; some list several tickets in one bullet with shorthand continuation IDs (e.g. ''M.TIX-T412 (indexes), T413 (batched reads), ...'') that a generated renderer would need an explicit convention for, since that shorthand can''t be regenerated losslessly from independent ticket rows.
+- Status is sometimes ''built (M.TIX-T186, T195)'', citing tickets absorbed into this one''s build - there''s no stored ''absorbed'' relationship in the tree today, so a renderer can''t reconstruct that parenthetical on its own; it would need either a new stored relationship or to leave that annotation to a human.
+- The short bold title may just be the ticket''s own friendly Name (M.TIX-T313) - worth confirming before assuming it, since a wrong guess would silently overwrite a hand-tuned title on every render.
+
+Cross-repo risk: an automated writer that merges this wrong across many repos'' SPEC.md files could silently clobber hand-written prose at scale, worse than leaving the drift unflagged. Prototype and verify the round-trip (render, then re-parse, bit for bit on the unchanged parts) against several real repos'' files before wiring it into any write path; consider requiring --dry-run output review before the first real write in each repo.', '2026-12-01T09:17:10Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T104', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -241966,6 +242001,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T630', 'No ro
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T631', 'Ledger credits by behaviour', '2026-12-01T06:06:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T632', 'Wont-do additions don''t block milestones', '2026-12-01T06:27:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T633', 'Ledger warns on dropped rows', '2026-12-01T06:35:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T635', 'Close carries its own view', '2026-12-01T09:12:04Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T636', 'Reasoning reads links and owners', '2026-12-01T09:12:07Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -251581,6 +251618,9 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T630', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T631', 'level:story', '2026-12-01T06:06:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T632', 'level:story', '2026-12-01T06:27:56Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T633', 'level:story', '2026-12-01T06:35:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T635', 'level:story', '2026-12-01T09:12:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T636', 'level:story', '2026-12-01T09:12:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T637', 'level:story', '2026-12-01T09:17:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T64', 'level:story', '2026-11-30T06:44:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T65', 'level:story', '2026-11-30T06:43:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T66', 'level:story', '2026-11-30T06:44:04Z');
@@ -269585,6 +269625,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T630', 'M.TIX-T547
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T631', 'M.TIX-T547', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T632', 'M.TIX-T511', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T633', 'M.TIX-T547', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T635', 'M.TIX-T504', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T636', 'M.TIX-T545', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T637', 'M.TIX-T531', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-T63', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-US-G1', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-T510', 'part-of', NULL);
@@ -283543,8 +283586,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T08:41:01Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 86ef1e4');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T08:41:01Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 86ef1e4');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T09:10:23Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8ea1d80');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T09:10:24Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8ea1d80');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:52:17Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:52:18Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
@@ -283799,7 +283842,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-90', 2, 'exists', '5.0.0 packages on the local feed', 'Auto.WebNav', 'C:\LocalNuGet\AutoWebNav.WebView2.5.0.0.nupkg', 'pass', '2026-11-27T10:44:55Z', 'C:\LocalNuGet\AutoWebNav.WebView2.5.0.0.nupkg exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-90', 3, 'exists', 'Upgrade guide written', 'Auto.WebNav', 'docs/UPGRADING.md', 'fail', '2026-12-01T03:09:10Z', 'docs/UPGRADING.md isn''t in Auto.WebNav on main at 4fa8364');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 1, 'build', 'python -m compileall automjnav succeeds', 'Auto.MidjourneyNav', NULL, 'pass', '2026-11-30T17:13:08Z', 'Auto.MidjourneyNav on main at 1d9cd2c has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 2, 'exists', 'pyproject.toml at version 1.0.0', 'Auto.MidjourneyNav', 'pyproject.toml', 'pass', '2026-12-01T09:07:31Z', 'pyproject.toml is in Auto.MidjourneyNav on main at 5b1bf62');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 2, 'exists', 'pyproject.toml at version 1.0.0', 'Auto.MidjourneyNav', 'pyproject.toml', 'pass', '2026-12-01T09:10:23Z', 'pyproject.toml is in Auto.MidjourneyNav on main at 23a6ee0');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 3, 'signoff', 'One live imagine job succeeds from the R: browser (one job only, it costs credits)', 'Auto.MidjourneyNav', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-92', 1, 'build', 'MindAttic.Tickets.slnx builds clean (0 warnings) on main', 'MindAttic.Tickets', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-92', 2, 'signoff', 'The owner signs off Tickets 8.0 as the finished product', 'MindAttic.Tickets', NULL, 'unknown', NULL, NULL);
@@ -286316,6 +286359,10 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (24
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2492, 'MS-91', '2026-12-01T09:04:17Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 13c1773)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2493, 'MS-91', '2026-12-01T09:06:40Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at f65d660)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2494, 'MS-91', '2026-12-01T09:07:31Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 5b1bf62)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2495, 'MS-91', '2026-12-01T09:09:16Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at f14dd4e)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2496, 'MS-91', '2026-12-01T09:10:23Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 23a6ee0)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2497, 'MS-165', '2026-12-01T09:10:23Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8ea1d80)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2498, 'MS-165', '2026-12-01T09:10:24Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8ea1d80)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
