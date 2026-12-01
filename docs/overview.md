@@ -150,6 +150,8 @@ tickets db reconcile   [--dry-run]
 tickets db server [status]   # where the database is kept, and each table's row counts on both sides
 tickets db server migrate [--server NAME] [--database NAME] [--connection STRING] [--replace]
 tickets db server back
+tickets reason <CODE-Tn> [--dry-run] [--prompt-only] [--provider ID] [--tier high] [--max-tokens N] [--timeout S] [--spec-chars N]
+tickets gaps   <CODE-Tn|REPO> [--apply] [--prompt-only] [--provider ID] [--tier high] [--max-tokens N] [--timeout S] [--spec-chars N]
 tickets view [--repo X] [--out DIR] [--no-open]
 tickets repos status [--json]
 tickets repos prune  [--apply] [--only A,B] [--override A,B]
@@ -163,6 +165,8 @@ tickets ledger <REPO> [--json] [--check]
 Build up (MAT-T484; method: `mindattic-agent-standard/docs/build-up.md`). These commands test a repo's plan against its code; they replaced the PowerShell stopgaps in `MindAttic.Agency/shared/buildup/`, which now forward here.
 
 - `ledger <REPO>` (M.TIX-T552) is the comb: it writes `<REPO>/docs/CODE_LEDGER.md` (LF, UTF-8 without a BOM), every tracked source file and the ticket that accounts for it. A file is placed first by an `assigned` row agents write in the ledger (a path, or a folder ending in `/` covering every file under it unless a longer row overrides it; kept on every regeneration), then by its history: the ticket IDs in the subjects of commits that touched it, or, only when no subject names a ticket, a ticket whose `ref` names the commit. The ticket must be *seated* (it has a level and is an epic or has a parent); among several the deepest (task, story, feature) wins. Each file is `accounted`, `unseated` (only tickets outside the tree touched it) or `unaccounted`. Source is tracked code (C#, XAML, Razor, PowerShell, Python, JS/TS, CSS, HTML, C/C++, Kotlin, Java, Swift, Go, Rust, Lua, GDScript, shaders, Unity UI, SQL, MSBuild `.props`/`.targets`), not vendored, generated or built folders. `--json` also prints the rows; `--check` exits 1 below 100%.
+
+`reason` and `gaps` are the plan reasoning about itself (M.TIX-T543). Each gathers the container (or, for `gaps <REPO>`, the repo's open epics), its children's names, summaries, descriptions, labels and requires links, the repo's `docs/SPEC.md` section naming it and `docs/ECOSYSTEM.md`'s platform owner table, and makes one model call through MindAttic.Legion (keys come from the Vault inside Legion; the first trusted provider with a key answers at the `--tier`). `reason` writes the design (Parts, Interfaces, Data, Order, Risks, Owners) into the container's description under `## Design`, replacing an earlier one. `gaps` prints missing requires links as `tickets ticket link` commands for the owner to run, and missing stories (`membrane` joining work, `acceptance` the parent needs) with a reason each; `--apply` files the stories as proposed level-story tickets part-of the container (membranes labelled `membrane`, with their requires links) for the owner to approve. A reply that names a ticket outside the container is dropped and reported. The prompt building (`Reasoning/PlanPrompts.cs`) and reply parsing (`Reasoning/PlanResponses.cs`) are separate deterministic classes; `--prompt-only` shows the prompt without a call.
 
 Every command takes `--root <DIR>` (default `D:\Projects\MindAttic`). `--repo` defaults to the repo containing the current directory. Exit codes: 0 success, 1 problems found or the operation failed, 2 bad arguments.
 

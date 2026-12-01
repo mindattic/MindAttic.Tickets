@@ -148,6 +148,8 @@ app.Configure(config =>
     });
 
     config.AddCommand<LedgerCommand>("ledger").WithDescription("The comb (MAT-T484): write <REPO>/docs/CODE_LEDGER.md, every tracked source file and the seated ticket that accounts for it (assigned rows kept; --json prints the rows, --check exits 1 below 100%).");
+    config.AddCommand<ReasonCommand>("reason").WithDescription("Architecture pass on a container: one model (through Legion) designs how its children fit from them, its SPEC section and the ECOSYSTEM owner table, written to its description's '## Design' (--dry-run prints it, --prompt-only shows the prompt) (M.TIX-T549).");
+    config.AddCommand<GapsCommand>("gaps").WithDescription("Find the stories missing between a container's (or repo's) children: missing requires links, the membrane that joins them, acceptance no child covers; --apply files the stories as proposed tickets for the owner to approve (M.TIX-T550).");
     config.AddCommand<ViewCommand>("view").WithDescription("Open a read-only page of every repo's stories and tickets in MindAttic.Browser.");
 });
 
