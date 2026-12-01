@@ -156,7 +156,7 @@ public sealed class TicketTemplateCommand : Command<TicketTemplateCommand.Settin
 /// <summary><c>tickets ticket describe ID</c> (M.TIX-T73): sets, replaces or clears a ticket's markdown description.</summary>
 public sealed class TicketDescribeCommand : Command<TicketDescribeCommand.Settings>
 {
-    public sealed class Settings : WorkspaceSettings
+    public sealed class Settings : RepoSettings
     {
         [CommandArgument(0, "<ID>")]
         [Description("Ticket ID, e.g. M.LNCH-T5.")]

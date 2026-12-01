@@ -8,7 +8,7 @@ namespace MindAttic.Tickets.Cli.Commands;
 
 // Ticket labels and components (M.TIX-T74): `tickets ticket label add|remove|list`. A component is a 'component:' label.
 
-public sealed class LabelChangeSettings : WorkspaceSettings
+public sealed class LabelChangeSettings : RepoSettings
 {
     [CommandArgument(0, "<ID>")]
     [Description("Ticket ID, e.g. M.TIX-T74.")]
@@ -46,7 +46,7 @@ public sealed class TicketLabelRemoveCommand : Command<LabelChangeSettings>
 /// <summary><c>tickets ticket label list [ID]</c>: a ticket's labels, or every label in use with its ticket count.</summary>
 public sealed class TicketLabelListCommand : Command<TicketLabelListCommand.Settings>
 {
-    public sealed class Settings : WorkspaceSettings
+    public sealed class Settings : RepoSettings
     {
         [CommandArgument(0, "[ID]")]
         [Description("A ticket: its labels. Without it, every label in use and how many tickets carry it.")]
