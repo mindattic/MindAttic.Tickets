@@ -35,7 +35,7 @@ public sealed partial class TicketsDb
     /// should keep, so its first <see cref="ChangedTicketsSince"/> call starts from where it read, not from the
     /// beginning of every ticket's own history (M.TIX-T370).
     /// </summary>
-    public long LatestEventSeq() => Scalar("SELECT MAX(seq) FROM ticket_events") is { } v ? Convert.ToInt64(v, CultureInfo.InvariantCulture) : 0L;
+    public long LatestEventSeq() => Scalar("SELECT MAX(seq) FROM ticket_events") is { } v and not DBNull ? Convert.ToInt64(v, CultureInfo.InvariantCulture) : 0L;
 
     /// <summary>
     /// Every ticket that changed anywhere in the workspace after event <paramref name="after"/> (<c>ticket_events</c>;
@@ -50,7 +50,7 @@ public sealed partial class TicketsDb
     public ChangedTicketsResult ChangedTicketsSince(long after)
     {
         var newest = Scalar("SELECT MAX(seq) FROM ticket_events");
-        var maxSeq = newest is null ? after : Math.Max(after, Convert.ToInt64(newest, CultureInfo.InvariantCulture));
+        var maxSeq = newest is { } n and not DBNull ? Math.Max(after, Convert.ToInt64(n, CultureInfo.InvariantCulture)) : after;
 
         var ids = Rows("SELECT DISTINCT ticket_id FROM ticket_events WHERE seq > $after", r => r.GetString(0), ("$after", after));
         if (ids.Count == 0) return new ChangedTicketsResult(maxSeq, []);
