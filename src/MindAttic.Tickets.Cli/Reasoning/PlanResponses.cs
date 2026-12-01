@@ -60,17 +60,36 @@ public static class PlanResponses
 
         foreach (var s in Array(root, "stories"))
         {
-            string kind = Str(s, "kind").ToLowerInvariant(), summary = Str(s, "summary"), reason = Str(s, "reason"), name = Str(s, "name");
+            string kind = Str(s, "kind").ToLowerInvariant(), reason = Str(s, "reason");
+            // A one-line summary and a 2-4 word name, enforced here rather than left to the model (M.TIX-T613): a
+            // multi-line or oddly-counted reply is normalized, not trusted as given.
+            var summary = OneLine(Str(s, "summary"));
+            var name = StoryName(Str(s, "name"), summary);
             var requires = Array(s, "requires").Select(r => r.ValueKind == JsonValueKind.String ? r.GetString() ?? "" : "").ToList();
             var unknown = requires.Where(r => !known.Contains(r)).ToList();
             if (kind is not (MembraneKind or AcceptanceKind)) dropped.Add($"story '{summary}': unknown kind '{kind}'");
             else if (summary.Length == 0) dropped.Add($"a {kind} story with no summary");
             else if (unknown.Count > 0) dropped.Add($"story '{summary}': requires {string.Join(", ", unknown)}, outside the container");
-            else stories.Add(new(kind, name.Length == 0 ? null : name, summary, reason,
+            else stories.Add(new(kind, name, summary, reason,
                 [.. requires.Select(r => Canon(r, known)).Distinct(StringComparer.OrdinalIgnoreCase)]));
         }
         return new(links, stories, dropped);
     }
+
+    /// <summary>A story's name, enforced at 2 to 4 words (M.TIX-T613): <paramref name="proposed"/> when it already counts
+    /// that many, else one derived from <paramref name="summary"/> the same way <c>tickets ticket names</c> does, capped
+    /// at 4 instead of 6. Null only when neither has a usable word in it.</summary>
+    private static string? StoryName(string proposed, string summary)
+    {
+        var words = proposed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length is >= 2 and <= 4) return proposed;
+        var derived = MindAttic.Tickets.Data.TicketsDb.ProposeName(summary, maxWords: 4);
+        return derived.Length == 0 ? null : derived;
+    }
+
+    /// <summary>Collapses any whitespace (newlines included) to single spaces: a summary is always one line (M.TIX-T613),
+    /// whatever line breaks a model's reply put in it.</summary>
+    private static string OneLine(string text) => string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     private static IEnumerable<JsonElement> Array(JsonElement e, string name) =>
         e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array ? a.EnumerateArray() : [];

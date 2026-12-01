@@ -108,15 +108,17 @@ public sealed partial class TicketsDb
     }
 
     /// <summary>
-    /// A 2 to 6 word name from a summary: its first clause (up to a colon, dash, semicolon, parenthesis or "so"/"because"),
-    /// without a leading ticket ID or bracketed tag, at most six words, no dangling joining word at its end.
+    /// A 2 to <paramref name="maxWords"/> word name from a summary (6 by default): its first clause (up to a colon, dash,
+    /// semicolon, parenthesis or "so"/"because"), without a leading ticket ID or bracketed tag, at most that many words, no
+    /// dangling joining word at its end. <c>tickets gaps --apply</c> caps it at 4 (M.TIX-T613), so a story's name never
+    /// runs longer than that regardless of what a model proposed.
     /// </summary>
-    public static string ProposeName(string summary)
+    public static string ProposeName(string summary, int maxWords = 6)
     {
         var s = LeadingTag().Replace(summary.Trim(), "");
         var cut = ClauseEnd().Match(s);
         if (cut.Success && cut.Index >= 8) s = s[..cut.Index];
-        var words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => w.Trim(',', '.', ';', ':')).Where(w => w.Length > 0).Take(6).ToList();
+        var words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => w.Trim(',', '.', ';', ':')).Where(w => w.Length > 0).Take(maxWords).ToList();
         while (words.Count > 2 && Joining.Contains(words[^1])) words.RemoveAt(words.Count - 1);
         if (words.Count == 0) return "";
         var name = string.Join(' ', words);
