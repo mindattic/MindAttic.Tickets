@@ -28,6 +28,7 @@ app.Configure(config =>
         t.AddCommand<TicketSuggestLinksCommand>("suggest-links").WithDescription("Propose likely duplicate/related links between open tickets whose summaries read alike, for the author to accept; nothing is linked (M.TIX-T316).");
         t.AddCommand<TicketNamesCommand>("names").WithDescription("Propose a friendly name for every open ticket without one (--output FILE to review), then --apply FILE to write the confirmed ones (M.TIX-T313).");
         t.AddCommand<TicketDescribeCommand>("describe").WithDescription("Set (--text, --file) or --clear a ticket's markdown description, kept apart from its one-line summary; recorded in its history.");
+        t.AddCommand<TicketWhyCommand>("why").WithDescription("Set or replace a ticket's why (who needs it, what it unlocks), the '## Why' section of its description: why <ID> \"...\"; with no text, print it (M.TIX-T548).");
         t.AddCommand<TicketReassignCommand>("reassign").WithDescription("Give a ticket a new ID; the old one is kept in its history and still resolves.");
         t.AddCommand<TicketVerifyCommand>("verify").WithDescription("Check a repo's tickets, links and versions are valid.");
         t.AddCommand<TicketQueueCommand>("queue").WithDescription("Open tickets in queue order, with approval and priority.");

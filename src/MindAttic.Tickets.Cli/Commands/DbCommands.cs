@@ -307,6 +307,8 @@ public sealed class TicketShowCommand : Command<TicketShowCommand.Settings>
             (work.Assignee is { } who ? $" · [grey]assigned to[/] {Output.Esc(who)}" : "") +
             (work.Reserved > 0 ? $" · {Output.Esc(TokenText.Format(work.Reserved))} [grey]reserved[/]" : ""));
         if (TicketsDb.LevelOf(labels) is { } level) AnsiConsole.MarkupLine($"[grey]Level:[/] {Output.Esc(level)}");
+        if (MindAttic.Tickets.Buildup.DescriptionSections.Read(description, MindAttic.Tickets.Buildup.DescriptionSections.WhyHeading) is { } why)
+            AnsiConsole.MarkupLine($"[grey]Why:[/] {Output.Esc(why.ReplaceLineEndings(" "))}");
         if (labels.Count > 0) AnsiConsole.MarkupLine($"[grey]Labels:[/] {Output.Esc(string.Join(", ", labels))}");
         foreach (var (milestone, direct) in milestones)
             AnsiConsole.MarkupLine($"[grey]Milestone:[/] {Output.Esc(milestone.Caption)} · {Output.Esc(milestone.State)}" + (direct ? "" : " [grey](through its parent)[/]"));

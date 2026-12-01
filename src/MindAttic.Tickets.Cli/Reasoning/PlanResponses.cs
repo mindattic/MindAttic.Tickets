@@ -35,18 +35,7 @@ public static class PlanResponses
     /// <paramref name="description"/> with its "## Design" section (up to the next "## " heading) replaced by
     /// <paramref name="design"/>, or <paramref name="design"/> appended when it has none.
     /// </summary>
-    public static string MergeDesign(string? description, string design)
-    {
-        if (string.IsNullOrWhiteSpace(description)) return design;
-        var lines = description.Replace("\r\n", "\n").TrimEnd().Split('\n').ToList();
-        var start = lines.FindIndex(l => l.TrimEnd().Equals(DesignHeading, StringComparison.OrdinalIgnoreCase));
-        if (start < 0) return string.Join('\n', lines) + "\n\n" + design;
-        var end = start + 1;
-        while (end < lines.Count && !lines[end].StartsWith("## ", StringComparison.Ordinal)) end++;
-        var before = string.Join('\n', lines.Take(start)).TrimEnd();
-        var after = string.Join('\n', lines.Skip(end)).Trim();
-        return (before.Length > 0 ? before + "\n\n" : "") + design.TrimEnd() + (after.Length > 0 ? "\n\n" + after : "") + "\n";
-    }
+    public static string MergeDesign(string? description, string design) => MindAttic.Tickets.Buildup.DescriptionSections.Merge(description, design);
 
     /// <summary>Parses the gaps reply's JSON; proposals that name an ID outside <paramref name="known"/> are dropped with a reason.</summary>
     public static GapsResult ParseGaps(string reply, IReadOnlySet<string> known)
