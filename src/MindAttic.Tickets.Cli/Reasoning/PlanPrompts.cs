@@ -11,7 +11,7 @@ public sealed record PlanPrompt(string System, string User);
 /// </summary>
 public static class PlanPrompts
 {
-    private const string Role =
+    internal const string Role =
         "You are the architect of a software studio's plan. The plan is a tree of tickets: epic > feature > story > task, " +
         "joined by part-of links, with requires links saying what must be built first. The studio's platform concerns each " +
         "have one owner repo (the owner table below); a product never re-implements a platform concern, it uses the owner.";

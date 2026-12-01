@@ -79,7 +79,7 @@ public static class PlanResponses
     /// <summary>A story's name, enforced at 2 to 4 words (M.TIX-T613): <paramref name="proposed"/> when it already counts
     /// that many, else one derived from <paramref name="summary"/> the same way <c>tickets ticket names</c> does, capped
     /// at 4 instead of 6. Null only when neither has a usable word in it.</summary>
-    private static string? StoryName(string proposed, string summary)
+    internal static string? StoryName(string proposed, string summary)
     {
         var words = proposed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (words.Length is >= 2 and <= 4) return proposed;
@@ -89,12 +89,12 @@ public static class PlanResponses
 
     /// <summary>Collapses any whitespace (newlines included) to single spaces: a summary is always one line (M.TIX-T613),
     /// whatever line breaks a model's reply put in it.</summary>
-    private static string OneLine(string text) => string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    internal static string OneLine(string text) => string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
-    private static IEnumerable<JsonElement> Array(JsonElement e, string name) =>
+    internal static IEnumerable<JsonElement> Array(JsonElement e, string name) =>
         e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array ? a.EnumerateArray() : [];
 
-    private static string Str(JsonElement e, string name) =>
+    internal static string Str(JsonElement e, string name) =>
         e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? (v.GetString() ?? "").Trim() : "";
 
     /// <summary>The ID as the container spells it.</summary>
@@ -102,7 +102,7 @@ public static class PlanResponses
 
     private static bool IsTopHeading(string line) => line.StartsWith("# ", StringComparison.Ordinal) || line.StartsWith("## ", StringComparison.Ordinal);
 
-    private static string StripFences(string reply)
+    internal static string StripFences(string reply)
     {
         var t = reply.Trim();
         if (!t.StartsWith("```", StringComparison.Ordinal)) return t;

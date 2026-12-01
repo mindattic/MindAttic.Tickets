@@ -82,7 +82,7 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
         return ids;
     }
 
-    private static PlanItem Item(TicketsDb db, Ticket t)
+    internal static PlanItem Item(TicketsDb db, Ticket t)
     {
         var labels = db.Labels(t.Id);
         var requires = db.Links(t.Id)
@@ -91,7 +91,7 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
         return new(t.Id, db.Name(t.Id), t.Summary, t.Type, t.Status, db.Level(t.Id), labels, db.Description(t.Id), requires);
     }
 
-    private static string? ReadSpec(Workspace ws, string repo) =>
+    internal static string? ReadSpec(Workspace ws, string repo) =>
         ws.Find(repo) is { } r && File.Exists(Path.Combine(r.Path, "docs", "SPEC.md")) ? File.ReadAllText(Path.Combine(r.Path, "docs", "SPEC.md")) : null;
 
     /// <summary>
@@ -147,13 +147,13 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .OrderBy(s => s, StringComparer.OrdinalIgnoreCase)];
     }
 
-    private static string? ReadOwnerTable(Workspace ws)
+    internal static string? ReadOwnerTable(Workspace ws)
     {
         var path = Path.Combine(ws.Root, "docs", "ECOSYSTEM.md");
         return File.Exists(path) ? OwnerSection(File.ReadAllText(path)) : null;
     }
 
-    private static int HeadingLevel(string line)
+    internal static int HeadingLevel(string line)
     {
         var n = 0;
         while (n < line.Length && line[n] == '#') n++;
@@ -170,7 +170,7 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
         return false;
     }
 
-    private static string Cap(string text, int chars) => text.Length <= chars ? text : text[..chars] + "\n[...cut at " + chars + " characters]";
+    internal static string Cap(string text, int chars) => text.Length <= chars ? text : text[..chars] + "\n[...cut at " + chars + " characters]";
 }
 
 /// <summary>Orders ticket IDs by code, then number, so T9 comes before T10.</summary>
