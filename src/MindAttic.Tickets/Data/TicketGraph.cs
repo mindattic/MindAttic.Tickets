@@ -95,6 +95,18 @@ public sealed class TicketGraph
     /// <summary>Everything below it in the part-of tree, at any depth (each once).</summary>
     public IReadOnlyList<GraphNode> Descendants(string id) => [.. Reach(id, TicketsDb.PartOf, down: true).Select(Node)];
 
+    /// <summary>
+    /// Whether <paramref name="a"/> effectively already requires <paramref name="b"/> (M.TIX-T611): a direct <c>requires</c>
+    /// edge from a in its part-of subtree (itself included) to a node in b's (itself included), at any depth. So
+    /// <c>tickets gaps</c> can see the whole subtree rolled up and skip proposing a link two of its tasks already have.
+    /// </summary>
+    public bool RolledUpRequires(string a, string b)
+    {
+        var from = new HashSet<string>(Descendants(a).Select(n => n.Id), StringComparer.OrdinalIgnoreCase) { Node(a).Id };
+        var to = new HashSet<string>(Descendants(b).Select(n => n.Id), StringComparer.OrdinalIgnoreCase) { Node(b).Id };
+        return from.Any(x => Out(x, TicketsDb.RequiresKind).Any(e => to.Contains(e.To)));
+    }
+
     /// <summary>Everything that waits for it, directly or through others (each once): the required-by closure.</summary>
     public IReadOnlyList<GraphNode> Dependents(string id) => [.. Reach(id, TicketsDb.RequiresKind, down: true).Select(Node)];
 

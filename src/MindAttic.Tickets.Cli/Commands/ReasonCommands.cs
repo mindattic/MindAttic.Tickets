@@ -129,13 +129,24 @@ public sealed class GapsCommand : AsyncCommand<GapsCommand.Settings>
 
         var (provider, model, reply) = await settings.AskAsync(prompt);
         var gaps = PlanResponses.ParseGaps(reply, plan.KnownIds);
+        // M.TIX-T611: the model only sees the container's direct children, so it can propose a link two of their own
+        // tasks (or deeper descendants) already have; the whole subtree, rolled up, drops those as already satisfied.
+        List<LinkProposal> links;
+        List<string> alreadySatisfied = [];
+        using (var db = Db.Open(settings))
+        {
+            var graph = db.Graph();
+            links = [.. gaps.Links.Where(l => !graph.RolledUpRequires(l.From, l.Requires))];
+            alreadySatisfied = [.. gaps.Links.Where(l => graph.RolledUpRequires(l.From, l.Requires)).Select(l => $"{l.From} requires {l.Requires}")];
+        }
         var where = plan.Container?.Id ?? plan.Repo;
-        Console.WriteLine($"{where}: {gaps.Links.Count} missing link(s), {gaps.Stories.Count} missing stor(ies) ({provider} {model})");
-        foreach (var l in gaps.Links)
+        Console.WriteLine($"{where}: {links.Count} missing link(s), {gaps.Stories.Count} missing stor(ies) ({provider} {model})");
+        foreach (var l in links)
             Console.WriteLine($"  link   tickets ticket link {l.From} requires {l.Requires}\n         why: {l.Reason}");
         foreach (var s in gaps.Stories)
             Console.WriteLine($"  {s.Kind,-10} {s.Summary}{(s.Requires.Count > 0 ? "  [requires " + string.Join(", ", s.Requires) + "]" : "")}\n         why: {s.Reason}");
         foreach (var d in gaps.Dropped) Console.Error.WriteLine($"  dropped: {d}");
+        foreach (var a in alreadySatisfied) Console.Error.WriteLine($"  already satisfied further down the subtree: {a}");
 
         if (!settings.Apply || gaps.Stories.Count == 0) return 0;
         if (plan.Container is not { } container)
