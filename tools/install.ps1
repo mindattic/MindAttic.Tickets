@@ -55,7 +55,9 @@ $stamp = "mindattic-tickets-clean-$([guid]::NewGuid().ToString('N'))"
 $zip   = Join-Path ([IO.Path]::GetTempPath()) "$stamp.zip"
 $clean = Join-Path ([IO.Path]::GetTempPath()) $stamp
 try {
-    git -C $repo archive --format=zip -o $zip HEAD
+    # data/ (the ticket database, its dump and attachments: ~400 MB, ~900 files) is never built or packed, and copying
+    # it out made each install take tens of minutes on a busy scratch disk (M.TIX-T708), so it is left out.
+    git -C $repo archive --format=zip -o $zip HEAD -- . ':(exclude)data'
     if ($LASTEXITCODE -ne 0) { throw 'git archive HEAD failed; not packing.' }
     # Not Expand-Archive: on Windows PowerShell 5.1 it took 30-60 minutes for this ~500 MB, ~1000-file export
     # (20-40 files a minute), long enough that fixes never reached the installed tool (M.TIX-T708).
