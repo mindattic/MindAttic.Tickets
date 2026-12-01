@@ -4709,8 +4709,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T30', 'AssetForge', 30, '2026-12-01', 'feature', 'closed', 'Built membrane (R17): one Directory.Build.props gives the library, the CLI and the tests one language, warning and licence policy', 'c209afd, e4b5a29; comb MAT-T484', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T31', 'AssetForge', 31, '2026-12-01', 'chore', 'open', 'Abstract and rebuild alpha bounds: AlphaBoundingBox moves out of BackgroundCleaner into a shared image helper that cleanup and portrait framing both call', '—', 30, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T32', 'AssetForge', 32, '2026-12-01', 'chore', 'open', 'Abstract and rebuild mesh normalisation: the bounds measure and translate-scale-rotate transform, written twice, computed once for the Assimp and glTF paths', '—', 31, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T33', 'AssetForge', 33, '2026-12-01', 'feature', 'open', 'Every project art through one pipeline works as one: wire its features together and prove the epic''s acceptance end to end', '—', 32, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T34', 'AssetForge', 34, '2026-12-01', 'feature', 'open', 'Polish and release 1.0 works as one: wire its stories together and prove the feature''s acceptance end to end', '—', 33, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T33', 'AssetForge', 33, '2026-12-01', 'feature', 'open', 'Membrane of E4: the R: install, clean-up and crop, engine mesh profiles, licence record and docs meet in one run from a scratch folder, before the owner signs off', '—', 32, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T34', 'AssetForge', 34, '2026-12-01', 'feature', 'open', 'Membrane of F4.3: every command in the 1.0 docs runs as written against the installed CLI; the owner''s sign-off requires it', '—', 33, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T1', 'Auto.GamePlay', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T2', 'Auto.GamePlay', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AUTO-T3', 'Auto.GamePlay', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: open-ended bughunt; real bugs get their own fix tickets', 2, NULL);
@@ -17326,6 +17326,26 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T163', 'Mods.GTFO.EZ', 163, '2026-11-30', 'feature', 'closed', 'As a player, I want to install GtfoEZ from its Thunderstore listing with the AbsurdItems dependency pulled in, so that setup is one click', 'built: https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ/ (v21)', 162, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T164', 'Mods.GTFO.EZ', 164, '2026-11-30', 'chore', 'closed', 'Move external/GTFO.EZ.Shared from 39b34a4 to 3f4d61a (Shared HEAD: the GES-T17 send fix, F2.2 plumbing, KitLoot gone) and build, so every family mod compiles one documented Shared (part of GES-T20)', 'f806c99', 163, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T165', 'Mods.GTFO.EZ', 165, '2026-12-01', 'chore', 'open', 'Move GTFO.EZ onto Mods.GTFO.EZ.Shared''s family helpers (pin >= 3010be8): LocalPlayerDamage.IsMine (6 calls) -> OwnPlayer.IsMine; Plugin''s private nested NonNegative replaced by Shared''s NonNegative (BindNonNegative keeps its 131 callers, body becomes NonNegative.Bind(Config, ...)); delete the uncalled Pure/GearJson.DisplayName. Delete the local copies so nothing shadows Shared''s types (see GES-T41''s handoff)', '—', 164, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T166', 'Mods.GTFO.EZ', 166, '2026-12-01', 'feature', 'closed', 'Built feature: the base datablock tuning the mod is mostly made of, every stat a multiplier or toggle, plus fog clearing, control defaults, the load confirmation and artifact odds', '722d342, 64ca64b, 8aa6b8e, 12f8aba; comb MAT-T484', 165, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T167', 'Mods.GTFO.EZ', 167, '2026-12-01', 'feature', 'closed', 'As a player, I want every weapon, melee, stamina, loot and enemy stat set by a multiplier or toggle in the config, rounded in my favour, so that I tune the game to my team', '722d342, 64ca64b, 8aa6b8e, 12f8aba', 166, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T168', 'Mods.GTFO.EZ', 168, '2026-12-01', 'feature', 'closed', 'As a player, I want an optional silent sphere that clears fog around me as it grows, off by default, so that dense fog can be thinned', 'aa24c83 (G.EZ-T39); G.EZ-T115', 167, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T169', 'Mods.GTFO.EZ', 169, '2026-12-01', 'feature', 'closed', 'As a player, I want the game''s control defaults the mod prefers applied once, so that a fresh install plays well and my later changes stand', 'e0c1a03 (G.EZ-T19)', 168, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T170', 'Mods.GTFO.EZ', 170, '2026-12-01', 'feature', 'closed', 'As a player, I want the rundown screen and a warden message to confirm the mod loaded and list the active family mods, so that I know what is running', '9abc13a, 814447c, dc1b0db (G.EZ-T55)', 169, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T171', 'Mods.GTFO.EZ', 171, '2026-12-01', 'feature', 'closed', 'As a player, I want more artifacts with their colours evenly spread, so that every colour is worth hunting', 'c23b9ac (G.EZ-T121)', 170, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T172', 'Mods.GTFO.EZ', 172, '2026-12-01', 'feature', 'closed', 'As a player, I want a sentry placed and picked up without the hold, then my previous weapon back, so that turrets keep up with a fight', '2012942 (G.EZ-T36), 517863a', 171, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T173', 'Mods.GTFO.EZ', 173, '2026-12-01', 'feature', 'closed', 'As a player, I want sentries to pass through each other and their bullets, so that a turret wall never blocks itself', '2e4ea46 (G.EZ-T80)', 172, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T174', 'Mods.GTFO.EZ', 174, '2026-12-01', 'feature', 'closed', 'As a player, I want full reserves and magazines when I drop into a level, so that every run starts ready', '9039681 (G.EZ-T123)', 173, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T175', 'Mods.GTFO.EZ', 175, '2026-12-01', 'feature', 'closed', 'As a player, I want revives faster by a configured factor, so that a downed teammate is back in the fight sooner', 'f927e1a', 174, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T176', 'Mods.GTFO.EZ', 176, '2026-12-01', 'feature', 'closed', 'As a player, I want a terminal PING from any zone broadcast to every teammate, so that the whole team sees the find', '80d2b30 (G.EZ-T126)', 175, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T177', 'Mods.GTFO.EZ', 177, '2026-12-01', 'feature', 'closed', 'As a client, I want the level-shaping settings the host chose (fingerprinted, sent, re-applied) to replace mine in their lobby, so that everyone plays the same level', '377614a (G.EZ-T125); G.EZ-T127', 176, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T178', 'Mods.GTFO.EZ', 178, '2026-12-01', 'feature', 'closed', 'As a modder, I want a searchable offline catalog of the game''s meshes, built into one page, so that I find a model by name', '7545e53 (G.EZ-T81)', 177, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T179', 'Mods.GTFO.EZ', 179, '2026-12-01', 'feature', 'closed', 'Built membrane (R17): Plugin.Load binds every feature''s config, runs the migrations, applies the patches and starts the host sync, joining Team-tuned GTFO and Host-authoritative team play', '722d342; 3b4c890', 178, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T180', 'Mods.GTFO.EZ', 180, '2026-12-01', 'chore', 'open', 'Abstract and rebuild config migrations: use Mods.GTFO.EZ.Shared ConfigDefaults.Migrate (GES-T30), which already uses the same Internal / Config Migration Version key, instead of Plugin''s own', '—', 179, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T181', 'Mods.GTFO.EZ', 181, '2026-12-01', 'chore', 'open', 'Abstract and rebuild team turrets: pool selection and placement (G.EZ-T120) separated from counts, notices and host status (G.EZ-T140); the weapon switch-back moves to instant placement', '—', 180, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T182', 'Mods.GTFO.EZ', 182, '2026-12-01', 'chore', 'open', 'Abstract and rebuild GameDataTweaks: the snapshots, the host re-apply and the AbsurdItems kit-loot rerun move to the host-sync code; GameDataTweaks keeps only the tuning', '—', 181, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T183', 'Mods.GTFO.EZ', 183, '2026-12-01', 'chore', 'open', 'Abstract and rebuild FixRegressionTests: its migration, overflow, fog, sentry-rule and artifact cases move to the test files of the features they prove', '—', 182, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T184', 'Mods.GTFO.EZ', 184, '2026-12-01', 'chore', 'open', 'Abstract and rebuild player-name lookups: the three SNet name lookups here use one Mods.GTFO.EZ.Shared helper (owner story filed by the coordinator, R35)', '—', 183, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.EZ-T185', 'Mods.GTFO.EZ', 185, '2026-12-01', 'feature', 'open', 'Membrane of F2: the Shared pin, the v22 docs and the lockstep Thunderstore publish meet in one cross-read of the live listings against the repos', '—', 184, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T1', 'Mods.GTFO.EZ.AbsurdItems', 1, '2026-10-18', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T2', 'Mods.GTFO.EZ.AbsurdItems', 2, '2026-10-18', 'fix', 'closed', 'Push initial project scaffolding so origin/main exists and pull stops failing', '3309db6', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T3', 'Mods.GTFO.EZ.AbsurdItems', 3, '2026-10-18', 'feature', 'closed', 'v1: GTFO.AbsurdItems mod - artifact buffs (from GTFO.EZ), Hand Grenade and Stim Pack (from GTFO.AbsurdWeapons), kits as loot in lockers and out in the open (Loot Mix + shared KitLoot), plus the shared Insert/Delete toggles', '73ec87c', 2, NULL);
@@ -195368,6 +195388,187 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192039, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192040, 'AF-T34', '2026-12-01T15:06:12Z', 'link', NULL, 'requires AF-T24');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192041, 'AF-T24', '2026-12-01T15:06:12Z', 'link', NULL, 'AF-T34 requires');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192042, 'AF-T33', '2026-12-01T15:06:45Z', 'link', 'requires AF-T22', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192043, 'AF-T22', '2026-12-01T15:06:45Z', 'link', 'AF-T33 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192044, 'AF-T34', '2026-12-01T15:06:46Z', 'link', 'requires AF-T24', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192045, 'AF-T24', '2026-12-01T15:06:46Z', 'link', 'AF-T34 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192046, 'AF-T33', '2026-12-01T15:06:47Z', 'link', NULL, 'requires AF-T34');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192047, 'AF-T34', '2026-12-01T15:06:48Z', 'link', NULL, 'AF-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192048, 'AF-T24', '2026-12-01T15:06:49Z', 'link', NULL, 'requires AF-T33');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192049, 'AF-T33', '2026-12-01T15:06:49Z', 'link', NULL, 'AF-T24 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192050, 'AF-T33', '2026-12-01T15:06:52Z', 'description', NULL, '## Why
+
+E4''s features meet only in a project''s hands: the CLI installed from R: (F4.1) is the binary every consumer calls; the clean-up and crop step (F4.4) and the engine mesh profiles (AF-T27) are what it runs; the licence record (F4.2) is what lets that Release binary be distributed; the docs (F4.3, joined by its own membrane AF-T34) are how a project finds the call. No feature owns the one flow through all of them (R6).
+
+## Acceptance
+
+Given the Release CLI installed at `R:\MindAttic\Apps\AssetForge\Release`, when an agent runs, from a scratch folder and following only `docs/overview.md`, `assetforge clean` and `crop` on a sample portrait and `assetforge mesh normalize` with an engine profile on a sample mesh, then each step writes its output as documented, and the licence table in the docs covers every package that binary ships. Evidence (R9): the build plus that recorded run. The owner''s sign-off on real art (AF-T24) follows this membrane.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192051, 'AF-T34', '2026-12-01T15:06:59Z', 'description', NULL, '## Why
+
+F4.3''s docs story (AF-T23) and the owner''s sign-off (AF-T24) meet at one point: the docs must be good enough to run every step from. That joint, docs proven against the installed CLI, is this membrane; the sign-off then requires it rather than the reverse (R51).
+
+## Acceptance
+
+Given `docs/overview.md` after AF-T23, when every command line it shows is run against the installed Release CLI on sample art, then each runs as written and prints what the docs say. Evidence (R9): the recorded run in the close note.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192052, 'AF-T33', '2026-12-01T15:07:02Z', 'summary', 'Every project art through one pipeline works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E4: the R: install, clean-up and crop, engine mesh profiles, licence record and docs meet in one run from a scratch folder, before the owner signs off (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192053, 'AF-T33', '2026-12-01T15:07:03Z', 'name', 'Every project art through one pipeline works as one', 'One art pipeline, end to end');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192054, 'AF-T34', '2026-12-01T15:07:04Z', 'summary', 'Polish and release 1.0 works as one: wire its stories together and prove the feature''s acceptance end to end', 'Membrane of F4.3: every command in the 1.0 docs runs as written against the installed CLI; the owner''s sign-off requires it (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192055, 'AF-T34', '2026-12-01T15:07:05Z', 'name', 'Polish and release 1.0 works as one', 'Docs run as written');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192056, 'AF-T33', '2026-12-01T15:07:06Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192057, 'AF-T34', '2026-12-01T15:07:06Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192058, 'AF-T26', '2026-12-01T15:08:09Z', 'description', NULL, '## Why
+
+GridGame.Studio keeps its own `tools/remove_bg.py` and `tools/portrait_cut.py` beside AssetForge''s cleanup and framing (SPEC F4.4): two implementations of one art concern that drift. AssetForge owns the art pipeline (docs/ECOSYSTEM.md), so one step here lets the Studio (GGS-T72 requires this) and every other project drop their copies.
+
+## Acceptance
+
+Given a portrait on a flat background, when the step runs, then the background is gone (edge-connected flood fill with a calculated tolerance, or colour-to-alpha unmixing), whitespace is trimmed, and the figure is cut and centred in its frame.
+Given GridGame.Studio''s paste-to-replace, when it is pointed at this step, then its results match the Python tools it replaces.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192059, 'AF-T28', '2026-12-01T15:08:09Z', 'description', 'Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine''s scale and facing with a clean root, identically for every project.', '## Why
+
+Each game keeps its own import fix-ups for purchased meshes (pivot, scale, forward axis), so the same correction is re-derived per engine and per project; SpaceGod.Unreal''s US-T1087 requires this story to stop doing that. AssetForge owns mesh normalisation (E2), so an engine profile belongs here, once.
+
+## Acceptance
+
+Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine''s scale and facing with a clean root, identically for every project.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192060, 'G.EZ-T166', '2026-12-01T15:12:50Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192061, 'G.EZ-T166', '2026-12-01T15:12:50Z', 'name', NULL, 'The game''s numbers, tuned');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192062, 'G.EZ-T166', '2026-12-01T15:12:50Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192063, 'G.EZ-T166', '2026-12-01T15:12:51Z', 'link', NULL, 'part-of G.EZ-T155');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192064, 'G.EZ-T155', '2026-12-01T15:12:51Z', 'link', NULL, 'G.EZ-T166 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192065, 'G.EZ-T167', '2026-12-01T15:12:52Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192066, 'G.EZ-T167', '2026-12-01T15:12:52Z', 'name', NULL, 'Every stat a multiplier or toggle');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192067, 'G.EZ-T167', '2026-12-01T15:12:52Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192068, 'G.EZ-T167', '2026-12-01T15:12:53Z', 'link', NULL, 'part-of G.EZ-T166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192069, 'G.EZ-T166', '2026-12-01T15:12:53Z', 'link', NULL, 'G.EZ-T167 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192070, 'G.EZ-T168', '2026-12-01T15:12:54Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192071, 'G.EZ-T168', '2026-12-01T15:12:54Z', 'name', NULL, 'Fog clearing sphere');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192072, 'G.EZ-T168', '2026-12-01T15:12:54Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192073, 'G.EZ-T168', '2026-12-01T15:12:55Z', 'link', NULL, 'part-of G.EZ-T166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192074, 'G.EZ-T166', '2026-12-01T15:12:55Z', 'link', NULL, 'G.EZ-T168 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192075, 'G.EZ-T169', '2026-12-01T15:12:57Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192076, 'G.EZ-T169', '2026-12-01T15:12:57Z', 'name', NULL, 'One-time control defaults');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192077, 'G.EZ-T169', '2026-12-01T15:12:57Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192078, 'G.EZ-T169', '2026-12-01T15:12:58Z', 'link', NULL, 'part-of G.EZ-T166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192079, 'G.EZ-T166', '2026-12-01T15:12:58Z', 'link', NULL, 'G.EZ-T169 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192080, 'G.EZ-T170', '2026-12-01T15:13:00Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192081, 'G.EZ-T170', '2026-12-01T15:13:00Z', 'name', NULL, 'Load confirmation');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192082, 'G.EZ-T170', '2026-12-01T15:13:00Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192083, 'G.EZ-T170', '2026-12-01T15:13:01Z', 'link', NULL, 'part-of G.EZ-T166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192084, 'G.EZ-T166', '2026-12-01T15:13:01Z', 'link', NULL, 'G.EZ-T170 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192085, 'G.EZ-T171', '2026-12-01T15:13:03Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192086, 'G.EZ-T171', '2026-12-01T15:13:03Z', 'name', NULL, 'More artifacts, even colours');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192087, 'G.EZ-T171', '2026-12-01T15:13:03Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192088, 'G.EZ-T171', '2026-12-01T15:13:04Z', 'link', NULL, 'part-of G.EZ-T166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192089, 'G.EZ-T166', '2026-12-01T15:13:04Z', 'link', NULL, 'G.EZ-T171 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192090, 'G.EZ-T172', '2026-12-01T15:13:07Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192091, 'G.EZ-T172', '2026-12-01T15:13:07Z', 'name', NULL, 'Instant sentry placement');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192092, 'G.EZ-T172', '2026-12-01T15:13:07Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192093, 'G.EZ-T172', '2026-12-01T15:13:08Z', 'link', NULL, 'part-of G.EZ-T156');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192094, 'G.EZ-T156', '2026-12-01T15:13:08Z', 'link', NULL, 'G.EZ-T172 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192095, 'G.EZ-T173', '2026-12-01T15:13:10Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192096, 'G.EZ-T173', '2026-12-01T15:13:10Z', 'name', NULL, 'Sentries pass through each other');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192097, 'G.EZ-T173', '2026-12-01T15:13:10Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192098, 'G.EZ-T173', '2026-12-01T15:13:11Z', 'link', NULL, 'part-of G.EZ-T156');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192099, 'G.EZ-T156', '2026-12-01T15:13:11Z', 'link', NULL, 'G.EZ-T173 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192100, 'G.EZ-T174', '2026-12-01T15:13:15Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192101, 'G.EZ-T174', '2026-12-01T15:13:15Z', 'name', NULL, 'Full ammo on drop');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192102, 'G.EZ-T174', '2026-12-01T15:13:15Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192103, 'G.EZ-T174', '2026-12-01T15:13:16Z', 'link', NULL, 'part-of G.EZ-T159');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192104, 'G.EZ-T159', '2026-12-01T15:13:16Z', 'link', NULL, 'G.EZ-T174 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192105, 'G.EZ-T175', '2026-12-01T15:13:18Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192106, 'G.EZ-T175', '2026-12-01T15:13:18Z', 'name', NULL, 'Faster revives');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192107, 'G.EZ-T175', '2026-12-01T15:13:18Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192108, 'G.EZ-T175', '2026-12-01T15:13:19Z', 'link', NULL, 'part-of G.EZ-T159');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192109, 'G.EZ-T159', '2026-12-01T15:13:19Z', 'link', NULL, 'G.EZ-T175 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192110, 'G.EZ-T176', '2026-12-01T15:13:21Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192111, 'G.EZ-T176', '2026-12-01T15:13:21Z', 'name', NULL, 'Teammates see a cross-zone ping');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192112, 'G.EZ-T176', '2026-12-01T15:13:21Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192113, 'G.EZ-T176', '2026-12-01T15:13:22Z', 'link', NULL, 'part-of G.EZ-T159');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192114, 'G.EZ-T159', '2026-12-01T15:13:23Z', 'link', NULL, 'G.EZ-T176 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192115, 'G.EZ-T177', '2026-12-01T15:13:24Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192116, 'G.EZ-T177', '2026-12-01T15:13:24Z', 'name', NULL, 'Level-shaping settings follow the host');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192117, 'G.EZ-T177', '2026-12-01T15:13:25Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192118, 'G.EZ-T177', '2026-12-01T15:13:25Z', 'link', NULL, 'part-of G.EZ-T122');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192119, 'G.EZ-T122', '2026-12-01T15:13:26Z', 'link', NULL, 'G.EZ-T177 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192120, 'G.EZ-T178', '2026-12-01T15:13:28Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192121, 'G.EZ-T178', '2026-12-01T15:13:28Z', 'name', NULL, 'GTFO model catalog');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192122, 'G.EZ-T178', '2026-12-01T15:13:28Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192123, 'G.EZ-T178', '2026-12-01T15:13:29Z', 'link', NULL, 'part-of G.EZ-T155');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192124, 'G.EZ-T155', '2026-12-01T15:13:29Z', 'link', NULL, 'G.EZ-T178 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192125, 'G.EZ-T179', '2026-12-01T15:13:31Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192126, 'G.EZ-T179', '2026-12-01T15:13:31Z', 'name', NULL, 'Plugin.Load composes GTFO.EZ');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192127, 'G.EZ-T179', '2026-12-01T15:13:31Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192128, 'G.EZ-T179', '2026-12-01T15:13:32Z', 'link', NULL, 'part-of G.EZ-T155');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192129, 'G.EZ-T155', '2026-12-01T15:13:32Z', 'link', NULL, 'G.EZ-T179 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192130, 'G.EZ-T180', '2026-12-01T15:13:33Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192131, 'G.EZ-T180', '2026-12-01T15:13:34Z', 'name', NULL, 'Migrations through Shared ConfigDefaults');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192132, 'G.EZ-T180', '2026-12-01T15:13:34Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192133, 'G.EZ-T180', '2026-12-01T15:13:35Z', 'link', NULL, 'part-of G.EZ-T162');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192134, 'G.EZ-T162', '2026-12-01T15:13:35Z', 'link', NULL, 'G.EZ-T180 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192135, 'G.EZ-T180', '2026-12-01T15:13:35Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192136, 'G.EZ-T180', '2026-12-01T15:13:37Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192137, 'G.EZ-T181', '2026-12-01T15:13:39Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192138, 'G.EZ-T181', '2026-12-01T15:13:39Z', 'name', NULL, 'Turret pool apart from turret counts');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192139, 'G.EZ-T181', '2026-12-01T15:13:39Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192140, 'G.EZ-T181', '2026-12-01T15:13:40Z', 'link', NULL, 'part-of G.EZ-T149');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192141, 'G.EZ-T149', '2026-12-01T15:13:40Z', 'link', NULL, 'G.EZ-T181 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192142, 'G.EZ-T181', '2026-12-01T15:13:40Z', 'priority', '0', '990');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192143, 'G.EZ-T181', '2026-12-01T15:13:40Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192144, 'G.EZ-T181', '2026-12-01T15:13:43Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192145, 'G.EZ-T182', '2026-12-01T15:13:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192146, 'G.EZ-T182', '2026-12-01T15:13:44Z', 'name', NULL, 'Host re-apply out of GameDataTweaks');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192147, 'G.EZ-T182', '2026-12-01T15:13:44Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192148, 'G.EZ-T182', '2026-12-01T15:13:45Z', 'link', NULL, 'part-of G.EZ-T122');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192149, 'G.EZ-T122', '2026-12-01T15:13:45Z', 'link', NULL, 'G.EZ-T182 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192150, 'G.EZ-T182', '2026-12-01T15:13:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192151, 'G.EZ-T182', '2026-12-01T15:13:47Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192152, 'G.EZ-T183', '2026-12-01T15:13:49Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192153, 'G.EZ-T183', '2026-12-01T15:13:49Z', 'name', NULL, 'Regression tests by feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192154, 'G.EZ-T183', '2026-12-01T15:13:50Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192155, 'G.EZ-T183', '2026-12-01T15:13:50Z', 'link', NULL, 'part-of G.EZ-T166');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192156, 'G.EZ-T166', '2026-12-01T15:13:51Z', 'link', NULL, 'G.EZ-T183 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192157, 'G.EZ-T183', '2026-12-01T15:13:51Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192158, 'G.EZ-T183', '2026-12-01T15:13:52Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192159, 'G.EZ-T184', '2026-12-01T15:13:54Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192160, 'G.EZ-T184', '2026-12-01T15:13:54Z', 'name', NULL, 'Player names from Shared');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192161, 'G.EZ-T184', '2026-12-01T15:13:55Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192162, 'G.EZ-T184', '2026-12-01T15:13:55Z', 'link', NULL, 'part-of G.EZ-T155');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192163, 'G.EZ-T155', '2026-12-01T15:13:55Z', 'link', NULL, 'G.EZ-T184 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192164, 'G.EZ-T184', '2026-12-01T15:13:56Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192165, 'G.EZ-T184', '2026-12-01T15:13:57Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192166, 'G.EZ-T180', '2026-12-01T15:14:35Z', 'link', NULL, 'requires G.EZ-T165');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192167, 'G.EZ-T165', '2026-12-01T15:14:35Z', 'link', NULL, 'G.EZ-T180 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192168, 'G.EZ-T183', '2026-12-01T15:14:36Z', 'link', NULL, 'requires G.EZ-T180');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192169, 'G.EZ-T180', '2026-12-01T15:14:37Z', 'link', NULL, 'G.EZ-T183 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192170, 'G.EZ-T183', '2026-12-01T15:14:39Z', 'link', NULL, 'requires G.EZ-T181');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192171, 'G.EZ-T181', '2026-12-01T15:14:39Z', 'link', NULL, 'G.EZ-T183 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192172, 'G.EZ-T165', '2026-12-01T15:15:02Z', 'description', NULL, '## Why
+
+L28 moved the family helpers into Mods.GTFO.EZ.Shared (GES-T41). GTFO.EZ still compiles its own copies; a shared type with the same name as a consumer''s own compiles silently and the consumer''s wins (R48), so the copies must go for Shared''s fixes to reach this mod.
+
+## Acceptance
+
+Given the pin moved past 3010be8, when the mod builds, then `OwnPlayer.IsMine` and Shared''s `NonNegative` are the ones used (BindNonNegative''s callers unchanged), `Patches/LocalPlayerDamage.cs` and `Pure/GearJson.cs` are gone, and no type in the mod shadows a Shared type.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192173, 'G.EZ-T185', '2026-12-01T15:15:39Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192174, 'G.EZ-T185', '2026-12-01T15:15:39Z', 'name', NULL, 'Release docs and publish works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192175, 'G.EZ-T185', '2026-12-01T15:15:39Z', 'link', NULL, 'part-of G.EZ-T151');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192176, 'G.EZ-T151', '2026-12-01T15:15:39Z', 'link', NULL, 'G.EZ-T185 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192177, 'G.EZ-T185', '2026-12-01T15:15:40Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192178, 'G.EZ-T185', '2026-12-01T15:15:40Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192179, 'G.EZ-T185', '2026-12-01T15:15:41Z', 'link', NULL, 'requires G.EZ-T135');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192180, 'G.EZ-T135', '2026-12-01T15:15:41Z', 'link', NULL, 'G.EZ-T185 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192181, 'G.EZ-T185', '2026-12-01T15:15:42Z', 'link', NULL, 'requires G.EZ-T143');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192182, 'G.EZ-T143', '2026-12-01T15:15:42Z', 'link', NULL, 'G.EZ-T185 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192183, 'G.EZ-T185', '2026-12-01T15:16:03Z', 'summary', 'Release docs and publish works as one: wire its stories together and prove the feature''s acceptance end to end', 'Membrane of F2: the Shared pin, the v22 docs and the lockstep Thunderstore publish meet in one cross-read of the live listings against the repos (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192184, 'G.EZ-T185', '2026-12-01T15:16:04Z', 'name', 'Release docs and publish works as one', 'v22 docs, pin and listings agree');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192185, 'G.EZ-T185', '2026-12-01T15:16:05Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192186, 'G.EZ-T185', '2026-12-01T15:16:23Z', 'description', NULL, '## Why
+
+F2''s release feature has three parts that meet at one moment: the Shared pin (G.EZ-T164, done) is what the family compiles, the docs audit (G.EZ-T135) is what players read, and the lockstep publish (G.EZ-T143) is what they download. Only together do they make the docs describe what ships, on the Shared it was built with: that joint is no part''s (R6).
+
+## Acceptance
+
+Given the four family listings published at 22.0.0, when an agent reads them, then each listing''s version and the GtfoEZ to AbsurdItems 22.0.0 pin match the repos, the zip GtfoEZ ships was built at the documented Shared pin, and `package/README.md` and `docs/overview.md` describe every setting the shipped `Plugin.cs` binds. Evidence (R9): that recorded cross-read in the close note; the publish itself uses the owner''s Thunderstore credentials.');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -195412,6 +195613,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T28', 'approved', 900, '2026-11-30T19:29:32Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T31', 'approved', 0, '2026-12-01T15:04:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T32', 'approved', 0, '2026-12-01T15:04:31Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T33', 'approved', 0, '2026-12-01T15:07:06Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AF-T34', 'approved', 0, '2026-12-01T15:07:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T10', 'approved', 0, '2026-10-28T03:55:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T11', 'approved', 0, '2026-10-28T03:55:07Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AGP-T12', 'approved', 0, '2026-10-28T03:55:08Z', NULL);
@@ -195892,6 +196095,12 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T154', 'approved', 0, '2026-11-29T21:16:56Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T164', 'approved', 890, '2026-12-01T04:53:00Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T165', 'approved', 0, '2026-12-01T12:15:47Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T180', 'approved', 0, '2026-12-01T15:13:35Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T181', 'approved', 990, '2026-12-01T15:13:40Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T182', 'approved', 0, '2026-12-01T15:13:45Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T183', 'approved', 0, '2026-12-01T15:13:51Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T184', 'approved', 0, '2026-12-01T15:13:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T185', 'approved', 0, '2026-12-01T15:16:05Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T22', 'proposed', 97, '2026-10-18T07:48:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T23', 'proposed', 96, '2026-10-18T07:48:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('G.EZ-T24', 'proposed', 95, '2026-10-18T07:48:36Z', NULL);
@@ -211340,6 +211549,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33227, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33228, 'M.MVIEW-T85', 'ryand', '2026-12-01T14:57:04Z', 'Comb (MAT-T484): the old-root code is ViewerSettings.cs LegacyPreviewRoot (line 18) and SetRoots (lines 90-96, both marked LEGACY-ROOT); MainWindow.xaml.cs root watchers over SetRoots() (lines 44-49) and RecentSets.Scan(settings.SetRoots()) (line 396); RecentSets.cs lines 20-35 (the multi-root merge exists only for the old root, 2193079) collapse to the single-root Scan, today unused. UpgradeLegacyRoot (lines 82-87) is S2.2.3''s upgrade of a saved old default and stays. With this done, ViewerSettings.cs holds no preview-set logic beyond its own setting.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33229, 'M.MVIEW-T41', 'ryand', '2026-12-01T14:57:06Z', 'Comb (MAT-T484): ViewerSettings.OpenSettings is a one-line static call into MindAttic.Vault.Launch.VaultSettings.Open; check that VaultSettings.Launcher (the fake-launcher seam this task names) exists in the referenced Vault package before writing the test, else the test would start Vault.Desktop. ViewerSettings.Load() uses the real %LOCALAPPDATA% store, so tests must not call it. The slnx holds one WinExe with a custom StartupObject: the test project targets net10.0-windows and references it.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33230, 'AF-T29', 'ryand', '2026-12-01T15:04:56Z', 'Build-up plan (MAT-T484, R52): this steward check is the acceptance of AF-T19 (assetforge on R:), which installs exactly that path; closed wont-do as covered by AF-T19 so the epic''s parts are its features.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33231, 'G.EZ-T165', 'ryand', '2026-12-01T15:14:41Z', 'Comb (MAT-T484): Pure/GearJson.cs has no live caller at all (left from the dropped G.EZ-T111; its live original is AbsurdWeapons'' Pure/GearJson.cs), so delete the whole file, not only DisplayName. The 6 IsMine calls confirmed: DeployPickupHotkeys 1, FogClearPulse 2, FullAmmoOnDrop 1, TerminalPingPatch 2. The pin is at 3f4d61a; this story moves it past 3010be8 (Shared HEAD ad2d574). Migrations through ConfigDefaults are a separate debt, G.EZ-T180, which requires this one.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33232, 'G.EZ-T143', 'ryand', '2026-12-01T15:14:42Z', 'Comb (MAT-T484): order against G.EZ-T165 deliberately. T165 moves the Shared pin past 3f4d61a, the baseline GES-T20 settled for v22; if T165 lands before this release, v22 ships a newer Shared than the family was checked against. Plugin.VERSION and the manifest are still 21.0.0 with AbsurdItems pinned at 21.0.0; the CHANGELOG has an Unreleased section.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33233, 'G.EZ-T135', 'ryand', '2026-12-01T15:14:42Z', 'Comb (MAT-T484) found these stale in docs/overview.md: it says v20 (code is 21.0.0); it says RemoteEvents.cs is left out, but the csproj links it and TeamTurrets and TerminalPing use it; its KitLoot paragraph predates KitLoot leaving Shared (3f4d61a); ''level-shaping settings follow the host, other settings are each player''s own'' is wrong since G.EZ-T138 and T144 (per player now: Ammo, Friendly Fire, No-Air, Flashlight, Detection, Enemy Balance, Fog Clearing, Controls, Bots); Full Ammo On Drop is missing from Features and Artifact Spawns from the config sections; the manifest still advertises fog clearing, off by default since G.EZ-T115.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -211438,7 +211650,21 @@ Given AES-T13 landed and Release redeployed, when `play\play.ps1` lists the flag
 ## Why
 
 The catalog can be right in the repo while the deployed copy still shows the estimates; the owner signs off on deployed values.', '2026-12-01T12:34:05Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T28', 'Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine''s scale and facing with a clean root, identically for every project.', '2026-11-30T19:29:30Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T26', '## Why
+
+GridGame.Studio keeps its own `tools/remove_bg.py` and `tools/portrait_cut.py` beside AssetForge''s cleanup and framing (SPEC F4.4): two implementations of one art concern that drift. AssetForge owns the art pipeline (docs/ECOSYSTEM.md), so one step here lets the Studio (GGS-T72 requires this) and every other project drop their copies.
+
+## Acceptance
+
+Given a portrait on a flat background, when the step runs, then the background is gone (edge-connected flood fill with a calculated tolerance, or colour-to-alpha unmixing), whitespace is trimmed, and the figure is cut and centred in its frame.
+Given GridGame.Studio''s paste-to-replace, when it is pointed at this step, then its results match the Python tools it replaces.', '2026-12-01T15:08:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T28', '## Why
+
+Each game keeps its own import fix-ups for purchased meshes (pivot, scale, forward axis), so the same correction is re-derived per engine and per project; SpaceGod.Unreal''s US-T1087 requires this story to stop doing that. AssetForge owns mesh normalisation (E2), so an engine profile belongs here, once.
+
+## Acceptance
+
+Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine''s scale and facing with a clean root, identically for every project.', '2026-12-01T15:08:09Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T29', 'Filed by the milestone steward for acceptance check #2 of MS-164 (AssetForge 1.0: the one art pipeline).
 
 - Check: exists: assetforge installed at R:\MindAttic\Apps\AssetForge\Release
@@ -211476,6 +211702,20 @@ One place computes the transform from bounds and `MeshNormalizeOptions` (axis, t
 ## Acceptance
 
 Given a static FBX and a skinned, animated glTF, when `assetforge mesh normalize` runs with the same options, then each output is the same as before (bounds, facing, clip count), and the axis-and-order logic exists once.', '2026-12-01T15:04:28Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T33', '## Why
+
+E4''s features meet only in a project''s hands: the CLI installed from R: (F4.1) is the binary every consumer calls; the clean-up and crop step (F4.4) and the engine mesh profiles (AF-T27) are what it runs; the licence record (F4.2) is what lets that Release binary be distributed; the docs (F4.3, joined by its own membrane AF-T34) are how a project finds the call. No feature owns the one flow through all of them (R6).
+
+## Acceptance
+
+Given the Release CLI installed at `R:\MindAttic\Apps\AssetForge\Release`, when an agent runs, from a scratch folder and following only `docs/overview.md`, `assetforge clean` and `crop` on a sample portrait and `assetforge mesh normalize` with an engine profile on a sample mesh, then each step writes its output as documented, and the licence table in the docs covers every package that binary ships. Evidence (R9): the build plus that recorded run. The owner''s sign-off on real art (AF-T24) follows this membrane.', '2026-12-01T15:06:52Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T34', '## Why
+
+F4.3''s docs story (AF-T23) and the owner''s sign-off (AF-T24) meet at one point: the docs must be good enough to run every step from. That joint, docs proven against the installed CLI, is this membrane; the sign-off then requires it rather than the reverse (R51).
+
+## Acceptance
+
+Given `docs/overview.md` after AF-T23, when every command line it shows is run against the installed Release CLI on sample art, then each runs as written and prints what the docs say. Evidence (R9): the recorded run in the close note.', '2026-12-01T15:06:59Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AGP-T10', 'AutoGamePlay.Bugs: fingerprint findings (kind + location cell + normalized message + script step), dedupe within a run and against open tickets (tickets ticket list --json for the configured repo), build an evidence bundle directory (configured outside any repo, e.g. the game repo''s work/), and file via IBugSink: TicketsCliSink (tickets ticket new --type fix --summary ''... (found by autoplay)'' with a markdown repro: map, position, save name, PlayScript to reproduce, evidence path) and FileSink for other users. Rate-limit filings per run. docs/BUGS.md. Tests with a fake sink.
 
 ## Context
@@ -213763,6 +214003,169 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T152', 
 - Evidence: https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ isn''t in Mods.GTFO.EZ on main at 82c2961
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-52.', '2026-11-27T10:50:19Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T165', '## Why
+
+L28 moved the family helpers into Mods.GTFO.EZ.Shared (GES-T41). GTFO.EZ still compiles its own copies; a shared type with the same name as a consumer''s own compiles silently and the consumer''s wins (R48), so the copies must go for Shared''s fixes to reach this mod.
+
+## Acceptance
+
+Given the pin moved past 3010be8, when the mod builds, then `OwnPlayer.IsMine` and Shared''s `NonNegative` are the ones used (BindNonNegative''s callers unchanged), `Patches/LocalPlayerDamage.cs` and `Pure/GearJson.cs` are gone, and no type in the mod shadows a Shared type.', '2026-12-01T15:15:02Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T166', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. Most of what GTFO.EZ does (weapon, melee, stamina, loot and enemy tuning through the game''s data blocks) had no feature at all; history credited the files to host-sync tickets that only routed each setting through `LevelSettings.Effective`.
+
+## Acceptance
+
+Given the mod''s config, when a level loads, then every tuned stat matches its multiplier or toggle, and the stories below each hold.', '2026-12-01T15:12:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T167', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T3, T4, T5, T7, T11, T12, T14, T16, T57, T73, T97, T119).
+
+## Acceptance
+
+Given a weapon damage multiplier of 2 and a stamina toggle on, when a level loads, then that weapon does twice its damage, rounded up, and stamina does not drain; config keys are legal BepInEx keys.', '2026-12-01T15:12:52Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T168', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T39, T40, T52, T66, T115).
+
+## Acceptance
+
+Given Fog Clearing on, when I am in a fogged zone, then a silent sphere grows around me and the fog inside it clears; given it off (the default), then nothing changes.', '2026-12-01T15:12:54Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T169', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T19).
+
+## Acceptance
+
+Given a first run with the mod, when the game starts, then the control defaults are applied once; given I change them afterwards, then the mod does not reapply them.', '2026-12-01T15:12:57Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T170', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T55, T91).
+
+## Acceptance
+
+Given the mod and two family mods installed, when the rundown screen shows and a level starts, then the header and a warden message name GTFO.EZ and both family mods.', '2026-12-01T15:13:00Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T171', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T121).
+
+## Acceptance
+
+Given Artifact Spawns raised, when a level loads, then more artifacts spawn and each colour is equally likely.', '2026-12-01T15:13:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T172', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T36).
+
+## Acceptance
+
+Given a sentry in hand, when I place it, then it is placed at once and my previous weapon returns; when I pick one up, then there is no hold.', '2026-12-01T15:13:07Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T173', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T80).
+
+## Acceptance
+
+Given two sentries placed side by side, when both fire, then neither blocks the other''s bullets.', '2026-12-01T15:13:10Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T174', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T123).
+
+## Acceptance
+
+Given Full Ammo On Drop on, when the team drops in, then every weapon starts with a full magazine and full reserves.', '2026-12-01T15:13:15Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T175', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree.
+
+## Acceptance
+
+Given a revive speed of 2, when I revive a teammate, then it takes half the usual time.', '2026-12-01T15:13:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T176', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. Ping Anywhere (G.EZ-T160) covers the cross-zone ping; the broadcast to teammates (G.EZ-T126) is beyond its acceptance.
+
+## Acceptance
+
+Given a PING from a terminal in another zone, when it resolves, then every teammate sees the marker.', '2026-12-01T15:13:21Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T177', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. The pure half (fingerprint, wire codec, overrides, the re-apply decision) is in `GTFO.EZ.Core/LevelSettingsSync.cs` with its tests (G.EZ-T125, T127, T128; GAI-T40 is its AbsurdItems companion).
+
+## Acceptance
+
+Given a host with different level-shaping settings, when a client joins, then the client''s level uses the host''s values, and leaving restores the client''s own.', '2026-12-01T15:13:24Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T178', '## Why
+
+The comb (MAT-T484) read the code: this behaviour is built and kept, and no story in the tree covered it; its commits named fix tickets never seated in the tree. (G.EZ-T81, T82, T83, T89). It is reference tooling, not shipped content (SPEC 2.2 keeps content out of the mod). No sibling uses it; the owner may prefer it in Mods.GTFO.EZ.Shared as family tooling (decision recorded in the build-up row).
+
+## Acceptance
+
+Given the game''s data, when `tools/model-catalog` builds the page, then `artifacts/GTFO Model Catalog.html` lists every mesh and its search finds one by name.', '2026-12-01T15:13:28Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T179', '## Why
+
+The comb (MAT-T484) read `src/GTFO.EZ/Plugin.cs`: it binds the config of every feature, runs the default migrations, registers the load confirmation, applies the patches of epic G.EZ-T155 and starts `LevelSettings`, the sync driver and the empty-loot patch of epic G.EZ-T148. R7 cannot place it under one epic; it is the composition root, recorded as a built membrane under the core epic (R13, R17). History credited it to G.EZ-T120 (the turret pool), which it does not describe (R12).
+
+## Acceptance
+
+Given the mod installed, when the game loads it, then every config section is bound, the patches apply and the host sync starts, as the load confirmation reports.', '2026-12-01T15:13:31Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T180', '## Why
+
+The comb (MAT-T484) found `Plugin.cs` (`DefaultMigrations`, `BoolDefaultMigrations`, `ApplyConfigDefaultMigrations`) and the `ConfigMigrationRules` part of `GTFO.EZ.Core/DecisionRules.cs` re-implementing what Shared''s `ConfigDefaults.Migrate` does, on the same `Internal / Config Migration Version` key (R14). G.EZ-T165 covers only GES-T41''s four helpers, not this.
+
+## What to abstract and rebuild
+
+Declare the migrations as data passed to `ConfigDefaults.Migrate`; delete the local runner and `ConfigMigrationRules`. Read the semantics before swapping (R36): marker key, order, bool vs numeric defaults; a carried marker must not re-run migrations over players'' values. Pin is moved by G.EZ-T165.
+
+## Acceptance
+
+Given an install at each earlier migration version, when the mod loads, then the same defaults change as before, exactly once, and the repo holds no migration runner of its own.', '2026-12-01T15:13:34Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T181', '## Why
+
+The comb (MAT-T484) found `Patches/TeamTurrets.cs`, `Patches/DeployPickupHotkeys.cs`, the turret part of `GTFO.EZ.Core/DecisionRules.cs` and `TeamTurretPoolTests.cs` weaving the team turret pool (F1.1, epic G.EZ-T155) into accurate turret counts (F2.2, epic G.EZ-T148), with the bot hotkeys (G.EZ-T158) and the switch-back after placing (instant placement) in the same files: one file, several features (R7).
+
+## What to abstract and rebuild
+
+One pool module (selection, placement guard), one counts module (counts, notices, host status), the hotkeys apart, the switch-back beside instant placement; tests split the same way. No behaviour change.
+
+## Acceptance
+
+Given the same config, when a team places, recalls and counts turrets (host and client), then pool, hotkeys, counts and notices behave as before, and no file serves both the pool and the counts.', '2026-12-01T15:13:39Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T182', '## Why
+
+The comb (MAT-T484) found `Patches/GameDataTweaks.cs` mixing the base tuning (the new built feature for the game''s numbers) with the host-sync machinery of F2.1: `DataBlockSnapshot`, `LevelBlockSnapshot`, `ReapplyLevelTweaks`, `RerunAbsurdItemsKitLoot` and the applied-level signature (R7).
+
+## What to abstract and rebuild
+
+Move the snapshots and the re-apply into the host-sync side (beside `Patches/LevelSettingsSync.cs`), which calls the tuning categories it needs. No behaviour change.
+
+## Acceptance
+
+Given a client joining a host with different level settings, when the level loads and when it leaves, then values are re-applied and restored as before, and `GameDataTweaks.cs` holds no snapshot or re-apply code.', '2026-12-01T15:13:44Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T183', '## Why
+
+The comb (MAT-T484) found `tests/GTFO.EZ.Core.Tests/FixRegressionTests.cs` proving five features at once (migrations, overflow rounding, fog, sentry rules, artifact odds), named after the fixes rather than the behaviour (R7).
+
+## What to abstract and rebuild
+
+Overflow cases beside the stat tests, artifact cases with the artifact story, fog checks with fog, the sentry-rule check with the turret split, migration cases with the migration debt. No test is dropped.
+
+## Acceptance
+
+Given the move, when the test project builds, then every former case still exists once, in the file of the feature it proves.', '2026-12-01T15:13:49Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T184', '## Why
+
+The comb (MAT-T484) found the player-name lookup from SNet written three times here (`Bots.PlayerName` in `DeployPickupHotkeys.cs`, `LevelSettingsSync.Name`, `TerminalPingAnywhere.NameOf`) and again in AbsurdWeapons (`GearCycler.cs`), AbsurdItems (`ArtifactBuffs.cs`) and AbsurdMoves (`MovesToggle.cs`); Shared has only a private copy inside `InfiniteToggles`. The owner, Mods.GTFO.EZ.Shared, has no story for it (R14, R35): the coordinator files it there and this story requires it.
+
+## Acceptance
+
+Given the owner''s helper, when a bot, a ping or the host sync names a player, then the name is the same as before and the repo has no lookup of its own.', '2026-12-01T15:13:54Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.EZ-T185', '## Why
+
+F2''s release feature has three parts that meet at one moment: the Shared pin (G.EZ-T164, done) is what the family compiles, the docs audit (G.EZ-T135) is what players read, and the lockstep publish (G.EZ-T143) is what they download. Only together do they make the docs describe what ships, on the Shared it was built with: that joint is no part''s (R6).
+
+## Acceptance
+
+Given the four family listings published at 22.0.0, when an agent reads them, then each listing''s version and the GtfoEZ to AbsurdItems 22.0.0 pin match the repos, the zip GtfoEZ ships was built at the documented Shared pin, and `package/README.md` and `docs/overview.md` describe every setting the shipped `Plugin.cs` binds. Evidence (R9): that recorded cross-read in the close note; the publish itself uses the owner''s Thunderstore credentials.', '2026-12-01T15:16:23Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.SD-T22', 'Thunderstore''s BepInExPack_GTFO is now at 3.2.4 (up from the pinned 3.2.3, published 2026-10-31). Bump package/manifest.json''s dependency string, bump version_number to 20.0.0, run tests, build Release, and produce the v20.0.0 dist zip via build.ps1. Part of a family-wide v20 release across all 6 GTFO.* mods (same BepInEx bump, kept in version lockstep with GTFO.EZ).', '2026-11-05T14:50:26Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.SD-T23', 'User wants every GTFO.* mod''s documentation accurate. Audit this repo''s README.md (root, if present) and package/README.md against the actual current Plugin.cs config entries, feature set, and package/CHANGELOG.md - fix any drift (missing features, stale version numbers/badges, out-of-sync embedded changelog copies, wrong current-release number), and make sure v20 (BepInEx 3.2.4 bump, already released) is reflected. GTFO.EZ''s own README had drifted (an embedded changelog copy was missing two real bullets from a past release) - check for the same class of bug here.', '2026-11-05T15:42:25Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('G.SD-T25', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:07:46Z');
@@ -239162,8 +239565,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T3', 'Background
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T30', 'Library, CLI and tests build as one', '2026-12-01T15:04:07Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T31', 'Alpha bounds as one helper', '2026-12-01T15:04:09Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T32', 'One normalize transform for both mesh paths', '2026-12-01T15:04:28Z');
-INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T33', 'Every project art through one pipeline works as one', '2026-12-01T15:06:00Z');
-INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T34', 'Polish and release 1.0 works as one', '2026-12-01T15:06:06Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T33', 'One art pipeline, end to end', '2026-12-01T15:07:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T34', 'Docs run as written', '2026-12-01T15:07:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T4', 'Remove a background automatically', '2026-11-30T19:02:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T5', 'Choose the cleanup mode per file', '2026-11-30T19:02:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AF-T6', 'Portrait framing', '2026-11-30T19:02:15Z');
@@ -239807,6 +240210,26 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T162', 'Family
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T163', 'GtfoEZ on Thunderstore', '2026-11-30T17:02:00Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T164', 'Pin Shared at 3f4d61a', '2026-12-01T04:52:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T165', 'Consume Shared helpers', '2026-12-01T12:15:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T166', 'The game''s numbers, tuned', '2026-12-01T15:12:50Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T167', 'Every stat a multiplier or toggle', '2026-12-01T15:12:52Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T168', 'Fog clearing sphere', '2026-12-01T15:12:54Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T169', 'One-time control defaults', '2026-12-01T15:12:57Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T170', 'Load confirmation', '2026-12-01T15:13:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T171', 'More artifacts, even colours', '2026-12-01T15:13:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T172', 'Instant sentry placement', '2026-12-01T15:13:07Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T173', 'Sentries pass through each other', '2026-12-01T15:13:10Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T174', 'Full ammo on drop', '2026-12-01T15:13:15Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T175', 'Faster revives', '2026-12-01T15:13:18Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T176', 'Teammates see a cross-zone ping', '2026-12-01T15:13:21Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T177', 'Level-shaping settings follow the host', '2026-12-01T15:13:24Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T178', 'GTFO model catalog', '2026-12-01T15:13:28Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T179', 'Plugin.Load composes GTFO.EZ', '2026-12-01T15:13:31Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T180', 'Migrations through Shared ConfigDefaults', '2026-12-01T15:13:34Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T181', 'Turret pool apart from turret counts', '2026-12-01T15:13:39Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T182', 'Host re-apply out of GameDataTweaks', '2026-12-01T15:13:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T183', 'Regression tests by feature', '2026-12-01T15:13:49Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T184', 'Player names from Shared', '2026-12-01T15:13:54Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.EZ-T185', 'v22 docs, pin and listings agree', '2026-12-01T15:16:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.SD-T27', 'Exhaustive bughunt', '2026-11-24T07:01:35Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.SD-T28', 'Thunderstore listing current', '2026-11-27T10:31:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('G.SD-T29', 'Docs send players to the listing', '2026-11-30T18:46:20Z');
@@ -248763,6 +249186,32 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T163', 'level:
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T164', 'level:task', '2026-12-01T04:52:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T165', 'debt', '2026-12-01T12:15:46Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T165', 'level:story', '2026-12-01T12:15:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T166', 'level:feature', '2026-12-01T15:12:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T167', 'level:story', '2026-12-01T15:12:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T168', 'level:story', '2026-12-01T15:12:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T169', 'level:story', '2026-12-01T15:12:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T170', 'level:story', '2026-12-01T15:13:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T171', 'level:story', '2026-12-01T15:13:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T172', 'level:story', '2026-12-01T15:13:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T173', 'level:story', '2026-12-01T15:13:10Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T174', 'level:story', '2026-12-01T15:13:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T175', 'level:story', '2026-12-01T15:13:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T176', 'level:story', '2026-12-01T15:13:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T177', 'level:story', '2026-12-01T15:13:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T178', 'level:story', '2026-12-01T15:13:28Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T179', 'level:story', '2026-12-01T15:13:31Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T180', 'debt', '2026-12-01T15:13:37Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T180', 'level:story', '2026-12-01T15:13:34Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T181', 'debt', '2026-12-01T15:13:43Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T181', 'level:story', '2026-12-01T15:13:39Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T182', 'debt', '2026-12-01T15:13:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T182', 'level:story', '2026-12-01T15:13:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T183', 'debt', '2026-12-01T15:13:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T183', 'level:story', '2026-12-01T15:13:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T184', 'debt', '2026-12-01T15:13:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T184', 'level:story', '2026-12-01T15:13:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T185', 'level:story', '2026-12-01T15:15:40Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.EZ-T185', 'membrane', '2026-12-01T15:15:40Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.SD-T22', 'level:story', '2026-11-30T17:16:27Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.SD-T23', 'level:task', '2026-11-22T05:50:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('G.SD-T27', 'level:story', '2026-11-24T07:01:36Z');
@@ -261958,6 +262407,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T26', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T23', 'AF-T28', 'requires', 'gaps (MAT-T484): 1.0 docs must describe the engine profiles; taken at leaf level');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T24', 'AF-T33', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T25', 'AF-T17', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'AF-T25', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T26', 'AF-T31', 'requires', NULL);
@@ -261976,9 +262426,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T18', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T20', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T25', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T27', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T33', 'AF-T34', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T34', 'AF-T22', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T34', 'AF-T23', 'requires', NULL);
-INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T34', 'AF-T24', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T4', 'AF-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T5', 'AF-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AF-T6', 'AF-T2', 'part-of', NULL);
@@ -263043,6 +263493,31 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T163', 'G.EZ-T162',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T164', 'G.EZ-T151', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T165', 'G.EZ-T162', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T165', 'GES-T41', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T166', 'G.EZ-T155', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T167', 'G.EZ-T166', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T168', 'G.EZ-T166', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T169', 'G.EZ-T166', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T170', 'G.EZ-T166', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T171', 'G.EZ-T166', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T172', 'G.EZ-T156', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T173', 'G.EZ-T156', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T174', 'G.EZ-T159', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T175', 'G.EZ-T159', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T176', 'G.EZ-T159', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T177', 'G.EZ-T122', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T178', 'G.EZ-T155', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T179', 'G.EZ-T155', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T180', 'G.EZ-T162', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T180', 'G.EZ-T165', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T181', 'G.EZ-T149', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T182', 'G.EZ-T122', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T183', 'G.EZ-T166', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T183', 'G.EZ-T180', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T183', 'G.EZ-T181', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T184', 'G.EZ-T155', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T185', 'G.EZ-T135', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T185', 'G.EZ-T143', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T185', 'G.EZ-T151', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T4', 'G.EZ-T2', 'supersedes', 'migrated: superseded by in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T45', 'G.AWPN-T112', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('G.EZ-T46', 'G.AWPN-T114', 'related', NULL);
@@ -286412,8 +286887,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T14:45:46Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8ed0624');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T14:45:46Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8ed0624');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T15:10:45Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6a53f03');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T15:10:46Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6a53f03');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T11:11:07Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T11:11:08Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
@@ -289272,6 +289747,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2579, 'MS-40', '2026-12-01T14:53:01Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at 94031e5)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2580, 'MS-57', '2026-12-01T14:53:06Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at 84e4114)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2581, 'MS-40', '2026-12-01T14:53:46Z', 'check-result', '#2 fail', '#2 fail (CHANGELOG.md isn''t in Unity.Shared on main at c4d06e4)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2582, 'MS-165', '2026-12-01T15:10:45Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6a53f03)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2583, 'MS-165', '2026-12-01T15:10:46Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6a53f03)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
