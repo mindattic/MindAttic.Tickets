@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Log;
 using NUnit.Framework;
 
 namespace MindAttic.Tickets.Tests;
@@ -397,5 +398,20 @@ public sealed class MilestoneTests
         Assert.That(db.SetMilestoneDesign("MS-1", "## Design\n\nParts: AL-T1, AL-T3."), Is.False, "unchanged is a no-op");
         Assert.That(db.SetMilestoneDesign("MS-1", ""), Is.True, "a blank design clears it");
         Assert.That(db.Milestone("MS-1")!.Design, Is.Null);
+    }
+
+    [Test]
+    public void A_wont_do_pending_addition_never_counts_or_blocks_the_milestone()
+    {
+        db.AddMilestone("Ship alpha", null, ["Alpha"]);
+        db.ActivateMilestone("MS-1");
+        db.AddToMilestone("MS-1", ["AL-T3"], by: "agent");
+        Assert.That(db.MilestonePending("MS-1").Select(p => p.Item), Is.EqualTo(new[] { "AL-T3" }));
+
+        db.CloseTree("AL-T3", TicketRules.WontDo, "dead");
+
+        Assert.That(db.MilestonePending("MS-1"), Is.Empty, "a wont-do addition never counts as still waiting");
+        Assert.That(db.MilestoneGrowth("MS-1")!.Pending, Is.Zero);
+        Assert.That(db.MilestoneGrowth("MS-1")!.PendingTickets, Is.Zero);
     }
 }

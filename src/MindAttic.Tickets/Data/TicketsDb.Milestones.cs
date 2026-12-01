@@ -380,12 +380,18 @@ public sealed partial class TicketsDb
         return false;
     }
 
-    /// <summary>The additions waiting for an owner's approval, oldest first: one milestone's, or every milestone's when
-    /// <paramref name="idOrName"/> is null. Only an active or accepting milestone has any.</summary>
+    /// <summary>
+    /// The additions waiting for an owner's approval, oldest first: one milestone's, or every milestone's when
+    /// <paramref name="idOrName"/> is null. Only an active or accepting milestone has any. An item closed wont-do since it
+    /// was proposed is left out (M.TIX-T632): nobody will ever approve or decline it now, so it never counts as something
+    /// still waiting and never blocks the milestone from being accepted as reached. The stale row itself isn't deleted
+    /// (declining it still records who and why, if anyone does); it just doesn't count.
+    /// </summary>
     public IReadOnlyList<MilestonePendingAddition> MilestonePending(string? idOrName = null) =>
         [.. Rows("SELECT milestone_id, item, at, proposed_by FROM milestone_pending WHERE $id IS NULL OR milestone_id = $id ORDER BY at, milestone_id, item",
             r => new MilestonePendingAddition(r.GetString(0), r.GetString(1), r.GetString(2), r.IsDBNull(3) ? null : r.GetString(3)),
-            ("$id", idOrName is null ? null : RequireMilestone(idOrName).Id))];
+            ("$id", idOrName is null ? null : RequireMilestone(idOrName).Id))
+         .Where(p => Ticket(p.Item)?.Ticket.Status != TicketRules.WontDo)];
 
     private MilestonePendingAddition RequirePending(string id, string item)
     {
