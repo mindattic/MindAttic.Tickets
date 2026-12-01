@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Data.Sqlite;
+using MindAttic.Tickets.Buildup;
 using MindAttic.Tickets.Stories;
 using MindAttic.Tickets.Log;
 
@@ -714,7 +715,7 @@ public sealed partial class TicketsDb : IDisposable
     /// work is closed when it's done (M.TIX-T253 removed M.TIX-T229's approval gate).
     /// </summary>
     public Ticket Close(string id, string status = TicketRules.Closed, string? reference = null) =>
-        CloseTree(id, status, reference).First(t => string.Equals(t.Id, Ticket(id)?.Ticket.Id ?? id, StringComparison.OrdinalIgnoreCase));
+        CloseTree(id, status, reference).Closed.First(t => string.Equals(t.Id, Ticket(id)?.Ticket.Id ?? id, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>The ref a parent closed by <see cref="RollUp"/> gets (M.TIX-T364).</summary>
     public const string ChildrenDoneRef = "children done";
@@ -722,19 +723,29 @@ public sealed partial class TicketsDb : IDisposable
     /// <summary>The history field a roll-up close writes on the parent, naming the child whose close triggered it (M.TIX-T366).</summary>
     public const string RollUpEvent = "rollup";
 
+    /// <summary>The history field recorded when a roll-up is withheld for want of a membrane (M.TIX-T630).</summary>
+    public const string MembraneMissingEvent = "membrane-missing";
+
+    /// <summary>A feature or epic <see cref="RollUp"/> left open because the pyramid order isn't met yet (M.TIX-T630): its
+    /// <paramref name="Id"/> and why, e.g. a closed membrane still missing among its parts.</summary>
+    public sealed record WithheldRollUp(string Id, string Reason);
+
     /// <summary>
     /// Closes <paramref name="id"/> as <see cref="Close"/> does, in one write transaction, and returns every ticket it closed
     /// (M.TIX-T364): with <paramref name="withChildren"/> its open part-of descendants first (deepest first, each with the same
     /// status and ref), then the ticket, then each open parent whose last open child that was, closed with ref
     /// <see cref="ChildrenDoneRef"/> (wont-do when none of its children closed as closed), all the way up. Milestones (MS-n)
     /// are never closed this way. An open ticket that still has open part-of children is refused unless
-    /// <paramref name="withChildren"/>: an epic/feature/story can't finish before its parts.
+    /// <paramref name="withChildren"/>: an epic/feature/story can't finish before its parts. A feature or epic with two or
+    /// more (non-wont-do) parts never rolls up without a membrane among them (M.TIX-T630, pyramid order enforced, not just
+    /// checked): it's returned in <c>Withheld</c> instead, and stays open.
     /// </summary>
-    public IReadOnlyList<Ticket> CloseTree(string id, string status = TicketRules.Closed, string? reference = null, bool withChildren = false)
+    public (IReadOnlyList<Ticket> Closed, IReadOnlyList<WithheldRollUp> Withheld) CloseTree(string id, string status = TicketRules.Closed, string? reference = null, bool withChildren = false)
     {
         if (status is not (TicketRules.Closed or TicketRules.WontDo))
             throw new ArgumentException($"Close to '{TicketRules.Closed}' or '{TicketRules.WontDo}', not '{status}'.", nameof(status));
         var closed = new List<Ticket>();
+        var withheld = new List<WithheldRollUp>();
         InWrite(() =>
         {
             var t = Ticket(id)?.Ticket ?? throw new KeyNotFoundException($"No ticket {id}.");
@@ -749,9 +760,9 @@ public sealed partial class TicketsDb : IDisposable
                 foreach (var child in open) CloseDescendants(child, status, reference, visited, closed);
             }
             closed.Add(CloseOne(t, status, reference));
-            RollUp(t.Id, closed);
+            RollUp(t.Id, closed, withheld);
         });
-        return closed;
+        return (closed, withheld);
     }
 
     /// <summary>Closes <paramref name="id"/>'s open part-of descendants, deepest first, then <paramref name="id"/> itself.</summary>
@@ -763,7 +774,7 @@ public sealed partial class TicketsDb : IDisposable
     }
 
     /// <summary>Closes each open, non-milestone parent of <paramref name="id"/> that has no open part-of children left, then its parents.</summary>
-    private void RollUp(string id, List<Ticket> closed)
+    private void RollUp(string id, List<Ticket> closed, List<WithheldRollUp> withheld)
     {
         var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { id };
         var pending = new Queue<string>([id]);
@@ -781,6 +792,20 @@ public sealed partial class TicketsDb : IDisposable
                     Event(parent.Id, WaitingEvent, null, "children done, waiting for tests");
                     continue;
                 }
+                // A feature or epic with two or more parts (wont-do ones aside) needs a membrane among them - the story
+                // that wires its siblings together - before it rolls up closed; the pyramid is enforced, not just checked
+                // by `tickets plan check` (M.TIX-T630). A single-part container, or one below feature level, needs none.
+                if (Level(parent.Id) is LevelFeature or LevelEpic)
+                {
+                    var parts = PartsOf(parent.Id);
+                    if (parts.Count >= 2 && !parts.Any(p => p.Labels.Contains(Membranes.Label, StringComparer.OrdinalIgnoreCase)))
+                    {
+                        var reason = $"{parts.Count} parts closed, no membrane among them";
+                        Event(parent.Id, MembraneMissingEvent, null, reason);
+                        withheld.Add(new WithheldRollUp(parent.Id, reason));
+                        continue;
+                    }
+                }
                 var anyDone = Scalar("SELECT 1 FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " " +
                                      "AND l.kind = 'part-of' AND c.status = $s", null, ("$id", parent.Id), ("$s", TicketRules.Closed)) is not null;
                 closed.Add(CloseOne(parent, anyDone ? TicketRules.Closed : TicketRules.WontDo, ChildrenDoneRef));
@@ -794,6 +819,15 @@ public sealed partial class TicketsDb : IDisposable
     private List<string> OpenChildren(string id) =>
         Rows("SELECT c.id FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " AND l.kind = 'part-of' " +
              "AND c.status = $s ORDER BY c.id", r => r.GetString(0), ("$id", id), ("$s", TicketRules.Open));
+
+    /// <summary>
+    /// <paramref name="id"/>'s "parts" (M.TIX-T630): its part-of children that aren't wont-do, with their labels - the same
+    /// set <see cref="Membranes.Missing"/> counts, by id instead of a whole-repo <c>PlanTicket</c> listing.
+    /// </summary>
+    private List<(string Id, IReadOnlyList<string> Labels)> PartsOf(string id) =>
+        [.. Rows("SELECT c.id FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " AND l.kind = 'part-of' " +
+                 "AND c.status != $s ORDER BY c.id", r => r.GetString(0), ("$id", id), ("$s", TicketRules.WontDo))
+            .Select(cid => (cid, Labels(cid)))];
 
     private Ticket CloseOne(Ticket t, string status, string? reference)
     {

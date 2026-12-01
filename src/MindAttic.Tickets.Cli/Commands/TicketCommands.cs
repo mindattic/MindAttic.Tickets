@@ -230,10 +230,13 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
             {
                 // Ticket IDs are unique across the workspace, so --repo isn't needed (an agent in a worktree may not be in one).
                 // Every ticket it closed, children and rolled-up parents included (M.TIX-T364).
-                var closed = db.CloseTree(settings.Id, status, settings.Ref, settings.WithChildren);
+                var (closed, withheld) = db.CloseTree(settings.Id, status, settings.Ref, settings.WithChildren);
                 Db.Rerender(db, settings);
                 foreach (var c in closed)
                     Console.WriteLine(c.Ref == TicketsDb.ChildrenDoneRef ? $"{c.Id} {c.Status} ({TicketsDb.ChildrenDoneRef})" : $"{c.Id} {c.Status}");
+                // A container's last part closed, but it stays open: no membrane among its parts yet (M.TIX-T630).
+                foreach (var w in withheld)
+                    Console.WriteLine($"{w.Id} stays open: {w.Reason}");
                 return 0;
             }
         var repo = settings.ResolveRepo();
