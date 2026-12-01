@@ -156,6 +156,11 @@ app.Configure(config =>
         p.SetDescription("Checks on a repo's plan before it is built up (MAT-T484).");
         p.AddCommand<PlanCheckCommand>("check").WithDescription("What <REPO>'s plan still lacks: stories without acceptance or a why, open containers with no parts, single-part epics, containers missing a membrane, a container whose children don't cover its acceptance clauses (M.TIX-T628), a code ledger below 100%; exits 1 when anything is found (--json) (M.TIX-T554).");
     });
+    config.AddBranch("spec", s =>
+    {
+        s.SetDescription("Checks on a repo's docs/SPEC.md against its ticket tree (M.TIX-T535).");
+        s.AddCommand<SpecCheckCommand>("check").WithDescription("How far <REPO>'s docs/SPEC.md '## 4.' section has drifted from the live tree, read leniently: a cited ID that doesn't resolve, a tree epic/feature/story (not wont-do) missing from it, a status that disagrees (built vs. open, or the wrong MS-n), a wont-do ticket still listed. Read-only: never writes the SPEC or the tree; exits 1 when anything is found (--json) (M.TIX-T535).");
+    });
     config.AddCommand<ReasonCommand>("reason").WithDescription("Architecture pass on a container (an epic, feature, story or a milestone's MS-n id, M.TIX-T610): one model (through Legion) designs how its children fit from them, its SPEC section (none for a milestone) and the ECOSYSTEM owner table, written to its description's '## Design' (a milestone's own design column, carrying only its Goal besides) (--dry-run prints it, --prompt-only shows the prompt) (M.TIX-T549).");
     config.AddCommand<GapsCommand>("gaps").WithDescription("Find the stories missing between a container's (or repo's) children: missing requires links (the whole subtree rolled up, M.TIX-T611, so a link its tasks already have isn't proposed again), the membrane that joins them, acceptance no child covers; --apply files the stories as proposed tickets, each with a 2-4 word name and one-line summary enforced (M.TIX-T613), for the owner to approve (M.TIX-T550).");
     config.AddCommand<ViewCommand>("view").WithDescription("Open a read-only page of every repo's stories and tickets in MindAttic.Browser.");
