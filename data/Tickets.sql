@@ -4674,9 +4674,9 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T39', 'Android.Emulator.Suite', 39, '2026-12-01', 'chore', 'closed', 'Built membrane (R13, R17): the WPF shell (App, MainWindow) joins E1 (emulators, launch, gallery) and E2 (flagship cutouts) in one window', 'c2d8507, 66bad37, ae83e77 (App.xaml, App.xaml.cs, MainWindow.xaml)', 38, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T40', 'Android.Emulator.Suite', 40, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the launch session (install, start, reset, stop, aapt, cutout overlay) out of MainWindow.xaml.cs into its own classes; the window only binds', '—', 39, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T41', 'Android.Emulator.Suite', 41, '2026-12-01', 'chore', 'open', 'Abstract and rebuild Models.cs as one file per feature''s types: catalog and cutouts, app registry, settings, display spec, paths', '—', 40, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T42', 'Android.Emulator.Suite', 42, '2026-12-01', 'feature', 'open', 'Launch and deploy works as one: wire its features together and prove the epic''s acceptance end to end', '—', 41, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T43', 'Android.Emulator.Suite', 43, '2026-12-01', 'feature', 'open', 'Registered apps point at real builds works as one: wire its stories together and prove the feature''s acceptance end to end', '—', 42, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T44', 'Android.Emulator.Suite', 44, '2026-12-01', 'feature', 'open', 'Published flagship specs works as one: wire its features together and prove the epic''s acceptance end to end', '—', 43, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T42', 'Android.Emulator.Suite', 42, '2026-12-01', 'feature', 'open', 'Membrane of AES-T16: real build paths (AES-T18) and the flagship check (AES-T19) meet in the registry both front ends read; play.ps1 and the window launch the same build on both flagships', '—', 41, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T43', 'Android.Emulator.Suite', 43, '2026-12-01', 'feature', 'open', 'Membrane of AES-T18: the rename (AES-T23) and the path fix (AES-T21) meet in one registry entry; Build APK writes the file Launch installs', '—', 42, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AES-T44', 'Android.Emulator.Suite', 44, '2026-12-01', 'feature', 'open', 'Membrane of AES-T34: published values (AES-T11) and the release (AES-T35) meet in the deployed catalog; the R: copy shows and boots the published values before the owner signs off', '—', 43, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T1', 'AssetForge', 1, '2026-11-30', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T2', 'AssetForge', 2, '2026-11-30', 'feature', 'closed', 'Portraits and sprites come out with clean alpha and consistent framing', 'built: c209afd', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AF-T3', 'AssetForge', 3, '2026-11-30', 'feature', 'closed', 'Background removed from art, with a per-file override where line work defeats the heuristic', 'built: c209afd', 2, NULL);
@@ -10965,6 +10965,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T485', 'MindAttic.Agency', 485, '2026-11-30', 'chore', 'open', 'Owner: run the build-up of separate repos in their own CLIs (one CLI per repo, its subagents working from there) to keep repo changes segregated; the coordinator starts and briefs them', '—', 484, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T486', 'MindAttic.Agency', 486, '2026-11-30', 'chore', 'open', 'Owner: order by prerequisites; build what has no prerequisites in separate CLIs, assemble in closely related CLIs until every building block is in place; each CLI works only the tickets it was given, never the queue by priority; context carries through (close notes as handoffs)', '—', 485, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T487', 'MindAttic.Agency', 487, '2026-11-30', 'fix', 'open', 'commit-gate.py infers ''session X works ticket T'' from tickets ticket new/note calls and keeps it in its own state after the session stops or clears its claim (tickets ticket working --clear reports no claim), so no other session can close or note T without MINDATTIC_FORCE_CLOSE; seen on DNHA-T45 2026-11-30. The gate should defer to the ticket database''s working claim and drop inferred state for sessions that have ended', '—', 486, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T488', 'MindAttic.Agency', 488, '2026-12-01', 'chore', 'open', 'shared/brochure/build-brochure.ps1''s own credential check is replaced by a call to Vault''s shared scanner (M.VALT-T241); delete the local patterns', '—', 487, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T1', 'MindAttic.Authentication', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.AUTH-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T2', 'MindAttic.Authentication', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.LoginAsync core pipeline (Services/AuthenticationService.cs; only its alert side effects are tested today): account- or IP-throttled login calls VerifyDecoy, audits Throttled/Locked and returns Failed without a user lookup; unknown and inactive users both run the decoy and audit UnknownUser vs Disabled; bad password records failures on both Account and Ip scopes and audits BadPassword; success resets both throttles, applies ApplyRehash only when Verify reports NeedsRehash, stamps LastLoginUtc, creates an AuthSession with hashed IP, 512-char-truncated user agent and AbsoluteExpiry = now + AbsoluteTimeout; MfaEnabled users get MfaRequired with no session and no claims; claims include NameIdentifier, UserId, Name, Role, SecurityStamp, SessionId, amr=pwd, plus MustChangePassword/MustEnrollMfa flags only when set - this is the login gate, so regressions here are security bugs', 'fed920d', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T3', 'MindAttic.Authentication', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.ConfirmMfaAsync (Services/AuthenticationService.cs): missing, inactive or non-MFA user returns Failed; locked account audits MfaChallenge Throttled; valid TOTP succeeds and persists LastTotpStepUsed so the same code cannot be replayed; TOTP with no enabled secret or an unprotectable (tampered) SecretEncrypted fails without throwing; recovery code is trimmed, matched against unused codes only, marks UsedUtc and cannot be reused; failure records Account+Ip failures and audits MfaBad; success resets throttles, creates a session, audits RecoveryUsed vs MfaChallenge, and returns claims with amr pwd and mfa - second-factor correctness and replay protection', 'AuthenticationServiceConfirmMfaTests', 2, NULL);
@@ -11674,6 +11675,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T21', 'MindAttic.Docs.Wiki', 21, '2026-12-01', 'feature', 'closed', 'Built membrane of E1 (R13, R17): mediawiki/LocalSettings.docs.php is the wiki''s one settings block and joins its three features: F1.1 (logo, subpages, the Cyberspace-only skin choice), F1.2 (uploads and administrator-only edits the sync account relies on, public editing off) and F1.3 (robots index,follow, anonymous raw and API reads from any origin)', '410984a', 20, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T22', 'MindAttic.Docs.Wiki', 22, '2026-12-01', 'feature', 'open', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) describe that engine as the one in use; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every public repo', '—', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T23', 'MindAttic.Docs.Wiki', 23, '2026-12-01', 'fix', 'closed', 'sync-docs-wiki.ps1 depends on the calling shell: ''tar'' resolves to Git''s GNU tar under Git Bash, which reads ''C:'' as a remote host (could not unpack origin/main), and Windows PowerShell 5.1 strips the double quotes inside gh''s --jq filter (function not defined: completed/0), so the in-flight rebuild count is always 0 and a running MindAttic.Docs rebuild is never seen; call Windows'' own tar.exe by path and count run statuses in PowerShell', '62b2673', 22, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T24', 'MindAttic.Docs.Wiki', 24, '2026-12-01', 'chore', 'open', 'engine/md2wiki.py''s own secret scan is replaced by a call to Vault''s shared scanner (M.VALT-T241); delete the local patterns', '—', 23, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T1', 'MindAttic.Export', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.EXPT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T2', 'MindAttic.Export', 2, '2026-10-16', 'chore', 'closed', 'install.ps1 adds this repo''s 15 .prose/commands stubs for the shared global commands, so any LLM client finds them', 'mindattic-agent-standard/install.ps1 run 2026-10-16', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T3', 'MindAttic.Export', 3, '2026-10-16', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', '6054a7f; pass 4 clean', 2, NULL);
@@ -16435,6 +16437,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T639', 'MindAttic.Tickets', 639, '2026-12-01', 'fix', 'open', 'A milestone acceptance check whose exists: target is a URL is checked as a URL (HTTP fetch), not as a path in the repo; the steward filed false Fails tickets DW-T17/T18 for checks that pass live (MindAttic.Docs.Wiki, L25). If the steward logic lives in Orchestrator''s MilestoneSteward, move this ticket there', '—', 638, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T640', 'MindAttic.Tickets', 640, '2026-12-01', 'fix', 'open', 'tickets reason without --dry-run makes a second model call, so the design written can differ from the one reviewed in the dry run; keep the dry run''s design (cached by container and inputs) and write that one, or take --from-file (R43, KnowYourMech L26)', '—', 639, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T641', 'MindAttic.Tickets', 641, '2026-12-01', 'fix', 'open', 'tickets membranes --apply on a container whose parts are all closed files a membrane that requires nothing; it must link requires to every part (open or closed) so the membrane''s run joins them (GES-T42, L28)', '—', 640, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T642', 'MindAttic.Tickets', 642, '2026-12-01', 'fix', 'open', 'tickets membranes --apply must not make a membrane require the owner''s sign-off part; when a container''s last part is a sign-off (owner step), the sign-off requires the membrane instead (R51; rewired by hand on MAD-T27, AES-T44)', '—', 641, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T643', 'MindAttic.Tickets', 643, '2026-12-01', 'fix', 'open', 'tickets plan check counts a ticket''s parts across all its part-of parents, so a task that also belongs to an Agency rollout no longer makes its own feature read empty (R54; MPU-T12, MIN-T10)', '—', 642, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -16674,6 +16678,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T237', 'MindAttic.Vault', 237, '2026-11-30', 'fix', 'wont-do', 'Fails on main: MindAttic.Vault.Ecosystem.Tests.ConfigurationProjectionTests.Every_stored_setting_is_exposed_under_its_full_name_with_the_files_value(Capture) — System.Text.Json.JsonReaderException : ''0xEF'' is an invalid start of a value. LineNumber: 0 / BytePositionInLine: 0. (landed on main since the last green run: tickets M.VALT-T218, M.VALT-T155, M.VALT-T127, M.VALT-T123, M.VALT-T124, M.VALT-T125, M.VALT-T97, M.VALT-T102, MAT-T299, M.VALT-T121, M.VALT-T120, M.VALT-T118, M.VALT-T116, M.VALT-T115, M.VALT-T114, M.VALT-T113, M.VALT-T112, M.VALT-T111, M.VALT-T110, M.VALT-T109 in fc64d7a Pre-commit: docs-only commits skip the live key check (M.VALT-T218); 80b5a3c GitHub Page is now a marketing brochure built from .github/brochure.json by the shared Agency generator (M.VALT-T155); a4814ea CredentialStore serialises providers.json writes with a cross-process lock file, fixing a File.Replace race under concurrent writers (M.VALT-T127); 606808b AzureSetupViewModel nulls SelectedKeyVault/SelectedAppConfigurationStore (and the resource group field when the subscription clears) so Save can''t pair a new subscription with another subscription''s vault (M.VALT-T123); 75c7a01 AzureSetupViewModel.Load''s catch blocks now guard on loadGeneration, so a superseded load''s late failure no longer clears Error/Status for the current load (M.VALT-T124); 7d6bbdd KeyVaultKeyBackend.SetValueAsync unpins a version-pinned reference after writing the new secret version (M.VALT-T125); 9f62a38 TokenStore and CredentialStore retry transient read IO errors (sharing violation) before reading as empty (M.VALT-T97); 0c3840d TokenStore Set/Remove hold a cross-process lock file across the read-modify-write; test with two stores hammering one directory (M.VALT-T102); 907fb2d run.ps1 is a thin wrapper over the shared deploy-lib.ps1 run menu: Redeploy builds Vault.Desktop.Wpf Debug and Release to R:\MindAttic\Apps\MindAttic.Vault, Run Debug/Run Release launch them; PostBuild installs the Release exe to %LOCALAPPDATA%\MindAttic\Vault.Desktop and registers mindattic-vault://; -Launch kept as Deploy & Run; run.bat from Write-RunBat (MAT-T299); a754533 AppSettingsViewModel.SaveAsync keeps edits made while the save was in flight (M.VALT-T121); 89f22c7 VaultDesktopPipeServer: a silent client times out instead of blocking the loop, and a throwing onRequest no longer ends it (M.VALT-T120); b400379 VaultOpenRequest app id regex anchors with \z so a trailing newline is rejected (M.VALT-T118); 4a2130a ConfigurationCredentialStore: keep a value that parses as NaN/Infinity a string instead of throwing from WriteNumberValue (M.VALT-T116); 164c4d9 CredentialStore.LoadAll/ListProviders skip disabled pool keys like GetKey does (M.VALT-T115); 5aa1d4e DesktopStateKeeper.Update: ignore changes after Dispose instead of throwing (M.VALT-T114); 21cf889 KeyVaultKeyBackend.GetAssignmentAsync: filter by the same trimmed app path it lists (M.VALT-T113); 0b99318 AppSettingsViewModel: a manifest update reloads with the Profile''s real readiness, not a forced Ready (M.VALT-T112); 4e0f93e AzureSetupViewModel: don''t await the load''s own task when the selection didn''t change (M.VALT-T111); 557ecd1 Desktop credential groups: keep a .corrupt copy before overwriting an unparseable file (M.VALT-T110); 525cda9 DesktopSettingsBackend keeps an unparseable app settings.json aside as .corrupt-<timestamp> before a save replaces it, so a hand-edited file isn''t silently reduced to the changed fields (M.VALT-T109))', 'MAT-T462: duplicate of M.VALT-T143 (same failing test, re-filed by the main-line run)', 236, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T238', 'MindAttic.Vault', 238, '2026-11-30', 'fix', 'wont-do', 'Fails on main: MindAttic.Vault.Ecosystem.Tests.ConfigurationProjectionTests.The_apps_section_binds_its_scalar_settings(Formicarium) — System.Text.Json.JsonReaderException : ''0xEF'' is an invalid start of a value. LineNumber: 0 / BytePositionInLine: 0. (landed on main since the last green run: tickets M.VALT-T218, M.VALT-T155, M.VALT-T127, M.VALT-T123, M.VALT-T124, M.VALT-T125, M.VALT-T97, M.VALT-T102, MAT-T299, M.VALT-T121, M.VALT-T120, M.VALT-T118, M.VALT-T116, M.VALT-T115, M.VALT-T114, M.VALT-T113, M.VALT-T112, M.VALT-T111, M.VALT-T110, M.VALT-T109 in fc64d7a Pre-commit: docs-only commits skip the live key check (M.VALT-T218); 80b5a3c GitHub Page is now a marketing brochure built from .github/brochure.json by the shared Agency generator (M.VALT-T155); a4814ea CredentialStore serialises providers.json writes with a cross-process lock file, fixing a File.Replace race under concurrent writers (M.VALT-T127); 606808b AzureSetupViewModel nulls SelectedKeyVault/SelectedAppConfigurationStore (and the resource group field when the subscription clears) so Save can''t pair a new subscription with another subscription''s vault (M.VALT-T123); 75c7a01 AzureSetupViewModel.Load''s catch blocks now guard on loadGeneration, so a superseded load''s late failure no longer clears Error/Status for the current load (M.VALT-T124); 7d6bbdd KeyVaultKeyBackend.SetValueAsync unpins a version-pinned reference after writing the new secret version (M.VALT-T125); 9f62a38 TokenStore and CredentialStore retry transient read IO errors (sharing violation) before reading as empty (M.VALT-T97); 0c3840d TokenStore Set/Remove hold a cross-process lock file across the read-modify-write; test with two stores hammering one directory (M.VALT-T102); 907fb2d run.ps1 is a thin wrapper over the shared deploy-lib.ps1 run menu: Redeploy builds Vault.Desktop.Wpf Debug and Release to R:\MindAttic\Apps\MindAttic.Vault, Run Debug/Run Release launch them; PostBuild installs the Release exe to %LOCALAPPDATA%\MindAttic\Vault.Desktop and registers mindattic-vault://; -Launch kept as Deploy & Run; run.bat from Write-RunBat (MAT-T299); a754533 AppSettingsViewModel.SaveAsync keeps edits made while the save was in flight (M.VALT-T121); 89f22c7 VaultDesktopPipeServer: a silent client times out instead of blocking the loop, and a throwing onRequest no longer ends it (M.VALT-T120); b400379 VaultOpenRequest app id regex anchors with \z so a trailing newline is rejected (M.VALT-T118); 4a2130a ConfigurationCredentialStore: keep a value that parses as NaN/Infinity a string instead of throwing from WriteNumberValue (M.VALT-T116); 164c4d9 CredentialStore.LoadAll/ListProviders skip disabled pool keys like GetKey does (M.VALT-T115); 5aa1d4e DesktopStateKeeper.Update: ignore changes after Dispose instead of throwing (M.VALT-T114); 21cf889 KeyVaultKeyBackend.GetAssignmentAsync: filter by the same trimmed app path it lists (M.VALT-T113); 0b99318 AppSettingsViewModel: a manifest update reloads with the Profile''s real readiness, not a forced Ready (M.VALT-T112); 4e0f93e AzureSetupViewModel: don''t await the load''s own task when the selection didn''t change (M.VALT-T111); 557ecd1 Desktop credential groups: keep a .corrupt copy before overwriting an unparseable file (M.VALT-T110); 525cda9 DesktopSettingsBackend keeps an unparseable app settings.json aside as .corrupt-<timestamp> before a save replaces it, so a hand-edited file isn''t silently reduced to the changed fields (M.VALT-T109))', 'MAT-T462: duplicate of M.VALT-T143 (same failing test, re-filed by the main-line run)', 237, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T239', 'MindAttic.Vault', 239, '2026-11-30', 'fix', 'wont-do', 'Fails on main: MindAttic.Vault.Ecosystem.Tests.ConfigurationProjectionTests.The_apps_section_binds_its_scalar_settings(Capture) — System.Text.Json.JsonReaderException : ''0xEF'' is an invalid start of a value. LineNumber: 0 / BytePositionInLine: 0. (landed on main since the last green run: tickets M.VALT-T218, M.VALT-T155, M.VALT-T127, M.VALT-T123, M.VALT-T124, M.VALT-T125, M.VALT-T97, M.VALT-T102, MAT-T299, M.VALT-T121, M.VALT-T120, M.VALT-T118, M.VALT-T116, M.VALT-T115, M.VALT-T114, M.VALT-T113, M.VALT-T112, M.VALT-T111, M.VALT-T110, M.VALT-T109 in fc64d7a Pre-commit: docs-only commits skip the live key check (M.VALT-T218); 80b5a3c GitHub Page is now a marketing brochure built from .github/brochure.json by the shared Agency generator (M.VALT-T155); a4814ea CredentialStore serialises providers.json writes with a cross-process lock file, fixing a File.Replace race under concurrent writers (M.VALT-T127); 606808b AzureSetupViewModel nulls SelectedKeyVault/SelectedAppConfigurationStore (and the resource group field when the subscription clears) so Save can''t pair a new subscription with another subscription''s vault (M.VALT-T123); 75c7a01 AzureSetupViewModel.Load''s catch blocks now guard on loadGeneration, so a superseded load''s late failure no longer clears Error/Status for the current load (M.VALT-T124); 7d6bbdd KeyVaultKeyBackend.SetValueAsync unpins a version-pinned reference after writing the new secret version (M.VALT-T125); 9f62a38 TokenStore and CredentialStore retry transient read IO errors (sharing violation) before reading as empty (M.VALT-T97); 0c3840d TokenStore Set/Remove hold a cross-process lock file across the read-modify-write; test with two stores hammering one directory (M.VALT-T102); 907fb2d run.ps1 is a thin wrapper over the shared deploy-lib.ps1 run menu: Redeploy builds Vault.Desktop.Wpf Debug and Release to R:\MindAttic\Apps\MindAttic.Vault, Run Debug/Run Release launch them; PostBuild installs the Release exe to %LOCALAPPDATA%\MindAttic\Vault.Desktop and registers mindattic-vault://; -Launch kept as Deploy & Run; run.bat from Write-RunBat (MAT-T299); a754533 AppSettingsViewModel.SaveAsync keeps edits made while the save was in flight (M.VALT-T121); 89f22c7 VaultDesktopPipeServer: a silent client times out instead of blocking the loop, and a throwing onRequest no longer ends it (M.VALT-T120); b400379 VaultOpenRequest app id regex anchors with \z so a trailing newline is rejected (M.VALT-T118); 4a2130a ConfigurationCredentialStore: keep a value that parses as NaN/Infinity a string instead of throwing from WriteNumberValue (M.VALT-T116); 164c4d9 CredentialStore.LoadAll/ListProviders skip disabled pool keys like GetKey does (M.VALT-T115); 5aa1d4e DesktopStateKeeper.Update: ignore changes after Dispose instead of throwing (M.VALT-T114); 21cf889 KeyVaultKeyBackend.GetAssignmentAsync: filter by the same trimmed app path it lists (M.VALT-T113); 0b99318 AppSettingsViewModel: a manifest update reloads with the Profile''s real readiness, not a forced Ready (M.VALT-T112); 4e0f93e AzureSetupViewModel: don''t await the load''s own task when the selection didn''t change (M.VALT-T111); 557ecd1 Desktop credential groups: keep a .corrupt copy before overwriting an unparseable file (M.VALT-T110); 525cda9 DesktopSettingsBackend keeps an unparseable app settings.json aside as .corrupt-<timestamp> before a save replaces it, so a hand-edited file isn''t silently reduced to the changed fields (M.VALT-T109))', 'MAT-T462: duplicate of M.VALT-T143 (same failing test, re-filed by the main-line run)', 238, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T240', 'MindAttic.Vault', 240, '2026-12-01', 'feature', 'open', 'One credential scanner every publisher (brochure, docs hub, wiki) calls before anything goes public, owned by Vault, which knows what a credential looks like', '—', 239, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T241', 'MindAttic.Vault', 241, '2026-12-01', 'feature', 'open', 'Vault ships one secret scanner (patterns for keys, tokens, passwords, connection strings; a CLI and a library call) built from the best of the three drifted copies: Agency shared/brochure/build-brochure.ps1, MindAttic.Docs.Wiki engine/md2wiki.py, MindAttic.Docs tools/build-hub.ps1 (Protect-Secrets); placeholders like <YOUR_API_KEY> never flag', '—', 240, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T1', 'MindAttic.Web', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.WEB-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T2', 'MindAttic.Web', 2, '2026-10-13', 'feature', 'closed', 'ryandebraal.com rebuilt with the slower Sand theme; capture.ps1 launches the Browser''s deploy.bat (launch.bat no longer exists)', 'ryandebraal.com/index.htm, capture.ps1', 1, '| M.WEB-T2 | 2026-10-13 | feature | closed | ryandebraal.com rebuilt with the slower Sand theme; capture.ps1 launches the Browser''s deploy.bat (launch.bat no longer exists) | ryandebraal.com/index.htm, capture.ps1 |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T3', 'MindAttic.Web', 3, '2026-10-13', 'chore', 'closed', 'Pages rebuilt with the default-tag site build: stamp lines take the page''s line endings, Cyberspace banner no longer mentions cdnTag', 'MindAttic.Components build-sites.mjs', 2, '| M.WEB-T3 | 2026-10-13 | chore | closed | Pages rebuilt with the default-tag site build: stamp lines take the page''s line endings, Cyberspace banner no longer mentions cdnTag | MindAttic.Components build-sites.mjs |');
@@ -194739,6 +194745,137 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191547, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191548, 'AES-T35', '2026-12-01T12:32:15Z', 'link', NULL, 'AES-T44 requires');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191549, 'AES-T37', '2026-12-01T12:33:22Z', 'label', NULL, 'level:epic');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191550, 'AES-T37', '2026-12-01T12:33:22Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191551, 'AES-T44', '2026-12-01T12:33:51Z', 'link', 'requires AES-T35', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191552, 'AES-T35', '2026-12-01T12:33:51Z', 'link', 'AES-T44 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191553, 'AES-T36', '2026-12-01T12:33:52Z', 'link', NULL, 'requires AES-T44');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191554, 'AES-T44', '2026-12-01T12:33:52Z', 'link', NULL, 'AES-T36 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191555, 'AES-T43', '2026-12-01T12:33:53Z', 'description', NULL, '## How the parts meet
+AES-T23 renames every GridGame reference here to the Convergence names once GridGame''s folders move (GG-T2260); AES-T21 points the GridGame entry''s `apk` and `buildCommand` in `apps/apps.json` (and the docs) at where GridGame publishes its APK today. They meet in one registry entry whose two paths must agree: the APK that `buildCommand` writes must be the file `apk` names, under the new names, so Build APK followed by Launch works without editing anything.
+
+## Acceptance
+Given the renamed GridGame repo, when Build APK runs the entry''s `buildCommand` (one Unity build at a time) and Launch follows on an AVD, then the APK Launch installs is the one just built (same path, newer stamp), and no reference to `C:\Apps\GridGame.Unity` or the old GridGame names is left in `apps/apps.json`, `docs/` or `tools/`. Evidence: the build and launch log lines in the close note (R9).
+
+## Why
+The rename and the path fix can each pass alone while the build command writes one path and Launch reads another.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191556, 'AES-T43', '2026-12-01T12:33:54Z', 'summary', 'Registered apps point at real builds works as one: wire its stories together and prove the feature''s acceptance end to end', 'Membrane of AES-T18: the rename (AES-T23) and the path fix (AES-T21) meet in one registry entry; Build APK writes the file Launch installs (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191557, 'AES-T43', '2026-12-01T12:33:55Z', 'description', '## How the parts meet
+AES-T23 renames every GridGame reference here to the Convergence names once GridGame''s folders move (GG-T2260); AES-T21 points the GridGame entry''s `apk` and `buildCommand` in `apps/apps.json` (and the docs) at where GridGame publishes its APK today. They meet in one registry entry whose two paths must agree: the APK that `buildCommand` writes must be the file `apk` names, under the new names, so Build APK followed by Launch works without editing anything.
+
+## Acceptance
+Given the renamed GridGame repo, when Build APK runs the entry''s `buildCommand` (one Unity build at a time) and Launch follows on an AVD, then the APK Launch installs is the one just built (same path, newer stamp), and no reference to `C:\Apps\GridGame.Unity` or the old GridGame names is left in `apps/apps.json`, `docs/` or `tools/`. Evidence: the build and launch log lines in the close note (R9).
+
+## Why
+The rename and the path fix can each pass alone while the build command writes one path and Launch reads another.', '## How the parts meet
+AES-T23 renames every GridGame reference here to the Convergence names once GridGame''s folders move (GG-T2260); AES-T21 points the GridGame entry''s `apk` and `buildCommand` in `apps/apps.json` (and the docs) at where GridGame publishes its APK today. They meet in one registry entry whose two paths must agree: the APK that `buildCommand` writes must be the file `apk` names, under the new names, so Build APK followed by Launch works without editing anything.
+
+## Acceptance
+Given the renamed GridGame repo, when Build APK runs the entry''s `buildCommand` (one Unity build at a time) and Launch follows on an AVD, then the APK Launch installs is the one just built (same path, newer stamp), and no reference to `C:\Apps\GridGame.Unity` or the old GridGame names is left in `apps/apps.json`, `docs/` or `tools/`. Evidence: the build and launch log lines in the close note (R9).
+
+## Why
+
+The rename and the path fix can each pass alone while the build command writes one path and Launch reads another.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191558, 'AES-T43', '2026-12-01T12:33:56Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191559, 'AES-T42', '2026-12-01T12:33:57Z', 'description', NULL, '## How the parts meet
+F4.1 (AES-T18: real build paths, its membrane AES-T43) fixes the registry; F4.2 (AES-T19, task AES-T22) runs `play.ps1 -Action run` from the R: Release `play\` on two flagships. They meet in the one registry both front ends read: `play.ps1` and the window''s Launch both take the GridGame entry from the deployed `apps\apps.json`, so the epic''s promise holds only if both start the same build on the same profiles with the cutout overlay.
+
+## Acceptance
+Given the Release deploy on R:, when GridGame is launched on `iphone-18-pro` and `pixel-11-pro-xl` once from `play\play.ps1 -Action run` and once from `AndroidEmulatorSuite.exe --app gridgame --device <id> --emulator avd --launch`, then both install (or keep) the same APK, start the app and enable the nearest cutout overlay. Evidence: one recorded run of each (R9).
+
+## Why
+The play menu check (AES-T22) can pass while the window, the suite''s main surface, still launches a stale entry; registered apps are shared state between the two.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191560, 'AES-T42', '2026-12-01T12:33:58Z', 'summary', 'Launch and deploy works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of AES-T16: real build paths (AES-T18) and the flagship check (AES-T19) meet in the registry both front ends read; play.ps1 and the window launch the same build on both flagships (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191561, 'AES-T42', '2026-12-01T12:34:00Z', 'description', '## How the parts meet
+F4.1 (AES-T18: real build paths, its membrane AES-T43) fixes the registry; F4.2 (AES-T19, task AES-T22) runs `play.ps1 -Action run` from the R: Release `play\` on two flagships. They meet in the one registry both front ends read: `play.ps1` and the window''s Launch both take the GridGame entry from the deployed `apps\apps.json`, so the epic''s promise holds only if both start the same build on the same profiles with the cutout overlay.
+
+## Acceptance
+Given the Release deploy on R:, when GridGame is launched on `iphone-18-pro` and `pixel-11-pro-xl` once from `play\play.ps1 -Action run` and once from `AndroidEmulatorSuite.exe --app gridgame --device <id> --emulator avd --launch`, then both install (or keep) the same APK, start the app and enable the nearest cutout overlay. Evidence: one recorded run of each (R9).
+
+## Why
+The play menu check (AES-T22) can pass while the window, the suite''s main surface, still launches a stale entry; registered apps are shared state between the two.', '## How the parts meet
+F4.1 (AES-T18: real build paths, its membrane AES-T43) fixes the registry; F4.2 (AES-T19, task AES-T22) runs `play.ps1 -Action run` from the R: Release `play\` on two flagships. They meet in the one registry both front ends read: `play.ps1` and the window''s Launch both take the GridGame entry from the deployed `apps\apps.json`, so the epic''s promise holds only if both start the same build on the same profiles with the cutout overlay.
+
+## Acceptance
+Given the Release deploy on R:, when GridGame is launched on `iphone-18-pro` and `pixel-11-pro-xl` once from `play\play.ps1 -Action run` and once from `AndroidEmulatorSuite.exe --app gridgame --device <id> --emulator avd --launch`, then both install (or keep) the same APK, start the app and enable the nearest cutout overlay. Evidence: one recorded run of each (R9).
+
+## Why
+
+The play menu check can pass while the window, the suite''s main surface, still launches a stale entry.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191562, 'AES-T42', '2026-12-01T12:34:02Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191563, 'AES-T44', '2026-12-01T12:34:03Z', 'description', NULL, '## How the parts meet
+F5.1 (AES-T11, task AES-T13) writes maker-published values into `catalog/devices.json` for the iPhone 18 line and Pixel 11 Pro XL; F5.2 (AES-T35, story AES-T36) redeploys Release, brings the docs current and ends with the owner''s sign-off. They meet in the deployed catalog: the values written to the repo must be the ones the Release copy on R: shows (play.ps1''s stats table, the window''s gallery) and shapes the emulator with. The owner''s sign-off (AES-T36) comes after this membrane and plays on what it proves.
+
+## Acceptance
+Given AES-T13 landed and Release redeployed, when `play\play.ps1` lists the flagship profiles and the window''s gallery opens on each, then resolution, density, aspect and cutout match `catalog/devices.json` with no `approx` where a maker source exists, and an AVD launch on each boots at those values. Evidence: the stats table and one boot per profile in the close note (R9).
+
+## Why
+The catalog can be right in the repo while the deployed copy still shows the estimates; the owner should sign off on the deployed values, not the repo''s.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191564, 'AES-T44', '2026-12-01T12:34:04Z', 'summary', 'Published flagship specs works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of AES-T34: published values (AES-T11) and the release (AES-T35) meet in the deployed catalog; the R: copy shows and boots the published values before the owner signs off (corrected: build-up membranes step)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191565, 'AES-T44', '2026-12-01T12:34:05Z', 'description', '## How the parts meet
+F5.1 (AES-T11, task AES-T13) writes maker-published values into `catalog/devices.json` for the iPhone 18 line and Pixel 11 Pro XL; F5.2 (AES-T35, story AES-T36) redeploys Release, brings the docs current and ends with the owner''s sign-off. They meet in the deployed catalog: the values written to the repo must be the ones the Release copy on R: shows (play.ps1''s stats table, the window''s gallery) and shapes the emulator with. The owner''s sign-off (AES-T36) comes after this membrane and plays on what it proves.
+
+## Acceptance
+Given AES-T13 landed and Release redeployed, when `play\play.ps1` lists the flagship profiles and the window''s gallery opens on each, then resolution, density, aspect and cutout match `catalog/devices.json` with no `approx` where a maker source exists, and an AVD launch on each boots at those values. Evidence: the stats table and one boot per profile in the close note (R9).
+
+## Why
+The catalog can be right in the repo while the deployed copy still shows the estimates; the owner should sign off on the deployed values, not the repo''s.', '## How the parts meet
+F5.1 (AES-T11, task AES-T13) writes maker-published values into `catalog/devices.json` for the iPhone 18 line and Pixel 11 Pro XL; F5.2 (AES-T35, story AES-T36) redeploys Release, brings the docs current and ends with the owner''s sign-off. They meet in the deployed catalog: the values written to the repo must be the ones the Release copy on R: shows (play.ps1''s stats table, the window''s gallery) and shapes the emulator with. The owner''s sign-off (AES-T36) comes after this membrane and plays on what it proves.
+
+## Acceptance
+Given AES-T13 landed and Release redeployed, when `play\play.ps1` lists the flagship profiles and the window''s gallery opens on each, then resolution, density, aspect and cutout match `catalog/devices.json` with no `approx` where a maker source exists, and an AVD launch on each boots at those values. Evidence: the stats table and one boot per profile in the close note (R9).
+
+## Why
+
+The catalog can be right in the repo while the deployed copy still shows the estimates; the owner signs off on deployed values.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191566, 'AES-T44', '2026-12-01T12:34:06Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191567, 'AES-T42', '2026-12-01T12:34:29Z', 'link', NULL, 'requires AES-T40');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191568, 'AES-T40', '2026-12-01T12:34:29Z', 'link', NULL, 'AES-T42 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191569, 'M.VALT-T240', '2026-12-01T12:37:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191570, 'M.VALT-T240', '2026-12-01T12:37:17Z', 'name', NULL, 'One secret scanner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191571, 'M.VALT-T240', '2026-12-01T12:37:17Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191572, 'M.VALT-T240', '2026-12-01T12:37:23Z', 'link', NULL, 'part-of M.VALT-T200');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191573, 'M.VALT-T200', '2026-12-01T12:37:23Z', 'link', NULL, 'M.VALT-T240 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191574, 'M.VALT-T240', '2026-12-01T12:37:23Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191575, 'M.VALT-T241', '2026-12-01T12:37:35Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191576, 'M.VALT-T241', '2026-12-01T12:37:35Z', 'name', NULL, 'Shared secret scan');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191577, 'M.VALT-T241', '2026-12-01T12:37:35Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191578, 'M.VALT-T241', '2026-12-01T12:37:36Z', 'link', NULL, 'part-of M.VALT-T240');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191579, 'M.VALT-T240', '2026-12-01T12:37:36Z', 'link', NULL, 'M.VALT-T241 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191580, 'M.VALT-T241', '2026-12-01T12:37:37Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191581, 'M.VALT-T240', '2026-12-01T12:37:39Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191582, 'M.VALT-T241', '2026-12-01T12:37:39Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191583, 'MAD-T26', '2026-12-01T12:37:41Z', 'link', NULL, 'requires M.VALT-T241');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191584, 'M.VALT-T241', '2026-12-01T12:37:41Z', 'link', NULL, 'MAD-T26 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191585, 'DW-T24', '2026-12-01T12:38:01Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191586, 'DW-T24', '2026-12-01T12:38:01Z', 'name', NULL, 'Use Vault secret scan');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191587, 'DW-T24', '2026-12-01T12:38:01Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191588, 'DW-T24', '2026-12-01T12:38:02Z', 'link', NULL, 'part-of DW-T11');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191589, 'DW-T11', '2026-12-01T12:38:02Z', 'link', NULL, 'DW-T24 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191590, 'DW-T24', '2026-12-01T12:38:02Z', 'priority', '0', '990');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191591, 'DW-T24', '2026-12-01T12:38:04Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191592, 'DW-T24', '2026-12-01T12:38:05Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191593, 'MAT-T488', '2026-12-01T12:38:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191594, 'MAT-T488', '2026-12-01T12:38:06Z', 'name', NULL, 'Use Vault secret scan');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191595, 'MAT-T488', '2026-12-01T12:38:06Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191596, 'MAT-T488', '2026-12-01T12:38:07Z', 'link', NULL, 'part-of MAT-T484');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191597, 'MAT-T484', '2026-12-01T12:38:07Z', 'link', NULL, 'MAT-T488 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191598, 'MAT-T488', '2026-12-01T12:38:09Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191599, 'MAT-T488', '2026-12-01T12:38:10Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191600, 'DW-T24', '2026-12-01T12:38:13Z', 'link', NULL, 'requires M.VALT-T241');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191601, 'M.VALT-T241', '2026-12-01T12:38:14Z', 'link', NULL, 'DW-T24 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191602, 'MAT-T488', '2026-12-01T12:38:16Z', 'link', NULL, 'requires M.VALT-T241');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191603, 'M.VALT-T241', '2026-12-01T12:38:16Z', 'link', NULL, 'MAT-T488 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191604, 'M.TIX-T642', '2026-12-01T12:38:34Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191605, 'M.TIX-T642', '2026-12-01T12:38:35Z', 'name', NULL, 'Membrane before sign-off');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191606, 'M.TIX-T642', '2026-12-01T12:38:35Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191607, 'M.TIX-T642', '2026-12-01T12:38:36Z', 'link', NULL, 'part-of M.TIX-T546');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191608, 'M.TIX-T546', '2026-12-01T12:38:36Z', 'link', NULL, 'M.TIX-T642 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191609, 'M.TIX-T643', '2026-12-01T12:38:37Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191610, 'M.TIX-T643', '2026-12-01T12:38:37Z', 'name', NULL, 'Plan check sees every parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191611, 'M.TIX-T643', '2026-12-01T12:38:37Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191612, 'M.TIX-T643', '2026-12-01T12:38:38Z', 'link', NULL, 'part-of M.TIX-T547');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191613, 'M.TIX-T547', '2026-12-01T12:38:38Z', 'link', NULL, 'M.TIX-T643 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191614, 'M.TIX-T642', '2026-12-01T12:38:40Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191615, 'M.TIX-T643', '2026-12-01T12:38:40Z', 'approval', 'proposed', 'approved');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -194761,6 +194898,9 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T38', 'proposed', 380, '2026-12-01T12:31:13Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T40', 'approved', 0, '2026-12-01T12:31:19Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T41', 'approved', 0, '2026-12-01T12:31:23Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T42', 'approved', 0, '2026-12-01T12:34:02Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T43', 'approved', 0, '2026-12-01T12:33:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T44', 'approved', 0, '2026-12-01T12:34:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T5', 'proposed', 300, '2026-11-24T19:47:15Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T6', 'proposed', 390, '2026-11-24T19:47:16Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T7', 'proposed', 390, '2026-11-24T19:47:17Z', NULL);
@@ -195123,6 +195263,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T20', 'approved', 0, '2026-12-01T09:30:04Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T22', 'approved', 0, '2026-12-01T09:33:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T23', 'approved', 990, '2026-12-01T10:14:59Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T24', 'approved', 990, '2026-12-01T12:38:05Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T12', 'approved', 871, '2026-11-20T22:53:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T13', 'approved', 870, '2026-11-20T22:53:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T14', 'approved', 869, '2026-11-20T22:53:54Z', NULL);
@@ -200875,6 +201016,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T637', 'proposed', 575, '2026-12-01T09:17:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T639', 'approved', 0, '2026-12-01T11:18:46Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T641', 'approved', 0, '2026-12-01T12:16:03Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T642', 'approved', 0, '2026-12-01T12:38:40Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T643', 'approved', 0, '2026-12-01T12:38:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T66', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T67', 'approved', 0, '2026-10-25T21:04:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T68', 'approved', 0, '2026-10-25T21:04:39Z', NULL);
@@ -200994,6 +201137,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T237', 'proposed', 1093, '2026-11-30T20:17:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T238', 'proposed', 1092, '2026-11-30T20:17:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T239', 'proposed', 1091, '2026-11-30T20:17:55Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T240', 'approved', 1000, '2026-12-01T12:37:39Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T241', 'approved', 1000, '2026-12-01T12:37:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T28', 'proposed', 0, '2026-10-31T13:37:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T29', 'proposed', 0, '2026-10-31T13:37:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T30', 'proposed', 0, '2026-10-31T13:37:26Z', NULL);
@@ -201395,6 +201540,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T484', 'approved', 0, '2026-12-01T03:10:00Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T485', 'approved', 0, '2026-12-01T05:39:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T486', 'approved', 0, '2026-12-01T05:39:59Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T488', 'approved', 0, '2026-12-01T12:38:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T49', 'approved', 960, '2026-11-27T09:57:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T52', 'approved', 0, '2026-10-24T05:52:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T53', 'approved', 0, '2026-10-24T05:53:11Z', NULL);
@@ -210706,6 +210852,33 @@ One file per concern: `Catalog.cs` (Device, Cutout, Ratio, LoadCatalog), `AppReg
 
 ## Acceptance
 Given the split, when the project builds and the window opens, then the catalog, registered apps and remembered settings load as before, and each file holds one feature''s types.', '2026-12-01T12:31:35Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T42', '## How the parts meet
+F4.1 (AES-T18: real build paths, its membrane AES-T43) fixes the registry; F4.2 (AES-T19, task AES-T22) runs `play.ps1 -Action run` from the R: Release `play\` on two flagships. They meet in the one registry both front ends read: `play.ps1` and the window''s Launch both take the GridGame entry from the deployed `apps\apps.json`, so the epic''s promise holds only if both start the same build on the same profiles with the cutout overlay.
+
+## Acceptance
+Given the Release deploy on R:, when GridGame is launched on `iphone-18-pro` and `pixel-11-pro-xl` once from `play\play.ps1 -Action run` and once from `AndroidEmulatorSuite.exe --app gridgame --device <id> --emulator avd --launch`, then both install (or keep) the same APK, start the app and enable the nearest cutout overlay. Evidence: one recorded run of each (R9).
+
+## Why
+
+The play menu check can pass while the window, the suite''s main surface, still launches a stale entry.', '2026-12-01T12:34:00Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T43', '## How the parts meet
+AES-T23 renames every GridGame reference here to the Convergence names once GridGame''s folders move (GG-T2260); AES-T21 points the GridGame entry''s `apk` and `buildCommand` in `apps/apps.json` (and the docs) at where GridGame publishes its APK today. They meet in one registry entry whose two paths must agree: the APK that `buildCommand` writes must be the file `apk` names, under the new names, so Build APK followed by Launch works without editing anything.
+
+## Acceptance
+Given the renamed GridGame repo, when Build APK runs the entry''s `buildCommand` (one Unity build at a time) and Launch follows on an AVD, then the APK Launch installs is the one just built (same path, newer stamp), and no reference to `C:\Apps\GridGame.Unity` or the old GridGame names is left in `apps/apps.json`, `docs/` or `tools/`. Evidence: the build and launch log lines in the close note (R9).
+
+## Why
+
+The rename and the path fix can each pass alone while the build command writes one path and Launch reads another.', '2026-12-01T12:33:55Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T44', '## How the parts meet
+F5.1 (AES-T11, task AES-T13) writes maker-published values into `catalog/devices.json` for the iPhone 18 line and Pixel 11 Pro XL; F5.2 (AES-T35, story AES-T36) redeploys Release, brings the docs current and ends with the owner''s sign-off. They meet in the deployed catalog: the values written to the repo must be the ones the Release copy on R: shows (play.ps1''s stats table, the window''s gallery) and shapes the emulator with. The owner''s sign-off (AES-T36) comes after this membrane and plays on what it proves.
+
+## Acceptance
+Given AES-T13 landed and Release redeployed, when `play\play.ps1` lists the flagship profiles and the window''s gallery opens on each, then resolution, density, aspect and cutout match `catalog/devices.json` with no `approx` where a maker source exists, and an AVD launch on each boots at those values. Evidence: the stats table and one boot per profile in the close note (R9).
+
+## Why
+
+The catalog can be right in the repo while the deployed copy still shows the estimates; the owner signs off on deployed values.', '2026-12-01T12:34:05Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T28', 'Given a purchased mesh with the wrong pivot, scale or forward axis, when a project imports it through AssetForge with its engine profile, then the mesh lands at the engine''s scale and facing with a clean root, identically for every project.', '2026-11-30T19:29:30Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AF-T29', 'Filed by the milestone steward for acceptance check #2 of MS-164 (AssetForge 1.0: the one art pipeline).
 
@@ -238683,6 +238856,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T20', 'One deplo
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T21', 'Wiki settings root', '2026-12-01T09:31:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T22', 'The docs wiki stands on its own works as one', '2026-12-01T09:32:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T23', 'Sync runs from any shell', '2026-12-01T10:14:57Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T24', 'Use Vault secret scan', '2026-12-01T12:38:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T3', 'Site and theme', '2026-11-30T19:07:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T4', 'Themed wiki at /wiki/docs', '2026-11-30T19:07:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T5', 'Settings deploy with rollback', '2026-11-30T19:07:11Z');
@@ -243598,6 +243772,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T636', 'Reaso
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T639', 'Steward reads URL checks', '2026-12-01T11:18:15Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T640', 'Reason writes the reviewed design', '2026-12-01T11:24:10Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T641', 'Late membrane links its parts', '2026-12-01T12:16:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T642', 'Membrane before sign-off', '2026-12-01T12:38:35Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T643', 'Plan check sees every parent', '2026-12-01T12:38:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -243676,6 +243852,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T215', 'Poli
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T216', 'Desktop 1.0 released with sign-off', '2026-11-30T18:32:41Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T217', 'Device keys provisioned from Vault', '2026-11-30T18:32:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T218', 'Docs commits skip the key check', '2026-11-30T20:13:49Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T240', 'One secret scanner', '2026-12-01T12:37:17Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T241', 'Shared secret scan', '2026-12-01T12:37:35Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T95', 'LlmHealthMonitor sweep tests', '2026-11-22T06:21:16Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T96', 'MonitorBackgroundService tests', '2026-11-22T06:21:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T97', 'Retry transient reads', '2026-11-22T06:22:40Z');
@@ -244232,6 +244410,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T484', 'Build u
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T485', 'Build up via per-repo CLIs', '2026-12-01T05:37:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T486', 'Scoped CLIs and assembly', '2026-12-01T05:39:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T487', 'Commit gate strands tickets', '2026-12-01T05:49:18Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T488', 'Use Vault secret scan', '2026-12-01T12:38:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T18', 'Shared headless mode', '2026-11-07T04:32:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T20', 'Rename code', '2026-11-22T06:45:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T21', 'Rename repo and folder', '2026-11-22T06:45:45Z');
@@ -247552,6 +247731,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T21', 'membrane'
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'level:story', '2026-12-01T09:32:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'membrane', '2026-12-01T09:32:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T23', 'level:task', '2026-12-01T10:14:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T24', 'debt', '2026-12-01T12:38:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T24', 'level:story', '2026-12-01T12:38:01Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T3', 'level:feature', '2026-11-30T19:07:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T4', 'level:story', '2026-11-30T19:07:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T5', 'level:story', '2026-11-30T19:07:11Z');
@@ -253296,6 +253477,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T639', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T64', 'level:story', '2026-11-30T06:44:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T640', 'level:story', '2026-12-01T11:24:11Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T641', 'level:story', '2026-12-01T12:16:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T642', 'level:story', '2026-12-01T12:38:35Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T643', 'level:story', '2026-12-01T12:38:37Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T65', 'level:story', '2026-11-30T06:43:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T66', 'level:story', '2026-11-30T06:44:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T67', 'level:story', '2026-11-30T06:44:04Z');
@@ -253423,6 +253606,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T215', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T216', 'level:story', '2026-11-30T18:32:42Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T217', 'level:task', '2026-11-30T18:32:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T218', 'level:task', '2026-11-30T20:13:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T240', 'level:feature', '2026-12-01T12:37:17Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T241', 'level:story', '2026-12-01T12:37:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T3', 'level:task', '2026-11-22T05:42:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T35', 'level:story', '2026-11-22T05:04:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T36', 'level:story', '2026-11-30T06:38:29Z');
@@ -254051,6 +254236,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T479', 'level:f
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T480', 'level:story', '2026-11-30T20:21:21Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T481', 'level:story', '2026-11-30T20:21:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T482', 'level:story', '2026-11-30T20:24:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T488', 'debt', '2026-12-01T12:38:09Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T488', 'level:story', '2026-12-01T12:38:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T49', 'level:task', '2026-11-22T05:37:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T5', 'level:task', '2026-11-22T05:37:42Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T55', 'level:task', '2026-11-22T05:37:48Z');
@@ -260945,6 +261132,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T35', 'AES-T34', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T13', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T35', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T36', 'AES-T44', 'requires', 'build-up: the owner''s sign-off plays on what the membrane proves, so it comes after it');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T38', 'AES-T9', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T39', 'AES-T37', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T40', 'AES-T28', 'part-of', NULL);
@@ -260953,12 +261141,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T41', 'AES-T37', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T16', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T18', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T19', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T42', 'AES-T40', 'requires', 'the window''s launch is rebuilt by AES-T40; the joined run proves it');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T43', 'AES-T18', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T43', 'AES-T21', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T43', 'AES-T23', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T44', 'AES-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T44', 'AES-T34', 'part-of', NULL);
-INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T44', 'AES-T35', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T6', 'AES-T5', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T7', 'AES-T6', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AES-T8', 'AES-T6', 'part-of', NULL);
@@ -261762,6 +261950,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'GW-T28', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'M.SCHD-T132', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'PRS-T1411', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T23', 'DW-T7', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T24', 'DW-T11', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T24', 'M.VALT-T241', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T3', 'DW-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T4', 'DW-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T5', 'DW-T3', 'part-of', NULL);
@@ -271401,6 +271591,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-T63',
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T64', 'M.TIX-US-G1', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T640', 'M.TIX-T545', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T641', 'M.TIX-T546', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T642', 'M.TIX-T546', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T643', 'M.TIX-T547', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-T510', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-T63', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T65', 'M.TIX-US-G2', 'implements', NULL);
@@ -271647,6 +271839,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T236', 'M.VALT-T1
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T237', 'M.VALT-T143', 'duplicates', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T238', 'M.VALT-T143', 'duplicates', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T239', 'M.VALT-T143', 'duplicates', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T240', 'M.VALT-T200', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T241', 'M.VALT-T240', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T36', 'M.VALT-T179', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T36', 'M.VALT-T35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T37', 'M.VALT-T188', 'part-of', NULL);
@@ -272028,6 +272222,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T22', 'MAD-T12', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T23', 'MAD-T12', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T24', 'MAD-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T25', 'MAD-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T26', 'M.VALT-T241', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T26', 'MAD-T6', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T27', 'MAD-T12', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T27', 'MAD-T13', 'requires', NULL);
@@ -272439,6 +272634,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T481', 'MAT-T479', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T482', 'MAT-T479', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T485', 'MAT-T484', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T486', 'MAT-T484', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T488', 'M.VALT-T241', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T488', 'MAT-T484', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T49', 'M.LNCH-T74', 'requires', 'MAT-T49''s regenerate-after-Cryptography-fix step needs M.LNCH-T74 done first');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T49', 'MAT-T337', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T60', 'M.ORCH-T879', 'related', NULL);
@@ -285389,8 +285586,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T12:26:24Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 1112c52');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T12:26:24Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 1112c52');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T12:40:08Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6c39666');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T12:40:08Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6c39666');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T11:11:07Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T11:11:08Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
@@ -288217,6 +288414,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2547, 'MS-57', '2026-12-01T12:17:19Z', 'check-result', '#2 pass', '#2 pass (README.md is in MindAttic.Storage on main at a997cb4)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2548, 'MS-165', '2026-12-01T12:26:24Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 1112c52)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2549, 'MS-165', '2026-12-01T12:26:24Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 1112c52)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2550, 'MS-165', '2026-12-01T12:40:08Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6c39666)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2551, 'MS-165', '2026-12-01T12:40:08Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6c39666)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
