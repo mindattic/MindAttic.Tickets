@@ -1,4 +1,7 @@
 using System.ComponentModel;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 using MindAttic.Legion;
 using MindAttic.Tickets.Cli.Reasoning;
 using MindAttic.Tickets.Data;
@@ -70,6 +73,10 @@ public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
         [CommandOption("--dry-run")]
         [Description("Print the design without writing it.")]
         public bool DryRun { get; init; }
+
+        [CommandOption("--fresh")]
+        [Description("Ignore a cached --dry-run design for this container and call the model again.")]
+        public bool Fresh { get; init; }
     }
 
     public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
@@ -83,13 +90,28 @@ public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
         var prompt = PlanPrompts.Reason(plan);
         if (settings.PromptOnly) { PlanReasonSettings.Print(prompt); return 0; }
 
-        var (provider, model, reply) = await settings.AskAsync(prompt);
-        var design = PlanResponses.DesignSection(reply);
         var id = plan.Container!.Id;
-        // M.TIX-T636/R34: the design is never trusted blindly just because the prompt told it what's true - flagged,
-        // not silently fixed (editing the model's prose precisely enough to "fix" it isn't reliable either).
-        foreach (var c in DesignCheck.OwnerContradictions(design, plan.OwnerTable))
-            Console.Error.WriteLine($"warning: {c}");
+        var hash = DesignCache.Hash(plan);
+        // M.TIX-T640: a real run shortly after a matching --dry-run writes exactly the design that was reviewed,
+        // instead of risking a second model call answering differently; a changed tree (hash differs) or --fresh
+        // forces a fresh call.
+        string provider, model, design;
+        if (!settings.DryRun && !settings.Fresh && DesignCache.TryLoad(id, hash) is { } hit)
+        {
+            (provider, model, design) = hit;
+            DesignCache.Clear(id);
+        }
+        else
+        {
+            string reply;
+            (provider, model, reply) = await settings.AskAsync(prompt);
+            design = PlanResponses.DesignSection(reply);
+            // M.TIX-T636/R34: the design is never trusted blindly just because the prompt told it what's true - flagged,
+            // not silently fixed (editing the model's prose precisely enough to "fix" it isn't reliable either).
+            foreach (var c in DesignCheck.OwnerContradictions(design, plan.OwnerTable))
+                Console.Error.WriteLine($"warning: {c}");
+            if (settings.DryRun) DesignCache.Save(id, hash, provider, model, design);
+        }
         if (settings.DryRun)
         {
             Console.WriteLine(design);
@@ -183,4 +205,54 @@ public sealed class GapsCommand : AsyncCommand<GapsCommand.Settings>
         Console.WriteLine($"Approve the ones you want with 'tickets ticket approve <ID>'; reject the rest with 'tickets ticket reject <ID> --reason ...'.");
         return 0;
     }
+}
+
+/// <summary>
+/// <c>tickets reason --dry-run</c>'s design, cached by container id and a hash of the inputs that shaped it, so a
+/// real run shortly afterwards writes the same design that was reviewed instead of risking a second model call
+/// answering differently (M.TIX-T640). One file per container under the user's local app-data folder; each entry is
+/// used at most once (cleared on the matching real run) so a stale design is never reused twice.
+/// </summary>
+internal static class DesignCache
+{
+    private static string Dir =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MindAttic", "Tickets", "reason-cache");
+
+    private static string PathFor(string id) => Path.Combine(Dir, Uri.EscapeDataString(id) + ".json");
+
+    /// <summary>A hash of everything the prompt is built from, besides the container itself: if this changes, the
+    /// tree has moved on and a cached design no longer applies.</summary>
+    internal static string Hash(PlanContext plan)
+    {
+        var text = string.Join('\n', plan.Children.Select(c => $"{c.Id}|{c.Name}|{c.Summary}|{c.Status}|{c.Description}|{string.Join(',', c.Requires)}"))
+            + "\n---\n" + plan.Spec + "\n---\n" + plan.OwnerTable + "\n---\n" + string.Join('\n', plan.SubtreeRequires) + "\n---\n" + plan.Interfaces;
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+    }
+
+    internal static void Save(string id, string hash, string provider, string model, string design)
+    {
+        Directory.CreateDirectory(Dir);
+        File.WriteAllText(PathFor(id), JsonSerializer.Serialize(new Entry(hash, provider, model, design)));
+    }
+
+    internal static (string Provider, string Model, string Design)? TryLoad(string id, string hash)
+    {
+        var path = PathFor(id);
+        if (!File.Exists(path)) return null;
+        try
+        {
+            var entry = JsonSerializer.Deserialize<Entry>(File.ReadAllText(path));
+            return entry is not null && string.Equals(entry.Hash, hash, StringComparison.Ordinal)
+                ? (entry.Provider, entry.Model, entry.Design) : null;
+        }
+        catch (JsonException) { return null; }
+    }
+
+    internal static void Clear(string id)
+    {
+        var path = PathFor(id);
+        if (File.Exists(path)) File.Delete(path);
+    }
+
+    private sealed record Entry(string Hash, string Provider, string Model, string Design);
 }
