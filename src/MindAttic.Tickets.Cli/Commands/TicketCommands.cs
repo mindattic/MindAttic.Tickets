@@ -209,6 +209,10 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
         [Description("Close its open part-of children (at any depth) first, with the same status and ref. Without it, a ticket with open children is refused.")]
         public bool WithChildren { get; init; }
 
+        [CommandOption("--handoff <TEXT>")]
+        [Description("Record this ticket's handoff as it closes (M.TIX-T626): what was built, its interfaces, where it lives, what the tier above needs to know. Same as a separate 'tickets ticket note <ID> \"Handoff: ...\"'; 'tickets assemble <membrane>' gathers its siblings'.")]
+        public string? Handoff { get; init; }
+
         public override ValidationResult Validate()
         {
             if (Status is null) return ValidationResult.Success();
@@ -231,6 +235,8 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
                 // Ticket IDs are unique across the workspace, so --repo isn't needed (an agent in a worktree may not be in one).
                 // Every ticket it closed, children and rolled-up parents included (M.TIX-T364).
                 var (closed, withheld) = db.CloseTree(settings.Id, status, settings.Ref, settings.WithChildren);
+                if (settings.Handoff is { Length: > 0 } handoff)
+                    db.AddNote(settings.Id, TicketNoteCommand.DefaultAuthor(), "Handoff: " + handoff);
                 Db.Rerender(db, settings);
                 foreach (var c in closed)
                     Console.WriteLine(c.Ref == TicketsDb.ChildrenDoneRef ? $"{c.Id} {c.Status} ({TicketsDb.ChildrenDoneRef})" : $"{c.Id} {c.Status}");

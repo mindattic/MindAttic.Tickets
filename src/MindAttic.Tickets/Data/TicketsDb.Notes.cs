@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace MindAttic.Tickets.Data;
 
 /// <summary>One comment on a ticket (M.TIX-T72): who wrote it, when (<c>yyyy-MM-ddTHH:mm:ssZ</c>), and its markdown.</summary>
@@ -5,6 +7,17 @@ public sealed record TicketNote(long Seq, string TicketId, string Author, string
 
 public sealed partial class TicketsDb
 {
+    [GeneratedRegex(@"^\s*Handoff\s*:\s*", RegexOptions.IgnoreCase)]
+    private static partial Regex HandoffPrefix();
+
+    /// <summary>
+    /// A closed leaf's handoff for the tier above (M.TIX-T626): what was built, its interfaces, where it lives, and what
+    /// the next tier needs to know. The latest note starting "Handoff:" (any case), that prefix and surrounding
+    /// whitespace stripped; null when it has none. <c>tickets assemble &lt;membrane&gt;</c> gathers its siblings'.
+    /// </summary>
+    public string? Handoff(string id) =>
+        Notes(id).LastOrDefault(n => HandoffPrefix().IsMatch(n.Markdown)) is { } note ? HandoffPrefix().Replace(note.Markdown, "").Trim() : null;
+
     /// <summary>
     /// Appends a note to the ticket <paramref name="id"/> (or the one a former ID became). Notes are append-only: the
     /// database refuses to change or delete one. Returns the note as stored.
