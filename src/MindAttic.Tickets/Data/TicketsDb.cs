@@ -748,6 +748,10 @@ public sealed partial class TicketsDb : IDisposable
     /// the container, or it carries <see cref="OwnerDecisionLabel"/> (M.TIX-T668).</summary>
     public const string PlanFlaggedEvent = "plan-flagged";
 
+    /// <summary>The history field recorded when a roll-up is withheld because the container itself still requires
+    /// an open ticket (M.TIX-T676), naming the still-open requires link.</summary>
+    public const string RequiresOpenEvent = "requires-open";
+
     /// <summary>The history field naming who closed a ticket (M.TIX-T618): <see cref="TicketWork.Identity"/> of whoever
     /// <see cref="Work"/> had working it (its role, subagent id and model, M.TIX-T537, alongside its session or login),
     /// or <see cref="OwnerCloser"/> when nobody was.</summary>
@@ -823,6 +827,17 @@ public sealed partial class TicketsDb : IDisposable
                     Event(parent.Id, WaitingEvent, null, "children done, waiting for tests");
                     continue;
                 }
+                // A container's own requires links are a different kind of unfinished work than its part-of children
+                // (M.TIX-T676): its children can all be done while it still requires something else still open, so it
+                // waits on that too before rolling up.
+                var openRequires = OpenRequires(parent.Id);
+                if (openRequires.Count > 0)
+                {
+                    var reason = $"still requires {string.Join(", ", openRequires)}, open";
+                    Event(parent.Id, RequiresOpenEvent, null, reason);
+                    withheld.Add(new WithheldRollUp(parent.Id, reason));
+                    continue;
+                }
                 var level = Level(parent.Id);
                 if (level is LevelFeature or LevelEpic)
                 {
@@ -869,6 +884,13 @@ public sealed partial class TicketsDb : IDisposable
     private List<string> OpenChildren(string id) =>
         Rows("SELECT c.id FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " AND l.kind = 'part-of' " +
              "AND c.status = $s ORDER BY c.id", r => r.GetString(0), ("$id", id), ("$s", TicketRules.Open));
+
+    /// <summary>The IDs <paramref name="id"/> itself still requires that are still open (M.TIX-T676): a roll-up checks
+    /// these the same lightweight, by-id way <see cref="OpenChildren"/> checks part-of children, rather than building
+    /// the whole-repo <see cref="TicketGraph"/>.</summary>
+    private List<string> OpenRequires(string id) =>
+        Rows("SELECT r.id FROM links l JOIN tickets r ON r.id = l.to_id WHERE " + IdIs("l.from_id", "$id") + " AND l.kind = $k " +
+             "AND r.status = $s ORDER BY r.id", r => r.GetString(0), ("$id", id), ("$k", RequiresKind), ("$s", TicketRules.Open));
 
     /// <summary>
     /// <paramref name="id"/>'s "parts" (M.TIX-T630): its part-of children that aren't wont-do, with their labels - the same
