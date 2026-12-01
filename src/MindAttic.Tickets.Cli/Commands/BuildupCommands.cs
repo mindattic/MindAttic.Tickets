@@ -36,6 +36,10 @@ public sealed class LedgerCommand : Command<LedgerCommand.Settings>
         [CommandOption("--check")]
         [Description("Exit 1 when any file is not accounted (for a hook or a coordinator).")]
         public bool Check { get; init; }
+
+        [CommandOption("--out <PATH>")]
+        [Description("Write the ledger to this file instead of <REPO>/docs/CODE_LEDGER.md (a dry run).")]
+        public string? Out { get; init; }
     }
 
     public override int Execute(CommandContext context, Settings settings)
@@ -43,9 +47,10 @@ public sealed class LedgerCommand : Command<LedgerCommand.Settings>
         var repo = settings.ResolveRepo();
         using var db = Db.Open(settings);
         var ledger = CodeLedger.Build(repo.Name, repo.Path, PlanTicket.Load(db, repo.Name));
-        ledger.Write(repo.Path);
+        if (settings.Out is { } path) SourceFiles.WriteLf(Path.GetFullPath(path), ledger.Markdown());
+        else ledger.Write(repo.Path);
         if (settings.Json) Console.WriteLine(JsonSerializer.Serialize(ledger.Rows, BuildupJson.Options));
-        else Console.WriteLine($"{repo.Name} code ledger: {ledger.AccountedCount} of {ledger.Total} source files accounted ({ledger.Percent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%) -> docs\\CODE_LEDGER.md");
+        else Console.WriteLine($"{repo.Name} code ledger: {ledger.AccountedCount} of {ledger.Total} source files accounted ({ledger.Percent.ToString(System.Globalization.CultureInfo.InvariantCulture)}%) -> {settings.Out ?? @"docs\CODE_LEDGER.md"}");
         return settings.Check && !ledger.Complete ? 1 : 0;
     }
 }
