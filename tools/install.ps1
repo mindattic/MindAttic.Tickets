@@ -8,8 +8,8 @@
 
     Packs from a clean export of HEAD, never the shared working tree (M.TIX-T620): this checkout is
     shared with other agent sessions that may hold uncommitted edits under src\MindAttic.Tickets* at
-    any time, and those lines must never ship in the installed tool. `git archive HEAD` is exported to
-    a scratch folder and built/packed there instead.
+    any time, and those lines must never ship in the installed tool. `git archive HEAD` is zipped to a
+    scratch folder and expanded there, and built/packed from that clean copy instead.
 
     The global tool is reinstalled only when no `tickets` process is running (M.TIX-T620): another
     agent may be mid-call, and `dotnet tool uninstall` can't replace a locked exe anyway. Pass -Force
@@ -27,12 +27,15 @@ $repo   = Resolve-Path (Join-Path $PSScriptRoot '..')
 $feed   = 'C:\LocalNuGet'
 
 # Pack from a clean export of HEAD, never the shared working tree: another session's uncommitted
-# edits to src\MindAttic.Tickets* must never reach the installed global tool (M.TIX-T620).
-$clean = Join-Path ([IO.Path]::GetTempPath()) "mindattic-tickets-clean-$([guid]::NewGuid().ToString('N'))"
-New-Item -ItemType Directory -Path $clean -Force | Out-Null
+# edits to src\MindAttic.Tickets* must never reach the installed global tool (M.TIX-T620). Archived
+# to a zip and expanded, not piped through the pipeline: PowerShell mangles binary data in transit.
+$stamp = "mindattic-tickets-clean-$([guid]::NewGuid().ToString('N'))"
+$zip   = Join-Path ([IO.Path]::GetTempPath()) "$stamp.zip"
+$clean = Join-Path ([IO.Path]::GetTempPath()) $stamp
 try {
-    git -C $repo archive HEAD | tar -x -C $clean
+    git -C $repo archive --format=zip -o $zip HEAD
     if ($LASTEXITCODE -ne 0) { throw 'git archive HEAD failed; not packing.' }
+    Expand-Archive -Path $zip -DestinationPath $clean -Force
 
     # Build, never test: the suite runs only when asked for (/test), not on every install (M.TIX-T409).
     dotnet build (Join-Path $clean 'MindAttic.Tickets.slnx') --configuration Release --nologo
@@ -44,6 +47,7 @@ try {
     }
 } finally {
     Remove-Item $clean -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item $zip -Force -ErrorAction SilentlyContinue
 }
 
 # A same-version repack isn't picked up from the NuGet cache, so drop the cached copies first
