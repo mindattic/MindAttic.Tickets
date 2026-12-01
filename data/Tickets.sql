@@ -4780,6 +4780,10 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T24', 'Auto.MidjourneyNav', 24, '2026-11-30', 'feature', 'closed', 'As the owner, I want an index.html with each job''s four images beside its reference, so that I can review a batch at a glance', 'built: 07d5e88; automjnav/gallery.py', 23, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T25', 'Auto.MidjourneyNav', 25, '2026-11-30', 'feature', 'closed', 'As the owner, I want setup, prompt lists, command line, Python, how-it-works and recipe pages, so that any job can be run from the docs alone', 'built: 58e8f4a (AMN-T3); docs/*.md', 24, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T26', 'Auto.MidjourneyNav', 26, '2026-11-30', 'feature', 'open', 'Docs and examples name GridGame by its new Convergence names', '—', 25, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T27', 'Auto.MidjourneyNav', 27, '2026-12-01', 'feature', 'closed', 'As the owner, I want one command line and one package import that join submit and collect, resumable batches and the gallery, so that login, imagine, edit and batch each run end to end and refresh the gallery as images land', 'built: 07d5e88, 58e8f4a; automjnav/__main__.py, automjnav/__init__.py; comb 283b0c1', 26, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T28', 'Auto.MidjourneyNav', 28, '2026-12-01', 'chore', 'closed', 'Abstract and rebuild the default Midjourney model version: client.py DEFAULT_VERSION, batch.py''s version=''8.2'' and __main__.py''s --version default and help text are three copies of one setting; batch and the CLI take it from client.DEFAULT_VERSION so a new model version is one edit', '6e381f8', 27, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T29', 'Auto.MidjourneyNav', 29, '2026-12-01', 'feature', 'open', 'Join E2: the browser default (T6), the repo folder in docs (T7) and GridGame''s new names (T26) meet in browser.py and the setup docs; prove it with one free run: automjnav.browser resolves an exe that exists under R:\MindAttic\Apps (or the C:\Apps fallback, and says which), and a search of README and docs finds no AutoMidjourneyNav folder path, no C:\Apps default and no stale GridGame.Unity name', '—', 28, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AMN2-T30', 'Auto.MidjourneyNav', 30, '2026-12-01', 'feature', 'open', 'Join E3: the 1.0.0 version and tag (T8) and the one-job smoke doc (T9) meet when the owner follows docs/setup.md''s check on the v1.0.0 tree: log in, one imagine job to a scratch folder, open the gallery; the run is recorded here and closes the release', '—', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AWN2-T1', 'Auto.WebNav', 1, '2026-11-22', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AWN2-T2', 'Auto.WebNav', 2, '2026-11-22', 'docs', 'closed', '2026-11-22 morning', '—', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('AWN2-T3', 'Auto.WebNav', 3, '2026-11-24', 'fix', 'wont-do', 'Hunt the whole repo for real bugs with no time limit and fix every confirmed one', 'portfolio reset: open-ended bughunt; real bugs get their own fix tickets', 2, NULL);
@@ -193309,6 +193313,77 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190685, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190686, 'M.TIX-T538', '2026-12-01T08:46:21Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190687, 'M.TIX-T538', '2026-12-01T08:46:21Z', 'ref', '—', 'children done');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190688, 'M.TIX-T538', '2026-12-01T08:46:21Z', 'rollup', NULL, 'M.TIX-T539');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190689, 'AMN2-T27', '2026-12-01T08:48:34Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190690, 'AMN2-T27', '2026-12-01T08:48:34Z', 'name', NULL, 'One CLI and package surface');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190691, 'AMN2-T27', '2026-12-01T08:48:34Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190692, 'AMN2-T27', '2026-12-01T08:48:35Z', 'link', NULL, 'part-of AMN2-T15');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190693, 'AMN2-T15', '2026-12-01T08:48:35Z', 'link', NULL, 'AMN2-T27 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190694, 'AMN2-T27', '2026-12-01T08:48:58Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190695, 'AMN2-T27', '2026-12-01T08:49:00Z', 'link', NULL, 'requires AMN2-T16');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190696, 'AMN2-T16', '2026-12-01T08:49:01Z', 'link', NULL, 'AMN2-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190697, 'AMN2-T27', '2026-12-01T08:49:04Z', 'link', NULL, 'requires AMN2-T20');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190698, 'AMN2-T20', '2026-12-01T08:49:04Z', 'link', NULL, 'AMN2-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190699, 'AMN2-T27', '2026-12-01T08:49:08Z', 'link', NULL, 'requires AMN2-T23');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190700, 'AMN2-T23', '2026-12-01T08:49:08Z', 'link', NULL, 'AMN2-T27 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190701, 'AMN2-T27', '2026-12-01T08:49:10Z', 'description', NULL, '## Why
+
+E1''s three features (submit and collect, resumable batches, gallery) only meet in __main__.py (each command builds Jobs, runs a Batch and rebuilds the gallery on every download) and __init__.py (the package''s one import surface); without this story those two files have no single owner in the tree (R7, R13, R17).');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190702, 'AMN2-T28', '2026-12-01T08:49:12Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190703, 'AMN2-T28', '2026-12-01T08:49:12Z', 'name', NULL, 'One default model version');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190704, 'AMN2-T28', '2026-12-01T08:49:12Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190705, 'AMN2-T28', '2026-12-01T08:49:13Z', 'link', NULL, 'part-of AMN2-T16');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190706, 'AMN2-T16', '2026-12-01T08:49:14Z', 'link', NULL, 'AMN2-T28 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190707, 'AMN2-T28', '2026-12-01T08:49:14Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190708, 'AMN2-T28', '2026-12-01T08:49:27Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190709, 'AMN2-T28', '2026-12-01T08:49:29Z', 'description', NULL, '## Why
+
+The comb found one setting written three times (R7: duplication is debt however small); a model bump today needs three edits and one is easy to miss, so batches and single jobs could silently run different versions.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190710, 'AMN2-T28', '2026-12-01T08:49:31Z', 'description', '## Why
+
+The comb found one setting written three times (R7: duplication is debt however small); a model bump today needs three edits and one is easy to miss, so batches and single jobs could silently run different versions.', '## Acceptance
+Given the package, when DEFAULT_VERSION in automjnav/client.py changes, then Batch''s default and the CLI''s --version default and help text follow it with no other edit; python -m compileall automjnav builds.
+
+## Why
+The comb found one setting written three times (R7: duplication is debt however small); a model bump today needs three edits and one is easy to miss, so batches and single jobs could silently run different versions.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190711, 'AMN2-T27', '2026-12-01T08:52:44Z', 'ref', 'built: 07d5e88 (AMN-T2), 58e8f4a (AMN-T3); automjnav/__main__.py, automjnav/__init__.py: E1''s composition root (R13, R17)', 'built: 07d5e88, 58e8f4a; automjnav/__main__.py, automjnav/__init__.py; comb 283b0c1');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190712, 'AMN2-T29', '2026-12-01T08:54:05Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190713, 'AMN2-T29', '2026-12-01T08:54:05Z', 'name', NULL, 'Finds everything where it lives works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190714, 'AMN2-T29', '2026-12-01T08:54:06Z', 'link', NULL, 'part-of AMN2-T4');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190715, 'AMN2-T4', '2026-12-01T08:54:06Z', 'link', NULL, 'AMN2-T29 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190716, 'AMN2-T29', '2026-12-01T08:54:06Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190717, 'AMN2-T29', '2026-12-01T08:54:06Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190718, 'AMN2-T29', '2026-12-01T08:54:07Z', 'link', NULL, 'requires AMN2-T6');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190719, 'AMN2-T6', '2026-12-01T08:54:07Z', 'link', NULL, 'AMN2-T29 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190720, 'AMN2-T29', '2026-12-01T08:54:09Z', 'link', NULL, 'requires AMN2-T7');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190721, 'AMN2-T7', '2026-12-01T08:54:09Z', 'link', NULL, 'AMN2-T29 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190722, 'AMN2-T29', '2026-12-01T08:54:12Z', 'link', NULL, 'requires AMN2-T26');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190723, 'AMN2-T26', '2026-12-01T08:54:12Z', 'link', NULL, 'AMN2-T29 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190724, 'AMN2-T30', '2026-12-01T08:54:12Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190725, 'AMN2-T30', '2026-12-01T08:54:12Z', 'name', NULL, 'Polish and release 1.0 works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190726, 'AMN2-T30', '2026-12-01T08:54:15Z', 'link', NULL, 'part-of AMN2-T5');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190727, 'AMN2-T5', '2026-12-01T08:54:15Z', 'link', NULL, 'AMN2-T30 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190728, 'AMN2-T30', '2026-12-01T08:54:15Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190729, 'AMN2-T30', '2026-12-01T08:54:16Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190730, 'AMN2-T30', '2026-12-01T08:54:20Z', 'link', NULL, 'requires AMN2-T8');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190731, 'AMN2-T8', '2026-12-01T08:54:20Z', 'link', NULL, 'AMN2-T30 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190732, 'AMN2-T30', '2026-12-01T08:54:22Z', 'link', NULL, 'requires AMN2-T9');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190733, 'AMN2-T9', '2026-12-01T08:54:23Z', 'link', NULL, 'AMN2-T30 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190734, 'AMN2-T29', '2026-12-01T08:54:57Z', 'summary', 'Finds everything where it lives works as one: wire its features together and prove the epic''s acceptance end to end', 'Join E2: the browser default (T6), the repo folder in docs (T7) and GridGame''s new names (T26) meet in browser.py and the setup docs; prove it with one free run: automjnav.browser resolves an exe that exists under R:\MindAttic\Apps (or the C:\Apps fallback, and says which), and a search of README and docs finds no AutoMidjourneyNav folder path, no C:\Apps default and no stale GridGame.Unity name (corrected: membrane skeleton rewritten to say which parts meet and how (build-up))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190735, 'AMN2-T30', '2026-12-01T08:54:58Z', 'summary', 'Polish and release 1.0 works as one: wire its features together and prove the epic''s acceptance end to end', 'Join E3: the 1.0.0 version and tag (T8) and the one-job smoke doc (T9) meet when the owner follows docs/setup.md''s check on the v1.0.0 tree: log in, one imagine job to a scratch folder, open the gallery; the run is recorded here and closes the release (corrected: membrane skeleton rewritten to say which parts meet and how (build-up))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190736, 'AMN2-T30', '2026-12-01T08:54:59Z', 'description', NULL, '## Acceptance
+Given pyproject.toml reads 1.0.0, tag v1.0.0 is pushed and docs/setup.md has its Check it works section, when the owner runs that check on the tagged tree, then login reports a user id, one imagine job saves four images and index.html shows them; the note records the job id. It spends exactly one real Midjourney job, so it is an owner step (R9).
+
+## Why
+E3''s outcome is a released 1.0; a version number and a doc are only a release once the documented check passes on the tagged code.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190737, 'AMN2-T29', '2026-12-01T08:55:00Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190738, 'AMN2-T30', '2026-12-01T08:55:00Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190739, 'AMN2-T29', '2026-12-01T08:55:16Z', 'description', NULL, '## Acceptance
+Given T10, T11 and T14 landed, when `python -c "import automjnav.browser as b; print(b.BROWSER)"` runs on this machine and README.md and docs/*.md are searched, then the printed path exists, the docs give the same default and fallback, every repo path reads D:\Projects\MindAttic\Auto.MidjourneyNav, and no GridGame.Unity name is left where the rename changed it. No Midjourney job is spent.
+
+## Why
+E2''s outcome is ''finds everything where it lives''; each child fixes one location, and only a run across all three shows the tool and its docs agree with each other and with the machine.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190740, 'AMN2-T28', '2026-12-01T08:57:41Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (190741, 'AMN2-T28', '2026-12-01T08:57:41Z', 'ref', '—', '6e381f8');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -193388,6 +193463,9 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T13', 'approved', 880, '2026-11-27T10:44:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T14', 'approved', 970, '2026-11-30T14:33:05Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T26', 'approved', 970, '2026-11-30T14:33:03Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T28', 'approved', 0, '2026-12-01T08:49:14Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T29', 'approved', 0, '2026-12-01T08:55:00Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T30', 'approved', 0, '2026-12-01T08:55:00Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T4', 'approved', 900, '2026-11-27T10:44:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T5', 'approved', 800, '2026-11-27T10:44:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AMN2-T6', 'approved', 990, '2026-11-27T10:44:25Z', NULL);
@@ -209108,6 +209186,10 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33161, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33162, 'MP-T13', 'ryand', '2026-12-01T08:23:34Z', 'Handoff: done through MP-T15 (3857db3). The guide exists; the owner''s run itself is membrane MP-T23.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33163, 'M.TIX-T631', 'ryand', '2026-12-01T08:24:24Z', 'Handoff: CodeLedger.Build gained a resolveId parameter (Func<string,string>, wired to db.CurrentId from LedgerCommand/PlanCheckCommand) applied when extracting ticket IDs from commit subjects, so a former-prefix citation resolves instead of counting unseated. New credit sources checked before the history scan: (1) a closed ticket''s Ref containing ''built: <files>'' (CodeLedger.BuiltRefPrefix) credits those files directly, how=''ref''; (2) a seated ticket whose title (camelCase-split filename vs title, TicketSimilarity.Score >= CodeLedger.NameMatchThreshold 0.5) names the file, how=''name''. History tie-break changed: among seated candidates, the one with fewest distinct files across its own subject-matched commits wins (idFileCounts tally, built in the same git-log pass), before falling back to level depth - so a repo-wide sweep task no longer always beats a dedicated story just for being a task. Tests: CodeLedgerCreditTests.cs (real git fixtures via Process). Commit f7bc6e2.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33164, 'M.TIX-T539', 'ryand', '2026-12-01T08:46:20Z', 'Handoff: new TicketsDb.EnsureIntakeFeature(repo)/SeatInIntake(repo, id) (TicketsDb.Intake.cs): a repo''s first unparented filing auto-creates an ''Intake'' epic + feature (both labelled TicketsDb.IntakeLabel=''intake''); the ticket is linked part-of the feature and labelled TicketsDb.NeedsParentLabel=''needs-parent''. Wired into TicketNewCommand.Execute (DB path only - the legacy pre-migration StoryFile fallback is unchanged) when --parent is omitted and --level isn''t epic, with a stderr-only warning (stdout stays just the new ID, so scripts parsing it aren''t affected); and into GitHubIntake.FileNew(TicketsDb,...) for CI-failure/GitHub-issue intake. MembranesCommand and gaps --apply already always linked a parent, so they needed no change. Tests: IntakeSeatingTests.cs (real CLI process, migrated workspace). Commit 427aa83.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33165, 'AMN2-T27', 'ryand', '2026-12-01T08:52:48Z', 'Handoff: E1''s composition root, recorded (not rebuilt). __main__.py is the CLI (login/imagine/edit/batch): each command builds Job objects, runs batch.Batch with on_downloaded rebuilding gallery.build_gallery''s index.html; __init__.py re-exports Batch, Job, run_batch, connect, NotLoggedIn, Midjourney, build_gallery, fit_to_aspect. Ledger 7/7 in docs/CODE_LEDGER.md (283b0c1). No fresh run needed: closed epic''s pre-existing root (R13/R17); the 207-job GridGame batch is its run.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33166, 'AMN2-T5', 'ryand', '2026-12-01T08:54:03Z', 'Design review (build-up, MAT-T484): taken, with two corrections. (1) Order: the tree''s links win: AMN2-T12 requires AMN2-T13 (and T10, T11, T14), so the smoke doc lands first and v1.0.0 tags a tree that already holds it; the design''s ''T8 then T9'' order is rejected. (2) Owners: the Midjourney login is the owner''s session in MindAttic.Browser''s own profile (AMN-LAW-5), not Vault or MindAttic.Authentication; those two owner rows are rejected.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33167, 'AMN2-T4', 'ryand', '2026-12-01T08:54:03Z', 'Design review (build-up, MAT-T484): taken as written; it matches SPEC E2 and the owner table (MindAttic.Browser path only, Deploy''s R:\MindAttic\Apps layout). Gap proposal (membrane requiring T6, T7, T26) taken through the membrane step rather than filed twice.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33168, 'AMN2-T28', 'ryand', '2026-12-01T08:57:44Z', 'Handoff: the default Midjourney model version is client.DEFAULT_VERSION (''8.2'') only; batch.Batch(version=DEFAULT_VERSION) and __main__''s --version default/help import it. Bump the model by editing client.py alone. Built with compileall; --help and Batch''s signature confirmed unchanged (6e381f8).');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -209589,6 +209671,19 @@ Repo: D:\Projects\MindAttic\Auto.MidjourneyNav (3 references per the epic note).
 - Shared checkout with other live sessions: run `git status` first, stage only your own paths (never `git add -A` / `commit -a`), never commit someone else''s hunks; temp-index commits are based on fetched origin/main.
 - Any artifact or design page is also saved as html/css/js under `docs/design/<name>/`.
 - Story words follow the Prose convention: local seeds via `tools/prose_text.py`, drafts to Prose, agents never publish (RFC 0009, docs/PROSE.md).', '2026-11-29T21:05:44Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T27', '## Why
+
+E1''s three features (submit and collect, resumable batches, gallery) only meet in __main__.py (each command builds Jobs, runs a Batch and rebuilds the gallery on every download) and __init__.py (the package''s one import surface); without this story those two files have no single owner in the tree (R7, R13, R17).', '2026-12-01T08:49:10Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T28', '## Acceptance
+Given the package, when DEFAULT_VERSION in automjnav/client.py changes, then Batch''s default and the CLI''s --version default and help text follow it with no other edit; python -m compileall automjnav builds.
+
+## Why
+The comb found one setting written three times (R7: duplication is debt however small); a model bump today needs three edits and one is easy to miss, so batches and single jobs could silently run different versions.', '2026-12-01T08:49:31Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T29', '## Acceptance
+Given T10, T11 and T14 landed, when `python -c "import automjnav.browser as b; print(b.BROWSER)"` runs on this machine and README.md and docs/*.md are searched, then the printed path exists, the docs give the same default and fallback, every repo path reads D:\Projects\MindAttic\Auto.MidjourneyNav, and no GridGame.Unity name is left where the rename changed it. No Midjourney job is spent.
+
+## Why
+E2''s outcome is ''finds everything where it lives''; each child fixes one location, and only a run across all three shows the tool and its docs agree with each other and with the machine.', '2026-12-01T08:55:16Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T3', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -209597,6 +209692,11 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T3', 'E
 4. When nothing confirmed is left, close this ticket with a one-line count of bugs found and fixed.
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T06:59:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T30', '## Acceptance
+Given pyproject.toml reads 1.0.0, tag v1.0.0 is pushed and docs/setup.md has its Check it works section, when the owner runs that check on the tagged tree, then login reports a user id, one imagine job saves four images and index.html shows them; the note records the job id. It spends exactly one real Midjourney job, so it is an owner step (R9).
+
+## Why
+E3''s outcome is a released 1.0; a version number and a doc are only a release once the documented check passes on the tagged code.', '2026-12-01T08:54:59Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AMN2-T4', '## Design
 
 ### Parts
@@ -236429,7 +236529,11 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T23', 'Gallery
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T24', 'Gallery page', '2026-11-30T14:32:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T25', 'Docs for every use', '2026-11-30T14:32:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T26', 'Follows the GridGame rename', '2026-11-30T14:33:01Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T27', 'One CLI and package surface', '2026-12-01T08:48:34Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T28', 'One default model version', '2026-12-01T08:49:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T29', 'Finds everything where it lives works as one', '2026-12-01T08:54:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T3', 'Exhaustive bughunt', '2026-11-24T06:59:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T30', 'Polish and release 1.0 works as one', '2026-12-01T08:54:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T4', 'Finds everything where it lives', '2026-11-30T18:30:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T5', 'Polish and release 1.0', '2026-11-30T18:30:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('AMN2-T6', 'Browser location', '2026-11-27T10:43:36Z');
@@ -245059,7 +245163,15 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T23', 'level:f
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T24', 'level:story', '2026-11-30T14:32:58Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T25', 'level:story', '2026-11-30T14:32:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T26', 'level:feature', '2026-11-30T14:33:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T27', 'level:story', '2026-12-01T08:48:34Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T27', 'membrane', '2026-12-01T08:48:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T28', 'debt', '2026-12-01T08:49:27Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T28', 'level:story', '2026-12-01T08:49:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T29', 'level:story', '2026-12-01T08:54:06Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T29', 'membrane', '2026-12-01T08:54:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T3', 'level:story', '2026-11-24T06:59:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T30', 'level:story', '2026-12-01T08:54:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T30', 'membrane', '2026-12-01T08:54:16Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T4', 'epic', '2026-11-27T10:43:33Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T4', 'level:epic', '2026-11-27T10:43:33Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AMN2-T5', 'epic', '2026-11-27T10:43:35Z');
@@ -259035,6 +259147,18 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T23', 'AMN2-T15', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T24', 'AMN2-T23', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T25', 'AMN2-T23', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T26', 'AMN2-T4', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T27', 'AMN2-T15', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T27', 'AMN2-T16', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T27', 'AMN2-T20', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T27', 'AMN2-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T28', 'AMN2-T16', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T29', 'AMN2-T26', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T29', 'AMN2-T4', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T29', 'AMN2-T6', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T29', 'AMN2-T7', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T30', 'AMN2-T5', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T30', 'AMN2-T8', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T30', 'AMN2-T9', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T4', 'MS-91', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T5', 'MS-91', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AMN2-T6', 'AMN2-T4', 'part-of', NULL);
@@ -283512,7 +283636,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-90', 2, 'exists', '5.0.0 packages on the local feed', 'Auto.WebNav', 'C:\LocalNuGet\AutoWebNav.WebView2.5.0.0.nupkg', 'pass', '2026-11-27T10:44:55Z', 'C:\LocalNuGet\AutoWebNav.WebView2.5.0.0.nupkg exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-90', 3, 'exists', 'Upgrade guide written', 'Auto.WebNav', 'docs/UPGRADING.md', 'fail', '2026-12-01T03:09:10Z', 'docs/UPGRADING.md isn''t in Auto.WebNav on main at 4fa8364');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 1, 'build', 'python -m compileall automjnav succeeds', 'Auto.MidjourneyNav', NULL, 'pass', '2026-11-30T17:13:08Z', 'Auto.MidjourneyNav on main at 1d9cd2c has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 2, 'exists', 'pyproject.toml at version 1.0.0', 'Auto.MidjourneyNav', 'pyproject.toml', 'pass', '2026-12-01T03:09:10Z', 'pyproject.toml is in Auto.MidjourneyNav on main at 8586fa5');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 2, 'exists', 'pyproject.toml at version 1.0.0', 'Auto.MidjourneyNav', 'pyproject.toml', 'pass', '2026-12-01T08:57:45Z', 'pyproject.toml is in Auto.MidjourneyNav on main at 6e381f8');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-91', 3, 'signoff', 'One live imagine job succeeds from the R: browser (one job only, it costs credits)', 'Auto.MidjourneyNav', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-92', 1, 'build', 'MindAttic.Tickets.slnx builds clean (0 warnings) on main', 'MindAttic.Tickets', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-92', 2, 'signoff', 'The owner signs off Tickets 8.0 as the finished product', 'MindAttic.Tickets', NULL, 'unknown', NULL, NULL);
@@ -286020,6 +286144,9 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (24
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2483, 'MS-165', '2026-12-01T08:05:37Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 5ef2a35)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2484, 'MS-165', '2026-12-01T08:41:01Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 86ef1e4)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2485, 'MS-165', '2026-12-01T08:41:01Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 86ef1e4)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2486, 'MS-91', '2026-12-01T08:52:27Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 283b0c1)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2487, 'MS-91', '2026-12-01T08:54:32Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 9d5498e)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2488, 'MS-91', '2026-12-01T08:57:45Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 6e381f8)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
