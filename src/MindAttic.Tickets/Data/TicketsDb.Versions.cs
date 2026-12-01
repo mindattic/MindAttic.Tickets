@@ -11,10 +11,12 @@ namespace MindAttic.Tickets.Data;
 /// up to the current one. <see cref="Changed"/> names what differs from the version before (<see cref="TicketsDb.VersionFields"/>).
 /// <see cref="Recorded"/>: read from SQL Server's system-versioned tables, every save as it was; false, worked back from the
 /// ticket's history events (the SQLite file, or a server not yet versioned), its links shown as they are now.
-/// <see cref="Assignee"/> and <see cref="Reserved"/> are its work (M.TIX-T134) then.
+/// <see cref="Assignee"/> and <see cref="Reserved"/> are its work (M.TIX-T134) then. <see cref="ClosedBy"/> (M.TIX-T618)
+/// is who closed it when this version is a closed or wont-do one: the session or login that was recorded working it,
+/// or <see cref="TicketsDb.OwnerCloser"/> when nobody was; null for a version that isn't a close.
 /// </summary>
 public sealed record TicketVersion(int Number, DateTime At, string Repo, Ticket Ticket, string Approval, long Priority,
-    IReadOnlyList<Link> Links, IReadOnlyList<string> Changed, bool Recorded, string? Assignee = null, long Reserved = 0);
+    IReadOnlyList<Link> Links, IReadOnlyList<string> Changed, bool Recorded, string? Assignee = null, long Reserved = 0, string? ClosedBy = null);
 
 public sealed partial class TicketsDb
 {
@@ -33,13 +35,19 @@ public sealed partial class TicketsDb
         var (repo, t) = Ticket(id) ?? throw new KeyNotFoundException($"No ticket {id}.");
         var drafts = IsVersioned() ? RecordedVersions(t) : new List<Draft>();
         if (drafts.Count == 0) drafts = VersionsFromEvents(repo, t);
+        // M.TIX-T618: who closed it, as of each version - the latest 'closedBy' event at or before it, read the same way
+        // on both stores (ticket_events isn't system-versioned, so RecordedVersions can't carry it on the Draft itself).
+        var closers = History(t.Id).Where(e => e.Field == ClosedByEvent).Select(e => (At: ParseAt(e.At), e.New)).Where(x => x.At is not null)
+            .OrderBy(x => x.At!.Value).ToList();
+        string? ClosedByAt(DateTime at) => closers.Where(x => x.At!.Value <= at).Select(x => x.New).LastOrDefault();
         var versions = new List<TicketVersion>();
         Draft? last = null;
         foreach (var d in drafts)
         {
             var changed = last is null ? new List<string>() : Changes(last, d);
             if (last is not null && changed.Count == 0) continue; // a save that changed none of it (row_md, updated)
-            versions.Add(new TicketVersion(versions.Count + 1, d.At, d.Repo, d.Ticket, d.Approval, d.Priority, d.Links, changed, d.Recorded, d.Assignee, d.Reserved));
+            var closedBy = d.Ticket.Status is TicketRules.Closed or TicketRules.WontDo ? ClosedByAt(d.At) : null;
+            versions.Add(new TicketVersion(versions.Count + 1, d.At, d.Repo, d.Ticket, d.Approval, d.Priority, d.Links, changed, d.Recorded, d.Assignee, d.Reserved, closedBy));
             last = d;
         }
         return versions;

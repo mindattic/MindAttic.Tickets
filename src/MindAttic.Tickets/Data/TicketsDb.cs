@@ -735,6 +735,14 @@ public sealed partial class TicketsDb : IDisposable
     /// <summary>The history field recorded when a roll-up is withheld for want of a membrane (M.TIX-T630).</summary>
     public const string MembraneMissingEvent = "membrane-missing";
 
+    /// <summary>The history field naming who closed a ticket (M.TIX-T618): the session or login <see cref="Work"/> had it
+    /// working, or <see cref="OwnerCloser"/> when nobody was.</summary>
+    public const string ClosedByEvent = "closedBy";
+
+    /// <summary>What <see cref="ClosedByEvent"/> says closed a ticket nobody was recorded working (M.TIX-T618): the owner
+    /// closing it by hand, not a dispatched agent session.</summary>
+    public const string OwnerCloser = "owner";
+
     /// <summary>A feature or epic <see cref="RollUp"/> left open because the pyramid order isn't met yet (M.TIX-T630): its
     /// <paramref name="Id"/> and why, e.g. a closed membrane still missing among its parts.</summary>
     public sealed record WithheldRollUp(string Id, string Reason);
@@ -842,6 +850,10 @@ public sealed partial class TicketsDb : IDisposable
     {
         var updated = t with { Status = status, Ref = string.IsNullOrWhiteSpace(reference) ? t.Ref : reference.Trim() };
         Exec("UPDATE tickets SET status = $s, ref = $ref WHERE id = $id", null, ("$s", updated.Status), ("$ref", updated.Ref), ("$id", t.Id));
+        // M.TIX-T618: who closed it, so a close by an agent (the session or login ticket_work had it working) can be
+        // told from a close by the owner (nobody recorded working it).
+        var work = Work(t.Id);
+        Event(t.Id, ClosedByEvent, null, work.Session ?? work.Login ?? OwnerCloser);
         return updated;
     }
 
