@@ -160,6 +160,7 @@ public sealed class RoadmapViewModel(string workspaceRoot, DesktopSettings setti
     private IReadOnlyList<RoadmapColumnViewModel> columns = [];
     private IReadOnlyList<RoadmapCrumb> crumbs = [];
     private string status = "Reading the roadmap…";
+    private string notice = "";
     private ICommand? selectCommand, crumbCommand, refreshCommand;
 
     /// <summary>The tree as last read.</summary>
@@ -244,11 +245,39 @@ public sealed class RoadmapViewModel(string workspaceRoot, DesktopSettings setti
             }
             else
             {
-                Status = read.Result.Repos.Count == 0 ? "Nothing is open." : "";
+                Status = read.Result.Repos.Count == 0 ? "Nothing is open." : notice;
+                notice = "";
                 Tree = read.Result;
                 if (pendingOpen is { } open) { pendingOpen = null; Open(open.Repo, open.Id); }
             }
             if (readAgain) { readAgain = false; Load(); }
+        }, CancellationToken.None, TaskContinuationOptions.None, ui);
+    }
+
+    /// <summary>Assigns a row's ticket and every open ticket under it to <paramref name="email"/> (null: unassigns them), off the
+    /// UI thread, as <see cref="TicketsDb.AssignBranch"/> does; the tree is read again after it, and what failed is said.</summary>
+    public void AssignBranch(RoadmapRowViewModel row, string? email)
+    {
+        if (row.Node is not { } node || node.OpenBranch().Count == 0 || SynchronizationContext.Current is null) return;
+        var ui = TaskScheduler.FromCurrentSynchronizationContext();
+        Task.Run(() =>
+        {
+            using var db = TicketsDb.Open(TicketsDb.DefaultPath(workspaceRoot));
+            return db.AssignBranch(node, email);
+        }).ContinueWith(done =>
+        {
+            var log = TicketsLog.For("Roadmap");
+            if (done.Exception is { } ex)
+            {
+                log.Warning(ex.GetBaseException(), "Couldn't assign {Id}'s branch", node.Id);
+                notice = $"Couldn't assign {node.Id}: {ex.GetBaseException().Message}";
+            }
+            else if (done.Result.Count > 0)
+            {
+                foreach (var (id, error) in done.Result) log.Warning("Roadmap assign of {Id} failed: {Error}", id, error);
+                notice = $"{done.Result.Count} of {node.Id}'s branch couldn't be {(email is null ? "unassigned" : "assigned")}: {done.Result[0].Error}";
+            }
+            Load();
         }, CancellationToken.None, TaskContinuationOptions.None, ui);
     }
 

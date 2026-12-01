@@ -40,14 +40,31 @@ public partial class RoadmapWindow : Window
 
     private void Close_Executed(object sender, ExecutedRoutedEventArgs e) => Close();
 
-    /// <summary>A ticket row's right-click: open it in the main window, or copy its id.</summary>
+    /// <summary>A ticket row's right-click: assign it and every open ticket under it to a member, or unassign them (M.TIX-T614),
+    /// open it in the main window, or copy its id.</summary>
     private void Row_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        if (sender is not Button { DataContext: RoadmapRowViewModel { Node: { } node } } button) return;
+        if (sender is not Button { DataContext: RoadmapRowViewModel { Node: { } node } row } button) return;
         e.Handled = true;
         var menu = new ContextMenu { PlacementTarget = button, Placement = e.CursorLeft < 0 ? PlacementMode.Bottom : PlacementMode.MousePoint };
         menu.SetResourceReference(StyleProperty, "MaDropdownMenu");
         AutomationProperties.SetName(menu, $"{node.Id} actions");
+        var tasks = node.OpenTasks == 1 ? "1 task" : $"{node.OpenTasks} tasks";
+        var hasOpen = node.OpenBranch().Count > 0;
+        var assign = Item($"Assign to… ({tasks})");
+        assign.IsEnabled = hasOpen;
+        assign.Click += (_, _) =>
+        {
+            var answer = new Dialogs(this).Ask(new Prompt($"Assign {node.Id} and everything open under it",
+                "Each is approved and then dispatched only on this member's login; a feature or epic waits for its tests once its tasks are done.",
+                "Member's login email", Initial: node.Assignee ?? "", Ok: "Assign"));
+            if (answer is not null && answer.Text.Trim() is { Length: > 0 } email) model.AssignBranch(row, email);
+        };
+        menu.Items.Add(assign);
+        var unassign = Item($"Unassign ({tasks})");
+        unassign.IsEnabled = hasOpen;
+        unassign.Click += (_, _) => model.AssignBranch(row, null);
+        menu.Items.Add(unassign);
         var open = Item($"Open {node.Id}");
         open.Click += async (_, _) => await openTicket(node.Id);
         menu.Items.Add(open);
