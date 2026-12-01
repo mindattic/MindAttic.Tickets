@@ -34,6 +34,38 @@ public static class TicketHandoff
         return null;
     }
 
+    /// <summary>What a handoff carries to open the Roadmap (M.TIX-T542): this, then the repo or ticket id, or nothing.</summary>
+    public const string RoadmapPrefix = "ROADMAP:";
+
+    /// <summary>
+    /// The target after <c>--roadmap</c> (or in <c>--roadmap=TARGET</c>): a repo name or ticket id, trimmed; "" when
+    /// <c>--roadmap</c> is given alone (open where it was left); null when there's no <c>--roadmap</c> or its target isn't a
+    /// plain name (letters, digits, '.', '-', '_', at most 64).
+    /// </summary>
+    public static string? RoadmapArg(IReadOnlyList<string> args)
+    {
+        for (var i = 0; i < args.Count; i++)
+        {
+            var a = args[i];
+            string value;
+            if (a.Equals("--roadmap", StringComparison.OrdinalIgnoreCase))
+                value = i + 1 < args.Count && !args[i + 1].StartsWith("--", StringComparison.Ordinal) ? args[i + 1] : "";
+            else if (a.StartsWith("--roadmap=", StringComparison.OrdinalIgnoreCase)) value = a["--roadmap=".Length..];
+            else continue;
+            value = value.Trim();
+            return value.Length <= 64 && value.All(c => char.IsLetterOrDigit(c) || c is '.' or '-' or '_') ? value : null;
+        }
+        return null;
+    }
+
+    /// <summary>A Roadmap target as (repo, ticket id): a ticket-shaped one (<c>CODE-T123</c>) is a ticket, anything else a repo,
+    /// "" neither.</summary>
+    public static (string? Repo, string? Id) RoadmapTarget(string target) =>
+        target.Length == 0 ? (null, null)
+        : System.Text.RegularExpressions.Regex.IsMatch(target, @"^[A-Z][A-Z0-9]*(\.[A-Z0-9]+)*-T\d+$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant)
+            ? (null, target.ToUpperInvariant()) : (target, null);
+
     /// <summary>Hands <paramref name="id"/> to the open window. False when nothing is listening within <paramref name="timeout"/>.</summary>
     public static bool Send(string id, TimeSpan timeout, string? pipeName = null)
     {
@@ -75,7 +107,7 @@ public static class TicketHandoff
                     TicketsLog.For("Handoff").Warning("A ticket handoff client sent nothing within {Seconds}s: dropped it", ReadTimeout.TotalSeconds);
                     continue;
                 }
-                if (id.Length > 0 && id.Length <= 64) received(id.ToUpperInvariant());
+                if (id.Length > 0 && id.Length <= RoadmapPrefix.Length + 64) received(id.ToUpperInvariant());
             }
             catch (OperationCanceledException) { return; }
             catch (IOException ex)

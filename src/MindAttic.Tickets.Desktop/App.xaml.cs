@@ -12,7 +12,8 @@ namespace MindAttic.Tickets.Desktop;
 /// One window per user: a second start brings the first one forward, handing it its <c>--ticket</c> if it has one
 /// (<see cref="Program"/> does that before this app is built).
 /// <c>--root DIR</c> picks the workspace; <c>--ticket ID</c> selects that ticket and opens its detail pane (the
-/// Orchestrator dashboard's ticket links start it this way, when it isn't on the app bus to ask it there); <c>--high-contrast</c> forces the high-contrast colours (to check them without changing the Windows theme).
+/// Orchestrator dashboard's ticket links start it this way, when it isn't on the app bus to ask it there); <c>--roadmap
+/// [REPO|ID]</c> opens the Roadmap at that repo or ticket (the Orchestrator's Roadmap entry, M.TIX-T542); <c>--high-contrast</c> forces the high-contrast colours (to check them without changing the Windows theme).
 /// </summary>
 public partial class App : Application
 {
@@ -49,12 +50,22 @@ public partial class App : Application
         window.InputBindings.Add(new KeyBinding(model.ShowRoadmapCommand, Key.M, ModifierKeys.Control | ModifierKeys.Shift));
         window.Show();
         window.AttachBus(new AppBusClient()); // the Orchestrator's app bus (M.TIX-T158); harmless when no daemon runs
+        if (TicketHandoff.RoadmapArg(args) is { } roadmapAt) OpenRoadmapAt(window, model, roadmapAt);
 
         _ = TicketHandoff.ListenAsync(id => Dispatcher.BeginInvoke(async () =>
         {
             log.Information("Handed {Ticket} by a second start", id);
-            await window.OpenTicketAsync(id);
+            if (id.StartsWith(TicketHandoff.RoadmapPrefix, StringComparison.Ordinal))
+                OpenRoadmapAt(window, model, id[TicketHandoff.RoadmapPrefix.Length..]);
+            else await window.OpenTicketAsync(id);
         }), stopListening.Token);
+    }
+
+    /// <summary>Opens the Roadmap at a <c>--roadmap</c> target (M.TIX-T542): a repo, a ticket, or "" for where it was left.</summary>
+    private void OpenRoadmapAt(MainWindow owner, MainViewModel model, string target)
+    {
+        var (repo, id) = TicketHandoff.RoadmapTarget(target);
+        ShowRoadmap(owner, model, repo, id);
     }
 
     /// <summary>The Roadmap window (M.TIX-T541): one, opened beside the main window and brought forward when asked again, at

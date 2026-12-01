@@ -4,8 +4,8 @@ using System.Runtime.InteropServices;
 namespace MindAttic.Tickets.Desktop;
 
 /// <summary>
-/// The entry point. One window per user: a second start (the Orchestrator's ticket links run <c>--ticket ID</c>) hands
-/// its ticket to the window already open and brings it forward, before any WPF or theme loads, so a link opens fast;
+/// The entry point. One window per user: a second start (the Orchestrator's ticket links run <c>--ticket ID</c>, its
+/// Roadmap entry <c>--roadmap [REPO|ID]</c>) hands its ticket or Roadmap target to the window already open and brings it forward, before any WPF or theme loads, so a link opens fast;
 /// only the first start builds the app.
 /// </summary>
 public static class Program
@@ -25,7 +25,7 @@ public static class Program
         using var single = new Mutex(true, SingleInstance, out var first);
         if (!first)
         {
-            HandToOpenWindow(TicketHandoff.TicketArg(args));
+            HandToOpenWindow(TicketHandoff.RoadmapArg(args) is { } roadmap ? TicketHandoff.RoadmapPrefix + roadmap : TicketHandoff.TicketArg(args));
             return 0;
         }
         var app = new App();

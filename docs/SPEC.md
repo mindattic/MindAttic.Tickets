@@ -143,6 +143,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - Task M.TIX-T188 — MS-15. As the owner, clicking an epic filters the Queue and Board to that epic.
 - Story M.TIX-T540 — built. The roadmap model (repos > milestones > epics > features > stories with progress, checks and open-task counts, in portfolio order, least done or most open tasks) is computed by the Tickets library from its own store.
 - Story M.TIX-T541 — built. Tickets Desktop shows the drill-down roadmap at parity with the Orchestrator's former page: repo search and three sorts, one column per opened row at any depth, a breadcrumb rail, progress bars, names, ids, child counts and descriptions.
+- Story M.TIX-T542 — built. Other apps open the roadmap at a repo or ticket through Tickets Desktop: `--roadmap [REPO|ID]`, handed to an open window over the single-instance pipe.
 #### F8.2 Execution order — M.TIX-T397 — built (M.TIX-T186, T195)
 
 ### E9. Desktop matches the family — M.TIX-T392 — MS-15
