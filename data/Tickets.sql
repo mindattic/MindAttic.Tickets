@@ -10338,11 +10338,11 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T23', 'KnowYourMech', 23, '2026-11-27', 'feature', 'open', 'A full quiz on the live site works at desktop and phone width', '—', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T24', 'KnowYourMech', 24, '2026-11-27', 'feature', 'open', 'Every ''Mech has a full pool of pictures that don''t give its name away', '—', 23, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T25', 'KnowYourMech', 25, '2026-11-27', 'feature', 'closed', 'Bring every ''Mech''s pool up to 24 images', 'children done', 24, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T26', 'KnowYourMech', 26, '2026-11-27', 'feature', 'open', 'Catch pool images whose name the best-effort text blur missed', '—', 25, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T26', 'KnowYourMech', 26, '2026-11-27', 'feature', 'closed', 'Catch pool images whose name the best-effort text blur missed', 'children done', 25, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T27', 'KnowYourMech', 27, '2026-11-27', 'chore', 'open', 'Run npm run deploy -- --site knowyourmech in MindAttic.Deploy and confirm live index.html, app.js, style.css and data.js match dist/site (the 2026-11-26 deploy predates 0b0c8e1)', '—', 26, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T28', 'KnowYourMech', 28, '2026-11-27', 'chore', 'open', 'Play a full quiz on the live site at desktop and phone width (filters, Another view, idk, scoring, service record, reset) and fix what breaks', '—', 27, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T29', 'KnowYourMech', 29, '2026-11-27', 'chore', 'closed', 'Run tools/harvest.py --only Kintaro,Ice Ferret,Whitworth,Clint to bring their pools (20, 21, 22, 23) to 24 images, then rebuild dist/site (KYM-T27 deploys it)', 'harvest: Sarna file search added; pool.json 63 chassis x 24 = 1512 pictures', 28, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T30', 'KnowYourMech', 30, '2026-11-27', 'chore', 'open', 'Review the pool images for chassis names or labels the RapidOCR blur missed and drop or re-blur them; record exclusions so a re-harvest keeps them out', '—', 29, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T30', 'KnowYourMech', 30, '2026-11-27', 'chore', 'closed', 'Review the pool images for chassis names or labels the RapidOCR blur missed and drop or re-blur them; record exclusions so a re-harvest keeps them out', 'tools/leakcheck.py (resumable); full run 63/63 chassis, 1511 pictures: 3 leaks dropped and excluded (clint-21, nova-07, dire-wolf-20)', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T31', 'KnowYourMech', 31, '2026-11-27', 'feature', 'wont-do', 'MS-32 check #1 (exists) fails: https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'portfolio reset: covered by the milestone''s own tasks; the check passes when they are done (steward does not re-propose a declined check ticket)', 30, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T32', 'KnowYourMech', 32, '2026-11-27', 'feature', 'wont-do', 'MS-32 check #2 (exists) fails: pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'portfolio reset: covered by the milestone''s own tasks; the check passes when they are done (steward does not re-propose a declined check ticket)', 31, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('KYM-T33', 'KnowYourMech', 33, '2026-11-30', 'feature', 'closed', 'The static BattleMech recognition quiz: deck, multiple choice, scoring and record, text-blurred image pool, static build', 'built: index.html, app.js, tools/', 32, NULL);
@@ -15708,6 +15708,14 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T29', 'MindAttic.SpeechRecognition', 29, '2026-11-30', 'feature', 'closed', 'Recognizer contracts, transcript types and the browser microphone capture with VAD', 'built: cf217ad, 498573b (SR-T3, SR-T4)', 28, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T30', 'MindAttic.SpeechRecognition', 30, '2026-11-30', 'feature', 'closed', 'ElevenLabs Scribe realtime, OpenAI Whisper and failover between them', 'built: e937460, 9b42751 (SR-T5, SR-T8)', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T31', 'MindAttic.SpeechRecognition', 31, '2026-11-30', 'feature', 'closed', 'The SignalR relay with binary audio, per-utterance speech metrics, and the docs', 'built: b86f4c8, d90f706, e3455cc, d641517', 30, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T32', 'MindAttic.SpeechRecognition', 32, '2026-12-01', 'feature', 'closed', 'As a consumer, I want each final carry advice on whether to confirm it with the speaker (from its word confidences), so that a low-confidence transcript is checked before it is used', 'cf217ad', 31, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T33', 'MindAttic.SpeechRecognition', 33, '2026-12-01', 'feature', 'closed', 'As a developer, I want a Simulated provider that turns voiced audio into placeholder words with no provider, key or cost, so that the relay and demo run free', 'b86f4c8', 32, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T34', 'MindAttic.SpeechRecognition', 34, '2026-12-01', 'feature', 'closed', 'Built membrane (R13): the DI root and relay options join the providers (F1.2) to the relay, metrics and verification (F1.3); speechtool''s loopback checks prove the joined flow', 'b86f4c8, 9b42751, e937460, e3455cc', 33, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T35', 'MindAttic.SpeechRecognition', 35, '2026-12-01', 'chore', 'open', 'Abstract and rebuild SpeechSessionManager: final-segment enrichment (capture-clock remap, verification, metrics, DTO mapping) moves out of the session lifecycle into its own builder', '—', 34, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T36', 'MindAttic.SpeechRecognition', 36, '2026-12-01', 'fix', 'open', 'The demo refuses paid providers only by the ElevenLabs BaseUri; with Provider=OpenAI or Fallback and a loopback ElevenLabs BaseUri it starts and reaches the real OpenAI endpoint', '—', 35, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T37', 'MindAttic.SpeechRecognition', 37, '2026-12-01', 'chore', 'open', 'Remove (or wire in) the vendored signalr-protocol-msgpack.min.js the demo page never loads, a different SignalR version from the page''s', '—', 36, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T38', 'MindAttic.SpeechRecognition', 38, '2026-12-01', 'feature', 'open', 'Membrane of E2: diarization on the realtime default model (SR-T20) and one final per utterance (SR-T21) meet in the diarization hold; proven in one loopback run before the supervised live check requires it', '—', 37, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T39', 'MindAttic.SpeechRecognition', 39, '2026-12-01', 'feature', 'open', 'Membrane of E3: resume after a relay drop (SR-T23) and the 1.2.0 packages (SR-T24) meet in a host restored from C:\LocalNuGet that survives a dropped connection', '—', 38, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T1', 'MindAttic.Storage', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.MDIA-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T2', 'MindAttic.Storage', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for MediaStreams.CopyAndHashAsync and MediaNaming.SanitizeFileName: hash and length match SHA256 of the source for empty, single-byte, exactly-buffer-size, and multi-buffer payloads, lowercase hex output, bufferSize of 0 or negative falls back to the default, cancellation propagates, a non-seekable source is read once; SanitizeFileName strips directories, replaces invalid chars with _, and returns file for empty/whitespace/dir-only input - these back every upload''s hash and stored file name', '2bc3ccf', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.MDIA-T3', 'MindAttic.Storage', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for AzureBlobUrlSigner user-delegation path (no Azurite needed, mock BlobServiceClient/container via AzureBlobContainerFactory seam): when the blob cannot generate a key SAS, a user-delegation SAS is built with Read permission, Resource b, StartsOn 5 min back, ContentType from the item and the account name; the delegation key is fetched once and reused while it has more than 5 min of validity, refreshed after, and concurrent callers share a single fetch; a null key declines (returns null); PublicRead with PublicBaseUri rebases onto the CDN host keeping the blob path, without it returns the raw blob URI - Entra-configured deployments rely on this branch and it is untested', 'portfolio reset: Azure decommissioned 2026-11-26; Azure signer work is out of scope', 2, NULL);
@@ -195767,6 +195775,95 @@ The owner asked for the Spider-Man 2 move set as the mod''s 2.0 (SPEC E6, MS-155
 ## Acceptance
 
 Given V is mid-air with web wings on and no web, then she glides at a capped sink rate; a web shot ends the glide.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192320, 'SR-T32', '2026-12-01T15:31:50Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192321, 'SR-T32', '2026-12-01T15:31:50Z', 'name', NULL, 'Transcript verification advice');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192322, 'SR-T32', '2026-12-01T15:31:50Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192323, 'SR-T32', '2026-12-01T15:31:50Z', 'link', NULL, 'part-of SR-T31');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192324, 'SR-T31', '2026-12-01T15:31:51Z', 'link', NULL, 'SR-T32 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192325, 'SR-T33', '2026-12-01T15:31:52Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192326, 'SR-T33', '2026-12-01T15:31:52Z', 'name', NULL, 'Simulated no-cost recognizer');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192327, 'SR-T33', '2026-12-01T15:31:52Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192328, 'SR-T33', '2026-12-01T15:31:52Z', 'link', NULL, 'part-of SR-T30');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192329, 'SR-T30', '2026-12-01T15:31:53Z', 'link', NULL, 'SR-T33 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192330, 'SR-T34', '2026-12-01T15:31:54Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192331, 'SR-T34', '2026-12-01T15:31:54Z', 'name', NULL, 'Relay composition and loopback checks');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192332, 'SR-T34', '2026-12-01T15:31:54Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192333, 'KYM-T30', '2026-12-01T15:31:54Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192334, 'KYM-T30', '2026-12-01T15:31:54Z', 'ref', '—', 'tools/leakcheck.py (resumable); full run 63/63 chassis, 1511 pictures: 3 leaks dropped and excluded (clint-21, nova-07, dire-wolf-20)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192335, 'KYM-T26', '2026-12-01T15:31:54Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192336, 'KYM-T26', '2026-12-01T15:31:54Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192337, 'KYM-T26', '2026-12-01T15:31:54Z', 'rollup', NULL, 'KYM-T30');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192338, 'SR-T34', '2026-12-01T15:31:55Z', 'link', NULL, 'part-of SR-T28');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192339, 'SR-T28', '2026-12-01T15:31:55Z', 'link', NULL, 'SR-T34 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192340, 'SR-T35', '2026-12-01T15:31:56Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192341, 'SR-T35', '2026-12-01T15:31:56Z', 'name', NULL, 'Final enrichment apart from sessions');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192342, 'SR-T35', '2026-12-01T15:31:56Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192343, 'SR-T35', '2026-12-01T15:31:57Z', 'link', NULL, 'part-of SR-T31');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192344, 'SR-T31', '2026-12-01T15:31:57Z', 'link', NULL, 'SR-T35 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192345, 'SR-T35', '2026-12-01T15:31:57Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192346, 'SR-T35', '2026-12-01T15:31:58Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192347, 'SR-T36', '2026-12-01T15:31:59Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192348, 'SR-T36', '2026-12-01T15:31:59Z', 'name', NULL, 'Demo spend guard checks every provider');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192349, 'SR-T36', '2026-12-01T15:31:59Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192350, 'SR-T36', '2026-12-01T15:32:00Z', 'link', NULL, 'part-of SR-T31');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192351, 'SR-T31', '2026-12-01T15:32:00Z', 'link', NULL, 'SR-T36 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192352, 'SR-T37', '2026-12-01T15:32:01Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192353, 'SR-T37', '2026-12-01T15:32:01Z', 'name', NULL, 'Unused vendored msgpack protocol');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192354, 'SR-T37', '2026-12-01T15:32:01Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192355, 'SR-T37', '2026-12-01T15:32:01Z', 'link', NULL, 'part-of SR-T31');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192356, 'SR-T31', '2026-12-01T15:32:02Z', 'link', NULL, 'SR-T37 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192357, 'SR-T37', '2026-12-01T15:32:02Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192358, 'SR-T37', '2026-12-01T15:32:03Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192359, 'SR-T13', '2026-12-01T15:32:13Z', 'link', NULL, 'requires SR-T35');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192360, 'SR-T35', '2026-12-01T15:32:13Z', 'link', NULL, 'SR-T13 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192361, 'SR-T25', '2026-12-01T15:32:15Z', 'link', NULL, 'requires SR-T36');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192362, 'SR-T36', '2026-12-01T15:32:15Z', 'link', NULL, 'SR-T25 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192363, 'SR-T38', '2026-12-01T15:33:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192364, 'SR-T38', '2026-12-01T15:33:06Z', 'name', NULL, 'Scribe live correctness works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192365, 'SR-T38', '2026-12-01T15:33:07Z', 'link', NULL, 'part-of SR-T18');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192366, 'SR-T18', '2026-12-01T15:33:07Z', 'link', NULL, 'SR-T38 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192367, 'SR-T38', '2026-12-01T15:33:07Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192368, 'SR-T38', '2026-12-01T15:33:07Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192369, 'SR-T38', '2026-12-01T15:33:08Z', 'link', NULL, 'requires SR-T20');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192370, 'SR-T20', '2026-12-01T15:33:08Z', 'link', NULL, 'SR-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192371, 'SR-T38', '2026-12-01T15:33:09Z', 'link', NULL, 'requires SR-T21');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192372, 'SR-T21', '2026-12-01T15:33:09Z', 'link', NULL, 'SR-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192373, 'SR-T38', '2026-12-01T15:33:10Z', 'link', NULL, 'requires SR-T22');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192374, 'SR-T22', '2026-12-01T15:33:10Z', 'link', NULL, 'SR-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192375, 'SR-T39', '2026-12-01T15:33:11Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192376, 'SR-T39', '2026-12-01T15:33:11Z', 'name', NULL, 'Sessions survive drops works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192377, 'SR-T39', '2026-12-01T15:33:12Z', 'link', NULL, 'part-of SR-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192378, 'SR-T19', '2026-12-01T15:33:12Z', 'link', NULL, 'SR-T39 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192379, 'SR-T39', '2026-12-01T15:33:12Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192380, 'SR-T39', '2026-12-01T15:33:13Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192381, 'SR-T39', '2026-12-01T15:33:14Z', 'link', NULL, 'requires SR-T23');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192382, 'SR-T23', '2026-12-01T15:33:14Z', 'link', NULL, 'SR-T39 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192383, 'SR-T39', '2026-12-01T15:33:16Z', 'link', NULL, 'requires SR-T24');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192384, 'SR-T24', '2026-12-01T15:33:16Z', 'link', NULL, 'SR-T39 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192385, 'SR-T38', '2026-12-01T15:33:50Z', 'link', 'requires SR-T22', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192386, 'SR-T22', '2026-12-01T15:33:50Z', 'link', 'SR-T38 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192387, 'SR-T25', '2026-12-01T15:33:51Z', 'link', NULL, 'requires SR-T38');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192388, 'SR-T38', '2026-12-01T15:33:51Z', 'link', NULL, 'SR-T25 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192389, 'SR-T39', '2026-12-01T15:33:54Z', 'description', NULL, '## Why
+
+E3''s outcome is that a consumer of the packages keeps its session across a drop. Resume (SR-T23) is code in this repo; the release (SR-T24) is what consumers restore. They meet only when a host built from the packed 1.2.0 packages, not the source tree, resumes a session (R6).
+
+## Acceptance
+
+Given a scratch host restoring MindAttic.SpeechRecognition and its AspNetCore package 1.2.0 from `C:\LocalNuGet` alone, when its client drops and reconnects mid-utterance against the loopback fake, then the session id and segment indices continue and no audio is lost. Evidence (R9): that recorded run.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192390, 'SR-T39', '2026-12-01T15:33:56Z', 'summary', 'Sessions survive drops works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E3: resume after a relay drop (SR-T23) and the 1.2.0 packages (SR-T24) meet in a host restored from C:\LocalNuGet that survives a dropped connection (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192391, 'SR-T39', '2026-12-01T15:33:56Z', 'name', 'Sessions survive drops works as one', '1.2.0 resumes from the feed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192392, 'SR-T38', '2026-12-01T15:34:11Z', 'description', NULL, '## Why
+
+SR-T10 and SR-T11 change two halves of one path: which model opens the session and whether `diarize` is asked for (SR-T10), and how a final is held until its diarized version arrives (`HoldForDiarization`, SR-T11''s likely cause). A final is correct only when both are right together: the default model accepts diarize, and each utterance''s diarized final is published once. That joint is neither fix''s (R6). The supervised live check (SR-T22, paid, the owner''s OK) then requires this membrane rather than the reverse (R51).
+
+## Acceptance
+
+Given the fake Scribe server in a mode that accepts diarize on the default model and sends some diarized messages after the hold, when `speechtool` runs a relay check with diarize on, then every utterance yields exactly one final, with speakers, and no final repeats. Evidence (R9): that recorded loopback run.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192393, 'SR-T38', '2026-12-01T15:34:13Z', 'summary', 'Scribe live correctness works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E2: diarization on the realtime default model (SR-T20) and one final per utterance (SR-T21) meet in the diarization hold; proven in one loopback run before the supervised live check requires it (corrected: R51 step (MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192394, 'SR-T38', '2026-12-01T15:34:13Z', 'name', 'Scribe live correctness works as one', 'Diarized finals once, on the default model');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192395, 'SR-T38', '2026-12-01T15:34:15Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (192396, 'SR-T39', '2026-12-01T15:34:15Z', 'approval', 'proposed', 'approved');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -203564,6 +203661,10 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T3', 'approved', 884, '2026-11-20T22:53:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T30', 'approved', 0, '2026-11-30T07:24:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T31', 'approved', 0, '2026-11-30T07:24:30Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T35', 'approved', 0, '2026-12-01T15:31:57Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T37', 'approved', 0, '2026-12-01T15:32:02Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T38', 'approved', 0, '2026-12-01T15:34:15Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T39', 'approved', 0, '2026-12-01T15:34:15Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T4', 'approved', 883, '2026-11-20T22:53:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T5', 'approved', 882, '2026-11-20T22:53:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('SR-T6', 'approved', 881, '2026-11-20T22:53:31Z', NULL);
@@ -211769,6 +211870,11 @@ HostProject binaries (2026-11-06 22:46) are current: no commit has touched Plugi
 To close: on a quiet machine (free RAM 8 GB or more, R: idle), run
 `D:\Projects\MindAttic\Unreal.Shared\tools\Start-Headless.ps1 -Project D:\Projects\MindAttic\Unreal.Shared\tests\HostProject\HostProject.uproject -NullRhi -Wait -StopAfterReady -TimeoutSeconds 900`
 (add `-LocalDataCachePath=<a folder on a fast disk>` to take Zen and the local DDC off R: if R: is still busy). Proof, in tests\HostProject\Saved\Logs\HostProject-Headless.log: the `Headless on (--headless)` line and exactly one line whose message is `MINDATTIC_HEADLESS_READY HostProject`. Record both lines in the close note.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33237, 'KYM-T30', 'ryand', '2026-12-01T15:31:55Z', 'Handoff: full review done with the resumable leakcheck (per chassis, results in git-ignored dist/leakcheck.json, stops under 2 GB free). 63/63 chassis read; 2 more own-name leaks found and confirmed by eye: nova-07 (base label ''Nova'') and dire-wolf-20 (base label ''DAISHI''), both painted minis from one Flickr account (cannonfodr) whose base labels the blur missed. With clint-21 from the first run, 3 pictures dropped; their pages are in sources.json excludedPages. Clint, Nova and Dire Wolf are at 23: KYM-T41''s re-harvest tops them up and proves the exclusions hold.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33238, 'SR-T11', 'ryand', '2026-12-01T15:32:16Z', 'Comb (MAT-T484), reading only: the duplicate is almost certainly in ElevenLabsScribeSession.cs, not the hub. HoldForDiarization starts a timer that flushes after DiarizationHold (2 s) whether or not the diarized message came; when diarized_transcript arrives after the flush, DiarizedFrom finds nothing held and publishes the segment again: the same final about 2 s apart. Also, a diarized message arriving first lets the orphan timer pop the next held segment early. Fix: match held segments to diarized messages by sequence, publish once, drop or replace late arrivals; FakeScribeServer.cs needs a late-diarized mode to reproduce it.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33239, 'SR-T10', 'ryand', '2026-12-01T15:32:16Z', 'Comb (MAT-T484): ElevenLabsScribeOptions.ModelId still defaults to scribe_v2_realtime; ElevenLabsScribeRecognizer.BuildUri adds diarize=true whatever the model; FakeScribeServer.cs does not reject diarize on v2, so the fake cannot reproduce the failure. Files: those three and the README.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33240, 'SR-T26', 'ryand', '2026-12-01T15:32:17Z', 'Comb (MAT-T484): versions today are core 1.0.0, AspNetCore 1.1.0, npm package.json 1.0.0 with a matching VERSION in web/src/index.ts. This task names only the two NuGet packages; say whether the npm package moves to 1.2.0 too.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33241, 'SR-T8', 'ryand', '2026-12-01T15:32:17Z', 'Comb (MAT-T484): the summary overclaims: there is no whisper.cpp path (only a BaseUri override) and the default model is whisper-1, not gpt-4o-transcribe. The SPEC''s evidence line should say so.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -237280,6 +237386,66 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T3', '**D
 docs/SOCRATIC_PLATFORM.md in Gadfly is the plan this ticket implements; read it first.
 
 Milestone 2 of the Socratic exam platform (GAD-T25).', '2026-11-20T21:50:22Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T32', '## Why
+
+The comb (MAT-T484) read `TranscriptVerification.cs`: it turns word confidences into "is this what you said?" advice (built for Gadfly''s confirmation step, cf217ad). History credited it to SR-T3 (contracts), whose summary does not cover it (R12); no story did.
+
+## Acceptance
+
+Given a final whose lowest word confidence is under the configured threshold, when the relay sends it, then it carries the advice to confirm, and a confident final does not.', '2026-12-01T15:31:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T33', '## Why
+
+The comb (MAT-T484) read `Providers/Simulated/SimulatedSpeechRecognizer.cs`: a third provider (energy-based placeholder words), the demo''s default and the reason the demo costs nothing. History credited it to SR-T6 (the relay); it belongs with the providers (F1.2) and no story covered it (R12).
+
+## Acceptance
+
+Given Provider=Simulated, when voiced audio arrives, then placeholder partials and finals are produced with no network call.', '2026-12-01T15:31:52Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T34', '## Why
+
+The comb (MAT-T484) read the wiring: `AspNetCore/ServiceCollectionExtensions.cs` (DI, hub mapping, the recognizer factory choosing a provider and wiring its key configuration) and `AspNetCore/SpeechRecognitionRelayOptions.cs` (provider, key names, relay limits, verification and metrics thresholds) join the closed epic''s features F1.2 (SR-T5, SR-T8, the Simulated provider) and F1.3 (SR-T6, SR-T16, SR-T7, verification). The `speechtool` CLI (`tools/.../Program.cs` with the shared `TestAudio.cs` fixture) runs the joined flow against loopback fakes. History credited them to SR-T8 and SR-T16 (R12). A closed epic''s composition root is its built membrane (R13).
+
+## Acceptance
+
+Given the relay added to a host with each provider in turn against the loopback fakes, when `speechtool` runs its checks, then audio in yields partials and finals out with metrics and verification for every provider, and failover replays unanswered audio.', '2026-12-01T15:31:54Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T35', '## Why
+
+The comb (MAT-T484) found `AspNetCore/SpeechSessionManager.cs` holding two concerns: the session lifecycle per connection (SR-T6, SR-T16) and `BuildFinal`, which remaps to the capture clock, adds verification advice and metrics and maps to the wire shape (R7). SR-T13 (resume after a drop) rewrites the lifecycle and should not also carry the enrichment.
+
+## What to abstract and rebuild
+
+A `FinalSegmentBuilder` owns the enrichment; the manager calls it. No behaviour change.
+
+## Acceptance
+
+Given `speechtool` relay checks against the loopback fakes, when they run, then the finals carry the same timeline, verification and metrics as before, and `SpeechSessionManager.cs` holds no enrichment.', '2026-12-01T15:31:56Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T36', '## Why
+
+The comb (MAT-T484) read `demo/.../Program.cs`: the SR-LAW-4 guard checks only `MindAttic:SpeechRecognition:ElevenLabs:BaseUri`. With `Provider=OpenAI` or `Fallback` and a loopback ElevenLabs BaseUri the guard passes while OpenAI still points at `https://api.openai.com/`: paid spend without the owner''s OK.
+
+## Acceptance
+
+Given any non-Simulated provider without `Demo:AllowLiveProvider`, when the demo starts, then it refuses unless every endpoint that provider can reach (ElevenLabs and OpenAI base URIs, through failover) is loopback.', '2026-12-01T15:31:59Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T37', '## Why
+
+The comb (MAT-T484) found `demo/.../lib/voice/signalr/signalr-protocol-msgpack.min.js` (11.0.0) unused: the demo page loads JSON SignalR 8.0.7 from a CDN. Unused vendored code drifts unnoticed.
+
+## Acceptance
+
+Given the change, when the demo page loads, then it either uses the vendored MessagePack protocol at a matching SignalR version or the file is gone and the README points to the package.', '2026-12-01T15:32:01Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T38', '## Why
+
+SR-T10 and SR-T11 change two halves of one path: which model opens the session and whether `diarize` is asked for (SR-T10), and how a final is held until its diarized version arrives (`HoldForDiarization`, SR-T11''s likely cause). A final is correct only when both are right together: the default model accepts diarize, and each utterance''s diarized final is published once. That joint is neither fix''s (R6). The supervised live check (SR-T22, paid, the owner''s OK) then requires this membrane rather than the reverse (R51).
+
+## Acceptance
+
+Given the fake Scribe server in a mode that accepts diarize on the default model and sends some diarized messages after the hold, when `speechtool` runs a relay check with diarize on, then every utterance yields exactly one final, with speakers, and no final repeats. Evidence (R9): that recorded loopback run.', '2026-12-01T15:34:11Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T39', '## Why
+
+E3''s outcome is that a consumer of the packages keeps its session across a drop. Resume (SR-T23) is code in this repo; the release (SR-T24) is what consumers restore. They meet only when a host built from the packed 1.2.0 packages, not the source tree, resumes a session (R6).
+
+## Acceptance
+
+Given a scratch host restoring MindAttic.SpeechRecognition and its AspNetCore package 1.2.0 from `C:\LocalNuGet` alone, when its client drops and reconnects mid-utterance against the loopback fake, then the session id and segment indices continue and no audio is lost. Evidence (R9): that recorded run.', '2026-12-01T15:33:54Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('SR-T4', '**Done when:** a demo page shows level and speech/silence segments live; `npm run build` clean.
 
 docs/SOCRATIC_PLATFORM.md in Gadfly is the plan this ticket implements; read it first.
@@ -246853,6 +247019,14 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T29', 'Contracts
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T3', 'Recognizer contracts', '2026-11-20T21:50:22Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T30', 'Providers and failover', '2026-11-30T07:24:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T31', 'Relay, metrics and docs', '2026-11-30T07:24:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T32', 'Transcript verification advice', '2026-12-01T15:31:50Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T33', 'Simulated no-cost recognizer', '2026-12-01T15:31:52Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T34', 'Relay composition and loopback checks', '2026-12-01T15:31:54Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T35', 'Final enrichment apart from sessions', '2026-12-01T15:31:56Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T36', 'Demo spend guard checks every provider', '2026-12-01T15:31:59Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T37', 'Unused vendored msgpack protocol', '2026-12-01T15:32:01Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T38', 'Diarized finals once, on the default model', '2026-12-01T15:34:13Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T39', '1.2.0 resumes from the feed', '2026-12-01T15:33:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T4', 'Browser mic capture and VAD', '2026-11-20T21:50:25Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T5', 'ElevenLabs Scribe provider', '2026-11-20T21:50:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('SR-T6', 'ASP.NET Core relay and demo', '2026-11-20T21:50:33Z');
@@ -259472,6 +259646,18 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T29', 'level:fea
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T3', 'level:story', '2026-11-30T07:24:32Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T30', 'level:feature', '2026-11-30T07:24:28Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T31', 'level:feature', '2026-11-30T07:24:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T32', 'level:story', '2026-12-01T15:31:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T33', 'level:story', '2026-12-01T15:31:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T34', 'level:story', '2026-12-01T15:31:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T35', 'debt', '2026-12-01T15:31:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T35', 'level:story', '2026-12-01T15:31:56Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T36', 'level:story', '2026-12-01T15:31:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T37', 'debt', '2026-12-01T15:32:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T37', 'level:task', '2026-12-01T15:32:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T38', 'level:story', '2026-12-01T15:33:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T38', 'membrane', '2026-12-01T15:33:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T39', 'level:story', '2026-12-01T15:33:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T39', 'membrane', '2026-12-01T15:33:13Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T4', 'level:story', '2026-11-30T07:24:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T5', 'level:story', '2026-11-30T07:24:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('SR-T6', 'level:story', '2026-11-30T07:24:39Z');
@@ -276118,6 +276304,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('SGS-T9', 'SGS-T3', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T10', 'SR-T20', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T11', 'SR-T21', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T13', 'SR-T23', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T13', 'SR-T35', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T16', 'SR-T31', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T18', 'MS-47', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T19', 'MS-47', 'part-of', NULL);
@@ -276136,6 +276323,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T24', 'SR-T23', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T25', 'SR-T10', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T25', 'SR-T11', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T25', 'SR-T22', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T25', 'SR-T36', 'requires', 'The live check runs through the demo with AllowLiveProvider; the guard must cover every provider first (MAT-T484)');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T25', 'SR-T38', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T26', 'SR-T24', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T29', 'SR-T28', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T3', 'GAD-T25', 'related', NULL);
@@ -276145,6 +276334,18 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T3', 'SR-T29', 'part-
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T3', 'SR-US-A1', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T30', 'SR-T28', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T31', 'SR-T28', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T32', 'SR-T31', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T33', 'SR-T30', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T34', 'SR-T28', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T35', 'SR-T31', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T36', 'SR-T31', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T37', 'SR-T31', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T38', 'SR-T18', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T38', 'SR-T20', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T38', 'SR-T21', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T39', 'SR-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T39', 'SR-T23', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T39', 'SR-T24', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T4', 'GAD-T25', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T4', 'MS-3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('SR-T4', 'SR-T2', 'requires', NULL);
@@ -287286,8 +287487,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T15:10:45Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6a53f03');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T15:10:46Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6a53f03');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T15:35:40Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 4622eb4');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T15:35:41Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 4622eb4');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T11:11:07Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T11:11:08Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
@@ -287350,8 +287551,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 2, 'exists', '.publish-state.json records 7.0.0 as the last published version', 'Mods.MechWarrior5.SaveEditor', '.publish-state.json', 'pass', '2026-12-01T03:11:05Z', '.publish-state.json is in Mods.MechWarrior5.SaveEditor on main at 98043ef');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 3, 'signoff', 'Owner confirms both NexusMods pages serve 7.0.0, out of quarantine', 'Mods.MechWarrior5.SaveEditor', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-31', 4, 'signoff', 'An editor-written save loads in MechWarrior 5: Mercenaries and in MechWarrior 5: Clans', 'Mods.MechWarrior5.SaveEditor', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 1, 'exists', 'https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'KnowYourMech', 'https://mindattic.com/knowyourmech/', 'fail', '2026-12-01T11:22:45Z', 'https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at a093668');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 2, 'exists', 'pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'KnowYourMech', 'pool.json', 'fail', '2026-12-01T11:22:45Z', 'pool.json isn''t in KnowYourMech on main at a093668');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 1, 'exists', 'https://mindattic.com/knowyourmech/ serves the build of main (dist/site)', 'KnowYourMech', 'https://mindattic.com/knowyourmech/', 'fail', '2026-12-01T15:32:08Z', 'https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at 83c54a3');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 2, 'exists', 'pool.json holds at least 24 images for each of the 63 ''Mechs in mechs.json', 'KnowYourMech', 'pool.json', 'fail', '2026-12-01T15:32:08Z', 'pool.json isn''t in KnowYourMech on main at 83c54a3');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-32', 3, 'signoff', 'Owner plays a full quiz on the live site on desktop and phone', 'KnowYourMech', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-33', 1, 'build', 'MediaButler.slnx builds clean on main', 'MediaButler', NULL, 'pass', '2026-11-30T17:33:38Z', 'MediaButler on main at 7fc0bf2 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-33', 2, 'exists', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe and MediaButler.Wpf.exe', 'MediaButler', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe', 'pass', '2026-11-27T10:17:45Z', 'R:\MindAttic\Apps\MediaButler\Release\mediabutler.exe exists');
@@ -287512,7 +287713,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-82', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.Overworld\Release holds a player that launches', 'Unity.Rea.Overworld', 'R:\MindAttic\Apps\Unity.Rea.Overworld\Release', 'fail', '2026-11-27T10:42:21Z', 'R:\MindAttic\Apps\Unity.Rea.Overworld\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-82', 3, 'signoff', 'The owner plays the Release player end to end: walk the world, use items, run the quests, fight a battle, sleep', 'Unity.Rea.Overworld', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-83', 1, 'build', 'tools/package.ps1 builds dist/WebSlinger-<version>.zip clean on main', 'Mods.Cyberpunk2077.WebSlinger', NULL, 'pass', '2026-11-30T17:26:28Z', 'Mods.Cyberpunk2077.WebSlinger on main at 0975c53 has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-83', 2, 'exists', 'WebSlinger file live on its Nexus Mods page', 'Mods.Cyberpunk2077.WebSlinger', 'nexus.json', 'fail', '2026-12-01T03:11:16Z', 'nexus.json isn''t in Mods.Cyberpunk2077.WebSlinger on main at 15af3bd');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-83', 2, 'exists', 'WebSlinger file live on its Nexus Mods page', 'Mods.Cyberpunk2077.WebSlinger', 'nexus.json', 'fail', '2026-12-01T15:30:17Z', 'nexus.json isn''t in Mods.Cyberpunk2077.WebSlinger on main at f7aed5a');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-83', 3, 'signoff', 'Owner swings, wall-runs, wall-jumps and latches head-on onto a wall in game on the published build', 'Mods.Cyberpunk2077.WebSlinger', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-84', 1, 'build', 'tools/test.ps1 -Compile compiles Core, Runtime and Editor clean', 'UnityRonin', NULL, 'pass', '2026-11-28T05:06:55Z', 'UnityRonin on main at d69fbe3 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-84', 2, 'harness', 'tools/autoplay.ps1 self-play tour exits PASS', 'UnityRonin', 'tools/autoplay.ps1', 'unknown', NULL, NULL);
@@ -290149,6 +290350,11 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (25
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2582, 'MS-165', '2026-12-01T15:10:45Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 6a53f03)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2583, 'MS-165', '2026-12-01T15:10:46Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 6a53f03)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2584, 'MS-52', '2026-12-01T15:18:40Z', 'check-result', '#2 fail', '#2 fail (https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZ isn''t in Mods.GTFO.EZ on main at 86567cc)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2585, 'MS-83', '2026-12-01T15:30:17Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.WebSlinger on main at f7aed5a)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2586, 'MS-32', '2026-12-01T15:32:08Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/knowyourmech isn''t in KnowYourMech on main at 83c54a3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2587, 'MS-32', '2026-12-01T15:32:08Z', 'check-result', '#2 fail', '#2 fail (pool.json isn''t in KnowYourMech on main at 83c54a3)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2588, 'MS-165', '2026-12-01T15:35:40Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 4622eb4)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2589, 'MS-165', '2026-12-01T15:35:41Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 4622eb4)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
