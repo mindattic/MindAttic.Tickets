@@ -253,7 +253,7 @@ public sealed class MilestoneTests
         db.AddMilestoneCheck("MS-1", "signoff", "Owner signs off");
 
         var dump = db.Dump();
-        Assert.That(dump, Does.Contain("INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by) VALUES ('MS-1', 1, 'Ship alpha', 'the goal', 1, 'planned', '"));
+        Assert.That(dump, Does.Contain("INSERT INTO milestones (id, number, name, goal, ordinal, state, created, updated, activated, reached, reached_by, design) VALUES ('MS-1', 1, 'Ship alpha', 'the goal', 1, 'planned', '"));
         Assert.That(dump, Does.Contain("INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-1', 'Alpha');"));
         Assert.That(dump, Does.Contain("INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-1', 1, 'signoff', 'Owner signs off', NULL, NULL, 'unknown', NULL, NULL);"));
         Assert.That(dump, Does.Contain("INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (1, 'MS-1', '"));
