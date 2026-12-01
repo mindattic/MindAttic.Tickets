@@ -801,8 +801,10 @@ public sealed class TicketCliTests
         Assert.That(Run("repos", "renames").Out, Does.Contain("Old").And.Contain("New").And.Contain("folder renamed"));
         Assert.That(Run("ticket", "show", "OL-T1", "--json").Out, Does.Contain("\"repo\": \"New\""));
 
-        // A ticket command naming the old folder still finds the (now renamed) repo.
-        Assert.That(Run("ticket", "new", "--repo", "Old", "--type", "fix", "--summary", "two").Out.Trim(), Is.EqualTo("OL-T2"));
+        // A ticket command naming the old folder still finds the (now renamed) repo. OL-T2 is seated under
+        // New's Intake (M.TIX-T539, since this call names no --parent), which prints a seating notice as a
+        // second output line.
+        Assert.That(Run("ticket", "new", "--repo", "Old", "--type", "fix", "--summary", "two").Out.Split('\n')[0].Trim(), Is.EqualTo("OL-T2"));
         Assert.That(Run("db", "check").Code, Is.Zero);
 
         Assert.That(Run("repos", "rename", "Nope", "Whatever", "--reason", "x").Code, Is.Not.Zero);
