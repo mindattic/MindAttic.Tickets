@@ -31,7 +31,7 @@ public sealed partial class TicketsDb
     /// by both ends; they're read separately.</summary>
     private static readonly (string Table, string Column)[] TicketKeyed =
         [("tickets", "id"), ("ticket_names", "ticket_id"), ("ticket_descriptions", "ticket_id"), ("ticket_labels", "ticket_id"),
-         ("ticket_queue", "ticket_id"), ("ticket_work", "ticket_id")];
+         ("ticket_queue", "ticket_id"), ("ticket_work", "ticket_id"), ("ticket_scope", "ticket_id")];
 
     private static readonly string[] VersionedTables = [.. TicketKeyed.Select(t => t.Table), "ticket_notes", "links"];
 

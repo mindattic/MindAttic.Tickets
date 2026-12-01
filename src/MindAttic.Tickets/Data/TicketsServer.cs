@@ -403,6 +403,11 @@ public sealed class TicketsServer(string connectionString)
             milestone_id nvarchar(64) COLLATE {NoCase} NOT NULL, item nvarchar(450) COLLATE {NoCase} NOT NULL, at nvarchar(64) NOT NULL,
             proposed_by nvarchar(450) NULL, PRIMARY KEY (milestone_id, item));
         """,
+        $"""
+        CREATE TABLE ticket_scope (
+            ticket_id nvarchar(450) COLLATE {NoCase} NOT NULL PRIMARY KEY, agent nvarchar(450) NOT NULL, since nvarchar(64) NOT NULL);
+        CREATE INDEX ticket_scope_by_agent ON ticket_scope (agent);
+        """,
     ];
 
     /// <summary>The indexes added to tables made before them (schema 11, M.TIX-T412): table, name, and the columns as
@@ -510,7 +515,7 @@ public sealed class TicketsServer(string connectionString)
         ["ticket_descriptions"] = ["ticket_id"], ["ticket_names"] = ["ticket_id"], ["ticket_labels"] = ["ticket_id", "label"],
         ["repo_renames"] = ["seq"], ["id_history"] = ["seq"], ["saved_filters"] = ["name"], ["milestones"] = ["id"],
         ["milestone_repos"] = ["milestone_id", "repo"], ["milestone_checks"] = ["milestone_id", "number"], ["milestone_events"] = ["seq"],
-        ["milestone_pending"] = ["milestone_id", "item"],
+        ["milestone_pending"] = ["milestone_id", "item"], ["ticket_scope"] = ["ticket_id"],
     };
 
     /// <summary>The days of changes the server keeps when none is set.</summary>

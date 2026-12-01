@@ -159,6 +159,7 @@ app.Configure(config =>
     config.AddCommand<ReasonCommand>("reason").WithDescription("Architecture pass on a container: one model (through Legion) designs how its children fit from them, its SPEC section and the ECOSYSTEM owner table, written to its description's '## Design' (--dry-run prints it, --prompt-only shows the prompt) (M.TIX-T549).");
     config.AddCommand<GapsCommand>("gaps").WithDescription("Find the stories missing between a container's (or repo's) children: missing requires links, the membrane that joins them, acceptance no child covers; --apply files the stories as proposed tickets for the owner to approve (M.TIX-T550).");
     config.AddCommand<ViewCommand>("view").WithDescription("Open a read-only page of every repo's stories and tickets in MindAttic.Browser.");
+    config.AddCommand<ScopeCommand>("scope").WithDescription("Bind tickets to one CLI agent: scope <AGENT> <ID>...; the queue and allocation ('ticket queue --agent') never hand that CLI anything outside its scope, and no other CLI closes a ticket inside it. --clear releases them (refused for one scoped to someone else, unless AGENT is left out); with no IDs, lists what's scoped (M.TIX-T625).");
 });
 
 MindAttic.Tickets.Cli.TicketsLog.Start("Cli");

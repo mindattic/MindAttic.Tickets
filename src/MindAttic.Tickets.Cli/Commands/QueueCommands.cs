@@ -14,6 +14,10 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
         [Description("Only this repo. Default: every repo.")]
         public string? Repo { get; init; }
 
+        [CommandOption("--agent <NAME>")]
+        [Description("Only tickets this agent may work: unscoped ones, and ones scoped to it (tickets scope); one scoped to a different agent is left out (M.TIX-T625). Default: every open ticket, scoped or not.")]
+        public string? Agent { get; init; }
+
         [CommandOption("--json")]
         public bool Json { get; init; }
     }
@@ -21,7 +25,7 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
     public override int Execute(CommandContext context, Settings settings)
     {
         using var db = Db.Open(settings);
-        var rows = db.Queue(settings.Repo);
+        var rows = db.Queue(settings.Repo, settings.Agent);
         if (settings.Json)
         {
             // Assignee, reservation, prerequisites and the session working it: what the Orchestrator reads to run the work (M.TIX-T134).
@@ -34,20 +38,21 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
                     repo = x.Repo, id = x.Ticket.Id, name = x.Name, caption = x.Caption, date = x.Ticket.Date,
                     weight = x.Weight?.Value ?? 0, why = x.Weight?.Why ?? "", type = x.Ticket.Type,
                     approval = x.Approval, priority = x.Priority, estimate = x.Estimate, summary = x.Ticket.Summary, @ref = x.Ticket.Ref,
-                    assignee = w.Assignee, reserved = w.Reserved, requires = db.Requires(x.Ticket.Id),
+                    assignee = w.Assignee, reserved = w.Reserved, requires = db.Requires(x.Ticket.Id), scope = x.Scope,
                     working = w.IsWorking ? new { login = w.Login, session = w.Session, since = w.Since } : null,
                 };
             }), new JsonSerializerOptions { WriteIndented = true }));
             return 0;
         }
-        var table = new Table().Border(TableBorder.Rounded).AddColumns("#", "Priority", "Weight", "Estimate", "Approval", "ID", "Type", "Name");
+        var table = new Table().Border(TableBorder.Rounded).AddColumns("#", "Priority", "Weight", "Estimate", "Approval", "ID", "Type", "Name", "Scope");
         var n = 0;
         foreach (var x in rows)
             table.AddRow((++n).ToString(System.Globalization.CultureInfo.InvariantCulture), x.Priority.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 // Its graph weight and why (M.TIX-T316): "30 · unblocks 2 tickets in 2 repos".
                 x.Weight is { Value: > 0 } w ? $"{w.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)} [grey]· {Output.Esc(w.Why)}[/]" : "[grey]0[/]",
                 x.Estimate is { } e ? TokenText.Format(e) : "[grey]—[/]",
-                Output.Esc(x.Approval), Output.Esc(x.Ticket.Id), Output.Esc(x.Ticket.Type), Output.Name(x.Name, x.Ticket.Summary));
+                Output.Esc(x.Approval), Output.Esc(x.Ticket.Id), Output.Esc(x.Ticket.Type), Output.Name(x.Name, x.Ticket.Summary),
+                x.Scope is { } sc ? Output.Esc(sc) : "[grey]—[/]");
         AnsiConsole.Write(table);
         AnsiConsole.MarkupLine($"[grey]{rows.Count} open ticket(s)[/]");
         return 0;

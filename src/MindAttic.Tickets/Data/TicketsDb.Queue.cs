@@ -7,7 +7,7 @@ namespace MindAttic.Tickets.Data;
 /// its effort estimate in tokens (M.TIX-T75; null while it has none), which orders tickets of one priority smallest first, and its
 /// friendly name (M.TIX-T313; null while it has none), and its graph weight (M.TIX-T316), which orders tickets of one priority
 /// heaviest first.</summary>
-public sealed record QueueEntry(string Repo, Ticket Ticket, string Approval, long Priority, long? Estimate = null, string? Name = null, GraphWeight? Weight = null)
+public sealed record QueueEntry(string Repo, Ticket Ticket, string Approval, long Priority, long? Estimate = null, string? Name = null, GraphWeight? Weight = null, string? Scope = null)
 {
     /// <summary>"ID · name" (or the summary cut short when it has no name): how lists and the Orchestrator's header name it.</summary>
     public string Caption => TicketsDb.Caption(Ticket.Id, Name, Ticket.Summary);
@@ -26,11 +26,16 @@ public sealed partial class TicketsDb
     /// author's word always wins), then heaviest graph weight (M.TIX-T316: what most other open work, across the most repos,
     /// waits on), then smallest estimate (M.TIX-T75; those without one after those with), then oldest. Weights are worked out
     /// from the whole graph on every call, so a link or close moves the order at once (no cached weight to go stale).
+    /// With <paramref name="agent"/>, a ticket bound to a different agent (M.TIX-T625, <see cref="SetScope"/>) is left out:
+    /// the queue and allocation never hand a CLI anything outside its own scope. Without it, every open ticket shows,
+    /// scoped or not (the whole-workspace view, e.g. Tickets Desktop's Queue tab).
     /// </summary>
-    public IReadOnlyList<QueueEntry> Queue(string? repo = null)
+    public IReadOnlyList<QueueEntry> Queue(string? repo = null, string? agent = null)
     {
         var weights = GraphWeights();
-        var rows = QueueRows(repo).Select(q => q with { Weight = weights.GetValueOrDefault(q.Ticket.Id) ?? GraphWeight.None(q.Ticket.Id) });
+        var rows = QueueRows(repo)
+            .Where(q => agent is null || q.Scope is null || string.Equals(q.Scope, agent, StringComparison.OrdinalIgnoreCase))
+            .Select(q => q with { Weight = weights.GetValueOrDefault(q.Ticket.Id) ?? GraphWeight.None(q.Ticket.Id) });
         return GraphWeight.Order(rows, q => q.Priority, q => q.Weight!.Value);
     }
 
@@ -40,12 +45,14 @@ public sealed partial class TicketsDb
 
     private IReadOnlyList<QueueEntry> QueueRows(string? repo) =>
         [.. Rows(
-            "SELECT t.repo, t.id, t.date, t.type, t.status, t.summary, t.ref, COALESCE(q.approval, 'proposed'), COALESCE(q.priority, 0), q.estimate, n.name " +
+            "SELECT t.repo, t.id, t.date, t.type, t.status, t.summary, t.ref, COALESCE(q.approval, 'proposed'), COALESCE(q.priority, 0), q.estimate, n.name, s.agent " +
             // Without case, as ticket_queue.ticket_id's own collation compares: said here so SQL Server joins it the same way.
             "FROM tickets t LEFT JOIN ticket_queue q ON q.ticket_id = t.id COLLATE NOCASE LEFT JOIN ticket_names n ON n.ticket_id = t.id COLLATE NOCASE " +
+            "LEFT JOIN ticket_scope s ON s.ticket_id = t.id COLLATE NOCASE " +
             "WHERE t.status = 'open' AND ($r IS NULL OR t.repo = $r COLLATE NOCASE) " +
             "ORDER BY COALESCE(q.priority, 0) DESC, CASE WHEN q.estimate IS NULL THEN 1 ELSE 0 END, q.estimate, t.date, t.repo COLLATE NOCASE, t.ordinal",
-            r => new QueueEntry(r.GetString(0), ReadTicket(r, 1), r.GetString(7), r.GetInt64(8), r.IsDBNull(9) ? null : r.GetInt64(9), r.IsDBNull(10) ? null : r.GetString(10)),
+            r => new QueueEntry(r.GetString(0), ReadTicket(r, 1), r.GetString(7), r.GetInt64(8), r.IsDBNull(9) ? null : r.GetInt64(9), r.IsDBNull(10) ? null : r.GetString(10),
+                Scope: r.IsDBNull(11) ? null : r.GetString(11)),
             ("$r", repo))];
 
 

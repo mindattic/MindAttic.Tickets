@@ -312,6 +312,11 @@ public sealed partial class TicketsDb : IDisposable
             CREATE TABLE IF NOT EXISTS milestone_pending (
                 milestone_id TEXT NOT NULL COLLATE NOCASE, item TEXT NOT NULL COLLATE NOCASE, at TEXT NOT NULL, proposed_by TEXT,
                 PRIMARY KEY (milestone_id, item));
+            -- Schema 12 (M.TIX-T625): a ticket bound to one CLI agent ('tickets scope <agent> <IDs...>'), so the queue
+            -- and allocation never hand it to a different agent and no other CLI closes it. No foreign key, as ticket_queue.
+            CREATE TABLE IF NOT EXISTS ticket_scope (
+                ticket_id TEXT PRIMARY KEY COLLATE NOCASE, agent TEXT NOT NULL, since TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS ticket_scope_by_agent ON ticket_scope (agent);
 
             -- Append-only: a ticket is never deleted, and only its status and ref ever change.
             CREATE TRIGGER IF NOT EXISTS tickets_no_delete BEFORE DELETE ON tickets
@@ -1467,7 +1472,7 @@ public sealed partial class TicketsDb : IDisposable
             ("meta", "key"), ("repos", "name"), ("epics", "repo, key"), ("stories", "uid"), ("backlog_items", "uid"), ("backlog_refs", "item_uid, story_id"),
             ("tickets", "repo, ordinal"), ("ticket_events", "seq"), ("ticket_queue", "ticket_id"), ("ticket_work", "ticket_id"), ("ticket_notes", "seq"), ("ticket_descriptions", "ticket_id"), ("ticket_names", "ticket_id"), ("ticket_labels", "ticket_id, label"), ("repo_renames", "seq"), ("id_history", "seq"), ("links", "from_id, to_id, kind"), ("blocks", "repo, ordinal"), ("saved_filters", "name"),
             ("milestones", "number"), ("milestone_repos", "milestone_id, repo"), ("milestone_checks", "milestone_id, number"), ("milestone_events", "seq"),
-            ("milestone_pending", "milestone_id, item"),
+            ("milestone_pending", "milestone_id, item"), ("ticket_scope", "ticket_id"),
         })
         {
             sb.Append("\n-- ").Append(table).Append('\n');
