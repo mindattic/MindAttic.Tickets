@@ -46,9 +46,10 @@ public static class SourceFiles
         @"(^|/)(ThirdParty|Plugins|vendor|node_modules|Packages|Library|External|Assets/(Plugins|ThirdParty|Store|AssetStore|TextMesh Pro))/|\.min\.(js|css)$|(^|/)(wwwroot/lib|dist|build|bin|obj)/",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
-    /// <summary>A game's install layout is the product, not vendor, though it sits under bin/ and plugins/ (build-up R16).</summary>
+    /// <summary>A game's install layout is the product, not vendor, though it sits under bin/ and plugins/ (build-up R16),
+    /// and so is a MindAttic-named Unreal plugin under Plugins/ (R20).</summary>
     private static readonly System.Text.RegularExpressions.Regex Product = new(
-        @"(^|/)bin/x64/plugins/cyber_engine_tweaks/mods/",
+        @"(^|/)bin/x64/plugins/cyber_engine_tweaks/mods/|(^|/)Plugins/MindAttic[^/]*/",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     public static bool IsSource(string path) => Source.IsMatch(path) && (!Vendor.IsMatch(path) || Product.IsMatch(path));
