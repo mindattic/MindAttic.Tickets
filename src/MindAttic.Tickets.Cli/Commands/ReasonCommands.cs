@@ -77,6 +77,10 @@ public sealed class ReasonCommand : AsyncCommand<ReasonCommand.Settings>
         var (provider, model, reply) = await settings.AskAsync(prompt);
         var design = PlanResponses.DesignSection(reply);
         var id = plan.Container!.Id;
+        // M.TIX-T636/R34: the design is never trusted blindly just because the prompt told it what's true - flagged,
+        // not silently fixed (editing the model's prose precisely enough to "fix" it isn't reliable either).
+        foreach (var c in DesignCheck.OwnerContradictions(design, plan.OwnerTable))
+            Console.Error.WriteLine($"warning: {c}");
         if (settings.DryRun)
         {
             Console.WriteLine(design);

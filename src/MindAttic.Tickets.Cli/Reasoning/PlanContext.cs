@@ -14,7 +14,8 @@ public sealed record PlanItem(string Id, string? Name, string Summary, string Ty
 /// Gathered deterministically (children in ID order) so the same plan always builds the same prompt.
 /// A repo container has no ticket: its children are the repo's open epics and its acceptance is the whole SPEC.
 /// </summary>
-public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList<PlanItem> Children, string? Spec, string? OwnerTable)
+public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList<PlanItem> Children, string? Spec, string? OwnerTable,
+    IReadOnlyList<string> SubtreeRequires, string? Interfaces)
 {
     public static PlanContext ForTicket(TicketsDb db, Workspace ws, string id, int specChars)
     {
@@ -24,7 +25,8 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(l => db.Ticket(l.From)).OfType<(string Repo, Ticket Ticket)>()
             .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var spec = ReadSpec(ws, repo);
-        return new(repo, Item(db, ticket), children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws));
+        return new(repo, Item(db, ticket), children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws),
+            SubtreeRequiresOf(db, ticket.Id), spec is null ? null : InterfacesSection(spec));
     }
 
     /// <summary>
@@ -41,7 +43,7 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(l => db.Ticket(l.From)).OfType<(string Repo, Ticket Ticket)>()
             .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var container = new PlanItem(m.Id, m.Name, m.Goal, "milestone", m.State, null, [], m.Design, []);
-        return new(string.Join(", ", m.Repos), container, children, null, ReadOwnerTable(ws));
+        return new(string.Join(", ", m.Repos), container, children, null, ReadOwnerTable(ws), SubtreeRequiresOf(db, m.Id), null);
     }
 
     public static PlanContext ForRepo(TicketsDb db, Workspace ws, string repo, int specChars)
@@ -51,7 +53,8 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Where(t => t.Ticket.Status == TicketRules.Open && db.Level(t.Ticket.Id) == TicketsDb.LevelEpic)
             .Select(t => Item(db, t.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var spec = ReadSpec(ws, name);
-        return new(name, null, epics, spec is null ? null : Cap(spec, specChars), ReadOwnerTable(ws));
+        // No one container to root a subtree at (a repo isn't a ticket); each epic's own requires already shows per-item.
+        return new(name, null, epics, spec is null ? null : Cap(spec, specChars), ReadOwnerTable(ws), [], spec is null ? null : InterfacesSection(spec));
     }
 
     /// <summary>Every ID the prompt shows: the container and its children. Proposals may only point at these.</summary>
@@ -94,6 +97,33 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
         var end = start + 1;
         while (end < lines.Length && HeadingLevel(lines[end]) is 0) end++;
         return string.Join('\n', lines[start..end]).Trim();
+    }
+
+    /// <summary>A repo's own docs/SPEC.md "## 6." section (Interfaces and dependencies, M.TIX-T636), up to the next
+    /// "## " heading; null when there's no such section.</summary>
+    internal static string? InterfacesSection(string spec)
+    {
+        var lines = spec.Replace("\r\n", "\n").Split('\n');
+        var start = Array.FindIndex(lines, l => HeadingLevel(l) == 2 && System.Text.RegularExpressions.Regex.IsMatch(l.TrimEnd(), @"^##\s+6\."));
+        if (start < 0) return null;
+        var end = start + 1;
+        while (end < lines.Length && (HeadingLevel(lines[end]) is 0 || HeadingLevel(lines[end]) > 2)) end++;
+        return string.Join('\n', lines[start..end]).Trim();
+    }
+
+    /// <summary>
+    /// Every <c>requires</c> edge among <paramref name="id"/>'s whole part-of subtree (itself and every descendant, at
+    /// any depth - tasks included, M.TIX-T636/R34), as "A requires B" lines, ID order: what the model must not design
+    /// against, since the prompt hands it only the direct children, not the tasks underneath them.
+    /// </summary>
+    internal static IReadOnlyList<string> SubtreeRequiresOf(TicketsDb db, string id)
+    {
+        var graph = db.Graph();
+        var subtree = new HashSet<string>(graph.Descendants(id).Select(n => n.Id), StringComparer.OrdinalIgnoreCase) { id };
+        return [.. graph.Edges
+            .Where(e => e.Kind == TicketsDb.RequiresKind && subtree.Contains(e.From) && subtree.Contains(e.To))
+            .Select(e => $"{e.From} requires {e.To}")
+            .OrderBy(s => s, StringComparer.OrdinalIgnoreCase)];
     }
 
     private static string? ReadOwnerTable(Workspace ws)

@@ -22,7 +22,11 @@ public static class PlanPrompts
         "Parts (each child by ID: what it is for), Interfaces (what each part exposes to or takes from the others), " +
         "Data (what is stored or passed, and who owns it), Order (the build order by ID, and why), Risks (what could go wrong " +
         "and how to tell early), Owners (each platform concern the container touches and its owner repo from the table; " +
-        "say 'none' when it touches none). Be concrete and short; cite ticket IDs; do not invent tickets.",
+        "say 'none' when it touches none). Be concrete and short; cite ticket IDs; do not invent tickets. Read the existing " +
+        "dependencies and the owner table below before writing Order or Owners (M.TIX-T636): never state an order that " +
+        "contradicts a requires link already there (even one between tasks, not just direct children), and never name an " +
+        "owner for a concern the table already assigns to someone else - if the design needs something a listed owner " +
+        "doesn't yet provide, say so as a risk or a missing requires link instead of inventing a different owner.",
         Body(c, "Design this container."));
 
     public static PlanPrompt Gaps(PlanContext c) => new(
@@ -54,7 +58,10 @@ public static class PlanPrompts
         if (c.Children.Count == 0) b.AppendLine("(none)").AppendLine();
         foreach (var child in c.Children) Item(b, child);
 
+        b.AppendLine("## Existing dependencies (requires links already in the whole subtree, not just direct children)");
+        b.AppendLine(c.SubtreeRequires.Count == 0 ? "(none recorded)" : string.Join('\n', c.SubtreeRequires)).AppendLine();
         b.AppendLine("## Spec (docs/SPEC.md)").AppendLine(c.Spec ?? "(no docs/SPEC.md)").AppendLine();
+        b.AppendLine("## Interfaces and dependencies (docs/SPEC.md §6)").AppendLine(c.Interfaces ?? "(no §6 section)").AppendLine();
         b.AppendLine("## Platform owners (docs/ECOSYSTEM.md)").AppendLine(c.OwnerTable ?? "(no owner table)").AppendLine();
         return b.Append(ask).ToString();
     }
