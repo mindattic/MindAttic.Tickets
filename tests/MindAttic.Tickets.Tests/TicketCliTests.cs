@@ -657,8 +657,8 @@ public sealed class TicketCliTests
         Run("db", "migrate", "--cutover");
         Assert.That(Run("db", "sync", "--no-push").Out, Does.Contain("Sync the ticket database (AA-T1)"), "the baseline sync carries the only ticket so far");
 
-        // An epic edit alone touches no ticket row or history, so a plain sync has nothing to name itself after.
-        Assert.That(Run("epic", "new", "--repo", "A", "--key", "E", "--title", "Something").Code, Is.Zero);
+        // A saved filter alone touches no ticket row or history, so a plain sync has nothing to name itself after.
+        Assert.That(Run("filter", "save", "mine", "status:open").Code, Is.Zero);
 
         var sync = Run("db", "sync", "--no-push");
         Assert.That(sync.Code, Is.Zero, sync.Out);
