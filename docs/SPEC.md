@@ -187,6 +187,25 @@ waves itself, then 8.0 is released.
 - **F M.TIX-T533 Desktop updates live over Relay** (epic M.TIX-T524, MS-92)
   - S M.TIX-T534 Desktop hears changes over Relay: requires M.RLY-T87; related M.RLY-T89. Given Tickets Desktop is open, when any agent closes, files or links a ticket, then the change shows within seconds, delivered over Relay.
 
+### The plan reasons about itself — M.TIX-T543 (added by M.TIX-T695)
+#### Change intake: stop, decompose, resume — M.TIX-T695 — open
+The Visionary's mid-build change is placed against the single source, decomposed into the right pieces, and work
+resumes from handoffs. Tickets owns steps 2-3 (`tickets change "<request>" [--repo X] [--apply]`, dry run by default);
+the Orchestrator owns the pause and resume (M.ORCH-T2532).
+- **Place a change** — M.TIX-T697 (task T701). As the Visionary, one sentence is placed against docs/ECOSYSTEM.md §1 and
+  the repo's SPEC and open tree: fits under a named container, conflicts, or is new scope. Acceptance: the placement and
+  its reason print, from one model call through Legion.
+- **Conflict becomes question** — M.TIX-T698 (task T702). Acceptance: a conflicting request files exactly one
+  `interview` ticket (proposed) holding one precise question, and nothing else.
+- **Decompose into pieces** — M.TIX-T699 (tasks T703, T704). Acceptance: leaves with level, parent and requires; the
+  membranes the change leaves missing (the `tickets membranes` rule); links between new and existing parts; invalidated
+  work named for reopening with its reason; the container's build waves before and after.
+- **Plan diff and apply** — M.TIX-T700 (task T705). Acceptance: the dry run writes nothing and prints the diff;
+  `--apply` writes exactly the reviewed diff (fitting work approved, new scope proposed with a SPEC line and change-log
+  row).
+- **Change intake works as one** (membrane) — M.TIX-T706 (requires T697-T700). Acceptance: one recorded joined run on a
+  real repo mid-build, the plan diff shown.
+
 ### Filed after this spec was written (MAT-T478)
 Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
 - Under **M.TIX-T531** Build waves from the plan
@@ -195,7 +214,9 @@ Open tickets filed after the last spec pass, listed under their parent until the
 ## 5. Non-functional requirements
 - Windows, .NET 10; the solution builds with 0 warnings (TreatWarningsAsErrors, Nullable).
 - The store is append-only: ticket rows are never deleted; only status, ref and the sanctioned, logged corrections change.
-- No LLM calls; no credential in the repo (the GitHub token comes from MindAttic.Vault).
+- No LLM calls of its own: the plan-reasoning commands (`reason`, `gaps`, `change`) ask one model through
+  MindAttic.Legion, whose keys live only in MindAttic.Vault; no credential in the repo (the GitHub token comes from
+  MindAttic.Vault).
 - Many agents write at once: SQL Server is the store of record; the SQLite copy is kept current after every write.
 - Tickets Desktop is usable by keyboard alone and announces changes to screen readers; it refreshes by delta.
 - Destructive workspace jobs preview by default and never lose what exists only on this machine.
@@ -221,3 +242,4 @@ Open tickets filed after the last spec pass, listed under their parent until the
 | 2026-11-30 | MAT-T462 single-source pass: 9 renamed (every open epic to an outcome; E10 "Tickets 7.0 released" is the closing epic, its "hygiene" bucket wording dropped; F10.4 "Reported defects closed"); new F11.4 Build waves from the plan (M.TIX-T531/T532) so the plan owner, not Agency, computes the waterfall; 8 requires added | MAT-T463 |
 | 2026-11-30 | MAT-T477 owner story for Relay adoption | MAT-T477 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 1 open tickets filed after the spec listed in section 4 | MAT-T478 |
+| 2026-12-01 | Change intake (Visionary request): feature T695 under T543 with stories T697-T700, membrane T706; pause/resume filed as M.ORCH-T2532; §5 "No LLM calls" corrected to name the Legion-routed reasoning commands | M.TIX-T695 |
