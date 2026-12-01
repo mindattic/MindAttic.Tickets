@@ -144,8 +144,11 @@ public sealed class TicketsServerTests
         {
             Assert.That(db.IsVersioned(), Is.True);
             var va = db.Versions(a.Id);
-            Assert.That(va.Select(v => (v.Ticket.Status, v.Ticket.Ref)), Is.EqualTo(new[] { ("open", "—"), ("closed", "abc123") }), "worked back from its events");
-            Assert.That(va[1].Changed, Is.EqualTo(new[] { "status", "ref" }));
+            // b's 'requires' link to a is dated from b's filing, to the second like every event: it may share a's filed second,
+            // a's close second, or neither, so it may come in with either version of a or as one of its own.
+            Assert.That(va.Select(v => (v.Ticket.Status, v.Ticket.Ref)).Distinct(), Is.EqualTo(new[] { ("open", "—"), ("closed", "abc123") }), "worked back from its events");
+            Assert.That(va[^1].Changed.Except(["links"]), Is.EqualTo(new[] { "status", "ref" }));
+            Assert.That(va[^1].Links.Select(l => (l.Kind, l.From)), Is.EqualTo(new[] { ("requires", b.Id) }));
             Assert.That(va.All(v => v.Recorded));
             var vb = db.Versions(b.Id);
             Assert.That(vb[0].Approval, Is.EqualTo(TicketsDb.Proposed));
