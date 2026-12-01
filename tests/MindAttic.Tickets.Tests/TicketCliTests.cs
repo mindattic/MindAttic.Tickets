@@ -550,8 +550,10 @@ public sealed class TicketCliTests
     }
 
     [Test]
-    public void Story_epic_and_backlog_commands_edit_the_database_through_the_cli()
+    public void Legacy_epic_story_and_backlog_write_commands_refuse_and_point_at_ticket_levels()
     {
+        // story new/edit/status, epic new and backlog add were frozen by M.TIX-T402: new planning
+        // goes through 'tickets ticket new --level' instead of writing to the database directly.
         var dir = Path.Combine(root, "A");
         Directory.CreateDirectory(Path.Combine(dir, "docs"));
         Git(dir, "init", "-q", "-b", "main");
@@ -560,16 +562,30 @@ public sealed class TicketCliTests
         Directory.CreateDirectory(Path.Combine(root, "MindAttic.Tickets", ".git"));
         Run("db", "migrate", "--cutover");
 
-        Assert.That(Run("epic", "new", "--repo", "A", "--key", "A", "--title", "Core").Out.Trim(), Is.EqualTo("Epic A added"));
-        Assert.That(Run("story", "new", "--repo", "A", "--epic", "A", "--text", "As a user, I can begin.").Out.Trim(), Is.EqualTo("AA-US-A1"));
-        Assert.That(Run("story", "edit", "AA-US-A1", "--text", "As a user, I can begin, revised.").Out.Trim(), Is.EqualTo("AA-US-A1 updated"));
-        Assert.That(Run("story", "status", "AA-US-A1", "done").Out.Trim(), Is.EqualTo("AA-US-A1 done"));
-        Assert.That(Run("backlog", "add", "--repo", "A", "--text", "Ship AA-US-A1").Out.Trim(), Is.EqualTo("added to the priority backlog"));
+        var epic = Run("epic", "new", "--repo", "A", "--key", "A", "--title", "Core");
+        Assert.That(epic.Code, Is.EqualTo(1));
+        Assert.That(epic.Out, Does.Contain("Epic writes are frozen").And.Contain("tickets ticket new --level epic"));
+
+        var storyNew = Run("story", "new", "--repo", "A", "--epic", "A", "--text", "As a user, I can begin.");
+        Assert.That(storyNew.Code, Is.EqualTo(1));
+        Assert.That(storyNew.Out, Does.Contain("Story writes are frozen").And.Contain("tickets ticket new --level story"));
+
+        var storyEdit = Run("story", "edit", "AA-US-A1", "--text", "As a user, I can begin, revised.");
+        Assert.That(storyEdit.Code, Is.EqualTo(1));
+        Assert.That(storyEdit.Out, Does.Contain("Story writes are frozen"));
+
+        var storyStatus = Run("story", "status", "AA-US-A1", "done");
+        Assert.That(storyStatus.Code, Is.EqualTo(1));
+        Assert.That(storyStatus.Out, Does.Contain("Story writes are frozen"));
+
+        var backlogAdd = Run("backlog", "add", "--repo", "A", "--text", "Ship AA-US-A1");
+        Assert.That(backlogAdd.Code, Is.EqualTo(1));
+        Assert.That(backlogAdd.Out, Does.Contain("Backlog writes are frozen").And.Contain("tickets ticket new --level"));
+
         Assert.That(Run("db", "check").Code, Is.Zero);
 
         var view = File.ReadAllText(Path.Combine(dir, "docs", "USER_STORIES.md"));
-        Assert.That(view, Does.Contain("- **AA-US-A1 ✅** As a user, I can begin, revised."));
-        Assert.That(view, Does.Contain("1. Ship AA-US-A1"));
+        Assert.That(view, Does.Not.Contain("AA-US-A1"), "every legacy write refused, so nothing was ever recorded");
     }
 
     [Test]
