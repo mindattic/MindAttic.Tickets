@@ -86,6 +86,9 @@ public static class ChangeResponses
             if (!Resolves(from) || !Resolves(requires)) dropped.Add($"link {from} requires {requires}: names something outside the tree and the pieces");
             else if (from.Equals(requires, StringComparison.OrdinalIgnoreCase)) dropped.Add($"link {from} requires itself");
             else if (links.Any(x => x.From.Equals(Canon(from), StringComparison.OrdinalIgnoreCase) && x.Requires.Equals(Canon(requires), StringComparison.OrdinalIgnoreCase))) continue;
+            // A piece's own requires already carries this edge (models often say it twice): one edge, shown once.
+            else if (pieces.FirstOrDefault(p => p.Key.Equals(from, StringComparison.OrdinalIgnoreCase)) is { } owner
+                     && owner.Requires.Contains(Canon(requires), StringComparer.OrdinalIgnoreCase)) continue;
             else links.Add(new(Canon(from), Canon(requires), why));
         }
 
