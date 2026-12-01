@@ -740,6 +740,14 @@ public sealed partial class TicketsDb : IDisposable
     /// <summary>The history field recorded when a roll-up is withheld for want of a membrane (M.TIX-T630).</summary>
     public const string MembraneMissingEvent = "membrane-missing";
 
+    /// <summary>The label that marks a container as awaiting an owner decision (M.TIX-T668), e.g. a single-feature
+    /// epic `tickets plan check` flagged to fold or plan further: a roll-up never closes past it on its own.</summary>
+    public const string OwnerDecisionLabel = "owner-decision";
+
+    /// <summary>The history field recorded when a roll-up is withheld because `tickets plan check` currently flags
+    /// the container, or it carries <see cref="OwnerDecisionLabel"/> (M.TIX-T668).</summary>
+    public const string PlanFlaggedEvent = "plan-flagged";
+
     /// <summary>The history field naming who closed a ticket (M.TIX-T618): <see cref="TicketWork.Identity"/> of whoever
     /// <see cref="Work"/> had working it (its role, subagent id and model, M.TIX-T537, alongside its session or login),
     /// or <see cref="OwnerCloser"/> when nobody was.</summary>
@@ -815,12 +823,31 @@ public sealed partial class TicketsDb : IDisposable
                     Event(parent.Id, WaitingEvent, null, "children done, waiting for tests");
                     continue;
                 }
-                // A feature or epic with two or more parts (wont-do ones aside) needs a membrane among them - the story
-                // that wires its siblings together - before it rolls up closed; the pyramid is enforced, not just checked
-                // by `tickets plan check` (M.TIX-T630). A single-part container, or one below feature level, needs none.
-                if (Level(parent.Id) is LevelFeature or LevelEpic)
+                var level = Level(parent.Id);
+                if (level is LevelFeature or LevelEpic)
                 {
+                    // A container the owner marked for a decision - by hand, or because `tickets plan check` flagged
+                    // it - never rolls up on its own; it stays open until they settle it (M.TIX-T668).
+                    if (labels.Contains(OwnerDecisionLabel, StringComparer.OrdinalIgnoreCase))
+                    {
+                        var reason = "owner-decision label set, waiting for the owner";
+                        Event(parent.Id, PlanFlaggedEvent, null, reason);
+                        withheld.Add(new WithheldRollUp(parent.Id, reason));
+                        continue;
+                    }
                     var parts = PartsOf(parent.Id);
+                    // An epic with a single part is exactly what `tickets plan check` flags as single-feature-epic
+                    // (M.TIX-T668): fold it into its feature, or plan the rest, before it closes past that choice.
+                    if (level == LevelEpic && parts.Count == 1)
+                    {
+                        var reason = "single part: fold it into its feature, or plan the rest (tickets plan check)";
+                        Event(parent.Id, PlanFlaggedEvent, null, reason);
+                        withheld.Add(new WithheldRollUp(parent.Id, reason));
+                        continue;
+                    }
+                    // A feature or epic with two or more parts (wont-do ones aside) needs a membrane among them - the story
+                    // that wires its siblings together - before it rolls up closed; the pyramid is enforced, not just checked
+                    // by `tickets plan check` (M.TIX-T630). A single-part container, or one below feature level, needs none.
                     if (parts.Count >= 2 && !parts.Any(p => p.Labels.Contains(Membranes.Label, StringComparer.OrdinalIgnoreCase)))
                     {
                         var reason = $"{parts.Count} parts closed, no membrane among them";
