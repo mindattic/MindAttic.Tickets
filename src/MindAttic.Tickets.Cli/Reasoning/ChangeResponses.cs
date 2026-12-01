@@ -74,7 +74,7 @@ public static class ChangeResponses
         if (container is not null && !known[container].IsOpen)
             throw new InvalidOperationException($"The model placed the change under {container}, which is {known[container].Status}; a change goes under open work.");
 
-        var pieces = Pieces(root, known, dropped);
+        var pieces = Pieces(root, known, dropped, container);
         var keys = pieces.Select(p => p.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
         bool Resolves(string x) => known.ContainsKey(x) || keys.Contains(x);
         string Canon(string x) => known.TryGetValue(x, out var t) ? t.Id : pieces.First(p => p.Key.Equals(x, StringComparison.OrdinalIgnoreCase)).Key;
@@ -85,6 +85,10 @@ public static class ChangeResponses
             string from = PlanResponses.Str(l, "from"), requires = PlanResponses.Str(l, "requires"), why = PlanResponses.OneLine(PlanResponses.Str(l, "reason"));
             if (!Resolves(from) || !Resolves(requires)) dropped.Add($"link {from} requires {requires}: names something outside the tree and the pieces");
             else if (from.Equals(requires, StringComparison.OrdinalIgnoreCase)) dropped.Add($"link {from} requires itself");
+            // Finished work never waits on new work unless the change reopens it.
+            else if (known.TryGetValue(from, out var done) && !done.IsOpen
+                     && !PlanResponses.Array(root, "reopen").Any(r => PlanResponses.Str(r, "id").Equals(done.Id, StringComparison.OrdinalIgnoreCase)))
+                dropped.Add($"link {done.Id} requires {requires}: {done.Id} is {done.Status} and the change doesn't reopen it");
             else if (links.Any(x => x.From.Equals(Canon(from), StringComparison.OrdinalIgnoreCase) && x.Requires.Equals(Canon(requires), StringComparison.OrdinalIgnoreCase))) continue;
             // A piece's own requires already carries this edge (models often say it twice): one edge, shown once.
             else if (pieces.FirstOrDefault(p => p.Key.Equals(from, StringComparison.OrdinalIgnoreCase)) is { } owner
@@ -111,7 +115,7 @@ public static class ChangeResponses
     /// <summary>The pieces, each checked: a unique key, a real level, a parent that resolves (an open ticket in the tree
     /// or another surviving piece) and sits a level above it, and requires that resolve (unknown ones are dropped from
     /// the piece, not the piece). Dropping a piece drops the pieces under it, until nothing more falls.</summary>
-    private static List<ChangePiece> Pieces(JsonElement root, IReadOnlyDictionary<string, PlanTicket> known, List<string> dropped)
+    private static List<ChangePiece> Pieces(JsonElement root, IReadOnlyDictionary<string, PlanTicket> known, List<string> dropped, string? container)
     {
         var raw = new List<ChangePiece>();
         foreach (var p in PlanResponses.Array(root, "pieces"))
@@ -140,6 +144,17 @@ public static class ChangeResponses
                 if (p.Parent is null) { if (p.Level != TicketsDb.LevelEpic) why = "only a new epic may have no parent"; }
                 else if (known.TryGetValue(p.Parent, out var t))
                 {
+                    // A finished parent stays finished (only a reopen undoes it): a piece the model hung under a closed
+                    // story is re-seated under the open container the change was placed in, when its level fits there
+                    // (the joined run on MindAttic.Tickets lost every piece to this, M.TIX-T706).
+                    if (!t.IsOpen && container is not null && known.TryGetValue(container, out var home) && home.IsOpen
+                        && (Depth(home.Level) < 0 || Depth(p.Level) > Depth(home.Level)))
+                    {
+                        dropped.Add($"piece {p.Key}: re-seated from the {t.Status} {t.Id} under the open {home.Id}");
+                        alive[alive.IndexOf(p)] = p with { Parent = home.Id };
+                        changed = true;
+                        continue;
+                    }
                     if (!t.IsOpen) why = $"its parent {t.Id} is {t.Status}";
                     else if (Depth(t.Level) >= 0 && Depth(p.Level) <= Depth(t.Level)) why = $"a {p.Level} can't sit under the {t.Level} {t.Id}";
                 }

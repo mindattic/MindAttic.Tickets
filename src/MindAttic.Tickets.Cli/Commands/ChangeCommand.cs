@@ -142,13 +142,16 @@ public sealed class ChangeCommand : AsyncCommand<ChangeCommand.Settings>
             foreach (var r in plan.Reopens)
                 Console.WriteLine($"  ~ reopen           {r.Id} · {ctx.Known[r.Id].Title}  ({r.Reason})");
             if (plan.SpecLine is { Length: > 0 } s) Console.WriteLine($"  + SPEC §4 line     {s}");
-            if (plan.Pieces.Count == 0 && plan.Links.Count == 0 && plan.Reopens.Count == 0) Console.WriteLine("  (nothing to file)");
+            if (plan.Pieces.Count == 0 && plan.Links.Count == 0 && plan.Reopens.Count == 0)
+                Console.WriteLine(plan.Dropped.Count > 0
+                    ? "  (nothing left to file: every proposal was dropped, see below; rerun with --fresh, or name the container in the request)"
+                    : "  (nothing to file)");
             var root = ChangeOrder.Root(plan, ctx);
             Console.WriteLine($"Build order{(root is null ? " (a new epic)" : $" under {root}")}:");
             Console.WriteLine("  before: " + string.Join("; ", ChangeWaves.Lines(before)));
             Console.WriteLine("  after:  " + string.Join("; ", ChangeWaves.Lines(after).Select(l => System.Text.RegularExpressions.Regex.Replace(l, @"\b(p|m)\d+\b", "[$0]"))));
         }
-        foreach (var d in plan.Dropped) Console.Error.WriteLine($"  dropped: {d}");
+        foreach (var d in plan.Dropped) Console.Error.WriteLine($"  {(d.Contains("re-seated", StringComparison.Ordinal) ? "adjusted" : "dropped")}: {d}");
     }
 
     /// <summary>Writes the plan: pieces (parents first), their levels, labels, part-of, priority and approval; requires
