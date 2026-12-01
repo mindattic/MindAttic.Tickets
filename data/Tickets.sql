@@ -11660,6 +11660,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T18', 'MindAttic.Docs.Wiki', 18, '2026-11-30', 'feature', 'wont-do', 'MS-166 check #2 (exists) fails: llms.txt lists every repo page with its raw-text URL', 'False fail: the steward read the URL target as a repo path. Live 2026-12-01: https://mindattic.com/wiki/docs/llms.txt 200, 222801 bytes, 79 repos each with its raw-text URL and 765 page lines with raw-text URLs; the check passes. Steward defect reported to the coordinator (MAT-T484).', 17, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T19', 'MindAttic.Docs.Wiki', 19, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the shared Cyberspace skin: theme/cyberspace.js and .css carry Prose''s GLMZ book reader (zen mode, spoilers, timeline, reading panel: about 300 of 439 js lines, 125 of 238 css lines), product code in the skin every MindAttic wiki shares; the skin keeps the palette and backdrop, the book reader belongs in Prose.Wiki.GLMZ''s own extra', '—', 18, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T20', 'MindAttic.Docs.Wiki', 20, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the site deploy: deploy.py/deploy.ps1 are a drifted fork of Prose.Wiki.GLMZ''s; the wiki-site owner keeps one deploy that takes a site folder (--site, default this repo) and GLMZ''s logo-as-File-page mode as a site.json option, so a universe wiki''s site repo calls it instead of carrying a copy', '—', 19, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T21', 'MindAttic.Docs.Wiki', 21, '2026-12-01', 'feature', 'closed', 'Built membrane of E1 (R13, R17): mediawiki/LocalSettings.docs.php is the wiki''s one settings block and joins its three features: F1.1 (logo, subpages, the Cyberspace-only skin choice), F1.2 (uploads and administrator-only edits the sync account relies on, public editing off) and F1.3 (robots index,follow, anonymous raw and API reads from any origin)', '410984a', 20, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T22', 'MindAttic.Docs.Wiki', 22, '2026-12-01', 'feature', 'open', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) describe that engine as the one in use; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every public repo', '—', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T1', 'MindAttic.Export', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.EXPT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T2', 'MindAttic.Export', 2, '2026-10-16', 'chore', 'closed', 'install.ps1 adds this repo''s 15 .prose/commands stubs for the shared global commands, so any LLM client finds them', 'mindattic-agent-standard/install.ps1 run 2026-10-16', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T3', 'MindAttic.Export', 3, '2026-10-16', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', '6054a7f; pass 4 clean', 2, NULL);
@@ -17321,7 +17323,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T70', 'Mods.GTFO.EZ.AbsurdItems', 70, '2026-12-01', 'chore', 'open', 'Abstract and rebuild Sounds.Play on GTFO.EZ.Shared''s GameSounds.Play (R14, GES-T32): the grenade sound settings and the per-key rate limit stay in Sounds.cs, the play-by-name with its one warning per failing event comes from Shared', '—', 69, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T71', 'Mods.GTFO.EZ.AbsurdItems', 71, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the grenade blast plumbing (Explosion, AreaDamage, LockDamage in Blast.cs) on one family copy in GTFO.EZ.Shared (R14): it was ported from GTFO.EZ.AbsurdWeapons and has drifted (AbsurdWeapons'' AreaDamage keeps the burst out of a ceiling just above, this copy lifts 0.2 m blind); BurstFlash stays per mod (Il2Cpp injects by full name); GrenadeModel moves to the grenade code', '—', 70, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T72', 'Mods.GTFO.EZ.AbsurdItems', 72, '2026-12-01', 'chore', 'open', 'Abstract and rebuild the small helpers copied across the GTFO.EZ family on GTFO.EZ.Shared (R14): DataBlocks.Clone (also AbsurdWeapons), LocalPlayerDamage.IsMine (also GTFO.EZ), NonNegative/AtLeastOne setting ranges (NonNegative also in GTFO.EZ), and the '' (!)'' modded-item name mark (also AbsurdWeapons)', '—', 71, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T73', 'Mods.GTFO.EZ.AbsurdItems', 73, '2026-12-01', 'chore', 'open', 'Remove Formulas.AreaFalloff and its tests: no product code calls it since the blasts use HaloGrenades.Falloff (GAI-T37); the stale ''Hand Grenade'' wording in Formulas follows the Frag/Plasma names', '—', 72, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T73', 'Mods.GTFO.EZ.AbsurdItems', 73, '2026-12-01', 'chore', 'closed', 'Remove Formulas.AreaFalloff and its tests: no product code calls it since the blasts use HaloGrenades.Falloff (GAI-T37); the stale ''Hand Grenade'' wording in Formulas follows the Frag/Plasma names', 'Formulas.cs, FormulasTests.cs (commit named GAI-T73)', 72, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T74', 'Mods.GTFO.EZ.AbsurdItems', 74, '2026-12-01', 'feature', 'open', 'Membrane of F2.1: the compatibility rule (GAI-T33) and the v22 docs (GAI-T48) meet where they name the same things - the rule''s GUIDs, patch-ordering attributes and .cfg sections must match what the code declares and GTFO.EZ''s own rule, and the docs'' settings and file map must match every Config.Bind and the Shared pin (GAI-T64); proven by one recorded cross-read of all three against the code', '—', 73, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAM-T1', 'Mods.GTFO.EZ.AbsurdMoves', 1, '2026-10-18', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAM-T2', 'Mods.GTFO.EZ.AbsurdMoves', 2, '2026-10-18', 'feature', 'closed', 'Dodge (Shift + double-tap W/A/S/D) moved here from GTFO.EZ, with a Dodge Enabled on/off toggle in the .cfg', 'Release build clean (0 warnings)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAM-T3', 'Mods.GTFO.EZ.AbsurdMoves', 3, '2026-10-18', 'feature', 'closed', 'Bullet Time (tap Left Alt: enemies slow to a crawl, muffled sound) moved here from GTFO.AbsurdWeapons, keeping its Enabled toggle in the .cfg', 'Release build clean (0 warnings)', 2, NULL);
@@ -193747,6 +193750,80 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191003, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191004, 'DW-T20', '2026-12-01T09:30:04Z', 'link', NULL, 'part-of DW-T3');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191005, 'DW-T3', '2026-12-01T09:30:04Z', 'link', NULL, 'DW-T20 part-of');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191006, 'DW-T20', '2026-12-01T09:30:04Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191007, 'DW-T19', '2026-12-01T09:31:03Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191008, 'DW-T20', '2026-12-01T09:31:03Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191009, 'DW-T21', '2026-12-01T09:31:04Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191010, 'DW-T21', '2026-12-01T09:31:04Z', 'name', NULL, 'Wiki settings root');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191011, 'DW-T21', '2026-12-01T09:31:04Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191012, 'DW-T21', '2026-12-01T09:31:05Z', 'link', NULL, 'part-of DW-T2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191013, 'DW-T2', '2026-12-01T09:31:05Z', 'link', NULL, 'DW-T21 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191014, 'DW-T21', '2026-12-01T09:31:07Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191015, 'GAI-T74', '2026-12-01T09:32:02Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191016, 'GAI-T74', '2026-12-01T09:32:02Z', 'name', NULL, 'Docs and compatibility rule works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191017, 'GAI-T74', '2026-12-01T09:32:03Z', 'link', NULL, 'part-of GAI-T47');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191018, 'GAI-T47', '2026-12-01T09:32:03Z', 'link', NULL, 'GAI-T74 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191019, 'GAI-T74', '2026-12-01T09:32:03Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191020, 'GAI-T74', '2026-12-01T09:32:03Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191021, 'GAI-T74', '2026-12-01T09:32:04Z', 'link', NULL, 'requires GAI-T33');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191022, 'GAI-T33', '2026-12-01T09:32:04Z', 'link', NULL, 'GAI-T74 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191023, 'GAI-T74', '2026-12-01T09:32:06Z', 'link', NULL, 'requires GAI-T48');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191024, 'GAI-T48', '2026-12-01T09:32:06Z', 'link', NULL, 'GAI-T74 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191025, 'GAI-T74', '2026-12-01T09:32:30Z', 'summary', 'Docs and compatibility rule works as one: wire its stories together and prove the feature''s acceptance end to end', 'Membrane of F2.1: the compatibility rule (GAI-T33) and the v22 docs (GAI-T48) meet where they name the same things - the rule''s GUIDs, patch-ordering attributes and .cfg sections must match what the code declares and GTFO.EZ''s own rule, and the docs'' settings and file map must match every Config.Bind and the Shared pin (GAI-T64); proven by one recorded cross-read of all three against the code (corrected: build-up repo 18: say which parts meet and how)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191026, 'GAI-T74', '2026-12-01T09:32:31Z', 'description', NULL, '## Acceptance
+Given AGENTS.md, docs/overview.md and package/README.md after GAI-T33 and GAI-T48, when each GUID, Harmony ordering attribute, .cfg section/key and Shared file the three name is checked against the source (and the rule against GTFO.EZ''s own AGENTS.md section), then every one matches; the check and its result are written in this ticket''s close note (R9: a recorded run, not a test suite).
+
+## Why
+The rule and the docs are written separately but describe one surface; only a joined read shows that a name the rule cites and a name the docs list are the ones the code actually binds and patches, so F2.1 (and the epic) can close honestly for the v22 family release (G.EZ-T143).');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191027, 'GAI-T74', '2026-12-01T09:32:32Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191028, 'DW-T22', '2026-12-01T09:32:47Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191029, 'DW-T22', '2026-12-01T09:32:47Z', 'name', NULL, 'The docs wiki stands on its own works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191030, 'DW-T22', '2026-12-01T09:32:48Z', 'link', NULL, 'part-of DW-T10');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191031, 'DW-T10', '2026-12-01T09:32:48Z', 'link', NULL, 'DW-T22 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191032, 'DW-T22', '2026-12-01T09:32:49Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191033, 'DW-T22', '2026-12-01T09:32:49Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191034, 'DW-T22', '2026-12-01T09:32:49Z', 'link', NULL, 'requires DW-T11');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191035, 'DW-T11', '2026-12-01T09:32:50Z', 'link', NULL, 'DW-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191036, 'DW-T22', '2026-12-01T09:32:51Z', 'link', NULL, 'requires DW-T13');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191037, 'DW-T13', '2026-12-01T09:32:52Z', 'link', NULL, 'DW-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191038, 'DW-T22', '2026-12-01T09:32:54Z', 'link', NULL, 'requires DW-T15');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191039, 'DW-T15', '2026-12-01T09:32:54Z', 'link', NULL, 'DW-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191040, 'GAI-T48', '2026-12-01T09:33:02Z', 'link', NULL, 'requires GAI-T68');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191041, 'GAI-T68', '2026-12-01T09:33:03Z', 'link', NULL, 'GAI-T48 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191042, 'GAI-T48', '2026-12-01T09:33:04Z', 'link', NULL, 'requires GAI-T69');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191043, 'GAI-T69', '2026-12-01T09:33:04Z', 'link', NULL, 'GAI-T48 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191044, 'GAI-T48', '2026-12-01T09:33:07Z', 'link', NULL, 'requires GAI-T70');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191045, 'GAI-T70', '2026-12-01T09:33:07Z', 'link', NULL, 'GAI-T48 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191046, 'GAI-T48', '2026-12-01T09:33:10Z', 'link', NULL, 'requires GAI-T73');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191047, 'GAI-T73', '2026-12-01T09:33:10Z', 'link', NULL, 'GAI-T48 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191048, 'DW-T22', '2026-12-01T09:33:45Z', 'summary', 'The docs wiki stands on its own works as one: wire its features together and prove the epic''s acceptance end to end', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) are themselves synced by that engine; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every repo (corrected: Membrane rewrite: which parts meet and how (build-up MAT-T484))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191049, 'DW-T22', '2026-12-01T09:33:46Z', 'description', NULL, 'Acceptance: Given the Scheduler job pointed at this repo and Prose''s tools/wiki reduced to a thin caller, when one scheduled tick runs after a MindAttic.Docs commit, then the job''s log names engine/sync-docs-wiki.ps1 from MindAttic.Docs.Wiki, the changed pages are live, https://mindattic.com/wiki/docs/llms.txt lists every repo and page with its raw-text URL, and this repo''s own page (MindAttic.Docs.Wiki) shows docs/overview.md as its source. Recorded run (R9) in the close note.
+
+## Why
+The milestone''s promise is that the documentation platform depends on no product repo; only the joined run shows the callers really moved, not just the files.
+
+Blocked by: a MindAttic.Scheduler ticket to repoint the job (to be filed there; reported to the coordinator) and PRS-T1411.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191050, 'DW-T22', '2026-12-01T09:33:47Z', 'link', 'requires DW-T15', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191051, 'DW-T15', '2026-12-01T09:33:48Z', 'link', 'DW-T22 requires', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191052, 'DW-T22', '2026-12-01T09:33:50Z', 'link', NULL, 'requires PRS-T1411');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191053, 'PRS-T1411', '2026-12-01T09:33:50Z', 'link', NULL, 'DW-T22 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191054, 'DW-T16', '2026-12-01T09:33:53Z', 'link', NULL, 'requires DW-T22');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191055, 'DW-T22', '2026-12-01T09:33:53Z', 'link', NULL, 'DW-T16 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191056, 'DW-T22', '2026-12-01T09:33:55Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191057, 'DW-T22', '2026-12-01T09:37:39Z', 'summary', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) are themselves synced by that engine; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every repo', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) describe that engine as the one in use; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every public repo (corrected: This repo is private, so its own docs never reach the wiki (SPEC 2.2))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191058, 'DW-T22', '2026-12-01T09:38:05Z', 'description', 'Acceptance: Given the Scheduler job pointed at this repo and Prose''s tools/wiki reduced to a thin caller, when one scheduled tick runs after a MindAttic.Docs commit, then the job''s log names engine/sync-docs-wiki.ps1 from MindAttic.Docs.Wiki, the changed pages are live, https://mindattic.com/wiki/docs/llms.txt lists every repo and page with its raw-text URL, and this repo''s own page (MindAttic.Docs.Wiki) shows docs/overview.md as its source. Recorded run (R9) in the close note.
+
+## Why
+The milestone''s promise is that the documentation platform depends on no product repo; only the joined run shows the callers really moved, not just the files.
+
+Blocked by: a MindAttic.Scheduler ticket to repoint the job (to be filed there; reported to the coordinator) and PRS-T1411.', 'Acceptance: Given the Scheduler job pointed at this repo and Prose''s tools/wiki reduced to a thin caller, when one scheduled tick runs after a MindAttic.Docs commit, then the job''s log names engine/sync-docs-wiki.ps1 from MindAttic.Docs.Wiki, the changed pages are live, https://mindattic.com/wiki/docs/llms.txt lists every public repo and page with its raw-text URL, and docs/overview.md names this engine as the one the job runs. Recorded run (R9) in the close note.
+
+## Why
+The milestone''s promise is that the documentation platform depends on no product repo; only the joined run shows the callers really moved, not just the files.
+
+Blocked by: a MindAttic.Scheduler ticket to repoint the job (to be filed there; reported to the coordinator) and PRS-T1411.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191059, 'GAI-T73', '2026-12-01T09:39:16Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191060, 'GAI-T73', '2026-12-01T09:39:16Z', 'ref', '—', 'Formulas.cs, FormulasTests.cs (commit named GAI-T73)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (191061, 'GAI-T73', '2026-12-01T09:40:12Z', 'working', 'eda188a9-e423-4922-adff-557d7f2948c8', NULL);
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -194126,6 +194203,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T18', 'rejected', 0, '2026-12-01T09:28:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T19', 'approved', 0, '2026-12-01T09:29:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T20', 'approved', 0, '2026-12-01T09:30:04Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T22', 'approved', 0, '2026-12-01T09:33:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T12', 'approved', 871, '2026-11-20T22:53:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T13', 'approved', 870, '2026-11-20T22:53:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T14', 'approved', 869, '2026-11-20T22:53:54Z', NULL);
@@ -194993,6 +195071,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T71', 'approved', 0, '2026-12-01T09:26:43Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T72', 'approved', 0, '2026-12-01T09:26:47Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T73', 'approved', 0, '2026-12-01T09:26:52Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T74', 'approved', 0, '2026-12-01T09:32:32Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAM-T100', 'approved', 990, '2026-12-01T04:53:11Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAM-T37', 'proposed', 0, '2026-10-20T01:54:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAM-T38', 'approved', 0, '2026-10-19T22:58:33Z', NULL);
@@ -203721,7 +203800,6 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('US-T998', 'approved', 570, '2026-11-30T13:44:25Z', NULL);
 
 -- ticket_work
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GAI-T73', NULL, 0, NULL, 'eda188a9-e423-4922-adff-557d7f2948c8', '2026-12-01T09:27:12Z', '2026-12-01T09:27:12Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1115', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:36Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1123', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:32Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1127', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:51:54Z');
@@ -209585,6 +209663,7 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33173, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33174, 'DW-T11', 'ryand', '2026-12-01T09:28:26Z', 'Build-up reasoning (MAT-T484, 2026-12-01): tickets reason DW-T11 --dry-run taken. Its order puts the Scheduler repoint and Prose''s thin caller inside DW-T12, but those are edits in MindAttic.Scheduler (jobs.json) and Prose (PRS-T1411); DW-T12 is narrowed to this repo''s part (the engine lives here and a real sync runs from here) and the callers'' switch is proven by the epic membrane. tickets gaps DW-T11: nothing proposed.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33175, 'M.TIX-T537', 'ryand', '2026-12-01T09:28:51Z', 'Handoff: ticket_work gains role/subagent/model columns (schema 14). TicketWork.Identity composes them with Session/Login into one display string (''implementer #3 (claude-sonnet-5-5) sess-abc'', falling back gracefully when parts are missing); used everywhere a claim/close used to show bare login/session (TicketsDb.CloseOne''s closedBy value, ticket show''s Desktop undo event text, tickets ticket working''s console line, tickets ticket queue --json''s ''working'' object). tickets ticket working gained --role/--subagent/--model options defaulting to $MINDATTIC_TICKETS_ROLE/_SUBAGENT/_MODEL env vars (TicketWorkingCommand.DefaultIdentity), so a coordinator can set them once per dispatched agent process instead of repeating flags. tickets ticket note''s DefaultAuthor() falls back to the same identity (role/subagent/model) before the machine username, when $MINDATTIC_TICKETS_AUTHOR isn''t set - covers the ''note'' half of the acceptance text. DbCommands.cs''s own --json/table version display (ShowVersions) was NOT touched, same reason as T618: that file is still mid-rewrite by another session. Tests: ClosedByTests.cs. Commit a4bce4b.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33176, 'M.TIX-T535', 'ryand', '2026-12-01T09:29:22Z', 'Handoff: first cut landed read-only per coordinator''s scoping (not the full renderer - that''s M.TIX-T637, filed proposed under M.TIX-T531 with format notes + cross-repo risk in its description). New ''tickets spec check <REPO> [--json]'' (SpecCheckCommand.cs) + library SpecCheck (src/MindAttic.Tickets/Buildup/SpecCheck.cs): Section4(text) extracts ''## 4.'' to the next ''## '' heading; Citations(section4) reads each recognized line shape (epic/feature heading, bold ''**Sx.y.z'' story bullet, bare Task/Story/Tasks/Stories bullet) for its first cited ticket ID and the status word right after it (only ''built'' or ''MS-n'' recognized - anything else silently skipped, by design, to stay lenient without guessing); Compare(...) reports dangling-spec-id, missing-from-spec (epic/feature/story only, not wont-do, not task-level), spec-status-mismatch (built-vs-open, or wrong MS-n via db.MilestonesOf), wont-do-still-listed. Verified by manual line-by-line trace (not an automated test, since I was blocked from running real-repo integration tests under RAM pressure) against MindAttic.Tickets, KnowYourMech, Mods.GTFO.SkipDrop and MindAttic.Vault''s actual SPEC.md files - all four share the E/F/S heading shapes; prose placement (same-line vs next-line) varies but doesn''t affect this reader since it only looks at the citing line itself. Known lenient-parser gap: a multi-ticket bullet like ''Tasks M.TIX-T412 (indexes), T413, T414 ...'' only recognizes the first full ID (T413/T414 shorthand continuations aren''t separately checked) - acceptable for a first cut, noted in the class doc comment. Tests: SpecCheckTests.cs (pure unit tests, no DB/git needed). Commit 723363a.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33177, 'GAI-T73', 'ryand', '2026-12-01T09:40:08Z', 'Handoff: e1b634d. Formulas.AreaFalloff (dead: the grenade blasts use HaloGrenades.Falloff) and its two NUnit cases removed; Formulas now holds DisplayName, GrenadeFlashInterval and GrenadePickupCount only. Comments name the Frag/Plasma grenades. Verified by build only: the mod (Release) and the test project build clean, 0 warnings; tests not run. Nothing above depends on it.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -211742,6 +211821,16 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('DW-T20', 'Ac
 
 ## Why
 Two copies of the deploy have already drifted (logo, server step, markers); one owner per concern (R14; build-up MAT-T484).', '2026-12-01T09:30:02Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('DW-T21', 'Acceptance: Given deploy.ps1 settings, then the server''s managed block equals this file and the wiki answers (DW-T5''s rollback otherwise). Evidence: 410984a, live since 2026-11-29 (MAT-T353).
+
+## Why
+One file serves three features of a closed epic; R7 cannot place it under any one of them, so it is recorded as the epic''s built membrane.', '2026-12-01T09:31:04Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('DW-T22', 'Acceptance: Given the Scheduler job pointed at this repo and Prose''s tools/wiki reduced to a thin caller, when one scheduled tick runs after a MindAttic.Docs commit, then the job''s log names engine/sync-docs-wiki.ps1 from MindAttic.Docs.Wiki, the changed pages are live, https://mindattic.com/wiki/docs/llms.txt lists every public repo and page with its raw-text URL, and docs/overview.md names this engine as the one the job runs. Recorded run (R9) in the close note.
+
+## Why
+The milestone''s promise is that the documentation platform depends on no product repo; only the joined run shows the callers really moved, not just the files.
+
+Blocked by: a MindAttic.Scheduler ticket to repoint the job (to be filed there; reported to the coordinator) and PRS-T1411.', '2026-12-01T09:38:05Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('EP-T6', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -213377,6 +213466,11 @@ Given the source, when searched, then Formulas has no AreaFalloff and FormulasTe
 
 ## Why
 Dead code is debt (build-up comb): AreaFalloff is tested but never called, so its tests prove nothing about the product.', '2026-12-01T09:28:06Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAI-T74', '## Acceptance
+Given AGENTS.md, docs/overview.md and package/README.md after GAI-T33 and GAI-T48, when each GUID, Harmony ordering attribute, .cfg section/key and Shared file the three name is checked against the source (and the rule against GTFO.EZ''s own AGENTS.md section), then every one matches; the check and its result are written in this ticket''s close note (R9: a recorded run, not a test suite).
+
+## Why
+The rule and the docs are written separately but describe one surface; only a joined read shows that a name the rule cites and a name the docs list are the ones the code actually binds and patches, so F2.1 (and the epic) can close honestly for the v22 family release (G.EZ-T143).', '2026-12-01T09:32:31Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAM-T64', 'Thunderstore''s BepInExPack_GTFO is now at 3.2.4 (up from the pinned 3.2.3, published 2026-10-31). Bump package/manifest.json''s dependency string, bump version_number to 20.0.0, run tests (if a test project exists), build Release, and produce the v20.0.0 dist zip via build.ps1. Part of a family-wide v20 release across all 6 GTFO.* mods (same BepInEx bump, kept in version lockstep with GTFO.EZ).', '2026-11-05T14:50:24Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAM-T65', 'User wants every GTFO.* mod''s documentation accurate. Audit this repo''s README.md (root, if present) and package/README.md against the actual current Plugin.cs config entries, feature set, and package/CHANGELOG.md - fix any drift (missing features, stale version numbers/badges, out-of-sync embedded changelog copies, wrong current-release number), and make sure v20 (BepInEx 3.2.4 bump, already released) is reflected. GTFO.EZ''s own README had drifted (an embedded changelog copy was missing two real bullets from a past release) - check for the same class of bug here.', '2026-11-05T15:42:22Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAM-T71', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
@@ -237413,6 +237507,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T16', 'Owner sig
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T19', 'Shared skin, no product features', '2026-12-01T09:29:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T2', 'The docs wiki is live', '2026-11-30T19:06:59Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T20', 'One deploy for every wiki', '2026-12-01T09:30:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T21', 'Wiki settings root', '2026-12-01T09:31:04Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T22', 'The docs wiki stands on its own works as one', '2026-12-01T09:32:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T3', 'Site and theme', '2026-11-30T19:07:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T4', 'Themed wiki at /wiki/docs', '2026-11-30T19:07:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T5', 'Settings deploy with rollback', '2026-11-30T19:07:11Z');
@@ -238280,6 +238376,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T70', 'Sounds o
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T71', 'Blast plumbing onto Shared', '2026-12-01T09:26:42Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T72', 'Small family helpers onto Shared', '2026-12-01T09:26:46Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T73', 'Remove dead AreaFalloff', '2026-12-01T09:26:51Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T74', 'Docs and compatibility rule works as one', '2026-12-01T09:32:02Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAM-T100', 'Pin Shared at 3f4d61a', '2026-12-01T04:53:09Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAM-T71', 'Exhaustive bughunt', '2026-11-24T07:01:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAM-T72', 'Bullet time broadcast guard', '2026-11-26T10:49:12Z');
@@ -246226,10 +246323,16 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T17', 'milestone
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T17', 'steward', '2026-11-30T19:31:27Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T18', 'milestone-check:ms-166/2', '2026-11-30T19:31:28Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T18', 'steward', '2026-11-30T19:31:28Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T19', 'debt', '2026-12-01T09:31:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T19', 'level:story', '2026-12-01T09:29:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T2', 'epic', '2026-11-30T19:07:00Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T2', 'level:epic', '2026-11-30T19:07:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T20', 'debt', '2026-12-01T09:31:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T20', 'level:story', '2026-12-01T09:30:02Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T21', 'level:story', '2026-12-01T09:31:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T21', 'membrane', '2026-12-01T09:31:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'level:story', '2026-12-01T09:32:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'membrane', '2026-12-01T09:32:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T3', 'level:feature', '2026-11-30T19:07:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T4', 'level:story', '2026-11-30T19:07:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T5', 'level:story', '2026-11-30T19:07:11Z');
@@ -247002,6 +247105,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T72', 'debt', '
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T72', 'level:story', '2026-12-01T09:26:46Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T73', 'debt', '2026-12-01T09:27:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T73', 'level:task', '2026-12-01T09:26:51Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T74', 'level:story', '2026-12-01T09:32:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T74', 'membrane', '2026-12-01T09:32:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T8', 'level:story', '2026-12-01T09:25:26Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAM-T100', 'level:task', '2026-12-01T04:53:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAM-T48', 'level:task', '2026-11-22T05:49:52Z');
@@ -260364,10 +260469,16 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T15', 'DW-T10', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T16', 'DW-T12', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T16', 'DW-T14', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T16', 'DW-T15', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T16', 'DW-T22', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T17', 'DW-T10', 'part-of', 'MAT-T478: auto-filed without a parent; seated under its repo tree (re-parent only)');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T18', 'DW-T10', 'part-of', 'MAT-T478: auto-filed without a parent; seated under its repo tree (re-parent only)');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T19', 'DW-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T20', 'DW-T3', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T21', 'DW-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'DW-T10', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'DW-T11', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'DW-T13', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'PRS-T1411', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T3', 'DW-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T4', 'DW-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T5', 'DW-T3', 'part-of', NULL);
@@ -261647,6 +261758,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T40', 'GAI-T61', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T46', 'MS-59', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T47', 'GAI-T46', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T48', 'GAI-T47', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T48', 'GAI-T68', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T48', 'GAI-T69', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T48', 'GAI-T70', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T48', 'GAI-T73', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T5', 'GAI-T65', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T50', 'MAT-T356', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T51', 'MAT-T355', 'part-of', NULL);
@@ -261672,6 +261787,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T70', 'GAI-T57', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T71', 'GAI-T57', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T72', 'GAI-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T73', 'GAI-T57', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T74', 'GAI-T33', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T74', 'GAI-T47', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T74', 'GAI-T48', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T8', 'GAI-T65', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAM-T100', 'GAM-T74', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAM-T66', 'GAM-T87', 'part-of', NULL);
@@ -283933,8 +284051,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T09:10:23Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8ea1d80');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T09:10:24Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8ea1d80');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:52:17Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:52:18Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T09:39:04Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 5d9d205');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T09:39:04Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 5d9d205');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 3, 'signoff', 'Owner searches the wiki and finds what a repo docs say', 'MindAttic.Docs.Wiki', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-167', 1, 'build', 'MindAttic.Legion builds clean on main', 'MindAttic.Legion', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-167', 2, 'signoff', 'Owner generates speech through Legion from a device', 'MindAttic.Legion', NULL, 'unknown', NULL, NULL);
@@ -284079,7 +284197,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release holds a player that launches', 'Unity.Rea.Chain', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release', 'fail', '2026-11-27T10:34:16Z', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 3, 'signoff', 'The owner plays the Release player end to end: fly, swing, grapple and throw enemies, take hits, game over and auto-reset', 'Unity.Rea.Chain', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 1, 'build', 'src\GTFO.EZ.AbsurdItems\GTFO.EZ.AbsurdItems.csproj builds clean with build.ps1 on main', 'Mods.GTFO.EZ.AbsurdItems', 'src\GTFO.EZ.AbsurdItems\GTFO.EZ.AbsurdItems.csproj', 'pass', '2026-11-30T17:36:05Z', 'Mods.GTFO.EZ.AbsurdItems on main at 964108c has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdItems shows the milestone release', 'Mods.GTFO.EZ.AbsurdItems', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems/', 'fail', '2026-12-01T04:55:07Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at aec2e98');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdItems shows the milestone release', 'Mods.GTFO.EZ.AbsurdItems', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems/', 'fail', '2026-12-01T09:40:16Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at e1b634d');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 3, 'signoff', 'Owner signoff: co-op drop: kits, grenades and stims match the host', 'Mods.GTFO.EZ.AbsurdItems', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-60', 1, 'build', 'src\GTFO.EZ.AbsurdMoves\GTFO.EZ.AbsurdMoves.csproj builds clean with build.ps1 on main', 'Mods.GTFO.EZ.AbsurdMoves', 'src\GTFO.EZ.AbsurdMoves\GTFO.EZ.AbsurdMoves.csproj', 'pass', '2026-11-30T17:36:05Z', 'Mods.GTFO.EZ.AbsurdMoves on main at 54787bc has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-60', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdMoves shows the milestone release', 'Mods.GTFO.EZ.AbsurdMoves', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdMoves/', 'fail', '2026-12-01T04:55:08Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdMoves isn''t in Mods.GTFO.EZ.AbsurdMoves on main at 135383e');
@@ -286707,6 +286825,10 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (24
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2496, 'MS-91', '2026-12-01T09:10:23Z', 'check-result', '#2 pass', '#2 pass (pyproject.toml is in Auto.MidjourneyNav on main at 23a6ee0)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2497, 'MS-165', '2026-12-01T09:10:23Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8ea1d80)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2498, 'MS-165', '2026-12-01T09:10:24Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8ea1d80)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2499, 'MS-59', '2026-12-01T09:34:53Z', 'check-result', '#2 fail', '#2 fail (https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at 6a3ad86)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2500, 'MS-166', '2026-12-01T09:39:04Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 5d9d205)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2501, 'MS-166', '2026-12-01T09:39:04Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 5d9d205)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2502, 'MS-59', '2026-12-01T09:40:16Z', 'check-result', '#2 fail', '#2 fail (https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at e1b634d)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
