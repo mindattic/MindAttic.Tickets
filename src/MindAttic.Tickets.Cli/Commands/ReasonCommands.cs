@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using MindAttic.Legion;
 using MindAttic.Tickets.Cli.Reasoning;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Log;
@@ -38,8 +39,16 @@ public class PlanReasonSettings : WorkspaceSettings
             ? Spectre.Console.ValidationResult.Error("--max-tokens, --timeout and --spec-chars must be greater than 0.")
             : Spectre.Console.ValidationResult.Success();
 
-    internal Task<(string Provider, string Model, string Reply)> AskAsync(PlanPrompt prompt) =>
-        PlanModel.AskAsync(prompt, Provider, PlanModel.ParseTier(Tier), MaxTokens, TimeSpan.FromSeconds(TimeoutSeconds));
+    internal async Task<(string Provider, string Model, string Reply)> AskAsync(PlanPrompt prompt)
+    {
+        var answer = await PlanModel.AskAsync(prompt, Provider, PlanModel.ParseTier(Tier), MaxTokens, TimeSpan.FromSeconds(TimeoutSeconds));
+        // M.TIX-T674: a fallback (the chain's requested provider went unhealthy or empty mid-pass) must be visible,
+        // not just whichever provider happened to answer.
+        var requested = Provider ?? LlmProviderCatalog.DefaultIds.First();
+        if (!string.Equals(answer.Provider, requested, StringComparison.OrdinalIgnoreCase))
+            Console.Error.WriteLine($"warning: asked for {requested}, {answer.Provider} answered instead (fallback)");
+        return answer;
+    }
 
     internal static void Print(PlanPrompt prompt) =>
         Console.WriteLine("=== system ===\n" + prompt.System + "\n\n=== user ===\n" + prompt.User);
