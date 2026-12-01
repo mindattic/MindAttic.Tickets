@@ -64,4 +64,22 @@ public sealed class ClosedByTests
         var versions = db.Versions("AL-T1");
         Assert.That(versions.Last().ClosedBy, Is.Null);
     }
+
+    [Test]
+    public void A_close_by_an_agent_with_a_full_identity_names_its_role_subagent_and_model()
+    {
+        db.SetWorking("AL-T1", null, "sess-123", role: "implementer", subagent: "3", model: "claude-sonnet-5-5");
+        Assert.That(db.Work("AL-T1").Identity, Is.EqualTo("implementer #3 (claude-sonnet-5-5) sess-123"));
+
+        db.CloseTree("AL-T1", TicketRules.Closed, "abc123");
+
+        Assert.That(db.Versions("AL-T1").Last().ClosedBy, Is.EqualTo("implementer #3 (claude-sonnet-5-5) sess-123"));
+    }
+
+    [Test]
+    public void A_role_with_no_subagent_id_still_names_the_role()
+    {
+        db.SetWorking("AL-T1", null, "sess-123", role: "coordinator");
+        Assert.That(db.Work("AL-T1").Identity, Is.EqualTo("coordinator sess-123"));
+    }
 }

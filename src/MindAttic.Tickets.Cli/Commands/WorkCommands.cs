@@ -223,6 +223,18 @@ public sealed class TicketWorkingCommand : Command<TicketWorkingCommand.Settings
         [Description("Its session id.")]
         public string? Session { get; init; }
 
+        [CommandOption("--role <ROLE>")]
+        [Description("The claiming agent's role (implementer, coordinator, ...), M.TIX-T537. Default: $MINDATTIC_TICKETS_ROLE.")]
+        public string? Role { get; init; }
+
+        [CommandOption("--subagent <ID>")]
+        [Description("Its subagent id within the session (M.TIX-T537), so a coordinator's many subagents are told apart. Default: $MINDATTIC_TICKETS_SUBAGENT.")]
+        public string? Subagent { get; init; }
+
+        [CommandOption("--model <MODEL>")]
+        [Description("The model running the agent (M.TIX-T537). Default: $MINDATTIC_TICKETS_MODEL.")]
+        public string? Model { get; init; }
+
         [CommandOption("--clear")]
         [Description("Nothing is working it any more.")]
         public bool Clear { get; init; }
@@ -232,6 +244,14 @@ public sealed class TicketWorkingCommand : Command<TicketWorkingCommand.Settings
             : !Clear && Login is null && Session is null ? ValidationResult.Error("give --login and/or --session, or --clear")
             : ValidationResult.Success();
     }
+
+    /// <summary>The claiming agent's role, subagent id and model when the command's own options don't say (M.TIX-T537):
+    /// $MINDATTIC_TICKETS_ROLE, $MINDATTIC_TICKETS_SUBAGENT, $MINDATTIC_TICKETS_MODEL - set once for a dispatched
+    /// agent's whole process, so every claim it makes carries the same identity without repeating the flags.</summary>
+    internal static (string? Role, string? Subagent, string? Model) DefaultIdentity(string? role, string? subagent, string? model) =>
+        (role ?? Environment.GetEnvironmentVariable("MINDATTIC_TICKETS_ROLE"),
+         subagent ?? Environment.GetEnvironmentVariable("MINDATTIC_TICKETS_SUBAGENT"),
+         model ?? Environment.GetEnvironmentVariable("MINDATTIC_TICKETS_MODEL"));
 
     public override int Execute(CommandContext context, Settings settings)
     {
@@ -247,14 +267,15 @@ public sealed class TicketWorkingCommand : Command<TicketWorkingCommand.Settings
                 throw new InvalidOperationException(
                     $"{settings.Id} belongs to {repo}; this window is {here.Name} and couldn't close it, so claiming it here would strand it. " +
                     $"Work {repo}'s tickets in its own window, /allocate or the General session ('tickets ticket working {settings.Id} --clear' releases a stray claim from anywhere).");
-            db.SetWorking(settings.Id, settings.Login, settings.Session);
+            var (role, subagent, model) = DefaultIdentity(settings.Role, settings.Subagent, settings.Model);
+            db.SetWorking(settings.Id, settings.Login, settings.Session, role, subagent, model);
         }
         var id = db.Ticket(settings.Id)!.Value.Ticket.Id;
         // The installed Orchestrator is the one tracking the default workspace's assignments (M.TIX-T337, M.ORCH-T1696): claiming
         // against some other --root would claim the wrong workspace's ticket, so this only fires for the real one.
         if (!settings.Clear && settings.Root == Workspace.DefaultRoot) OrchestratorClaim.TryClaim(id);
         var w = db.Work(id);
-        Console.WriteLine(w.IsWorking ? $"{id} is being worked on {w.Login ?? "an unknown login"}{(w.Session is { } s ? $" ({s})" : "")}." : $"{id} isn't being worked.");
+        Console.WriteLine(w.IsWorking ? $"{id} is being worked on {w.Identity}." : $"{id} isn't being worked.");
         return 0;
     }
 }
@@ -303,13 +324,24 @@ public sealed class TicketNoteCommand : Command<TicketNoteCommand.Settings>
         public string Markdown { get; init; } = "";
 
         [CommandOption("--author <NAME>")]
-        [Description("Who wrote it. Default: $MINDATTIC_TICKETS_AUTHOR, else this machine's user name.")]
+        [Description("Who wrote it. Default: $MINDATTIC_TICKETS_AUTHOR, else the agent identity from $MINDATTIC_TICKETS_ROLE/_SUBAGENT/_MODEL (M.TIX-T537) if any is set, else this machine's user name.")]
         public string? Author { get; init; }
     }
 
-    /// <summary>The author a note gets when none is given.</summary>
-    public static string DefaultAuthor() =>
-        Environment.GetEnvironmentVariable("MINDATTIC_TICKETS_AUTHOR") is { Length: > 0 } a ? a.Trim() : Environment.UserName;
+    /// <summary>
+    /// The author a note gets when none is given: $MINDATTIC_TICKETS_AUTHOR if set; else, if an agent identity is set
+    /// ($MINDATTIC_TICKETS_ROLE/_SUBAGENT/_MODEL, M.TIX-T537: the same identity a claim would default to), that,
+    /// formatted the same way <see cref="TicketWork.Identity"/> would (without a login or session to append); else this
+    /// machine's user name.
+    /// </summary>
+    public static string DefaultAuthor()
+    {
+        if (Environment.GetEnvironmentVariable("MINDATTIC_TICKETS_AUTHOR") is { Length: > 0 } a) return a.Trim();
+        var (role, subagent, model) = TicketWorkingCommand.DefaultIdentity(null, null, null);
+        var tag = subagent is { Length: > 0 } s ? $"{role ?? "agent"} #{s}" : role;
+        var identity = string.Join(' ', new[] { tag, model is { Length: > 0 } m ? $"({m})" : null }.Where(p => p is { Length: > 0 }));
+        return identity.Length > 0 ? identity : Environment.UserName;
+    }
 
     public override int Execute(CommandContext context, Settings settings)
     {

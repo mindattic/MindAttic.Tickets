@@ -42,7 +42,7 @@ public sealed partial class TicketsDb : IDisposable
     /// that changed; the file's own schema is 8's. 8 (M.TIX-T335): milestones, their repos, acceptance checks and history. 7 (M.TIX-T75): <c>ticket_queue.estimate</c>,
     /// a ticket's effort estimate in tokens. 6 (M.TIX-T137): on SQL Server, tickets, their queue state, work and links are
     /// system-versioned; the file's schema is 5's plus the estimate and the milestones.</summary>
-    public const int SchemaVersion = 13;
+    public const int SchemaVersion = 14;
     public const string RelativePath = "data/Tickets.db";
     public const string DumpRelativePath = "data/Tickets.sql";
     public const string EnvVar = "MINDATTIC_TICKETS_DB";
@@ -343,6 +343,11 @@ public sealed partial class TicketsDb : IDisposable
         // Goal, with no description of their own); null while it has none. A file made before it gains the column.
         if (Convert.ToInt64(ScalarOn(connection, tx, "SELECT COUNT(*) FROM pragma_table_info('milestones') WHERE name = 'design'"), CultureInfo.InvariantCulture) == 0)
             Raw(connection, tx, "ALTER TABLE milestones ADD COLUMN design TEXT");
+        // Schema 14 (M.TIX-T537): a claim's fuller agent identity (role, subagent id, model), beside its login/session;
+        // null while it isn't known. A file made before it gains the columns.
+        foreach (var column in new[] { "role", "subagent", "model" })
+            if (Convert.ToInt64(ScalarOn(connection, tx, $"SELECT COUNT(*) FROM pragma_table_info('ticket_work') WHERE name = '{column}'"), CultureInfo.InvariantCulture) == 0)
+                Raw(connection, tx, $"ALTER TABLE ticket_work ADD COLUMN {column} TEXT");
         Raw(connection, tx, $"INSERT INTO meta (key, value) VALUES ('schema_version', '{SchemaVersion}') " +
              $"ON CONFLICT (key) DO UPDATE SET value = excluded.value WHERE CAST(value AS INTEGER) < {SchemaVersion}");
     }
@@ -735,8 +740,9 @@ public sealed partial class TicketsDb : IDisposable
     /// <summary>The history field recorded when a roll-up is withheld for want of a membrane (M.TIX-T630).</summary>
     public const string MembraneMissingEvent = "membrane-missing";
 
-    /// <summary>The history field naming who closed a ticket (M.TIX-T618): the session or login <see cref="Work"/> had it
-    /// working, or <see cref="OwnerCloser"/> when nobody was.</summary>
+    /// <summary>The history field naming who closed a ticket (M.TIX-T618): <see cref="TicketWork.Identity"/> of whoever
+    /// <see cref="Work"/> had working it (its role, subagent id and model, M.TIX-T537, alongside its session or login),
+    /// or <see cref="OwnerCloser"/> when nobody was.</summary>
     public const string ClosedByEvent = "closedBy";
 
     /// <summary>What <see cref="ClosedByEvent"/> says closed a ticket nobody was recorded working (M.TIX-T618): the owner
@@ -850,10 +856,10 @@ public sealed partial class TicketsDb : IDisposable
     {
         var updated = t with { Status = status, Ref = string.IsNullOrWhiteSpace(reference) ? t.Ref : reference.Trim() };
         Exec("UPDATE tickets SET status = $s, ref = $ref WHERE id = $id", null, ("$s", updated.Status), ("$ref", updated.Ref), ("$id", t.Id));
-        // M.TIX-T618: who closed it, so a close by an agent (the session or login ticket_work had it working) can be
-        // told from a close by the owner (nobody recorded working it).
+        // M.TIX-T618: who closed it, so a close by an agent (the session or login ticket_work had it working, with its
+        // role/subagent/model when known, M.TIX-T537) can be told from a close by the owner (nobody recorded working it).
         var work = Work(t.Id);
-        Event(t.Id, ClosedByEvent, null, work.Session ?? work.Login ?? OwnerCloser);
+        Event(t.Id, ClosedByEvent, null, work.Identity ?? OwnerCloser);
         return updated;
     }
 

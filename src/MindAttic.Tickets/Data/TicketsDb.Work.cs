@@ -7,7 +7,8 @@ namespace MindAttic.Tickets.Data;
 /// A ticket's work attributes (M.TIX-T134): the member it's assigned to (by login email), the tokens reserved for it, and the
 /// session working it now: the login it runs on and its session id, as the Orchestrator writes them while it runs the work.
 /// </summary>
-public sealed record TicketWork(string? Assignee, long Reserved, string? Login, string? Session, string? Since)
+public sealed record TicketWork(string? Assignee, long Reserved, string? Login, string? Session, string? Since,
+    string? Role = null, string? Subagent = null, string? Model = null)
 {
     public static readonly TicketWork None = new(null, 0, null, null, null);
 
@@ -15,6 +16,22 @@ public sealed record TicketWork(string? Assignee, long Reserved, string? Login, 
     public bool IsWorking => Login is not null || Session is not null;
 
     internal bool IsEmpty => Assignee is null && Reserved == 0 && !IsWorking;
+
+    /// <summary>
+    /// Who's working it, as fully as it's known (M.TIX-T537): its role and subagent id, the model, and its session or
+    /// login, each part included only when recorded - "implementer #3 (claude-sonnet-5-5) sess-abc" down to a bare
+    /// login when nothing else was given. Null when nobody is working it.
+    /// </summary>
+    public string? Identity
+    {
+        get
+        {
+            if (!IsWorking) return null;
+            var tag = Subagent is { Length: > 0 } s ? $"{Role ?? "agent"} #{s}" : Role;
+            var parts = new[] { tag, Model is { Length: > 0 } m ? $"({m})" : null, Session ?? Login };
+            return string.Join(' ', parts.Where(p => p is { Length: > 0 }));
+        }
+    }
 }
 
 /// <summary>A change to a ticket's assignee: who had it before and who has it now (null: nobody).</summary>
@@ -38,12 +55,12 @@ public sealed partial class TicketsDb
 
     /// <summary>A ticket's work attributes (none for a ticket never assigned, reserved or worked).</summary>
     public TicketWork Work(string id) =>
-        Rows("SELECT assignee, reserved, login, session, since FROM ticket_work WHERE ticket_id = $id COLLATE NOCASE", r => ReadWork(r, 0), ("$id", CurrentId(id.Trim())))
+        Rows("SELECT assignee, reserved, login, session, since, role, subagent, model FROM ticket_work WHERE ticket_id = $id COLLATE NOCASE", r => ReadWork(r, 0), ("$id", CurrentId(id.Trim())))
             .DefaultIfEmpty(TicketWork.None).First();
 
     /// <summary>Every ticket's work attributes that has any, by ticket id (any case).</summary>
     public IReadOnlyDictionary<string, TicketWork> WorkStates() =>
-        Rows("SELECT ticket_id, assignee, reserved, login, session, since FROM ticket_work", r => (r.GetString(0), ReadWork(r, 1)))
+        Rows("SELECT ticket_id, assignee, reserved, login, session, since, role, subagent, model FROM ticket_work", r => (r.GetString(0), ReadWork(r, 1)))
             .ToDictionary(x => x.Item1, x => x.Item2, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Every assigned ticket → its assignee's email.</summary>
@@ -105,20 +122,27 @@ public sealed partial class TicketsDb
         });
     }
 
-    /// <summary>Records that a session is working the ticket now, on <paramref name="login"/> (its account email) and/or as
-    /// <paramref name="session"/>: the Orchestrator writes it as it dispatches, and Tickets Desktop links back to it.</summary>
-    public void SetWorking(string id, string? login, string? session)
+    /// <summary>
+    /// Records that a session is working the ticket now, on <paramref name="login"/> (its account email) and/or as
+    /// <paramref name="session"/>: the Orchestrator writes it as it dispatches, and Tickets Desktop links back to it.
+    /// <paramref name="role"/>, <paramref name="subagent"/> and <paramref name="model"/> (M.TIX-T537) name the claiming
+    /// agent more fully still - its role, its subagent id within the session, and the model running it - so the record
+    /// shows not just which login or session but which agent did the work; each kept as it was when omitted.
+    /// </summary>
+    public void SetWorking(string id, string? login, string? session, string? role = null, string? subagent = null, string? model = null)
     {
         var who = login is { Length: > 0 } ? NormalizeEmail(login) ?? throw new ArgumentException($"\"{login}\" isn't an email address.", nameof(login)) : null;
         var what = string.IsNullOrWhiteSpace(session) ? null : session.Trim();
         if (who is null && what is null) throw new ArgumentException("Say which login or session is working it.");
+        string? OneLine(string? s) => string.IsNullOrWhiteSpace(s) ? null : string.Join(' ', s.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         InWrite(() =>
         {
             var t = RequireTicket(id);
             var work = Work(t.Id);
-            if (work.Login == who && work.Session == what) return;
-            SaveWork(t.Id, work with { Login = who, Session = what, Since = Now() });
-            Event(t.Id, "working", Describe(work), Describe(work with { Login = who, Session = what }));
+            var next = work with { Login = who, Session = what, Role = OneLine(role) ?? work.Role, Subagent = OneLine(subagent) ?? work.Subagent, Model = OneLine(model) ?? work.Model, Since = Now() };
+            if (work == next with { Since = work.Since }) return;
+            SaveWork(t.Id, next);
+            Event(t.Id, "working", work.Identity, next.Identity);
         });
     }
 
@@ -128,17 +152,9 @@ public sealed partial class TicketsDb
         var t = RequireTicket(id);
         var work = Work(t.Id);
         if (!work.IsWorking) return;
-        SaveWork(t.Id, work with { Login = null, Session = null, Since = null });
-        Event(t.Id, "working", Describe(work), null);
+        SaveWork(t.Id, work with { Login = null, Session = null, Role = null, Subagent = null, Model = null, Since = null });
+        Event(t.Id, "working", work.Identity, null);
     });
-
-    private static string? Describe(TicketWork w) => (w.Login, w.Session) switch
-    {
-        (null, null) => null,
-        ({ } l, null) => l,
-        (null, { } s) => s,
-        ({ } l, { } s) => $"{l} ({s})",
-    };
 
     private void SaveWork(string id, TicketWork w)
     {
@@ -148,17 +164,19 @@ public sealed partial class TicketsDb
             return;
         }
         Exec(server is null
-                ? "INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ($id, $a, $r, $l, $s, $since, strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) " +
+                ? "INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, role, subagent, model, updated) VALUES ($id, $a, $r, $l, $s, $since, $role, $sub, $mod, strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) " +
                   "ON CONFLICT (ticket_id) DO UPDATE SET assignee = excluded.assignee, reserved = excluded.reserved, login = excluded.login, " +
-                  "session = excluded.session, since = excluded.since, updated = excluded.updated"
-                : "UPDATE ticket_work SET assignee = $a, reserved = $r, login = $l, session = $s, since = $since, updated = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE ticket_id = $id; " +
-                  "IF @@ROWCOUNT = 0 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ($id, $a, $r, $l, $s, $since, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
-            null, ("$id", id), ("$a", w.Assignee), ("$r", w.Reserved), ("$l", w.Login), ("$s", w.Session), ("$since", w.Since));
+                  "session = excluded.session, since = excluded.since, role = excluded.role, subagent = excluded.subagent, model = excluded.model, updated = excluded.updated"
+                : "UPDATE ticket_work SET assignee = $a, reserved = $r, login = $l, session = $s, since = $since, role = $role, subagent = $sub, model = $mod, updated = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE ticket_id = $id; " +
+                  "IF @@ROWCOUNT = 0 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, role, subagent, model, updated) VALUES ($id, $a, $r, $l, $s, $since, $role, $sub, $mod, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))",
+            null, ("$id", id), ("$a", w.Assignee), ("$r", w.Reserved), ("$l", w.Login), ("$s", w.Session), ("$since", w.Since),
+            ("$role", w.Role), ("$sub", w.Subagent), ("$mod", w.Model));
     }
 
     private static TicketWork ReadWork(System.Data.Common.DbDataReader r, int at) => new(
         r.IsDBNull(at) ? null : r.GetString(at), Convert.ToInt64(r.GetValue(at + 1), CultureInfo.InvariantCulture),
-        r.IsDBNull(at + 2) ? null : r.GetString(at + 2), r.IsDBNull(at + 3) ? null : r.GetString(at + 3), r.IsDBNull(at + 4) ? null : r.GetString(at + 4));
+        r.IsDBNull(at + 2) ? null : r.GetString(at + 2), r.IsDBNull(at + 3) ? null : r.GetString(at + 3), r.IsDBNull(at + 4) ? null : r.GetString(at + 4),
+        r.IsDBNull(at + 5) ? null : r.GetString(at + 5), r.IsDBNull(at + 6) ? null : r.GetString(at + 6), r.IsDBNull(at + 7) ? null : r.GetString(at + 7));
 
     private static string Now() => DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
 

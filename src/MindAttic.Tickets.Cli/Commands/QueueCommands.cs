@@ -39,7 +39,7 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
                     weight = x.Weight?.Value ?? 0, why = x.Weight?.Why ?? "", type = x.Ticket.Type,
                     approval = x.Approval, priority = x.Priority, estimate = x.Estimate, summary = x.Ticket.Summary, @ref = x.Ticket.Ref,
                     assignee = w.Assignee, reserved = w.Reserved, requires = db.Requires(x.Ticket.Id), scope = x.Scope,
-                    working = w.IsWorking ? new { login = w.Login, session = w.Session, since = w.Since } : null,
+                    working = w.IsWorking ? new { login = w.Login, session = w.Session, since = w.Since, role = w.Role, subagent = w.Subagent, model = w.Model, identity = w.Identity } : null,
                 };
             }), new JsonSerializerOptions { WriteIndented = true }));
             return 0;
