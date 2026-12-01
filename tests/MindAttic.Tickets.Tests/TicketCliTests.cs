@@ -453,7 +453,9 @@ public sealed class TicketCliTests
         var migrate = Run("db", "migrate", "--cutover");
         Assert.That(migrate.Code, Is.Zero, migrate.Out);
 
-        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "two, blocked by AA-T1").Out.Trim(), Is.EqualTo("AA-T2"));
+        // AA-T2 is seated under A's Intake (M.TIX-T539, since this call names no --parent), which prints a
+        // seating notice as a second output line.
+        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "fix", "--summary", "two, blocked by AA-T1").Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T2"));
         Assert.That(Run("ticket", "close", "AA-T1", "--ref", "done").Out.Trim(), Is.EqualTo("AA-T1 closed"), "no --repo needed: IDs are unique");
         var show = JsonDocument.Parse(Run("ticket", "show", "AA-T2", "--json").Out).RootElement;
         Assert.That(show.GetProperty("requires").EnumerateArray().Select(x => x.GetString()), Is.EqualTo(new[] { "AA-T1" }));
