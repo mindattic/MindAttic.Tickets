@@ -15,7 +15,7 @@ public sealed record PlanItem(string Id, string? Name, string Summary, string Ty
 /// A repo container has no ticket: its children are the repo's open epics and its acceptance is the whole SPEC.
 /// </summary>
 public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList<PlanItem> Children, string? Spec, string? OwnerTable,
-    IReadOnlyList<string> SubtreeRequires, string? Interfaces)
+    IReadOnlyList<string> SubtreeRequires, string? Interfaces, IReadOnlySet<string> KnownIds)
 {
     public static PlanContext ForTicket(TicketsDb db, Workspace ws, string id, int specChars)
     {
@@ -25,8 +25,9 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(l => db.Ticket(l.From)).OfType<(string Repo, Ticket Ticket)>()
             .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var spec = ReadSpec(ws, repo);
-        return new(repo, Item(db, ticket), children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws),
-            SubtreeRequiresOf(db, ticket.Id), spec is null ? null : InterfacesSection(spec));
+        var container = Item(db, ticket);
+        return new(repo, container, children, spec is null ? null : Cap(SpecSection(spec, ticket.Id) ?? spec, specChars), ReadOwnerTable(ws),
+            SubtreeRequiresOf(db, ticket.Id), spec is null ? null : InterfacesSection(spec), KnownIdsOf(db, container, children));
     }
 
     /// <summary>
@@ -43,7 +44,8 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(l => db.Ticket(l.From)).OfType<(string Repo, Ticket Ticket)>()
             .Select(c => Item(db, c.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var container = new PlanItem(m.Id, m.Name, m.Goal, "milestone", m.State, null, [], m.Design, []);
-        return new(string.Join(", ", m.Repos), container, children, null, ReadOwnerTable(ws), SubtreeRequiresOf(db, m.Id), null);
+        return new(string.Join(", ", m.Repos), container, children, null, ReadOwnerTable(ws), SubtreeRequiresOf(db, m.Id), null,
+            KnownIdsOf(db, container, children));
     }
 
     public static PlanContext ForRepo(TicketsDb db, Workspace ws, string repo, int specChars)
@@ -54,12 +56,31 @@ public sealed record PlanContext(string Repo, PlanItem? Container, IReadOnlyList
             .Select(t => Item(db, t.Ticket)).OrderBy(c => c.Id, TicketIdComparer.Instance).ToList();
         var spec = ReadSpec(ws, name);
         // No one container to root a subtree at (a repo isn't a ticket); each epic's own requires already shows per-item.
-        return new(name, null, epics, spec is null ? null : Cap(spec, specChars), ReadOwnerTable(ws), [], spec is null ? null : InterfacesSection(spec));
+        return new(name, null, epics, spec is null ? null : Cap(spec, specChars), ReadOwnerTable(ws), [], spec is null ? null : InterfacesSection(spec),
+            KnownIdsOf(db, null, epics));
     }
 
-    /// <summary>Every ID the prompt shows: the container and its children. Proposals may only point at these.</summary>
-    public IReadOnlySet<string> KnownIds =>
-        new HashSet<string>(Children.Select(c => c.Id).Concat(Container is null ? [] : [Container.Id]), StringComparer.OrdinalIgnoreCase);
+    /// <summary>
+    /// Every ID a proposal may name: the container, every descendant in its whole part-of subtree (any depth, so a
+    /// proposal naming a grandchild isn't mistaken for pointing outside the container, M.TIX-T683), and the same for
+    /// each child when there's no single container (the repo case).
+    /// </summary>
+    private static IReadOnlySet<string> KnownIdsOf(TicketsDb db, PlanItem? container, IReadOnlyList<PlanItem> children)
+    {
+        var graph = db.Graph();
+        var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (container is not null)
+        {
+            ids.Add(container.Id);
+            ids.UnionWith(graph.Descendants(container.Id).Select(n => n.Id));
+        }
+        foreach (var child in children)
+        {
+            ids.Add(child.Id);
+            ids.UnionWith(graph.Descendants(child.Id).Select(n => n.Id));
+        }
+        return ids;
+    }
 
     private static PlanItem Item(TicketsDb db, Ticket t)
     {
