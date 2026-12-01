@@ -20,9 +20,11 @@ public sealed record LedgerAssignment(string Path, string Ticket, string Note);
 /// ledger (a path, or a folder ending in <c>/</c> covering every file under it unless a longer row overrides it; kept
 /// verbatim on every regeneration); a closed container's <c>ref: built: &lt;files&gt;</c> note naming it directly; a
 /// seated ticket whose title names the file's behaviour (its name, camelCase split, reads like the title); then its
-/// history, every commit that touched it matched to tickets by the ticket ID in the commit subject (resolved through a
-/// repo recode's former prefix, so an old-prefix citation isn't counted unseated) or by the commit hash in a ticket's
-/// ref. A subject match wins; a ref-only match (often a large first commit) counts only when nothing else does. The
+/// history, every commit that touched it matched to tickets by the one ticket ID in the commit subject (resolved
+/// through a repo recode's former prefix, so an old-prefix citation isn't counted unseated) or by the commit hash in a
+/// ticket's ref. A subject naming more than one ticket ID is too ambiguous to credit by history - there's no way to
+/// tell which ID owns which file - so it gives no history credit at all (M.TIX-T680). A subject match wins; a ref-only match
+/// (often a large first commit) counts only when nothing else does. The
 /// ticket found must be seated (<see cref="PlanTicket.Seated"/>); among several, the one that touched the fewest files
 /// across its own commits wins (a repo-wide sweep - rename, bughunt, reformat - never outranks a dedicated story just
 /// for being a task), then the deepest level (task, story, feature).
@@ -99,8 +101,13 @@ public sealed partial class CodeLedger
             {
                 var parts = line[2..].Split('\t', 2);
                 var hash = parts[0];
-                cur = [.. SubjectId().Matches(parts.Length > 1 ? parts[1] : "").Select(m => resolve(m.Value))];
-                if (cur.Count == 0)
+                var subjectIds = SubjectId().Matches(parts.Length > 1 ? parts[1] : "").Select(m => resolve(m.Value))
+                    .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                // M.TIX-T680: a subject naming more than one ticket ID is too ambiguous to credit by history - there's
+                // no way to tell which ID actually owns which file, so the commit gives no history credit at all
+                // (falls through to the next signal, or the file stays unaccounted), instead of picking one arbitrarily.
+                cur = subjectIds.Count == 1 ? subjectIds : [];
+                if (subjectIds.Count == 0)
                     foreach (var (k, id) in refCommit)
                         if (hash.StartsWith(k, StringComparison.Ordinal)) cur.Add("ref:" + id);
                 continue;

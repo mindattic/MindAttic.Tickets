@@ -109,4 +109,22 @@ public sealed class CodeLedgerCreditTests
         var row = ledger.Rows.Single(r => r.Path == "src/Impl833.cs");
         Assert.That((row.Status, row.Ticket, row.How), Is.EqualTo((CodeLedger.Accounted, "NEW-T5", "history")));
     }
+
+    [Test]
+    public void A_subject_naming_more_than_one_ticket_id_gives_no_history_credit()
+    {
+        // The titles deliberately don't name the file, so the name-match fix doesn't short-circuit this test either.
+        Commit("src/Shared712.cs", "// v1", "AL-T6 AL-T7 shared fix across two tickets");
+        var tickets = new[]
+        {
+            T("AL-T6", "Something else", status: TicketRules.Closed, level: "task"),
+            T("AL-T7", "Something else too", status: TicketRules.Closed, level: "task"),
+        };
+
+        var ledger = CodeLedger.Build("Alpha", repoDir, tickets);
+
+        var row = ledger.Rows.Single(r => r.Path == "src/Shared712.cs");
+        Assert.That((row.Status, row.Ticket), Is.EqualTo((CodeLedger.Unaccounted, "")),
+            "a commit naming several ticket IDs is too ambiguous to credit by history to any one of them");
+    }
 }
