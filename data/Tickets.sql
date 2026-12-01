@@ -16851,7 +16851,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T79', 'Mods.Cyberpunk2077.ShootDodge', 79, '2026-11-27', 'feature', 'open', 'Current page text and images, the publish pipeline and the uploaded 3.0.0 file', '—', 78, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T80', 'Mods.Cyberpunk2077.ShootDodge', 80, '2026-11-27', 'feature', 'open', 'docs/NEXUS_PAGE.md, README status and page screenshots match 3.0.0', '—', 79, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T81', 'Mods.Cyberpunk2077.ShootDodge', 81, '2026-11-27', 'feature', 'open', 'nexus.json, the auto-publish workflow and the live 3.0.0 upload', '—', 80, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T82', 'Mods.Cyberpunk2077.ShootDodge', 82, '2026-11-27', 'docs', 'open', 'Add the C2SD-T73 held-key release fix to the 3.0.0 changelog in docs/NEXUS_PAGE.md and update the Status section of docs/overview.md to say 3.0.0 is ready to publish', '—', 81, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T82', 'Mods.Cyberpunk2077.ShootDodge', 82, '2026-11-27', 'docs', 'closed', 'Add the C2SD-T73 held-key release fix to the 3.0.0 changelog in docs/NEXUS_PAGE.md and update the Status section of docs/overview.md to say 3.0.0 is ready to publish', 'faf7962', 81, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T83', 'Mods.Cyberpunk2077.ShootDodge', 83, '2026-11-27', 'docs', 'open', 'Take the in-game screenshots listed under Images in docs/NEXUS_PAGE.md and put them in assets/ with their links in the description', '—', 82, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T84', 'Mods.Cyberpunk2077.ShootDodge', 84, '2026-11-27', 'chore', 'open', 'Once the owner has created the Nexus page: add nexus.json (modId, fileId) and .github/workflows/publish.yml as in Mods.RogueTrader.Overwatch, cut GitHub release v3.0.0 with dist/ShootDodge-3.0.0.zip and confirm the file is live', '—', 83, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T85', 'Mods.Cyberpunk2077.ShootDodge', 85, '2026-11-27', 'feature', 'wont-do', 'MS-87 check #2 (exists) fails: ShootDodge 3.0.0 file live on its Nexus Mods page', 'portfolio reset: covered by the milestone''s own tasks; the check passes when they are done (steward does not re-propose a declined check ticket)', 84, NULL);
@@ -16871,7 +16871,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T99', 'Mods.Cyberpunk2077.ShootDodge', 99, '2026-11-30', 'feature', 'open', 'The 3.0.0 page reads as one: the changelog and Status lines (C2SD-T82) and the Images list with its screenshots in assets/ (C2SD-T83) describe the same 3.0.0 build, and every image the page names exists and is linked', '—', 98, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T100', 'Mods.Cyberpunk2077.ShootDodge', 100, '2026-11-30', 'chore', 'closed', 'Remove the per-frame pushes the dive no longer makes: the glide, slam and direction lock in Dive/DiveDriver and the landing slide drive in Prone/ProneDriver, all switched off by config since C2SD-T62/T63 and never reachable (debt, build-up comb)', '6ed83ad', 99, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T101', 'Mods.Cyberpunk2077.ShootDodge', 101, '2026-11-30', 'chore', 'open', 'Abstract and rebuild r6/scripts/ShootDodge/ShootDodgeBulletTimeKey.reds: one ScriptableSystem carries both Bullet Time mode''s / key (E2, S2.1.4) and the Shootdodge''s Shift modifier (E1, S1.1.4); split the Shift read into its own system and point Input.lua at it (debt, build-up comb; needs a redscript compile against the game)', '—', 100, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T102', 'Mods.Cyberpunk2077.ShootDodge', 102, '2026-11-30', 'fix', 'open', 'pre-commit stages the rebuilt zip only into a path commit''s temporary index, so after ''git commit -- <paths>'' the real index still holds the old zip, staged as a change that reverts it; a post-commit hook re-stages the zip when it matches HEAD', '—', 101, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2SD-T102', 'Mods.Cyberpunk2077.ShootDodge', 102, '2026-11-30', 'fix', 'closed', 'pre-commit stages the rebuilt zip only into a path commit''s temporary index, so after ''git commit -- <paths>'' the real index still holds the old zip, staged as a change that reverts it; a post-commit hook re-stages the zip when it matches HEAD', '6061a08', 101, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T1', 'Mods.Cyberpunk2077.WebSlinger', 1, '2026-11-01', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T2', 'Mods.Cyberpunk2077.WebSlinger', 2, '2026-11-01', 'feature', 'closed', 'Scaffold new repo: Cyberpunk 2077 mod for Mantis Blade wall-climb, wall-run/jump, and Spider-Man 2 style webslinging', '7aad643ac7c88e810331b43e6e85a40b41323aaf', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('C2WS-T3', 'Mods.Cyberpunk2077.WebSlinger', 3, '2026-11-01', 'chore', 'closed', 'Rename repo to Mods.Cyberpunk2077.WebSlinger for mod organization (GitHub + folder + refs)', '36d0a7610a8d43186a58b5ea925f2190e04bf613', 2, NULL);
@@ -17250,6 +17250,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T60', 'Mods.GTFO.EZ.AbsurdItems', 60, '2026-11-30', 'feature', 'closed', 'As a player, I want a Stim Pack consumable ([Stim Pack]) that heals and boosts me', 'built: shipped in GtfoEZAbsurdItems v21 (8571d01); docs/overview.md', 59, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T61', 'Mods.GTFO.EZ.AbsurdItems', 61, '2026-11-30', 'feature', 'closed', 'Built: host and clients hold the same items and the host''s loot settings', 'built: 819e2df (GAI-T39), becaa92 (GAI-T40)', 60, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T62', 'Mods.GTFO.EZ.AbsurdItems', 62, '2026-11-30', 'feature', 'closed', 'As a player, I want to install AbsurdItems from its Thunderstore listing, pulled in by GtfoEZ', 'built: v21.0.0 (8571d01), https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems/', 61, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAI-T63', 'Mods.GTFO.EZ.AbsurdItems', 63, '2026-11-30', 'chore', 'closed', 'KitLoot.cs moves into AbsurdItems from GTFO.EZ.Shared, its only consumer: a local copy compiled from src, the Compile Include of the Shared file dropped (pulled forward by the Mods.GTFO.EZ.Shared comb, build-up repo 7)', '4098f36', 62, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAM-T1', 'Mods.GTFO.EZ.AbsurdMoves', 1, '2026-10-18', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAM-T2', 'Mods.GTFO.EZ.AbsurdMoves', 2, '2026-10-18', 'feature', 'closed', 'Dodge (Shift + double-tap W/A/S/D) moved here from GTFO.EZ, with a Dodge Enabled on/off toggle in the .cfg', 'Release build clean (0 warnings)', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GAM-T3', 'Mods.GTFO.EZ.AbsurdMoves', 3, '2026-10-18', 'feature', 'closed', 'Bullet Time (tap Left Alt: enemies slow to a crawl, muffled sound) moved here from GTFO.AbsurdWeapons, keeping its Enabled toggle in the .cfg', 'Release build clean (0 warnings)', 2, NULL);
@@ -17653,6 +17654,12 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T30', 'Mods.GTFO.EZ.Shared', 30, '2026-11-30', 'feature', 'closed', 'ConfigDefaults.Migrate: a family mod hands its (version, section, key, old default) table and a setting still on its old default moves to the new one once, a player''s own value never touched', '2089e3d', 29, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T31', 'Mods.GTFO.EZ.Shared', 31, '2026-11-30', 'feature', 'closed', 'HostValues: a family mod''s shared numeric and bool settings take the host''s values in memory (never saved to its .cfg) and get the player''s own back on Clear; the master switch, migration marker and any sections a mod names stay its own', '64297f0', 30, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T32', 'Mods.GTFO.EZ.Shared', 32, '2026-11-30', 'feature', 'closed', 'GameSounds.Play and LoopSoundSet: a family mod plays a Wwise event by name (2D events only for the local player, a failing event warned once) and runs looping sounds that stop shortly after they stop being touched; the mod keeps only a MonoBehaviour that ticks the set', '99740fc', 31, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T33', 'Mods.GTFO.EZ.Shared', 33, '2026-11-30', 'chore', 'open', 'Remove KitLoot.cs from GTFO.EZ.Shared: only AbsurdItems compiles it, so it is that product''s code, not family code; after AbsurdItems carries its own copy, and before the pins move to HEAD (debt, build-up comb)', '—', 32, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T34', 'Mods.GTFO.EZ.Shared', 34, '2026-11-30', 'feature', 'closed', 'Built: the HUD message and network-event plumbing every family mod calls lives here once', 'bf30b4d, 7cb08ed', 33, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T35', 'Mods.GTFO.EZ.Shared', 35, '2026-11-30', 'feature', 'closed', 'As a family mod author, I want one MessageHelper.Show(text, type, seconds) for the warden panel, event log, center line or subtitle, so that every mod tells the local player things the same way and ours never cut the game''s own short', 'bf30b4d, fd164e6, f0a8af5', 34, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T36', 'Mods.GTFO.EZ.Shared', 36, '2026-11-30', 'feature', 'closed', 'As a family mod author, I want RemoteEvents to register GTFO-API network events whose handler can''t throw, so that a failing handler never hands our packet to the game''s own receive', '7cb08ed', 35, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T37', 'Mods.GTFO.EZ.Shared', 37, '2026-11-30', 'feature', 'open', 'The consumed shared source is one thing: the family plumbing (GES-T29: ConfigDefaults, HostValues, GameSounds) ships inside the pinned, documented HEAD (GES-T19), so a mod that adopts it compiles the exact code the changelog names', '—', 36, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GES-T38', 'Mods.GTFO.EZ.Shared', 38, '2026-11-30', 'feature', 'open', 'The pin and the docs say the same version: once KitLoot has left (GES-T33), every family mod pins that Shared HEAD (GES-T20) and builds, and CHANGELOG 22.0.0 and docs/overview.md''s file table (GES-T21) describe exactly the files those mods compile', '—', 37, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.SD-T1', 'Mods.GTFO.SkipDrop', 1, '2026-10-16', 'docs', 'closed', 'Start the permanent ticket log in the workflow database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.SD-T2', 'Mods.GTFO.SkipDrop', 2, '2026-10-16', 'chore', 'closed', 'install.ps1 adds this repo''s 15 .prose/commands stubs, AGENTS.md pointer for the shared global commands, so any LLM client finds them', 'mindattic-agent-standard/install.ps1 run 2026-10-16', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('G.SD-T3', 'Mods.GTFO.SkipDrop', 3, '2026-10-16', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', 'bughunt full pass 2026-10-19 on fed6270: 0 bugs; dotnet test 16/16 pass, 0 warnings', 2, NULL);
@@ -191934,6 +191941,111 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189789, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189790, 'C2SD-T102', '2026-12-01T04:42:01Z', 'created', NULL, 'open');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189791, 'C2SD-T102', '2026-12-01T04:42:01Z', 'name', NULL, 'Hook leaves stale zip staged');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189792, 'C2SD-T102', '2026-12-01T04:42:02Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189793, 'C2SD-T102', '2026-12-01T04:42:02Z', 'link', NULL, 'part-of C2SD-T94');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189794, 'C2SD-T94', '2026-12-01T04:42:03Z', 'link', NULL, 'C2SD-T102 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189795, 'C2SD-T102', '2026-12-01T04:42:03Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189796, 'C2SD-T102', '2026-12-01T04:42:33Z', 'working', NULL, 'eda188a9-e423-4922-adff-557d7f2948c8');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189797, 'C2SD-T102', '2026-12-01T04:42:36Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189798, 'C2SD-T102', '2026-12-01T04:42:36Z', 'ref', '—', '6061a08');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189799, 'C2SD-T82', '2026-12-01T04:43:06Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189800, 'C2SD-T82', '2026-12-01T04:43:06Z', 'ref', '—', 'faf7962');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189801, 'C2SD-T102', '2026-12-01T04:43:06Z', 'working', 'eda188a9-e423-4922-adff-557d7f2948c8', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189802, 'C2SD-T99', '2026-12-01T04:43:33Z', 'description', NULL, '## Acceptance
+Given docs/NEXUS_PAGE.md at 3.0.0, When the page is read top to bottom, Then the changelog, the Status line and every image under Images describe the same 3.0.0 build, and every image named exists in assets/ and is linked from the description. Owner step: the screenshots (C2SD-T83) need the game.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189803, 'C2SD-T99', '2026-12-01T04:43:45Z', 'description', '## Acceptance
+Given docs/NEXUS_PAGE.md at 3.0.0, When the page is read top to bottom, Then the changelog, the Status line and every image under Images describe the same 3.0.0 build, and every image named exists in assets/ and is linked from the description. Owner step: the screenshots (C2SD-T83) need the game.', '## Acceptance
+Given docs/NEXUS_PAGE.md at 3.0.0, When the page is read top to bottom, Then the changelog, the Status line and every image under Images describe the same 3.0.0 build, and every image named exists in assets/ and is linked from the description. Owner step: the screenshots (C2SD-T83) need the game.
+
+## Why
+
+The changelog (agent) and the screenshots (in game) are made apart; only together do they say the same thing about one build.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189804, 'C2SD-T98', '2026-12-01T04:43:46Z', 'description', NULL, '## Why
+
+The page (C2SD-T80) and the publish pipeline (C2SD-T81) are built apart; the release is only real when the pipeline ships what the page describes.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189805, 'C2SD-T98', '2026-12-01T04:44:00Z', 'description', '## Why
+
+The page (C2SD-T80) and the publish pipeline (C2SD-T81) are built apart; the release is only real when the pipeline ships what the page describes.', '## Why
+The page (C2SD-T80) and the publish pipeline (C2SD-T81) are built apart; the release is only real when the pipeline ships what the page describes.
+
+## Acceptance
+Given the owner has created the Nexus page, When the publish workflow runs on the v3.0.0 tag, Then the live Nexus file equals dist/ShootDodge-3.0.0.zip, the GitHub release v3.0.0 carries the same zip, and the page body is docs/NEXUS_PAGE.md as built by C2SD-T80. Owner step: needs the page and its keys.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189806, 'GES-T19', '2026-12-01T04:47:35Z', 'link', NULL, 'requires GES-T29');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189807, 'GES-T29', '2026-12-01T04:47:35Z', 'link', NULL, 'GES-T19 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189808, 'GES-T21', '2026-12-01T04:47:37Z', 'link', NULL, 'requires GES-T20');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189809, 'GES-T20', '2026-12-01T04:47:37Z', 'link', NULL, 'GES-T21 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189810, 'GAI-T63', '2026-12-01T04:49:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189811, 'GAI-T63', '2026-12-01T04:49:17Z', 'name', NULL, 'KitLoot moves into AbsurdItems');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189812, 'GAI-T63', '2026-12-01T04:49:17Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189813, 'GAI-T63', '2026-12-01T04:49:18Z', 'link', NULL, 'part-of GAI-T58');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189814, 'GAI-T58', '2026-12-01T04:49:18Z', 'link', NULL, 'GAI-T63 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189815, 'GAI-T63', '2026-12-01T04:49:18Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189816, 'GES-T33', '2026-12-01T04:49:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189817, 'GES-T33', '2026-12-01T04:49:19Z', 'name', NULL, 'KitLoot leaves Shared');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189818, 'GES-T33', '2026-12-01T04:49:20Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189819, 'GES-T33', '2026-12-01T04:49:20Z', 'link', NULL, 'part-of GES-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189820, 'GES-T19', '2026-12-01T04:49:20Z', 'link', NULL, 'GES-T33 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189821, 'GES-T33', '2026-12-01T04:49:21Z', 'priority', '0', '990');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189822, 'GES-T33', '2026-12-01T04:49:21Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189823, 'GES-T34', '2026-12-01T04:49:22Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189824, 'GES-T34', '2026-12-01T04:49:22Z', 'name', NULL, 'Family messages and safe events');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189825, 'GES-T34', '2026-12-01T04:49:22Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189826, 'GES-T34', '2026-12-01T04:49:22Z', 'link', NULL, 'part-of GES-T24');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189827, 'GES-T24', '2026-12-01T04:49:23Z', 'link', NULL, 'GES-T34 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189828, 'GAI-T63', '2026-12-01T04:49:27Z', 'working', NULL, 'eda188a9-e423-4922-adff-557d7f2948c8');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189829, 'GES-T35', '2026-12-01T04:49:30Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189830, 'GES-T35', '2026-12-01T04:49:30Z', 'name', NULL, 'One message API');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189831, 'GES-T35', '2026-12-01T04:49:30Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189832, 'GES-T35', '2026-12-01T04:49:31Z', 'link', NULL, 'part-of GES-T34');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189833, 'GES-T34', '2026-12-01T04:49:31Z', 'link', NULL, 'GES-T35 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189834, 'GES-T36', '2026-12-01T04:49:32Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189835, 'GES-T36', '2026-12-01T04:49:32Z', 'name', NULL, 'Throw-safe network events');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189836, 'GES-T36', '2026-12-01T04:49:32Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189837, 'GES-T36', '2026-12-01T04:49:33Z', 'link', NULL, 'part-of GES-T34');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189838, 'GES-T34', '2026-12-01T04:49:33Z', 'link', NULL, 'GES-T36 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189839, 'GAI-T63', '2026-12-01T04:49:34Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189840, 'GES-T33', '2026-12-01T04:49:34Z', 'label', NULL, 'debt');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189841, 'GES-T33', '2026-12-01T04:49:41Z', 'link', NULL, 'requires GAI-T63');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189842, 'GAI-T63', '2026-12-01T04:49:41Z', 'link', NULL, 'GES-T33 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189843, 'GES-T20', '2026-12-01T04:49:43Z', 'link', NULL, 'requires GES-T33');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189844, 'GES-T33', '2026-12-01T04:49:43Z', 'link', NULL, 'GES-T20 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189845, 'GES-T37', '2026-12-01T04:49:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189846, 'GES-T37', '2026-12-01T04:49:51Z', 'name', NULL, 'Consumed shared source works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189847, 'GES-T37', '2026-12-01T04:49:51Z', 'link', NULL, 'part-of GES-T18');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189848, 'GES-T18', '2026-12-01T04:49:52Z', 'link', NULL, 'GES-T37 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189849, 'GES-T37', '2026-12-01T04:49:52Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189850, 'GES-T37', '2026-12-01T04:49:52Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189851, 'GES-T37', '2026-12-01T04:49:52Z', 'link', NULL, 'requires GES-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189852, 'GES-T19', '2026-12-01T04:49:53Z', 'link', NULL, 'GES-T37 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189853, 'GES-T38', '2026-12-01T04:49:53Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189854, 'GES-T38', '2026-12-01T04:49:53Z', 'name', NULL, 'Consumers pinned and documented works as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189855, 'GES-T38', '2026-12-01T04:49:53Z', 'link', NULL, 'part-of GES-T19');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189856, 'GES-T19', '2026-12-01T04:49:54Z', 'link', NULL, 'GES-T38 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189857, 'GES-T38', '2026-12-01T04:49:54Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189858, 'GES-T38', '2026-12-01T04:49:54Z', 'label', NULL, 'membrane');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189859, 'GES-T38', '2026-12-01T04:49:55Z', 'link', NULL, 'requires GES-T20');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189860, 'GES-T20', '2026-12-01T04:49:55Z', 'link', NULL, 'GES-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189861, 'GES-T38', '2026-12-01T04:49:55Z', 'link', NULL, 'requires GES-T21');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189862, 'GES-T21', '2026-12-01T04:49:55Z', 'link', NULL, 'GES-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189863, 'GES-T38', '2026-12-01T04:49:56Z', 'link', NULL, 'requires GES-T33');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189864, 'GES-T33', '2026-12-01T04:49:56Z', 'link', NULL, 'GES-T38 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189865, 'GES-T37', '2026-12-01T04:50:08Z', 'link', NULL, 'requires GES-T29');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189866, 'GES-T29', '2026-12-01T04:50:08Z', 'link', NULL, 'GES-T37 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189867, 'GES-T38', '2026-12-01T04:50:17Z', 'summary', 'Consumers pinned and documented works as one: wire its stories together and prove the feature''s acceptance end to end', 'The pin and the docs say the same version: once KitLoot has left (GES-T33), every family mod pins that Shared HEAD (GES-T20) and builds, and CHANGELOG 22.0.0 and docs/overview.md''s file table (GES-T21) describe exactly the files those mods compile (corrected: membrane skeleton rewritten concretely (build-up 2.2))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189868, 'GES-T38', '2026-12-01T04:50:19Z', 'description', NULL, '## Why
+The removal, the pin moves and the changelog are three separate edits in five repos; only together do they make ''the version every mod compiles'' one documented thing.
+
+## Acceptance
+Given Shared HEAD, When GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves are each built at it, Then all four build, each submodule pin equals that commit, and CHANGELOG 22.0.0 and the overview''s file table list exactly the files their csproj files include.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189869, 'GES-T37', '2026-12-01T04:50:20Z', 'summary', 'Consumed shared source works as one: wire its features together and prove the epic''s acceptance end to end', 'The consumed shared source is one thing: the family plumbing (GES-T29: ConfigDefaults, HostValues, GameSounds) ships inside the pinned, documented HEAD (GES-T19), so a mod that adopts it compiles the exact code the changelog names (corrected: membrane skeleton rewritten concretely (build-up 2.2))');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189870, 'GES-T37', '2026-12-01T04:50:22Z', 'description', NULL, '## Why
+F2.2 put new plumbing in Shared and F2.1 pins and documents a version; the epic is only done when the pinned version is the one that carries the plumbing and the docs say so.
+
+## Acceptance
+Given the four mods pinned at Shared HEAD, When AbsurdMoves builds, Then it compiles ConfigDefaults, HostValues and GameSounds from that pin, and CHANGELOG 22.0.0 lists the three under that version.');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189871, 'GES-T37', '2026-12-01T04:50:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189872, 'GES-T38', '2026-12-01T04:50:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189873, 'GAI-T63', '2026-12-01T04:51:56Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (189874, 'GAI-T63', '2026-12-01T04:51:56Z', 'ref', '—', '4098f36');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -192093,6 +192205,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T10', 'approved', 0, '2026-11-01T20:41:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T100', 'approved', 0, '2026-12-01T04:38:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T101', 'approved', 0, '2026-12-01T04:38:40Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T102', 'approved', 0, '2026-12-01T04:42:03Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T11', 'approved', 0, '2026-11-01T20:41:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T12', 'approved', 0, '2026-11-01T20:41:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('C2SD-T13', 'approved', 0, '2026-11-01T20:41:28Z', NULL);
@@ -193161,6 +193274,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T48', 'approved', 990, '2026-11-27T10:37:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T50', 'approved', 0, '2026-11-29T20:11:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T51', 'approved', 0, '2026-11-29T21:16:58Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAI-T63', 'approved', 0, '2026-12-01T04:49:18Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAM-T37', 'proposed', 0, '2026-10-20T01:54:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAM-T38', 'approved', 0, '2026-10-19T22:58:33Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GAM-T41', 'approved', 0, '2026-10-19T22:58:33Z', NULL);
@@ -193187,6 +193301,9 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GES-T30', 'approved', 900, '2026-12-01T03:47:57Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GES-T31', 'approved', 900, '2026-12-01T03:47:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GES-T32', 'approved', 900, '2026-12-01T03:48:01Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GES-T33', 'approved', 990, '2026-12-01T04:49:21Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GES-T37', 'approved', 0, '2026-12-01T04:50:23Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GES-T38', 'approved', 0, '2026-12-01T04:50:23Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGC-T10', 'approved', 5, '2026-10-21T04:35:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGC-T11', 'approved', 0, '2026-10-18T08:37:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGC-T12', 'approved', 0, '2026-10-18T08:37:29Z', NULL);
@@ -201839,6 +201956,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('US-T998', 'approved', 570, '2026-11-30T13:44:25Z', NULL);
 
 -- ticket_work
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GAI-T63', NULL, 0, NULL, 'eda188a9-e423-4922-adff-557d7f2948c8', '2026-12-01T04:49:27Z', '2026-12-01T04:49:27Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1115', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:36Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1123', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:32Z');
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated) VALUES ('GG-T1127', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:51:54Z');
@@ -208690,6 +208808,17 @@ init.lua is the product''s wiring; its onDraw also holds the overlay controls of
 
 ## Acceptance
 Given the CET overlay is open, When it draws, Then it shows the same controls in the same order as before, each section drawn by its own driver''s DrawOverlay(), and init.lua''s onDraw only calls them in order; every Lua file parses and the dist zip rebuilds.', '2026-12-01T04:29:38Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2SD-T98', '## Why
+The page (C2SD-T80) and the publish pipeline (C2SD-T81) are built apart; the release is only real when the pipeline ships what the page describes.
+
+## Acceptance
+Given the owner has created the Nexus page, When the publish workflow runs on the v3.0.0 tag, Then the live Nexus file equals dist/ShootDodge-3.0.0.zip, the GitHub release v3.0.0 carries the same zip, and the page body is docs/NEXUS_PAGE.md as built by C2SD-T80. Owner step: needs the page and its keys.', '2026-12-01T04:44:00Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2SD-T99', '## Acceptance
+Given docs/NEXUS_PAGE.md at 3.0.0, When the page is read top to bottom, Then the changelog, the Status line and every image under Images describe the same 3.0.0 build, and every image named exists in assets/ and is linked from the description. Owner step: the screenshots (C2SD-T83) need the game.
+
+## Why
+
+The changelog (agent) and the screenshots (in game) are made apart; only together do they say the same thing about one build.', '2026-12-01T04:43:45Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('C2WS-T10', '## Story
 
 As V, I want a wall-run to naturally end after a few seconds (or sooner if I stop being fast
@@ -211208,6 +211337,11 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAI-T49', 'F
 - Evidence: https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at c7f0582
 
 This is a proposal: it is not worked until the owner approves it, and it waits for the owner''s approval to join MS-59.', '2026-11-27T10:50:27Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAI-T63', '## Why
+Only AbsurdItems compiles KitLoot.cs; the shared submodule should hold only what the family shares.
+
+## Acceptance
+Given AbsurdItems, When it builds, Then KitLoot comes from src/GTFO.EZ.AbsurdItems/KitLoot.cs and the csproj no longer includes external/GTFO.EZ.Shared/KitLoot.cs; the kit loot behaves as before.', '2026-12-01T04:49:17Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAM-T64', 'Thunderstore''s BepInExPack_GTFO is now at 3.2.4 (up from the pinned 3.2.3, published 2026-10-31). Bump package/manifest.json''s dependency string, bump version_number to 20.0.0, run tests (if a test project exists), build Release, and produce the v20.0.0 dist zip via build.ps1. Part of a family-wide v20 release across all 6 GTFO.* mods (same BepInEx bump, kept in version lockstep with GTFO.EZ).', '2026-11-05T14:50:24Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAM-T65', 'User wants every GTFO.* mod''s documentation accurate. Audit this repo''s README.md (root, if present) and package/README.md against the actual current Plugin.cs config entries, feature set, and package/CHANGELOG.md - fix any drift (missing features, stale version numbers/badges, out-of-sync embedded changelog copies, wrong current-release number), and make sure v20 (BepInEx 3.2.4 bump, already released) is reflected. GTFO.EZ''s own README had drifted (an embedded changelog copy was missing two real bullets from a past release) - check for the same class of bug here.', '2026-11-05T15:42:22Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GAM-T71', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
@@ -211238,6 +211372,25 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T16', 'E
 
 Filed in a workspace-wide sweep (one per non-archived repo); do not start until allocated.', '2026-11-24T07:01:33Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T17', 'Symptom: team sync send fails, user is told ''sync unavailable'' and 2s later also ''host doesn''t have team sync''. Cause: PendingAt/PendingOn set before NetworkAPI.InvokeEvent. Fix: clear pending when the send throws.', '2026-11-26T10:48:41Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T33', '## Why
+The submodule every family mod pins should hold only code two or more mods use; KitLoot has one consumer and no story in this repo''s spec.
+
+## Acceptance
+Given Shared HEAD, When the four family mods pin it, Then KitLoot.cs is gone from Shared, AbsurdItems builds with its own copy, and docs/overview.md''s file table no longer lists it.', '2026-12-01T04:49:19Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T35', '## Acceptance
+Given a family mod, When it calls MessageHelper.Show, Then the text appears in the chosen HUD part, returns false (never throws) when that part is missing, and our warden messages replace each other without cutting the game''s own.', '2026-12-01T04:49:30Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T36', '## Acceptance
+Given a GTFO-API event registered through RemoteEvents, When its handler throws, Then the error is logged and dropped and the game never reads the packet as its own.', '2026-12-01T04:49:32Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T37', '## Why
+F2.2 put new plumbing in Shared and F2.1 pins and documents a version; the epic is only done when the pinned version is the one that carries the plumbing and the docs say so.
+
+## Acceptance
+Given the four mods pinned at Shared HEAD, When AbsurdMoves builds, Then it compiles ConfigDefaults, HostValues and GameSounds from that pin, and CHANGELOG 22.0.0 lists the three under that version.', '2026-12-01T04:50:22Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GES-T38', '## Why
+The removal, the pin moves and the changelog are three separate edits in five repos; only together do they make ''the version every mod compiles'' one documented thing.
+
+## Acceptance
+Given Shared HEAD, When GTFO.EZ, AbsurdWeapons, AbsurdItems and AbsurdMoves are each built at it, Then all four build, each submodule pin equals that commit, and CHANGELOG 22.0.0 and the overview''s file table list exactly the files their csproj files include.', '2026-12-01T04:50:19Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GGC-T26', 'TownWalker.lnk''s IconLocation is C:\Apps\TownWalker\TownWalker.exe,0, but TownWalker actually deploys to C:\Apps\GridGameCaravan\GridGameCaravan.exe (which already carries the correct standard Unity icon). Repoint the shortcut''s icon at the real deployed exe so the Desktop icon renders instead of falling back to a generic one.', '2026-10-28T00:38:52Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GGC-T32', 'Adopt the shared, off-by-default --headless mode from MAU-T18 (Unity.Shared Headless module) in this game: reference the shared package/plugin, wire the game''s own opt-ins (skip the main menu into a normal session when headless), and give its run script a -Headless switch that launches with the shared launcher''s flags. Without --headless nothing changes.', '2026-11-07T04:33:26Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GGC-T36', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:09:48Z');
@@ -235731,6 +235884,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T59', 'Loot mix
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T60', 'Stim Pack', '2026-11-30T17:13:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T61', 'Items in multiplayer', '2026-11-30T17:13:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T62', 'GtfoEZAbsurdItems on Thunderstore', '2026-11-30T17:14:15Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAI-T63', 'KitLoot moves into AbsurdItems', '2026-12-01T04:49:17Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAM-T71', 'Exhaustive bughunt', '2026-11-24T07:01:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAM-T72', 'Bullet time broadcast guard', '2026-11-26T10:49:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GAM-T73', 'v22 release readiness', '2026-11-27T10:29:47Z');
@@ -235776,6 +235930,12 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T29', 'Family c
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T30', 'Config defaults migrate once', '2026-12-01T03:47:55Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T31', 'Host values swap in memory', '2026-12-01T03:47:58Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T32', 'Game sounds and loops', '2026-12-01T03:48:00Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T33', 'KitLoot leaves Shared', '2026-12-01T04:49:19Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T34', 'Family messages and safe events', '2026-12-01T04:49:22Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T35', 'One message API', '2026-12-01T04:49:30Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T36', 'Throw-safe network events', '2026-12-01T04:49:32Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T37', 'Consumed shared source works as one', '2026-12-01T04:49:51Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GES-T38', 'Consumers pinned and documented works as one', '2026-12-01T04:49:53Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGC-T32', 'Headless test flag', '2026-11-07T04:33:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGC-T38', 'Exhaustive bughunt', '2026-11-24T07:02:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGC-T39', 'Adopt MindAttic.Media.Capture', '2026-11-24T16:16:49Z');
@@ -244364,6 +244524,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T59', 'level:st
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T60', 'level:story', '2026-11-30T17:13:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T61', 'level:feature', '2026-11-30T17:13:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T62', 'level:story', '2026-11-30T17:14:16Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T63', 'debt', '2026-12-01T04:49:34Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAI-T63', 'level:task', '2026-12-01T04:49:17Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAM-T48', 'level:task', '2026-11-22T05:49:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAM-T64', 'level:task', '2026-11-22T05:49:54Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GAM-T65', 'level:task', '2026-11-22T05:49:55Z');
@@ -244425,6 +244587,15 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T3', 'level:tas
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T30', 'level:story', '2026-12-01T03:47:56Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T31', 'level:story', '2026-12-01T03:47:58Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T32', 'level:story', '2026-12-01T03:48:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T33', 'debt', '2026-12-01T04:49:34Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T33', 'level:story', '2026-12-01T04:49:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T34', 'level:feature', '2026-12-01T04:49:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T35', 'level:story', '2026-12-01T04:49:30Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T36', 'level:story', '2026-12-01T04:49:32Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T37', 'level:story', '2026-12-01T04:49:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T37', 'membrane', '2026-12-01T04:49:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T38', 'level:story', '2026-12-01T04:49:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GES-T38', 'membrane', '2026-12-01T04:49:54Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGC-T10', 'level:task', '2026-11-22T05:47:28Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGC-T11', 'level:task', '2026-11-22T05:47:29Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGC-T12', 'level:task', '2026-11-22T05:47:31Z');
@@ -258921,6 +259092,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T59', 'GAI-T57', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T60', 'GAI-T57', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T61', 'GAI-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T62', 'GAI-T61', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAI-T63', 'GAI-T58', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAM-T66', 'GAM-T87', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAM-T72', 'GAM-T87', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GAM-T73', 'MS-60', 'part-of', NULL);
@@ -258957,8 +259129,11 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T14', 'GES-T25', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T17', 'GES-T25', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T18', 'MS-64', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T19', 'GES-T18', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T19', 'GES-T29', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T20', 'GES-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T20', 'GES-T33', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T21', 'GES-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T21', 'GES-T20', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T22', 'MAT-T356', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T23', 'MAT-T355', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T25', 'GES-T24', 'part-of', NULL);
@@ -258969,6 +259144,18 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T29', 'GES-T18', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T30', 'GES-T29', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T31', 'GES-T29', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T32', 'GES-T29', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T33', 'GAI-T63', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T33', 'GES-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T34', 'GES-T24', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T35', 'GES-T34', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T36', 'GES-T34', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T37', 'GES-T18', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T37', 'GES-T19', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T37', 'GES-T29', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T38', 'GES-T19', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T38', 'GES-T20', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T38', 'GES-T21', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GES-T38', 'GES-T33', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1002', 'M.CAPT-T183', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1003', 'GG-T1002', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GG-T1004', 'GG-T1002', 'part-of', NULL);
@@ -281059,8 +281246,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-11-30T19:10:46Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T04:25:32Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8cf1a04');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T04:25:33Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8cf1a04');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-01T04:51:19Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 5328cc1');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T04:51:19Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 5328cc1');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-11-30T19:52:17Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-11-30T19:52:18Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 89a39cc');
@@ -281208,7 +281395,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release holds a player that launches', 'Unity.Rea.Chain', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release', 'fail', '2026-11-27T10:34:16Z', 'R:\MindAttic\Apps\Unity.Rea.Chain\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-58', 3, 'signoff', 'The owner plays the Release player end to end: fly, swing, grapple and throw enemies, take hits, game over and auto-reset', 'Unity.Rea.Chain', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 1, 'build', 'src\GTFO.EZ.AbsurdItems\GTFO.EZ.AbsurdItems.csproj builds clean with build.ps1 on main', 'Mods.GTFO.EZ.AbsurdItems', 'src\GTFO.EZ.AbsurdItems\GTFO.EZ.AbsurdItems.csproj', 'pass', '2026-11-30T17:36:05Z', 'Mods.GTFO.EZ.AbsurdItems on main at 964108c has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdItems shows the milestone release', 'Mods.GTFO.EZ.AbsurdItems', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems/', 'fail', '2026-12-01T03:11:10Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at c543047');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdItems shows the milestone release', 'Mods.GTFO.EZ.AbsurdItems', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems/', 'fail', '2026-12-01T04:52:01Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at 4098f36');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-59', 3, 'signoff', 'Owner signoff: co-op drop: kits, grenades and stims match the host', 'Mods.GTFO.EZ.AbsurdItems', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-60', 1, 'build', 'src\GTFO.EZ.AbsurdMoves\GTFO.EZ.AbsurdMoves.csproj builds clean with build.ps1 on main', 'Mods.GTFO.EZ.AbsurdMoves', 'src\GTFO.EZ.AbsurdMoves\GTFO.EZ.AbsurdMoves.csproj', 'pass', '2026-11-30T17:36:05Z', 'Mods.GTFO.EZ.AbsurdMoves on main at 54787bc has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-60', 2, 'exists', 'Thunderstore listing MindAttic/GtfoEZAbsurdMoves shows the milestone release', 'Mods.GTFO.EZ.AbsurdMoves', 'https://thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdMoves/', 'fail', '2026-12-01T04:18:03Z', 'https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdMoves isn''t in Mods.GTFO.EZ.AbsurdMoves on main at 1883394');
@@ -281223,7 +281410,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-63', 1, 'build', 'JobHunt.slnx builds clean on main', 'JobHunt', 'JobHunt.slnx', 'pass', '2026-11-30T17:33:58Z', 'JobHunt on main at 435a247 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-63', 2, 'exists', 'Release exe on R:', 'JobHunt', 'R:\MindAttic\Apps\JobHunt\Release\JobHunt.App.exe', 'pass', '2026-11-27T10:42:10Z', 'R:\MindAttic\Apps\JobHunt\Release\JobHunt.App.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-63', 3, 'signoff', 'Owner runs a live signed-in LinkedIn hunt and Best Fits fills with scored jobs; C:\Apps\JobHunt is gone', 'JobHunt', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 1, 'exists', 'CHANGELOG.md has a 22.0.0 section', 'Mods.GTFO.EZ.Shared', 'CHANGELOG.md', 'pass', '2026-12-01T03:54:32Z', 'CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at b2cb860');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 1, 'exists', 'CHANGELOG.md has a 22.0.0 section', 'Mods.GTFO.EZ.Shared', 'CHANGELOG.md', 'pass', '2026-12-01T04:51:13Z', 'CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at 1d07211');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-64', 2, 'signoff', 'Owner signoff: all four mods'' external/GTFO.EZ.Shared pin the same Shared commit at the v22 release and each builds', 'Mods.GTFO.EZ.Shared', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-65', 1, 'build', 'MindAttic.Telemetry.slnx builds clean on main', 'MindAttic.Telemetry', NULL, 'pass', '2026-11-30T17:31:52Z', 'MindAttic.Telemetry on main at 2125837 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-65', 2, 'signoff', 'A GridGame.Unity session written with the refreshed plugin reads back with TelemetryReader.Flatten', 'MindAttic.Telemetry', NULL, 'unknown', NULL, NULL);
@@ -281299,7 +281486,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-86', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.Incognito\Release holds a player that launches', 'Unity.Rea.Incognito', 'R:\MindAttic\Apps\Unity.Rea.Incognito\Release', 'fail', '2026-11-27T10:42:23Z', 'R:\MindAttic\Apps\Unity.Rea.Incognito\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-86', 3, 'signoff', 'The owner plays the Release player end to end: title, every room, NPCs, doors and the console, to the last room', 'Unity.Rea.Incognito', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-87', 1, 'build', 'tools/package.ps1 builds dist/ShootDodge-3.0.0.zip clean on main', 'Mods.Cyberpunk2077.ShootDodge', NULL, 'pass', '2026-11-30T17:26:29Z', 'Mods.Cyberpunk2077.ShootDodge on main at 66b1aec has no solution at its root; nothing to build');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-87', 2, 'exists', 'ShootDodge 3.0.0 file live on its Nexus Mods page', 'Mods.Cyberpunk2077.ShootDodge', 'nexus.json', 'fail', '2026-12-01T04:41:19Z', 'nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 6ed83ad');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-87', 2, 'exists', 'ShootDodge 3.0.0 file live on its Nexus Mods page', 'Mods.Cyberpunk2077.ShootDodge', 'nexus.json', 'fail', '2026-12-01T04:44:44Z', 'nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 42f2a43');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-87', 3, 'signoff', 'Owner works through docs/TESTING.md in game on the published build', 'Mods.Cyberpunk2077.ShootDodge', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-88', 1, 'build', 'run.ps1 -Redeploy builds the Debug and Release Windows players clean on main', 'Unity.Rea.ProjectVania', NULL, 'pass', '2026-11-30T12:06:30Z', 'Unity.Rea.ProjectVania on main at 485c040 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-88', 2, 'exists', 'R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release holds a player that launches', 'Unity.Rea.ProjectVania', 'R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release', 'fail', '2026-11-27T10:42:24Z', 'R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release doesn''t exist');
@@ -283742,6 +283929,13 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (24
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2402, 'MS-87', '2026-12-01T04:35:36Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 77024df)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2403, 'MS-87', '2026-12-01T04:37:58Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 7368610)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2404, 'MS-87', '2026-12-01T04:41:19Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 6ed83ad)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2405, 'MS-87', '2026-12-01T04:42:33Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 6061a08)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2406, 'MS-87', '2026-12-01T04:43:30Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at faf7962)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2407, 'MS-87', '2026-12-01T04:44:44Z', 'check-result', '#2 fail', '#2 fail (nexus.json isn''t in Mods.Cyberpunk2077.ShootDodge on main at 42f2a43)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2408, 'MS-64', '2026-12-01T04:51:13Z', 'check-result', '#1 pass', '#1 pass (CHANGELOG.md is in Mods.GTFO.EZ.Shared on main at 1d07211)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2409, 'MS-165', '2026-12-01T04:51:19Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 5328cc1)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2410, 'MS-165', '2026-12-01T04:51:19Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 5328cc1)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (2411, 'MS-59', '2026-12-01T04:52:01Z', 'check-result', '#2 fail', '#2 fail (https:/thunderstore.io/c/gtfo/p/MindAttic/GtfoEZAbsurdItems isn''t in Mods.GTFO.EZ.AbsurdItems on main at 4098f36)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
