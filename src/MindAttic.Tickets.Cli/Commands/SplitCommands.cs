@@ -11,7 +11,7 @@ namespace MindAttic.Tickets.Cli.Commands;
 /// </summary>
 public sealed class TicketSplitCommand : Command<TicketSplitCommand.Settings>
 {
-    public sealed class Settings : WorkspaceSettings
+    public sealed class Settings : RepoSettings
     {
         [CommandArgument(0, "<ID>")]
         [Description("The ticket to split, e.g. M.TIX-T361.")]

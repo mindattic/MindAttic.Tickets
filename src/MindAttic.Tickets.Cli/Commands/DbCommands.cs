@@ -539,7 +539,7 @@ public sealed class TicketCorrectCommand : Command<TicketCorrectCommand.Settings
 
 public sealed class TicketReassignCommand : Command<TicketReassignCommand.Settings>
 {
-    public sealed class Settings : WorkspaceSettings
+    public sealed class Settings : RepoSettings
     {
         [CommandArgument(0, "<ID>")]
         public string Id { get; init; } = "";

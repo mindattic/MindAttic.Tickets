@@ -12,7 +12,7 @@ namespace MindAttic.Tickets.Cli.Commands;
 /// </summary>
 public sealed class TicketWhyCommand : Command<TicketWhyCommand.Settings>
 {
-    public sealed class Settings : WorkspaceSettings
+    public sealed class Settings : RepoSettings
     {
         [CommandArgument(0, "<ID>")]
         [Description("Ticket ID, e.g. M.TIX-T548.")]
