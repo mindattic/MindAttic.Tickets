@@ -105,6 +105,8 @@ public sealed class MembraneCrossreadCommand : Command<MembraneCrossreadCommand.
             lines.Add($"- `{page}`: {links.Count} link(s) followed ({linkIssues.Count} broken), {spans.Count} code span(s) checked ({spanIssues.Count} not in src).");
             foreach (var i in linkIssues) lines.Add($"  - line {i.Line}: link `{i.Target}` - {i.Detail}");
             foreach (var i in spanIssues) lines.Add($"  - line {i.Line}: span `{i.Text}` - {i.Detail}");
+            var resolved = spans.Select(s => s.Text).Except(spanIssues.Select(i => i.Text), StringComparer.Ordinal).ToList();
+            if (resolved.Count > 0) lines.Add($"  - found in src: {string.Join(", ", resolved.Select(t => $"`{t}`"))}");
 
             Console.WriteLine($"{page}: {links.Count} link(s) ({linkIssues.Count} broken), {spans.Count} code span(s) ({spanIssues.Count} not in src)");
             foreach (var i in linkIssues) Console.WriteLine($"  line {i.Line}: link '{i.Target}' - {i.Detail}");
