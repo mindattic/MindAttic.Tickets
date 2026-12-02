@@ -6635,7 +6635,11 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T70', 'GridGame.Studio', 70, '2026-11-30', 'chore', 'open', 'As the owner, I edit one of each finished-game content type in the Studio Release build and the game''s validate agrees; the Studio then changes only when the game''s content does', '—', 69, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T71', 'GridGame.Studio', 71, '2026-11-30', 'feature', 'open', 'Studio cleans and crops art through AssetForge instead of its own scripts', '—', 70, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T72', 'GridGame.Studio', 72, '2026-11-30', 'feature', 'open', 'As the content author, I want Studio''s portrait and background clean-up done by AssetForge, so that one engine serves every project', '—', 71, NULL);
-INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T73', 'GridGame.Studio', 73, '2026-12-02', 'feature', 'open', 'App.xaml.cs''s RelaunchIfStale (build.stamp + run.ps1 -WaitPid/-Launch) is now dead code since the shared run.ps1 standard never writes build.stamp or supports those params; decide whether to remove the dead relaunch-on-stale feature from GridGame.Studio/App.xaml.cs and GameLocator, or reimplement it against the new Invoke-AppRun-based run.ps1.', '—', 72, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T73', 'GridGame.Studio', 73, '2026-12-02', 'feature', 'closed', 'App.xaml.cs''s RelaunchIfStale (build.stamp + run.ps1 -WaitPid/-Launch) is now dead code since the shared run.ps1 standard never writes build.stamp or supports those params; decide whether to remove the dead relaunch-on-stale feature from GridGame.Studio/App.xaml.cs and GameLocator, or reimplement it against the new Invoke-AppRun-based run.ps1.', 'e18496c', 72, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T74', 'GridGame.Studio', 74, '2026-12-02', 'fix', 'closed', 'Remove duplicate dead SourceFiles() from GridGame.Studio.Core''s GameLocator (missed by GGS-T73)', '57c79f7', 73, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T75', 'GridGame.Studio', 75, '2026-12-02', 'fix', 'open', 'README.md and docs/overview.md still describe the pre-GGS-T35 run workflow (build.stamp, --no-rebuild-check, C:\Apps deploy, desktop-shortcut -Launch relaunch) that the shared deploy-lib.ps1 run.ps1 already obsoleted; update both docs to match the current R:\MindAttic\Apps run-menu pattern (found by GGS-T73/T74''s code review)', '—', 74, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T76', 'GridGame.Studio', 76, '2026-12-02', 'chore', 'open', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', '—', 75, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GGS-T77', 'GridGame.Studio', 77, '2026-12-02', 'chore', 'open', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', '—', 76, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T1', 'GridGame.Unity', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| GG-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T2', 'GridGame.Unity', 2, '2026-10-12', 'chore', 'closed', 'Gitignore local scratch art (content-drafts, portrait-repair working copies) so ~270 MB of PNGs never reaches LFS', '—', 1, '| GG-T2 | 2026-10-12 | chore | closed | Gitignore local scratch art (content-drafts, portrait-repair working copies) so ~270 MB of PNGs never reaches LFS | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('GG-T3', 'GridGame.Unity', 3, '2026-10-13', 'feature', 'closed', 'Archetype sub-kit pass: 3-5 sub-archetypes per role (Tank/Healer/Support/Mage/Striker), 2 new bespoke abilities per cluster in DefaultLoadout slots 1+4 (slot 0 role baseline kept per SynergyTests), 66 new abilities total', '`Every_hero_has_a_role_and_kits_match_it`, `Every_hero_ability_resolves_against_a_live_board`, `CatalogTests.Every_class_can_be_instantiated_and_has_art_reference`', 2, '| GG-T3 | 2026-10-13 | feature | closed | Archetype sub-kit pass: 3-5 sub-archetypes per role (Tank/Healer/Support/Mage/Striker), 2 new bespoke abilities per cluster in DefaultLoadout slots 1+4 (slot 0 role baseline kept per SynergyTests), 66 new abilities total | `Every_hero_has_a_role_and_kits_match_it`, `Every_hero_ability_resolves_against_a_live_board`, `CatalogTests.Every_class_can_be_instantiated_and_has_art_reference` |');
@@ -205877,6 +205881,36 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201554, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201555, 'GGS-T35', '2026-12-02T17:09:38Z', 'closedBy', NULL, 'e2e68c6a-8b43-40e6-8687-149916e97efd');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201556, 'GGS-T73', '2026-12-02T17:10:10Z', 'working', NULL, 'ryandebraal@gmail.com (e2e68c6a-8b43-40e6-8687-149916e97efd)');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201557, 'GGS-T35', '2026-12-02T17:10:13Z', 'working', 'ryandebraal@gmail.com (e2e68c6a-8b43-40e6-8687-149916e97efd)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201558, 'GGS-T73', '2026-12-02T17:16:29Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201559, 'GGS-T73', '2026-12-02T17:16:29Z', 'ref', '—', 'e18496c');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201560, 'GGS-T73', '2026-12-02T17:16:29Z', 'closedBy', NULL, 'e2e68c6a-8b43-40e6-8687-149916e97efd');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201561, 'GGS-T73', '2026-12-02T17:17:28Z', 'working', 'ryandebraal@gmail.com (e2e68c6a-8b43-40e6-8687-149916e97efd)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201562, 'GGS-T74', '2026-12-02T17:19:30Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201563, 'GGS-T74', '2026-12-02T17:19:30Z', 'link', NULL, 'part-of GGS-T73');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201564, 'GGS-T73', '2026-12-02T17:19:31Z', 'link', NULL, 'GGS-T74 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201565, 'GGS-T74', '2026-12-02T17:19:31Z', 'priority', '0', '990');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201566, 'GGS-T74', '2026-12-02T17:19:44Z', 'working', NULL, 'e2e68c6a-8b43-40e6-8687-149916e97efd');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201567, 'GGS-T74', '2026-12-02T17:20:21Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201568, 'GGS-T74', '2026-12-02T17:20:21Z', 'ref', '—', '57c79f7');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201569, 'GGS-T74', '2026-12-02T17:20:21Z', 'closedBy', NULL, 'e2e68c6a-8b43-40e6-8687-149916e97efd');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201570, 'GGS-T75', '2026-12-02T17:20:43Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201571, 'GGS-T75', '2026-12-02T17:20:43Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201572, 'GGS-T76', '2026-12-02T17:20:43Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201573, 'GGS-T76', '2026-12-02T17:20:43Z', 'name', NULL, 'Intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201574, 'GGS-T76', '2026-12-02T17:20:44Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201575, 'GGS-T76', '2026-12-02T17:20:44Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201576, 'GGS-T76', '2026-12-02T17:20:44Z', 'label', NULL, 'intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201577, 'GGS-T77', '2026-12-02T17:20:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201578, 'GGS-T77', '2026-12-02T17:20:44Z', 'name', NULL, 'Intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201579, 'GGS-T77', '2026-12-02T17:20:44Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201580, 'GGS-T77', '2026-12-02T17:20:44Z', 'label', NULL, 'intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201581, 'GGS-T77', '2026-12-02T17:20:45Z', 'link', NULL, 'part-of GGS-T76');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201582, 'GGS-T76', '2026-12-02T17:20:45Z', 'link', NULL, 'GGS-T77 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201583, 'GGS-T75', '2026-12-02T17:20:46Z', 'link', NULL, 'part-of GGS-T77');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201584, 'GGS-T77', '2026-12-02T17:20:46Z', 'link', NULL, 'GGS-T75 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201585, 'GGS-T75', '2026-12-02T17:20:46Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201586, 'GGS-T74', '2026-12-02T17:21:05Z', 'working', 'e2e68c6a-8b43-40e6-8687-149916e97efd', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (201587, 'GGS-T75', '2026-12-02T17:22:00Z', 'working', NULL, 'ryandebraal@gmail.com (e2e68c6a-8b43-40e6-8687-149916e97efd)');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -207323,6 +207357,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T71', 'approved', 800, '2026-11-30T19:17:47Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T72', 'approved', 800, '2026-11-30T19:17:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T73', 'approved', 990, '2026-12-02T17:08:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GGS-T74', 'proposed', 990, '2026-12-02T17:19:31Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T1002', 'approved', 0, '2026-11-24T18:55:43Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T1003', 'approved', 0, '2026-11-24T18:55:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('GG-T1004', 'approved', 0, '2026-11-24T18:55:54Z', NULL);
@@ -216478,7 +216513,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('US-T998', 'approved', 570, '2026-11-30T13:44:25Z', NULL);
 
 -- ticket_work
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GGS-T73', NULL, 0, 'ryandebraal@gmail.com', 'e2e68c6a-8b43-40e6-8687-149916e97efd', '2026-12-02T17:10:10Z', '2026-12-02T17:10:10Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GGS-T75', NULL, 0, 'ryandebraal@gmail.com', 'e2e68c6a-8b43-40e6-8687-149916e97efd', '2026-12-02T17:22:00Z', '2026-12-02T17:22:00Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T1115', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:36Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T1123', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:32Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T1127', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:51:54Z', NULL, NULL, NULL);
@@ -254172,6 +254207,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T7', 'Every ass
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T70', 'Owner signs off the finished Studio', '2026-11-30T17:00:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T71', 'Art through the shared pipeline', '2026-11-30T19:17:46Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T72', 'Uses AssetForge''s clean-up and crop', '2026-11-30T19:17:48Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T76', 'Intake', '2026-12-02T17:20:43Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T77', 'Intake', '2026-12-02T17:20:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T8', 'Data tab: actor stats & tags', '2026-11-21T23:19:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GGS-T9', 'Move GridGame tools into Studio', '2026-11-22T00:08:54Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T1002', 'GridGame uses Capture.Unity fully', '2026-11-24T18:47:13Z');
@@ -263427,6 +263464,13 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T70', 'level:st
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T71', 'level:feature', '2026-11-30T19:17:46Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T72', 'level:story', '2026-11-30T19:17:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T73', 'level:task', '2026-12-02T17:08:56Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T75', 'needs-parent', '2026-12-02T17:20:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T75', 'source:auto', '2026-12-02T17:20:43Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T76', 'epic', '2026-12-02T17:20:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T76', 'intake', '2026-12-02T17:20:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T76', 'level:epic', '2026-12-02T17:20:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T77', 'intake', '2026-12-02T17:20:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T77', 'level:feature', '2026-12-02T17:20:44Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T8', 'level:story', '2026-11-30T16:55:53Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GGS-T9', 'level:story', '2026-11-30T16:55:51Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T1002', 'level:feature', '2026-11-24T18:47:13Z');
@@ -282189,6 +282233,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T70', 'GGS-T69', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T71', 'GGS-T38', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T72', 'AF-T26', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T72', 'GGS-T71', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T74', 'GGS-T73', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T75', 'GGS-T77', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T77', 'GGS-T76', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T8', 'GGS-T53', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GGS-T9', 'GGS-T52', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('GW-T10', 'GW-T8', 'part-of', NULL);
@@ -301899,7 +301946,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-35', 1, 'build', 'python -m py_compile jellyfin_poster.py vault.py passes', 'JellyFinPoster', NULL, 'pass', '2026-12-02T00:51:09Z', 'JellyFinPoster on main at c4e3b2d has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-35', 2, 'signoff', 'Owner sees all four library tiles refreshed by the nightly run', 'JellyFinPoster', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-35', 3, 'signoff', 'scripts/register_scheduled_task.ps1 and the \MindAttic\JellyFinPoster\JellyfinPosterRefresh task are gone; the Scheduler job JellyFinPoster.Refresh is the only runner', 'JellyFinPoster', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 1, 'build', 'dotnet build GridGame.Studio.sln builds clean on main', 'GridGame.Studio', NULL, 'pass', '2026-12-02T17:11:25Z', 'GridGame.Studio on main at fed8584 builds (its main-line suite passed there)');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 1, 'build', 'dotnet build GridGame.Studio.sln builds clean on main', 'GridGame.Studio', NULL, 'pass', '2026-12-02T17:22:53Z', 'GridGame.Studio on main at 57c79f7 builds (its main-line suite passed there)');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 2, 'exists', 'R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe deployed by the run menu', 'GridGame.Studio', 'R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe', 'pass', '2026-12-02T17:07:46Z', 'R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 3, 'signoff', 'Owner edits a GridGame 1.0 content file (a banner or offer) in the Studio and the game''s validate agrees', 'GridGame.Studio', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-37', 1, 'build', 'dotnet build of the repo''s .NET projects (src, server, tests) is clean on main', 'Unity.Multiplayer', NULL, 'pass', '2026-12-02T00:51:23Z', 'Unity.Multiplayer on main at 691315b has no solution at its root; nothing to build');
@@ -305149,6 +305196,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (30
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3046, 'MS-165', '2026-12-02T17:05:35Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 9592e08)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3047, 'MS-36', '2026-12-02T17:07:46Z', 'check-result', '#2 fail', '#2 pass (R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe exists)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3048, 'MS-36', '2026-12-02T17:11:25Z', 'check-result', '#1 pass', '#1 pass (GridGame.Studio on main at fed8584 builds (its main-line suite passed there))');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3049, 'MS-36', '2026-12-02T17:19:46Z', 'check-result', '#1 pass', '#1 pass (GridGame.Studio on main at e18496c builds (its main-line suite passed there))');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3050, 'MS-36', '2026-12-02T17:22:53Z', 'check-result', '#1 pass', '#1 pass (GridGame.Studio on main at 57c79f7 builds (its main-line suite passed there))');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
