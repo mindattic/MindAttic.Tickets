@@ -20,9 +20,18 @@ public sealed class TicketCliTests
     [TearDown]
     public void TearDown()
     {
-        SqliteConnection.ClearAllPools();
-        foreach (var f in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
-        Directory.Delete(root, recursive: true);
+        // A process tree killed at its timeout (the hung git test) can still hold root as its cwd for a moment.
+        for (var attempt = 1; ; attempt++)
+        {
+            SqliteConnection.ClearAllPools();
+            try
+            {
+                foreach (var f in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
+                Directory.Delete(root, recursive: true);
+                return;
+            }
+            catch (IOException) when (attempt < 40) { Thread.Sleep(250); }
+        }
     }
 
     private string LogDb => Path.Combine(root, "log", "MindAttic.Log.db");
