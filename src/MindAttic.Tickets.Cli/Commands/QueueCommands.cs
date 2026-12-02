@@ -18,6 +18,10 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
         [Description("Only tickets this agent may work: unscoped ones, and ones scoped to it (tickets scope); one scoped to a different agent is left out (M.TIX-T625). Default: every open ticket, scoped or not.")]
         public string? Agent { get; init; }
 
+        [CommandOption("--owner-blocked")]
+        [Description("Only what waits on the owner (M.TIX-T726): proposed tickets, owner-step labels, milestone sign-offs and pending additions.")]
+        public bool OwnerBlocked { get; init; }
+
         [CommandOption("--json")]
         public bool Json { get; init; }
     }
@@ -25,6 +29,7 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
     public override int Execute(CommandContext context, Settings settings)
     {
         using var db = Db.Open(settings);
+        if (settings.OwnerBlocked) return OwnerBlocked(db, settings);
         var rows = db.Queue(settings.Repo, settings.Agent);
         if (settings.Json)
         {
@@ -55,6 +60,25 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
                 x.Scope is { } sc ? Output.Esc(sc) : "[grey]—[/]");
         AnsiConsole.Write(table);
         AnsiConsole.MarkupLine($"[grey]{rows.Count} open ticket(s)[/]");
+        return 0;
+    }
+
+    private static int OwnerBlocked(TicketsDb db, Settings settings)
+    {
+        var items = db.OwnerBlocked(settings.Repo);
+        if (settings.Json)
+        {
+            Console.WriteLine(JsonSerializer.Serialize(items.Select(x => new { id = x.Id, repo = x.Repo, reason = x.Reason, caption = x.Caption }),
+                new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        foreach (var g in items.GroupBy(x => x.Reason))
+        {
+            AnsiConsole.MarkupLine($"[bold]{Output.Esc(g.Key)}[/] ({g.Count()})");
+            foreach (var x in g)
+                AnsiConsole.MarkupLine($"  {Output.Esc(x.Caption)}{(x.Repo is { } r ? $" [grey]{Output.Esc(r)}[/]" : "")}");
+        }
+        AnsiConsole.MarkupLine($"[grey]{items.Count} item(s) wait on the owner[/]");
         return 0;
     }
 }
