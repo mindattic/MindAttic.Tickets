@@ -130,6 +130,13 @@ public sealed class RoadmapRowViewModel : ObservableObject
 /// them and their parent ("Features of M.TIX-T391 · The plan is visible in Desktop").</summary>
 public sealed record RoadmapColumnViewModel(string Title, int Depth, IReadOnlyList<RoadmapRowViewModel> Rows);
 
+/// <summary>One choice in the Assign to… picker (M.TIX-T733): a known login, how to show it, and how many open tasks across
+/// every repo are already theirs.</summary>
+public sealed record AssigneeOption(string Email, string DisplayName, int OpenTasks)
+{
+    public string Text => $"{DisplayName} ({(OpenTasks == 1 ? "1 task" : $"{OpenTasks} tasks")})";
+}
+
 /// <summary>One breadcrumb: a name and how deep it is (0 the repo, -1 all repos). A chevron leads every one but the first; the
 /// last is where you are, shown as text rather than a button.</summary>
 public sealed record RoadmapCrumb(string Name, int Depth, bool IsFirst, bool IsLast = false)
@@ -150,6 +157,7 @@ public sealed class RoadmapViewModel(string workspaceRoot, DesktopSettings setti
     public const string MostOpenSort = "Most open tasks";
 
     private readonly RoadmapSource source = new();
+    private readonly OrchestratorState orchestratorState = OrchestratorState.For(workspaceRoot);
     private RoadmapTree tree = RoadmapTree.Empty;
     private bool reading, readAgain;
     private string filter = "";
@@ -259,6 +267,17 @@ public sealed class RoadmapViewModel(string workspaceRoot, DesktopSettings setti
             }
             if (readAgain) { readAgain = false; Load(); }
         }, CancellationToken.None, TaskContinuationOptions.None, ui);
+    }
+
+    /// <summary>The workspace's known logins, each with how many open tasks across every repo on the roadmap are already
+    /// theirs (M.TIX-T733): the Assign to… picker's valid values, so a bad or misspelled email can no longer be assigned.
+    /// Most loaded first.</summary>
+    public IReadOnlyList<AssigneeOption> Assignees()
+    {
+        var counts = tree.OpenTasksByAssignee();
+        return [.. orchestratorState.Members()
+            .Select(m => new AssigneeOption(m.Email, m.DisplayName, counts.GetValueOrDefault(m.Email)))
+            .OrderByDescending(a => a.OpenTasks).ThenBy(a => a.DisplayName, StringComparer.OrdinalIgnoreCase)];
     }
 
     /// <summary>Assigns a row's ticket and every open ticket under it to <paramref name="email"/> (null: unassigns them), off the

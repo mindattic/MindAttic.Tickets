@@ -93,6 +93,10 @@ public sealed record OrchestratorSnapshot(IReadOnlyDictionary<string, Worker> Wo
         new(new Dictionary<string, Worker>(StringComparer.OrdinalIgnoreCase), AuditFindings.Empty, error);
 }
 
+/// <summary>An active member of the organization (M.TIX-T733), as the Orchestrator's roster has them: an email to assign a
+/// ticket to, and how to show it, its alias if it has one, else its name, else the email itself.</summary>
+public sealed record KnownLogin(string Email, string DisplayName);
+
 /// <summary>
 /// Reads the Orchestrator's database (<c>MindAttic.Orchestrator\data\orchestrator.db</c>, or the file
 /// <c>MINDATTIC_ORCHESTRATOR_DB</c> names, as the Orchestrator finds it) read-only: never a write, never a lock held past
@@ -135,6 +139,40 @@ public sealed class OrchestratorState(string path)
         {
             Log.Warning(ex, "Couldn't read the Orchestrator's database {Db}", DbPath);
             return OrchestratorSnapshot.None($"Couldn't read the Orchestrator's database: {ex.Message}");
+        }
+    }
+
+    /// <summary>The organization's active members (M.TIX-T733): a closed list to assign a ticket to instead of typing an email,
+    /// since a pending invite hasn't joined yet. Empty, never an error, when the database is missing or unreadable.</summary>
+    public IReadOnlyList<KnownLogin> Members()
+    {
+        if (!File.Exists(DbPath)) return [];
+        try
+        {
+            var cs = new SqliteConnectionStringBuilder { DataSource = DbPath, Mode = SqliteOpenMode.ReadOnly, Pooling = false, DefaultTimeout = 5 }.ToString();
+            using var db = new SqliteConnection(cs);
+            db.Open();
+            var tables = Strings(db, "SELECT name FROM sqlite_master WHERE type = 'table';").ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (!tables.Contains("members")) return [];
+            var columns = Strings(db, "SELECT name FROM pragma_table_info('members');").ToHashSet(StringComparer.OrdinalIgnoreCase);
+            string Col(string name) => columns.Contains(name) ? name : "NULL";
+            using var cmd = db.CreateCommand();
+            cmd.CommandText = $"SELECT email, name, {Col("alias")} FROM members WHERE status = 'active' ORDER BY email;";
+            using var r = cmd.ExecuteReader();
+            var list = new List<KnownLogin>();
+            while (r.Read())
+            {
+                if (r.IsDBNull(0) || r.GetString(0) is not { Length: > 0 } email) continue;
+                var name = r.IsDBNull(1) ? null : r.GetString(1);
+                var alias = r.IsDBNull(2) ? null : r.GetString(2);
+                list.Add(new KnownLogin(email, alias is { Length: > 0 } ? alias : name is { Length: > 0 } ? name : email));
+            }
+            return list;
+        }
+        catch (Exception ex) when (ex is SqliteException or IOException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            Log.Warning(ex, "Couldn't read the Orchestrator's members {Db}", DbPath);
+            return [];
         }
     }
 

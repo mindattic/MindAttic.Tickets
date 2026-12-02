@@ -63,14 +63,14 @@ public partial class RoadmapWindow : Window
         var tasks = node.OpenTasks == 1 ? "1 task" : $"{node.OpenTasks} tasks";
         var hasOpen = node.OpenBranch().Count > 0;
         var assign = Item($"Assign to… ({tasks})");
-        assign.IsEnabled = hasOpen;
-        assign.Click += (_, _) =>
+        var assignees = model.Assignees();
+        assign.IsEnabled = hasOpen && assignees.Count > 0;
+        foreach (var person in assignees)
         {
-            var answer = new Dialogs(this).Ask(new Prompt($"Assign {node.Id} and everything open under it",
-                "Each is approved and then dispatched only on this member's login; a feature or epic waits for its tests once its tasks are done.",
-                "Member's login email", Initial: node.Assignee ?? "", Ok: "Assign"));
-            if (answer is not null && answer.Text.Trim() is { Length: > 0 } email) model.AssignBranch(row, email);
-        };
+            var personItem = Item(person.Text);
+            personItem.Click += (_, _) => model.AssignBranch(row, person.Email);
+            assign.Items.Add(personItem);
+        }
         menu.Items.Add(assign);
         var unassign = Item($"Unassign ({tasks})");
         unassign.IsEnabled = hasOpen;

@@ -20,6 +20,17 @@ public sealed record RoadmapNode(string Id, string Repo, string Name, string Sum
     /// <summary>Open leaf tasks under it (itself when it's an open leaf).</summary>
     public int OpenTasks => Children.Count == 0 ? (Status == TicketRules.Open ? 1 : 0) : Children.Sum(c => c.OpenTasks);
 
+    /// <summary>Every open leaf task under it (itself when it's one), by who it's assigned to (M.TIX-T733): unassigned ones
+    /// aren't counted, since nobody's picker entry would hold them.</summary>
+    public void CountOpenTasks(Dictionary<string, int> counts)
+    {
+        if (Children.Count == 0)
+        {
+            if (Status == TicketRules.Open && Assignee is { } a) counts[a] = counts.GetValueOrDefault(a) + 1;
+        }
+        else foreach (var c in Children) c.CountOpenTasks(counts);
+    }
+
     /// <summary>It and every ticket under it that's open, top down, each once: what assigning the whole branch assigns.</summary>
     public IReadOnlyList<string> OpenBranch()
     {
@@ -70,6 +81,15 @@ public sealed record RoadmapTree(IReadOnlyList<RoadmapRepo> Repos)
 
     /// <summary>Repos with an active milestone.</summary>
     public int ActiveMilestones => Repos.Count(r => r.MilestoneId is not null);
+
+    /// <summary>Every assignee's open leaf tasks across every repo, by their normalized email (M.TIX-T733): the Assign to…
+    /// picker's task counts, so they read the same whichever repo's roadmap is open.</summary>
+    public IReadOnlyDictionary<string, int> OpenTasksByAssignee()
+    {
+        var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var repo in Repos) foreach (var epic in repo.Epics) epic.CountOpenTasks(counts);
+        return counts;
+    }
 
     /// <summary>The repos whose name or milestone holds <paramref name="filter"/> (all for an empty one), in
     /// <paramref name="sort"/> order.</summary>
