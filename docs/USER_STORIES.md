@@ -851,3 +851,4 @@ updated: 2026-10-12
 | M.TIX-T719 | 2026-12-01 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T720 | 2026-12-01 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T721 | 2026-12-01 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T722 | 2026-12-01 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
