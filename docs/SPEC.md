@@ -33,7 +33,7 @@ planning model, whose desktop app shows that tree live, and whose store can alwa
 
 ### 2.2 Never in the product
 - A hosted tracker or GitHub Issues as the store (BIBLE §3; the M.TIX-T50 spike's question is closed): the store stays local.
-- Any LLM call (M.TIX-LAW-5).
+- A model call outside the plan-reasoning commands, or any not routed through MindAttic.Legion (M.TIX-LAW-5).
 - The legacy story/epic/backlog tables and commands, story renumbering and duplicate-story checks (M.TIX-T170): the
   ticket tree replaces them (M.TIX-T390).
 - Client-machine writes to the host's store (M.TIX-T323): remote use is RDP onto the host.
