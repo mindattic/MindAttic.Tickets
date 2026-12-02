@@ -67,9 +67,10 @@ public sealed class QueueTests
     }
 
     [Test]
-    public void Only_open_tickets_can_be_approved_or_rejected()
+    public void Closed_tickets_can_be_approved_but_only_open_ones_rejected()
     {
-        Assert.That(() => db.Approve("AL-T4"), Throws.InvalidOperationException);
+        db.Approve("AL-T4"); // M.TIX-T679
+        Assert.That(db.QueueState("AL-T4").Approval, Is.EqualTo("approved"));
         Assert.That(() => db.Reject("AL-T4", "x"), Throws.InvalidOperationException);
         Assert.That(() => db.Approve("AL-T99"), Throws.InstanceOf<KeyNotFoundException>());
     }
