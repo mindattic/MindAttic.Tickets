@@ -109,6 +109,15 @@ public partial class MainWindow : Window
         Closed += (_, _) => watch?.Dispose();
     }
 
+    /// <summary>Stopgap for <see cref="Dialogs.Ask"/>'s choice/text-field path (M.TIX-T178, M.TIX-T730): until the
+    /// MaModal-hosted PromptModal this method's name promises is built, PromptWindow still owns the dialog; its own
+    /// ShowDialog pump already keeps the call synchronous, so this only has to forward to it.</summary>
+    public PromptAnswer? AskPrompt(Prompt prompt)
+    {
+        var w = new PromptWindow(prompt) { Owner = this };
+        return w.ShowDialog() == true ? w.Result : null;
+    }
+
     /// <summary>
     /// Joins the Orchestrator's app bus (M.TIX-T158): its ticket events refresh the lists (a burst coalesced into one refresh),
     /// standing in for the file watch and the poll while it's connected; its <c>open-ticket</c> requests open the ticket as
