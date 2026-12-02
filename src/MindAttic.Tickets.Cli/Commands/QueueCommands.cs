@@ -22,8 +22,39 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
         [Description("Only what waits on the owner (M.TIX-T726): proposed tickets, owner-step labels, milestone sign-offs and pending additions.")]
         public bool OwnerBlocked { get; init; }
 
+        [CommandOption("--digest")]
+        [Description("With --owner-blocked: print the short owner-unblock digest Psst sends (M.TIX-T727).")]
+        public bool Digest { get; init; }
+
+        [CommandOption("--psst")]
+        [Description("With --owner-blocked: send the digest to the owner by text and email (psst); nothing is sent when nothing waits.")]
+        public bool Psst { get; init; }
+
+        [CommandOption("--weekly <WHEN>")]
+        [Description("With --owner-blocked: push the digest every week at that day and time (mon@09:00) through a MindAttic.Scheduler job; 'off' stops it.")]
+        public string? Weekly { get; init; }
+
+        [CommandOption("--digest-max <N>")]
+        [Description("Most items the digest lists per reason; the rest are counted. Default 5.")]
+        public int DigestMax { get; init; } = 5;
+
+        [CommandOption("--digest-width <N>")]
+        [Description("Longest line the digest gives one item before cutting it short. Default 70.")]
+        public int DigestWidth { get; init; } = 70;
+
         [CommandOption("--json")]
         public bool Json { get; init; }
+
+        public override ValidationResult Validate()
+        {
+            if (!OwnerBlocked && (Digest || Psst || Weekly is not null))
+                return ValidationResult.Error("--digest, --psst and --weekly go with --owner-blocked");
+            if (Weekly is { } w && !w.Equals(OwnerDigest.Off, StringComparison.OrdinalIgnoreCase) && !OwnerDigest.TryParseWeekly(w, out _, out _))
+                return ValidationResult.Error("--weekly: a day and time like mon@09:00, or 'off'");
+            if (DigestMax < 1 || DigestWidth < 10)
+                return ValidationResult.Error("--digest-max must be at least 1 and --digest-width at least 10");
+            return ValidationResult.Success();
+        }
     }
 
     public override int Execute(CommandContext context, Settings settings)
@@ -66,6 +97,33 @@ public sealed class TicketQueueCommand : Command<TicketQueueCommand.Settings>
     private static int OwnerBlocked(TicketsDb db, Settings settings)
     {
         var items = db.OwnerBlocked(settings.Repo);
+        if (settings.Digest || settings.Psst || settings.Weekly is not null)
+        {
+            var text = OwnerDigest.Text(items, settings.DigestMax, settings.DigestWidth);
+            if (settings.Digest) Console.WriteLine(text);
+            // Next week's run is booked before this one sends, so a failed send doesn't end the weekly chain.
+            if (settings.Weekly is { } w)
+            {
+                var root = settings.Workspace.Root;
+                if (w.Equals(OwnerDigest.Off, StringComparison.OrdinalIgnoreCase))
+                {
+                    OwnerDigest.Unschedule(root);
+                    Console.WriteLine("The weekly owner-unblock digest is off.");
+                }
+                else
+                {
+                    OwnerDigest.TryParseWeekly(w, out var day, out var time);
+                    var next = OwnerDigest.Schedule(root, w, day, time, settings.Repo);
+                    Console.WriteLine($"The owner-unblock digest goes out every {day} at {time:HH:mm}; next {next:yyyy-MM-dd HH:mm}.");
+                }
+            }
+            if (settings.Psst)
+            {
+                if (items.Count > 0) OwnerDigest.Send(text);
+                Console.WriteLine(items.Count > 0 ? $"Sent the owner-unblock digest ({items.Count} item(s))." : "Nothing waits on the owner; no digest sent.");
+            }
+            return 0;
+        }
         if (settings.Json)
         {
             Console.WriteLine(JsonSerializer.Serialize(items.Select(x => new { id = x.Id, repo = x.Repo, reason = x.Reason, caption = x.Caption }),
