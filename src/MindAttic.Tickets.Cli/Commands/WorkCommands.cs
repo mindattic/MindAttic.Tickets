@@ -343,9 +343,25 @@ public sealed class TicketNoteCommand : Command<TicketNoteCommand.Settings>
         return identity.Length > 0 ? identity : Environment.UserName;
     }
 
+    /// <summary>Spectre.Console.Cli's tokenizer treats any argv token starting with '-' as an option attempt, even a
+    /// bare "-" after a "--" terminator, so a literal "-" naming <see cref="Settings.Markdown"/> never reaches
+    /// <see cref="Execute"/> and the parser fails with "Option does not have a name" (M.TIX-T418). Program.cs calls
+    /// this on argv before <c>CommandApp.Run</c> to swap a standalone "-" for <see cref="StdinSentinel"/>, which
+    /// <see cref="Execute"/> treats the same as "-".</summary>
+    internal static string[] RewriteStdinArgv(string[] args)
+    {
+        if (args.Length < 2 || !args[0].Equals("ticket", StringComparison.OrdinalIgnoreCase) || !args[1].Equals("note", StringComparison.OrdinalIgnoreCase))
+            return args;
+        return args.Select(a => a == "-" ? StdinSentinel : a).ToArray();
+    }
+
+    /// <summary>Stands in for a literal "-" argv token that <see cref="RewriteStdinArgv"/> couldn't let through
+    /// Spectre's tokenizer unchanged (M.TIX-T418).</summary>
+    internal const string StdinSentinel = "tickets-note-stdin";
+
     public override int Execute(CommandContext context, Settings settings)
     {
-        var markdown = settings.Markdown == "-" ? Console.In.ReadToEnd() : settings.Markdown;
+        var markdown = settings.Markdown is "-" or StdinSentinel ? Console.In.ReadToEnd() : settings.Markdown;
         using var db = Db.Open(settings);
         var note = db.AddNote(settings.Id, settings.Author ?? DefaultAuthor(), markdown);
         Console.WriteLine($"{note.TicketId} note {note.Seq.ToString(CultureInfo.InvariantCulture)} by {note.Author} at {note.At}");

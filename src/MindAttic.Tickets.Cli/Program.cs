@@ -179,7 +179,7 @@ var log = MindAttic.Tickets.Cli.TicketsLog.For("Command");
 var line = "tickets " + string.Join(' ', args);
 try
 {
-    var code = app.Run(args);
+    var code = app.Run(TicketNoteCommand.RewriteStdinArgv(args));
     log.Information("{Command:l} exited {Code}", line, code);
     return code;
 }
