@@ -22,6 +22,7 @@ public sealed class MembraneCrossreadCommandTests
     public void TearDown()
     {
         SqliteConnection.ClearAllPools();
+        foreach (var f in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)) File.SetAttributes(f, FileAttributes.Normal);
         Directory.Delete(root, recursive: true);
     }
 
