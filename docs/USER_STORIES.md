@@ -870,3 +870,4 @@ updated: 2026-10-12
 | M.TIX-T738 | 2026-12-02 | fix | closed | Mesh fence checks only the root ticket: --with-children descendants, roll-up parents and plain Close skip the mesh_claims check; fence them all (review finding, M.ORCH-T2540) | de9aa55 |
 | M.TIX-T739 | 2026-12-02 | fix | closed | Node logins on the shared Tickets database now hold data rights only (M.ORCH-T2604): add a hidden 'tickets db schema --print' emitting the idempotent SQL Server schema so setup-node's owner step applies upgrades as the server admin, and make a schema upgrade, repo rename or ID reassignment without DDL rights fail with a message naming that step instead of a raw permission error | e4ec836 |
 | M.TIX-T740 | 2026-12-02 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T741 | 2026-12-02 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
