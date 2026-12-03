@@ -4,6 +4,10 @@ using Spectre.Console.Cli;
 // Box-drawing table borders and the em dashes in ticket text need UTF-8 on a Windows console.
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
+// Each command reads from data/Tickets.db once it's brought up to the server, not query by query across the link (M.TIX-T734).
+MindAttic.Tickets.Data.TicketsDb.ReadsFromCopy = true;
+MindAttic.Tickets.Data.TicketsTrace.Write("start");
+
 var app = new CommandApp();
 app.Configure(config =>
 {
@@ -181,6 +185,7 @@ try
 {
     var code = app.Run(TicketNoteCommand.RewriteStdinArgv(args));
     log.Information("{Command:l} exited {Code}", line, code);
+    MindAttic.Tickets.Data.TicketsTrace.Write($"exited {code}");
     return code;
 }
 catch (Exception ex) when (ex is CommandParseException or CommandRuntimeException)

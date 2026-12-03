@@ -16,6 +16,7 @@ public sealed partial class TicketsDb
     /// <summary>Compares every ticket's checksum on this store with the same ticket in <paramref name="copy"/>.</summary>
     public CopyMismatches CompareTo(TicketsDb copy)
     {
+        copyReadsOff = true;
         var mine = AllRows();
         var theirs = copy.AllRows();
         var bad = mine.Where(m => !theirs.TryGetValue(m.Key, out var t) || t.Checksum != m.Value.Checksum).Select(m => m.Key)

@@ -34,8 +34,9 @@ public sealed partial class TicketsDb
             inner.Commit();
             done = true;
             owner.ambient = null;
-            owner.ReleaseWriteLock();
-            owner.Copy();
+            // The lock goes with the copy's first question to the server (M.TIX-T734), one round trip fewer.
+            try { owner.Copy(); }
+            finally { owner.ReleaseWriteLock(); }
         }
 
         public void Dispose()
@@ -93,6 +94,16 @@ public sealed partial class TicketsDb
         return new Tx(this, tx);
     }
 
+    /// <summary>The statement that lets the write lock go, to lead the next batch sent once the write has committed; empty
+    /// when it isn't held. <see cref="ReleasedWith"/> marks it gone once that batch has run.</summary>
+    private string ReleaseFirst() =>
+        holdsWriteLock && ambient is null ? $"EXEC sp_releaseapplock @Resource = N'{WriteLock}', @LockOwner = N'Session';\n" : "";
+
+    private void ReleasedWith(string release)
+    {
+        if (release.Length > 0) holdsWriteLock = false;
+    }
+
     private void ReleaseWriteLock()
     {
         if (!holdsWriteLock) return;
@@ -115,6 +126,7 @@ public sealed partial class TicketsDb
         if (server is null || WriteTarget().Match(sql) is not { Success: true } m) return;
         var table = m.Groups[1].Value;
         touched.Add(table);
+        copyFreshUntil = 0;
         // The history trigger writes ticket_events (and row_md) on a status or ref change.
         if (table.Equals("tickets", StringComparison.OrdinalIgnoreCase)) touched.Add("ticket_events");
         fileCurrent = false;
@@ -128,11 +140,12 @@ public sealed partial class TicketsDb
     private void Copy()
     {
         if (server is null || touched.Count == 0) return;
+        if (!tracked) ReleaseWriteLock();
         var tables = TableOrder.Where(touched.Contains).ToList();
         touched.Clear();
         try
         {
-            if (!TryCopyChanges()) CopyTables(db, null, Path, tables);
+            TicketsTrace.Time("copy into the file", () => { if (!TryCopyChanges()) CopyTables(db, null, Path, tables); });
             LastCopyError = null;
         }
         catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException) { LastCopyError = ex.Message; }
@@ -248,7 +261,14 @@ public sealed partial class TicketsDb
         tx ??= ambient;
         if (tx is null)
         {
-            // At open: the whole schema, the versioning step (M.TIX-T137) included, which backs the database up first.
+            // At open: the whole schema, the versioning step (M.TIX-T137) included, which backs the database up first; not
+            // asked again while a recent check on this machine found it current (M.TIX-T734).
+            if (RememberedSchema() is { } remembered)
+            {
+                tracked = remembered;
+                schemaRemembered = true;
+                return;
+            }
             tracked = ServerSchema((SqlConnection)db, server!.Describe(), backupBeforeVersioning);
             return;
         }
@@ -419,7 +439,7 @@ public sealed partial class TicketsDb
         using var file = new SqliteConnection($"Data Source={Path};Pooling=False;Mode=ReadOnly");
         file.Open();
         return [.. TableOrder.Select(t => (t,
-            Convert.ToInt64(Scalar($"SELECT COUNT(*) FROM {t}"), System.Globalization.CultureInfo.InvariantCulture),
+            Convert.ToInt64(ScalarOn(db, null, $"SELECT COUNT(*) FROM {t}"), System.Globalization.CultureInfo.InvariantCulture),
             Convert.ToInt64(ScalarOn(file, null, $"SELECT COUNT(*) FROM {t}"), System.Globalization.CultureInfo.InvariantCulture)))];
     }
 

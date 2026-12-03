@@ -174,6 +174,7 @@ public sealed class TicketsServer(string connectionString)
     /// (M.TIX-T374).</summary>
     public SqlConnection Open()
     {
+        TicketsTrace.Listen();
         EntraTokenCache.Use(ConnectionString);
         var builder = new SqlConnectionStringBuilder(ConnectionString);
         if (builder.ConnectTimeout < ResumeConnectTimeoutSeconds) builder.ConnectTimeout = ResumeConnectTimeoutSeconds;

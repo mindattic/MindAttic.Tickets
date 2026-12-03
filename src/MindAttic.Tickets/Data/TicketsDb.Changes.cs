@@ -155,33 +155,76 @@ public sealed partial class TicketsDb
 
     // ── What the server says changed ────────────────────────────────────────
 
-    private static string? changesSql;
+    private static string? changesSql, headSql;
 
     /// <summary>One batch: the version now and the database's creation time; then, per table in <see cref="TableOrder"/>, the
     /// keys changed since <c>@last</c> with whether the row is still there, the table's row count and the row; last, the
     /// newest of the tables' oldest answerable versions and how many tables are tracked.</summary>
     internal static string ChangesSql => changesSql ??=
-        "SELECT CHANGE_TRACKING_CURRENT_VERSION(), (SELECT CONVERT(nvarchar(40), create_date, 126) FROM sys.databases WHERE database_id = DB_ID());\n" +
+        HeadSql[..(HeadSql.IndexOf('\n') + 1)] +
         string.Concat(TableOrder.Select(table =>
         {
             var key = TicketsServer.Keys[table];
             return $"SELECT CASE WHEN t.[{key[0]}] IS NULL THEN 0 ELSE 1 END, (SELECT COUNT_BIG(*) FROM {table}), {string.Join(", ", key.Select(k => $"c.[{k}]"))}, t.* " +
                    $"FROM CHANGETABLE(CHANGES {table}, @last) AS c LEFT JOIN {table} AS t ON {string.Join(" AND ", key.Select(k => $"t.[{k}] = c.[{k}]"))};\n";
         })) +
+        HeadSql[(HeadSql.IndexOf('\n') + 1)..];
+
+    /// <summary><see cref="ChangesSql"/> without the change tables: the version now, the database's creation time, the oldest
+    /// answerable version. Asked first (M.TIX-T734): one small round trip answers the usual "is the file current?", where the
+    /// whole batch costs two to three times as long even when nothing has changed.</summary>
+    internal static string HeadSql => headSql ??=
+        "SELECT CHANGE_TRACKING_CURRENT_VERSION(), (SELECT CONVERT(nvarchar(40), create_date, 126) FROM sys.databases WHERE database_id = DB_ID());\n" +
         "SELECT MAX(m.v), COUNT_BIG(m.v) FROM (VALUES " + string.Join(", ", TableOrder.Select(t => $"(CHANGE_TRACKING_MIN_VALID_VERSION(OBJECT_ID(N'{t}')))")) + ") AS m(v);";
 
     /// <summary>What changed on the server since version <paramref name="since"/>; null when it isn't tracking changes.</summary>
     private ServerChanges? ChangesSince(long since)
     {
-        using var cmd = db.CreateCommand();
+        var release = ReleaseFirst();
+        // Right after this process's own write something has changed: straight to the whole batch, the lock going with it.
+        if (release.Length > 0)
+        {
+            using var after = ChangesCommand(release + ChangesSql, since);
+            using var changed = after.ExecuteReader();
+            ReleasedWith(release);
+            return ReadChanges(changed);
+        }
+        using (var head = ChangesCommand(HeadSql, since))
+        {
+            using var r = head.ExecuteReader();
+            if (!r.Read() || r.IsDBNull(0)) return null;
+            var now = Convert.ToInt64(r.GetValue(0), CultureInfo.InvariantCulture);
+            if (now == since)
+            {
+                var origin = Origin(server!.Describe(), r.IsDBNull(1) ? "" : r.GetString(1));
+                if (!r.NextResult() || !r.Read()) throw new InvalidOperationException("The server's changes stop before their oldest version.");
+                return new ServerChanges(now, origin, OldestVersion(r), [.. TableOrder.Select(t => new TableChanges(t, 0, []))]);
+            }
+        }
+        using var cmd = ChangesCommand(ChangesSql, since);
+        using var rows = cmd.ExecuteReader();
+        return ReadChanges(rows);
+    }
+
+    private DbCommand ChangesCommand(string sql, long since)
+    {
+        var cmd = db.CreateCommand();
         cmd.Transaction = ambient;
-        cmd.CommandText = ChangesSql;
+        cmd.CommandText = sql;
         var p = cmd.CreateParameter();
         p.ParameterName = "@last";
         p.DbType = System.Data.DbType.Int64;
         p.Value = since;
         cmd.Parameters.Add(p);
-        using var r = cmd.ExecuteReader();
+        return cmd;
+    }
+
+    /// <summary>The newest of the tables' oldest answerable versions; none (a table isn't tracked) can be answered from.</summary>
+    private static long OldestVersion(DbDataReader r) =>
+        !r.IsDBNull(0) && Convert.ToInt64(r.GetValue(1), CultureInfo.InvariantCulture) == TableOrder.Length ? Convert.ToInt64(r.GetValue(0), CultureInfo.InvariantCulture) : long.MaxValue;
+
+    private ServerChanges? ReadChanges(DbDataReader r)
+    {
         if (!r.Read() || r.IsDBNull(0)) return null;
         var version = Convert.ToInt64(r.GetValue(0), CultureInfo.InvariantCulture);
         var origin = Origin(server!.Describe(), r.IsDBNull(1) ? "" : r.GetString(1));
@@ -202,9 +245,7 @@ public sealed partial class TicketsDb
             tables.Add(new TableChanges(table, count, rows));
         }
         if (!r.NextResult() || !r.Read()) throw new InvalidOperationException("The server's changes stop before their oldest version.");
-        // A table that isn't tracked has no oldest version: nothing can be answered from.
-        var all = !r.IsDBNull(0) && Convert.ToInt64(r.GetValue(1), CultureInfo.InvariantCulture) == TableOrder.Length;
-        return new ServerChanges(version, origin, all ? Convert.ToInt64(r.GetValue(0), CultureInfo.InvariantCulture) : long.MaxValue, tables);
+        return new ServerChanges(version, origin, OldestVersion(r), tables);
     }
 
     /// <summary>Writes <paramref name="changes"/> into the file, then counts each table they touched: one whose rows don't
@@ -256,8 +297,10 @@ public sealed partial class TicketsDb
         using (var cmd = db.CreateCommand())
         {
             cmd.Transaction = ambient;
-            cmd.CommandText = "SELECT CHANGE_TRACKING_CURRENT_VERSION(), (SELECT CONVERT(nvarchar(40), create_date, 126) FROM sys.databases WHERE database_id = DB_ID())";
+            var release = ReleaseFirst();
+            cmd.CommandText = release + "SELECT CHANGE_TRACKING_CURRENT_VERSION(), (SELECT CONVERT(nvarchar(40), create_date, 126) FROM sys.databases WHERE database_id = DB_ID())";
             using var r = cmd.ExecuteReader();
+            ReleasedWith(release);
             if (!r.Read() || r.IsDBNull(0)) return false;
             version = Convert.ToInt64(r.GetValue(0), CultureInfo.InvariantCulture);
             origin = Origin(server!.Describe(), r.IsDBNull(1) ? "" : r.GetString(1));

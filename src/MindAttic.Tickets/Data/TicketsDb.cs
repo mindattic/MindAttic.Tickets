@@ -88,7 +88,7 @@ public sealed partial class TicketsDb : IDisposable
                 db.Open();
                 Exec("PRAGMA busy_timeout = 15000; PRAGMA journal_mode = DELETE;");
             }
-            EnsureSchema();
+            TicketsTrace.Time("schema check", () => EnsureSchema());
         }
         catch
         {
@@ -140,7 +140,13 @@ public sealed partial class TicketsDb : IDisposable
         var w = new TicketsDb(path);
         try
         {
-            if (w.Scalar("SELECT COUNT(*) FROM repos") is long n && n > 0) return w;
+            // Asked of the store itself, not the copy (M.TIX-T734): a recent schema check on this machine already found it migrated.
+            if (w.schemaRemembered) return w;
+            if (Convert.ToInt64(ScalarOn(w.db, null, "SELECT COUNT(*) FROM repos"), CultureInfo.InvariantCulture) > 0)
+            {
+                w.RememberSchema();
+                return w;
+            }
         }
         catch
         {
@@ -151,7 +157,11 @@ public sealed partial class TicketsDb : IDisposable
         return null;
     }
 
-    public void Dispose() => db.Dispose();
+    public void Dispose()
+    {
+        copy?.Dispose();
+        db.Dispose();
+    }
 
     /// <summary>
     /// Creates the schema (tables, indexes, triggers) if missing. Pass the active transaction when called from inside
@@ -1583,7 +1593,7 @@ public sealed partial class TicketsDb : IDisposable
     /// <summary>The first column of the first row; an <c>int</c> (SQL Server's COUNT) comes back a <c>long</c>, as SQLite's does.</summary>
     private object? Scalar(string sql, DbTransaction? tx = null, params (string Name, object? Value)[] args)
     {
-        using var cmd = Command(sql, tx, args);
+        using var cmd = tx is null && CopyToRead(sql) is { } file ? FileCommand(file, sql, args) : Command(sql, tx, args);
         var v = cmd.ExecuteScalar();
         Wrote(sql, cmd.Transaction);
         return v switch { int i => (long)i, short s => (long)s, _ => v };
@@ -1594,7 +1604,7 @@ public sealed partial class TicketsDb : IDisposable
 
     private List<T> Rows<T>(string sql, DbTransaction? tx, Func<DbDataReader, T> read, params (string Name, object? Value)[] args)
     {
-        using var cmd = Command(sql, tx, args);
+        using var cmd = tx is null && CopyToRead(sql) is { } file ? FileCommand(file, sql, args) : Command(sql, tx, args);
         using var r = cmd.ExecuteReader();
         var list = new List<T>();
         while (r.Read()) list.Add(read(r));
