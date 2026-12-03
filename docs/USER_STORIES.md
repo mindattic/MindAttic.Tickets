@@ -909,3 +909,8 @@ updated: 2026-10-12
 | M.TIX-T777 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T778 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T779 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T780 | 2026-12-03 | feature | wont-do | tickets codes recode <REPO> <NEW>: change a repo's ticket ID prefix (GG -> CNV for Convergence.Game) everywhere the database holds its IDs, backed up first, with old IDs still resolving through an alias table (MAT-T549) | Owner: keep the GG prefix; not worth the changes for a ticket number |
+| M.TIX-T781 | 2026-12-03 | fix | closed | BuildOrder pins ^GridGame\. last, but the repos are Convergence.Game/Convergence.Studio now, so they are no longer pinned; pin ^Convergence\. and update the order command text (MAT-T549) | 3e21366 |
+| M.TIX-T782 | 2026-12-03 | feature | closed | SetupConfig reads the Release folder (MINDATTIC_RELEASE, setup.json ReleaseFolder, default <Temp>\Apps) for deployed apps (MAT-T550) | 2786320 |
+| M.TIX-T783 | 2026-12-03 | fix | closed | SetupConfig.ReleaseExe and users point at the flat Release folder; redeploy (MAT-T550) | 9a3af05 |
+| M.TIX-T784 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
