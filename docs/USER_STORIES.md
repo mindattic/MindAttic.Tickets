@@ -883,3 +883,4 @@ updated: 2026-10-12
 | M.TIX-T751 | 2026-12-03 | chore | closed | Uncommitted, compiling WIP for M.TIX-T405 (Stories tab becomes milestone>epic>feature>story>task tree: TreeViewModels, MainViewModel.Tree) and M.TIX-T178 (plain prompts via MaMessageBox, others via MainWindow.AskPrompt); both tickets stay open (MAT-T541) | 97ab670 |
 | M.TIX-T752 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T753 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T754 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
