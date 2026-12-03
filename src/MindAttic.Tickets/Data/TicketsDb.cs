@@ -783,9 +783,11 @@ public sealed partial class TicketsDb : IDisposable
     /// are never closed this way. An open ticket that still has open part-of children is refused unless
     /// <paramref name="withChildren"/>: an epic/feature/story can't finish before its parts. A feature or epic with two or
     /// more (non-wont-do) parts never rolls up without a membrane among them (M.TIX-T630, pyramid order enforced, not just
-    /// checked): it's returned in <c>Withheld</c> instead, and stays open.
+    /// checked): it's returned in <c>Withheld</c> instead, and stays open. With a <paramref name="fence"/> and the database on
+    /// its SQL Server instance, the ticket's mesh claim is checked in the same transaction and a close by anyone but its
+    /// holder is refused (M.ORCH-T2584, see <see cref="MeshFence"/>).
     /// </summary>
-    public (IReadOnlyList<Ticket> Closed, IReadOnlyList<WithheldRollUp> Withheld) CloseTree(string id, string status = TicketRules.Closed, string? reference = null, bool withChildren = false)
+    public (IReadOnlyList<Ticket> Closed, IReadOnlyList<WithheldRollUp> Withheld) CloseTree(string id, string status = TicketRules.Closed, string? reference = null, bool withChildren = false, MeshFence? fence = null)
     {
         if (status is not (TicketRules.Closed or TicketRules.WontDo))
             throw new ArgumentException($"Close to '{TicketRules.Closed}' or '{TicketRules.WontDo}', not '{status}'.", nameof(status));
@@ -794,6 +796,8 @@ public sealed partial class TicketsDb : IDisposable
         InWrite(() =>
         {
             var t = Ticket(id)?.Ticket ?? throw new KeyNotFoundException($"No ticket {id}.");
+            if (fence is not null && server is not null && fence.SameInstance(server.ConnectionString))
+                CheckMeshClaim(t.Id, fence);
             if (t.Status == TicketRules.Open)
             {
                 var open = OpenChildren(t.Id);
@@ -808,6 +812,24 @@ public sealed partial class TicketsDb : IDisposable
             RollUp(t.Id, closed, withheld);
         });
         return (closed, withheld);
+    }
+
+    /// <summary>Throws when <paramref name="fence"/> refuses this caller's close of <paramref name="id"/>: one round trip in the
+    /// write transaction, its claim row locked until the close commits.</summary>
+    private void CheckMeshClaim(string id, MeshFence fence)
+    {
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = fence.CheckSql();
+        cmd.Transaction = ambient;
+        var p = cmd.CreateParameter();
+        p.ParameterName = "@ticket";
+        p.Value = id.ToUpperInvariant();
+        cmd.Parameters.Add(p);
+        using var r = cmd.ExecuteReader();
+        if (!r.Read()) return;
+        var refusal = fence.Refusal(id, r.IsDBNull(0) ? null : r.GetString(0), r.IsDBNull(1) ? null : r.GetInt32(1),
+            r.IsDBNull(2) ? null : r.GetString(2), MeshFence.CallingCli);
+        if (refusal is not null) throw new InvalidOperationException(refusal);
     }
 
     /// <summary>Closes <paramref name="id"/>'s open part-of descendants, deepest first, then <paramref name="id"/> itself.</summary>

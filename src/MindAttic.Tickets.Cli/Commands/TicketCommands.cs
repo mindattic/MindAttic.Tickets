@@ -251,7 +251,7 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
                 // "staged"/"HEAD" is never the Ref itself: the real value (a resolved commit hash, or "staged") is set
                 // further down, once any fold is done - amending HEAD changes its hash, so resolving it any earlier
                 // would record a hash the amend immediately orphans.
-                var (closed, withheld) = db.CloseTree(settings.Id, status, foldRequested ? null : settings.Ref, settings.WithChildren);
+                var (closed, withheld) = db.CloseTree(settings.Id, status, foldRequested ? null : settings.Ref, settings.WithChildren, MeshFence.Load());
                 if (settings.Handoff is { Length: > 0 } handoff)
                     db.AddNote(settings.Id, TicketNoteCommand.DefaultAuthor(), "Handoff: " + handoff);
                 // db.Render directly, not the void-returning Db.Rerender helper: M.TIX-T635 needs to know which repos

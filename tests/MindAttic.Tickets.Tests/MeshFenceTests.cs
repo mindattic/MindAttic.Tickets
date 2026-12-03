@@ -1,0 +1,120 @@
+using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
+using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Log;
+using NUnit.Framework;
+
+namespace MindAttic.Tickets.Tests;
+
+/// <summary>
+/// M.ORCH-T2584: with a mesh config, `tickets ticket close` checks the ticket's mesh_claims row in its own write transaction and
+/// refuses a close by anyone but the claim's holder. The last test runs against scratch databases on this machine's SQL Server
+/// (never MindAttic.Mesh or MindAttic.Tickets) and is skipped with none reachable.
+/// </summary>
+[NonParallelizable]
+public sealed class MeshFenceTests
+{
+    private string root = null!;
+    private readonly List<string> databases = [];
+
+    [SetUp]
+    public void SetUp() => root = Directory.CreateTempSubdirectory("tickets-mesh-").FullName;
+
+    [TearDown]
+    public void TearDown()
+    {
+        SqliteConnection.ClearAllPools();
+        try { Directory.Delete(root, recursive: true); } catch (IOException) { }
+        if (databases.Count == 0) return;
+        SqlConnection.ClearAllPools();
+        using var master = new SqlConnection(TestConnections.Patient(TicketsServer.DefaultConnection(database: "master")));
+        master.Open();
+        foreach (var database in databases)
+        {
+            using var cmd = master.CreateCommand();
+            cmd.CommandText = $"IF DB_ID(N'{database}') IS NOT NULL BEGIN ALTER DATABASE [{database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [{database}]; END";
+            cmd.ExecuteNonQuery();
+        }
+        databases.Clear();
+    }
+
+    private static readonly MeshFence Here = new("localhost", "MindAttic.Mesh.Test", "rig");
+
+    [Test]
+    public void A_claim_held_elsewhere_or_by_another_CLI_refuses_the_close()
+    {
+        Assert.That(Here.Refusal("AL-T1", null, null, null, () => 7), Is.Null, "never claimed, or released");
+        Assert.That(Here.Refusal("AL-T1", "laptop", 4, null, () => 7), Does.Contain("claimed on laptop"));
+        Assert.That(Here.Refusal("AL-T1", "RIG", 7, null, () => 7), Is.Null, "the holder itself");
+        Assert.That(Here.Refusal("AL-T1", "rig", 4, "s1", () => 7), Does.Contain("another CLI on this machine"));
+        Assert.That(Here.Refusal("AL-T1", "rig", 4, null, () => null), Is.Null, "the owner closing by hand on the holding machine");
+    }
+
+    [Test]
+    public void The_fence_applies_only_on_the_mesh_databases_instance()
+    {
+        Assert.That(Here.SameInstance("Server=.;Database=MindAttic.Tickets;Integrated Security=true"), Is.True);
+        Assert.That(Here.SameInstance("Server=tcp:localhost,1433;Database=MindAttic.Tickets;Integrated Security=true"), Is.True);
+        Assert.That(Here.SameInstance("Server=100.64.0.9;Database=MindAttic.Tickets;Integrated Security=true"), Is.False);
+    }
+
+    [Test]
+    public void No_mesh_config_means_no_fence()
+    {
+        Assume.That(Environment.GetEnvironmentVariable(MeshFence.EnvVar), Is.Null.Or.Empty, "a mesh connection in the environment");
+        Assert.That(MeshFence.Load(Path.Combine(root, "missing.json")), Is.Null);
+        var file = Path.Combine(root, "database.json");
+        File.WriteAllText(file, """{"SqlServer": "Server=localhost;Database=MindAttic.Mesh.Test;Integrated Security=true", "Machine": "rig"}""");
+        Assert.That(MeshFence.Load(file), Is.EqualTo(new MeshFence("localhost", "MindAttic.Mesh.Test", "rig")));
+    }
+
+    [Test]
+    public void On_SQL_Server_a_stale_holder_cannot_close_and_the_new_holder_can()
+    {
+        Assume.That(Environment.GetEnvironmentVariable(TicketsServer.TestEnvVar), Is.Null.Or.Empty, "a scratch server of its own");
+        var repo = Path.Combine(root, "Alpha");
+        Directory.CreateDirectory(Path.Combine(repo, "docs"));
+        Directory.CreateDirectory(Path.Combine(repo, ".git"));
+        File.WriteAllText(Path.Combine(repo, "docs", "USER_STORIES.md"), StoryFile.NewFileText("Alpha", "AL", "2026-12-02"));
+        var tickets = Scratch("MindAttic.Tickets.Test-");
+        var mesh = Scratch("MindAttic.Mesh.Test-");
+        Run(TestConnections.Patient(TicketsServer.DefaultConnection(database: mesh)), """
+            CREATE TABLE dbo.mesh_claims (ticket NVARCHAR(64) NOT NULL PRIMARY KEY, holder NVARCHAR(128) NULL, cli INT NULL,
+                session NVARCHAR(128) NULL, generation BIGINT NOT NULL DEFAULT 0);
+            """);
+        var file = Path.Combine(root, "copy", "Tickets.db");
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        var laptop = new MeshFence("localhost", mesh, "laptop");
+        var rig = new MeshFence("localhost", mesh, "rig");
+
+        using var db = TicketsDb.OpenOn(file, new TicketsServer(TestConnections.Patient(TicketsServer.DefaultConnection(database: tickets))), backup: false);
+        db.Import([new Repo("Alpha", repo)]);
+        var t = db.Add("Alpha", "fix", "open", "claimed twice", "—");
+        // The laptop held generation 1, slept past the grace, and the rig was granted generation 2.
+        Run(TestConnections.Patient(TicketsServer.DefaultConnection(database: mesh)),
+            $"INSERT dbo.mesh_claims (ticket, holder, cli, generation) VALUES (N'{t.Id.ToUpperInvariant()}', N'rig', NULL, 2);");
+
+        Assert.That(() => db.CloseTree(t.Id, fence: laptop), Throws.InvalidOperationException.With.Message.Contains("claimed on rig"));
+        Assert.That(db.Ticket(t.Id)!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open), "the refused close rolled back");
+
+        Assert.That(db.CloseTree(t.Id, fence: rig).Closed.Select(c => c.Id), Does.Contain(t.Id));
+    }
+
+    private string Scratch(string prefix)
+    {
+        var database = prefix + Guid.NewGuid().ToString("N")[..12];
+        try { TicketsServer.CreateDatabase(TestConnections.Patient(TicketsServer.DefaultConnection(database: database))); }
+        catch (SqlException ex) { Assert.Ignore($"No SQL Server reachable on localhost: {ex.Message}"); }
+        databases.Add(database);
+        return database;
+    }
+
+    private static void Run(string connection, string sql)
+    {
+        using var c = new SqlConnection(connection);
+        c.Open();
+        using var cmd = c.CreateCommand();
+        cmd.CommandText = sql;
+        cmd.ExecuteNonQuery();
+    }
+}
