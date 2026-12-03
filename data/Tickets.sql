@@ -15752,6 +15752,12 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2676', 'MindAttic.Orchestrator', 2676, '2026-12-03', 'feature', 'closed', 'setup-node / setup-common / the installer install MindAttic.Scheduler on every mesh node: its Release build into <Release folder>\MindAttic.Scheduler, then its install.ps1 registers the jobs (M.SCHD-T150)', '6d7b43e8', 2675, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2677', 'MindAttic.Orchestrator', 2677, '2026-12-03', 'chore', 'closed', 'Dashboard: remove the Launcher and ''Backup and Restore'' menu items and the code only they use; those belong to other apps, not the Orchestrator', '9338778f', 2676, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2678', 'MindAttic.Orchestrator', 2678, '2026-12-03', 'fix', 'open', 'mesh-backup-pull.ps1: an ssh call to mindattic-01 (config 15 14) hung 42 min and held Orchestrator.Mesh.LogPull; give every ssh call a connect/overall timeout (Vault setting) and fail the run instead of hanging', '—', 2677, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2679', 'MindAttic.Orchestrator', 2679, '2026-12-03', 'fix', 'open', 'The_elevated_start_is_a_runas_shell_execute_of_the_launch_respawn: elevated TermHost start args differ from the unelevated launch (host options before --, M.ORCH-T2668) (found by /tests)', '—', 2678, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2680', 'MindAttic.Orchestrator', 2680, '2026-12-03', 'fix', 'open', 'Refresh_restores_a_stripped_PATH_and_is_a_no_op_when_whole: fails on this machine''s PATH (VMware Workstation bin entry); test not hermetic (found by /tests)', '—', 2679, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2681', 'MindAttic.Orchestrator', 2681, '2026-12-03', 'fix', 'open', 'No_peer_is_marked_lost_while_this_machines_own_heartbeat_is_late: actual collection is null (found by /tests)', '—', 2680, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2682', 'MindAttic.Orchestrator', 2682, '2026-12-03', 'fix', 'open', 'Pin tests (Any_machine_sets_and_clears_any_pin..., A_repo_pinned_to_a_login..., Setting_a_pin_again_replaces_it, A_tickets_pin_overrides_its_repos, A_ticket_pinned_to_a_machine..., A_soft_pin_refuses_no_claim, A_hard_pin_to_a_machine_never_seen..., An_expired_pin_is_ignored...): SqlException: Argument data type nvarchar is invalid for argument 2 of dateadd; an expired pin is still granted (found by /tests)', '—', 2681, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2683', 'MindAttic.Orchestrator', 2683, '2026-12-03', 'fix', 'open', 'Mesh schema tests (A_node_on_an_older_but_usable_schema..., A_node_with_data_rights_is_refused_a_schema_that_is_behind, Script_runs_again_without_error_and_keeps_the_version, A_node_with_data_rights_reads_a_current_schema...): SqlException session is in the kill state; schema version reads 0 instead of 4 (found by /tests)', '—', 2682, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2684', 'MindAttic.Orchestrator', 2684, '2026-12-03', 'fix', 'open', 'CLI help (The_full_help_renders_without_a_markup_error, The_ticket_commands_are_MindAttic_Tickets_not_the_orchestrators): Spectre markup error, could not find color or style --machine (found by /tests)', '—', 2683, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T1', 'MindAttic.Orchestrator.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T2', 'MindAttic.Orchestrator.SIDEBAR', 2, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.The_org_login_toolbar_is_the_Logins_dialogs_body — Assert.That(code, Does.Not.Contain("SettingsModal").And.Not.Contain("SizeSettings")) Expected: not String containing "SettingsModal" and not containing "SizeSettings" But was: "using System.Collections.Specialized; using System.Runtime.InteropServices; using System.Windows; using System.Windows.A... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T3', 'MindAttic.Orchestrator.SIDEBAR', 3, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.LibraryOnlyXamlTests.Every_xaml_element_is_a_library_control_or_library_styled — Assert.That(Violations(files), Is.Empty) Expected: <empty> But was: < "MainWindow.xaml:33 <Style>: a style with a template or resources of its own", "MainWindow.xaml:42 <ControlTemplate>: neither a library control nor library-styled", "MainWindow.xaml:43 <Border>: Background="{TemplateBinding Bac... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 2, NULL);
@@ -215868,6 +215874,30 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210850, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210851, 'M.TIX-T786', '2026-12-03T19:44:07Z', 'created', NULL, 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210852, 'M.TIX-T787', '2026-12-03T20:05:25Z', 'created', NULL, 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210853, 'M.TIX-T788', '2026-12-03T20:16:05Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210854, 'M.ORCH-T2679', '2026-12-03T20:53:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210855, 'M.ORCH-T2679', '2026-12-03T20:53:46Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210856, 'M.ORCH-T2534', '2026-12-03T20:53:47Z', 'link', NULL, 'M.ORCH-T2679 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210857, 'M.ORCH-T2679', '2026-12-03T20:53:48Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210858, 'M.ORCH-T2680', '2026-12-03T20:53:52Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210859, 'M.ORCH-T2680', '2026-12-03T20:53:53Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210860, 'M.ORCH-T2534', '2026-12-03T20:53:54Z', 'link', NULL, 'M.ORCH-T2680 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210861, 'M.ORCH-T2680', '2026-12-03T20:53:56Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210862, 'M.ORCH-T2681', '2026-12-03T20:53:59Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210863, 'M.ORCH-T2681', '2026-12-03T20:54:01Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210864, 'M.ORCH-T2534', '2026-12-03T20:54:01Z', 'link', NULL, 'M.ORCH-T2681 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210865, 'M.ORCH-T2681', '2026-12-03T20:54:03Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210866, 'M.ORCH-T2682', '2026-12-03T20:54:21Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210867, 'M.ORCH-T2682', '2026-12-03T20:54:22Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210868, 'M.ORCH-T2534', '2026-12-03T20:54:23Z', 'link', NULL, 'M.ORCH-T2682 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210869, 'M.ORCH-T2682', '2026-12-03T20:54:24Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210870, 'M.ORCH-T2683', '2026-12-03T20:54:28Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210871, 'M.ORCH-T2683', '2026-12-03T20:54:29Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210872, 'M.ORCH-T2534', '2026-12-03T20:54:30Z', 'link', NULL, 'M.ORCH-T2683 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210873, 'M.ORCH-T2683', '2026-12-03T20:54:31Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210874, 'M.ORCH-T2684', '2026-12-03T20:54:35Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210875, 'M.ORCH-T2684', '2026-12-03T20:54:37Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210876, 'M.ORCH-T2534', '2026-12-03T20:54:38Z', 'link', NULL, 'M.ORCH-T2684 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210877, 'M.ORCH-T2684', '2026-12-03T20:54:39Z', 'label', NULL, 'needs-parent');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -279475,6 +279505,12 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2673', 'nee
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2674', 'needs-parent', '2026-12-03T17:29:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2677', 'needs-parent', '2026-12-03T17:53:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2678', 'needs-parent', '2026-12-03T18:22:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2679', 'needs-parent', '2026-12-03T20:53:48Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2680', 'needs-parent', '2026-12-03T20:53:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2681', 'needs-parent', '2026-12-03T20:54:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2682', 'needs-parent', '2026-12-03T20:54:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2683', 'needs-parent', '2026-12-03T20:54:31Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2684', 'needs-parent', '2026-12-03T20:54:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');
@@ -298651,6 +298687,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2675', 'M.SCHD-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2676', 'M.SCHD-T153', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2677', 'M.ORCH-T2534', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2678', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2679', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2680', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2681', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2682', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2683', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2684', 'M.ORCH-T2534', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T43', 'M.ORCH-T44', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T45', 'M.ORCH-T9', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T475', 'M.SCHD-T5', 'requires', NULL);
@@ -314621,7 +314663,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-24', 1, 'build', 'OpenCredentials.sln builds clean on main', 'OpenCredentials', 'OpenCredentials.sln', 'pass', '2026-12-02T00:45:23Z', 'OpenCredentials on main at 3fcb280 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-24', 2, 'exists', 'Release deploy of the CLI and review UI exists on R:', 'OpenCredentials', 'R:\MindAttic\Apps\OpenCredentials\Release', 'fail', '2026-12-03T16:22:24Z', 'R:\MindAttic\Apps\OpenCredentials\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-24', 3, 'signoff', 'Owner runs a scan pass and opens the review UI against local SQL end to end', 'OpenCredentials', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-25', 1, 'build', 'IdiotProof.slnx builds clean on main', 'IdiotProof', 'IdiotProof.slnx', 'pass', '2026-12-03T09:52:24Z', 'IdiotProof on main at fe94d85 builds');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-25', 1, 'build', 'IdiotProof.slnx builds clean on main', 'IdiotProof', 'IdiotProof.slnx', 'pass', '2026-12-03T20:18:05Z', 'IdiotProof on main at 4dca211 builds (its main-line suite passed there)');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-25', 2, 'exists', 'Hub deployed to R:\MindAttic\Apps\IdiotProof\Release\Hub by run.ps1 -Redeploy', 'IdiotProof', 'R:\MindAttic\Apps\IdiotProof\Release\Hub', 'fail', '2026-11-27T10:08:01Z', 'R:\MindAttic\Apps\IdiotProof\Release\Hub doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-25', 3, 'signoff', 'Owner watches a trading day where the formation rule arms Gapper strategies on Paper from the R: Hub and the journal records them', 'IdiotProof', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-25', 4, 'exists', 'Paper shadow report and go/no-go verdict under docs/research', 'IdiotProof', 'docs/research/paper-shadow-verdict.md', 'fail', '2026-12-03T17:31:01Z', 'docs/research/paper-shadow-verdict.md isn''t in IdiotProof on main at 4dca211');
@@ -318406,6 +318448,7 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (35
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3541, 'MS-165', '2026-12-03T20:08:23Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at af99a3c)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3542, 'MS-165', '2026-12-03T20:08:25Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at af99a3c)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3543, 'MS-9', '2026-12-03T20:09:27Z', 'check-result', '#1 pass', '#1 pass (IdeaCms on main at 55ca113 builds (its main-line suite passed there))');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3544, 'MS-25', '2026-12-03T20:18:05Z', 'check-result', '#1 pass', '#1 pass (IdiotProof on main at 4dca211 builds (its main-line suite passed there))');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
