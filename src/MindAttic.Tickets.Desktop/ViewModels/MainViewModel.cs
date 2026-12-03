@@ -46,6 +46,7 @@ public sealed partial class MainViewModel : ObservableObject
         InitExport();
         InitStories();
         InitMilestones();
+        InitTree();
         zoom = Math.Clamp(settings.Zoom, MinZoom, MaxZoom);
         groupByRepo = settings.GroupByRepo;
 
@@ -334,6 +335,7 @@ public sealed partial class MainViewModel : ObservableObject
         ApplyStats(s);
         ApplyGraph(s, Match);
         ApplyMilestones(s);
+        ApplyTree(s);
 
         var ready = s.Queue.Count(t => t.Ticket.Type == "fix" || t.Approval == TicketsDb.Approved);
         var blocked = s.Queue.Count(t => t.Blocked);

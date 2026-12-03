@@ -306,7 +306,7 @@
                 <Label Style="{StaticResource FilterLabel}" Content="View" Target="{Binding ElementName=ViewChoice}" />
                 <ListBox x:Name="ViewChoice" Style="{StaticResource MaPillChoice}" ItemsSource="{Binding Views}"
                          SelectedItem="{Binding SelectedView}" AutomationProperties.Name="View"
-                         ToolTip="Repos: every repo with its tickets and git state (Ctrl+1). Queue: open tickets in the order /allocate takes them (Ctrl+2). Audit: closed tickets to double-check, and the Orchestrator's drift and duplicate-code findings (Ctrl+3). Board: tickets as cards in Proposed, Approved, In progress and Done; moving a card changes its approval or status (Ctrl+4). Activity: every ticket change across the workspace as it happens, newest first (Ctrl+5). Stats: throughput, cycle time and open tickets by repo and type over time, as tables (Ctrl+6). Stories: every repo's user stories under their epics, to edit their text, status, acceptance and evidence and link the tickets that implement them (Ctrl+7). Graph: the tickets around one drawn as a node graph, parent/child trees, prerequisites and related links, across repos (Ctrl+8). Milestones: each milestone's state, progress, acceptance checks and growth since activation, with the epics and tickets under it and the additions waiting for approval (Ctrl+9)." />
+                         ToolTip="Repos: every repo with its tickets and git state (Ctrl+1). Queue: open tickets in the order /allocate takes them (Ctrl+2). Audit: closed tickets to double-check, and the Orchestrator's drift and duplicate-code findings (Ctrl+3). Board: tickets as cards in Proposed, Approved, In progress and Done; moving a card changes its approval or status (Ctrl+4). Activity: every ticket change across the workspace as it happens, newest first (Ctrl+5). Stats: throughput, cycle time and open tickets by repo and type over time, as tables (Ctrl+6). Stories: milestone, epic, feature, story and task, built from part-of links and level labels, each with a done/total rollup (Ctrl+7). Graph: the tickets around one drawn as a node graph, parent/child trees, prerequisites and related links, across repos (Ctrl+8). Milestones: each milestone's state, progress, acceptance checks and growth since activation, with the epics and tickets under it and the additions waiting for approval (Ctrl+9)." />
             </StackPanel>
             <StackPanel Margin="0,0,12,6">
                 <Label Style="{StaticResource FilterLabel}" Content="_Search (Ctrl+F)" Target="{Binding ElementName=SearchBox}" />
@@ -360,16 +360,6 @@
                 <ComboBox x:Name="LabelBox" Style="{StaticResource Combo}" MinWidth="150" ItemsSource="{Binding LabelChoices}"
                           SelectedItem="{Binding LabelFilter}" AutomationProperties.Name="Label filter"
                           ToolTip="Only tickets with this label. A component is a 'component:' label. Add labels from a ticket's details, or 'tickets ticket label add'." />
-            </StackPanel>
-            <!-- Stories (M.TIX-T82): their own status filter and grouping; search and repo narrow them too. -->
-            <StackPanel Margin="0,0,12,6" Visibility="{Binding IsStoriesView, Converter={StaticResource Visible}}">
-                <Label Style="{StaticResource FilterLabel}" Content="Story stat_us" Target="{Binding ElementName=StoryStatusBox}" />
-                <ComboBox x:Name="StoryStatusBox" Style="{StaticResource Combo}" MinWidth="130" ItemsSource="{Binding StoryStatusChoices}"
-                          SelectedItem="{Binding StoryStatusFilter}" AutomationProperties.Name="Story status filter" />
-            </StackPanel>
-            <StackPanel Margin="0,0,12,6" VerticalAlignment="Bottom" Visibility="{Binding IsStoriesView, Converter={StaticResource Visible}}">
-                <CheckBox Style="{StaticResource MaCheck}" Content="_Group by epic" IsChecked="{Binding GroupByEpic}" Margin="0,0,0,6"
-                          ToolTip="List each epic's stories under a heading with its title and a Rename button." />
             </StackPanel>
             <StackPanel Margin="0,0,12,6" Visibility="{Binding IsTicketsView, Converter={StaticResource Visible}}">
                 <Label Style="{StaticResource FilterLabel}" Content="Stat_us" Target="{Binding ElementName=StatusBox}" />
@@ -721,120 +711,43 @@
                 </TextBlock>
             </Grid>
 
-            <!-- Stories (M.TIX-T82): every repo's stories under their epics; the selected one opens in the editor beside the list. -->
+            <!-- Tree (M.TIX-T405, shown on the Stories tab in its place): milestone > epic > feature > story > task, built
+                 from part-of links and level labels, each node's done/total counting every ticket below it, at any depth,
+                 that isn't won't-do. A flat list standing in for a real tree (M.TIX-T182's collapse pattern, one level
+                 deeper): a row's indent is its TreeNodeViewModel.Depth, a collapsed node's descendants left out. -->
             <Grid Margin="20,0,12,0" Visibility="{Binding IsStoriesView, Converter={StaticResource Visible}}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <DockPanel Margin="0,0,0,8">
-                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,4"
-                               Text="Each repo's user stories, in their epics' order. Select one to edit its statement, status, acceptance and evidence (Ctrl+S saves, Esc goes back to the list) and the tickets that implement it. Saving rewrites the repo's USER_STORIES.md view." />
-                </DockPanel>
-                <ListBox x:Name="StoryList" Grid.Row="1" Style="{StaticResource RowList}" ItemsSource="{Binding StoryRows}"
-                         SelectedItem="{Binding SelectedStoryRow}" AutomationProperties.Name="Stories, by epic"
-                         PreviewKeyDown="OnStoriesKeyDown"
-                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.IsVirtualizingWhenGrouping="True">
-                    <!-- Group by epic: a heading per epic (MainWindow sets the grouping) with its own Rename button,
-                         a rollup of its implementing tickets' progress, what to work on next, and a collapse toggle that's
-                         remembered between runs (M.TIX-T182, M.TIX-T183, M.TIX-T184, M.TIX-T187). -->
-                    <ListBox.GroupStyle>
-                        <GroupStyle>
-                            <GroupStyle.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel Margin="4,12,0,4">
-                                        <WrapPanel>
-                                            <Button Style="{StaticResource MaToolButton}" Width="22" Height="22" FontSize="11" Margin="0,0,4,0"
-                                                    Command="{Binding DataContext.ToggleEpicCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Name}"
-                                                    Content="{Binding Name.ChevronGlyph}" AutomationProperties.Name="{Binding Name.ToggleName}"
-                                                    ToolTip="Expand or collapse this group" />
-                                            <TextBlock Text="{Binding Name.Heading}" FontWeight="SemiBold" FontSize="14" AutomationProperties.HeadingLevel="Level2" VerticalAlignment="Center" />
-                                            <TextBlock Text="{Binding ItemCount, StringFormat='  {0} stories'}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
-                                            <TextBlock Text="{Binding Name.RollupText, StringFormat='  ·  {0}'}" Style="{StaticResource Muted}" VerticalAlignment="Center"
-                                                       Visibility="{Binding Name.IsEpic, Converter={StaticResource Visible}}" />
-                                            <Border Style="{StaticResource Chip}" BorderBrush="{DynamicResource StateRejected}" Margin="10,0,0,0"
-                                                    Visibility="{Binding Name.BlockedCount, Converter={x:Static vm:Converters.PositiveToVisible}}"
-                                                    ToolTip="Open implementing tickets waiting on another open ticket">
-                                                <TextBlock Text="{Binding Name.BlockedCount, StringFormat='{}{0} blocked'}" FontSize="12" Foreground="{DynamicResource StateRejected}" />
-                                            </Border>
-                                            <Button Style="{StaticResource LinkBtn}" Content="Rename" Margin="14,0,0,0" VerticalAlignment="Center"
-                                                    Visibility="{Binding Name.IsEpic, Converter={StaticResource Visible}}"
-                                                    Command="{Binding DataContext.RenameEpicCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Name}"
-                                                    AutomationProperties.Name="{Binding Name.RenameName}" ToolTip="Rename this epic; its stories keep their IDs" />
-                                        </WrapPanel>
-                                        <ProgressBar Style="{StaticResource MaProgressBar}" Minimum="0" Maximum="1" Value="{Binding Name.DoneFraction, Mode=OneWay}"
-                                                     Width="200" HorizontalAlignment="Left" Margin="30,4,0,0" ToolTip="{Binding Name.RollupText}"
-                                                     AutomationProperties.Name="{Binding Name.RollupText}"
-                                                     Visibility="{Binding Name.IsEpic, Converter={StaticResource Visible}}" />
-                                        <TextBlock Text="{Binding Name.NextUpText}" Style="{StaticResource Muted}" Margin="30,2,0,0"
-                                                   Visibility="{Binding Name.NextUpText, Converter={x:Static vm:Converters.EmptyToCollapsed}}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </GroupStyle.HeaderTemplate>
-                            <GroupStyle.ContainerStyle>
-                                <Style TargetType="{x:Type GroupItem}">
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type GroupItem}">
-                                                <StackPanel>
-                                                    <ContentPresenter />
-                                                    <ItemsPresenter Visibility="{Binding Name.IsExpanded, Converter={StaticResource Visible}}" />
-                                                </StackPanel>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </GroupStyle.ContainerStyle>
-                        </GroupStyle>
-                    </ListBox.GroupStyle>
+                <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                           Text="Milestone, epic, feature, story and task, built from part-of links and level labels. Each node's done/total counts every ticket below it, at any depth, that isn't won't-do." />
+                <ListBox x:Name="StoryList" Grid.Row="1" Style="{StaticResource RowList}" ItemsSource="{Binding TreeRows}"
+                         AutomationProperties.Name="Milestone tree"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                     <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:StoryRowViewModel}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" MinWidth="150" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,14,0">
-                                    <TextBlock Text="{Binding Id}" FontWeight="SemiBold" />
-                                    <TextBlock Text="{Binding Repo}" Style="{StaticResource Muted}" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1">
-                                    <TextBlock Text="{Binding Statement}" TextWrapping="Wrap" MaxHeight="54" TextTrimming="CharacterEllipsis" ToolTip="{Binding Statement}" />
-                                    <WrapPanel Margin="0,4,0,0">
-                                        <TextBlock Text="{Binding StatusText}" FontSize="12" Margin="0,0,10,0" />
-                                        <TextBlock Text="unsaved edits" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource StateProposed}"
-                                                   Visibility="{Binding IsEdited, Converter={StaticResource Visible}}" />
-                                    </WrapPanel>
-                                    <!-- Implementing tickets as chips (M.TIX-T185), not just the muted ImplementersText a screen reader
-                                         still gets via AutomationProperties.Name below. -->
-                                    <TextBlock Text="No implementing tickets" Style="{StaticResource Muted}" Margin="0,4,0,0"
-                                               Visibility="{Binding Implementers.Count, Converter={x:Static vm:Converters.ZeroToVisible}}" />
-                                    <ItemsControl ItemsSource="{Binding Implementers}" Focusable="False" Margin="0,4,0,0"
-                                                  AutomationProperties.Name="{Binding ImplementersText}">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <WrapPanel />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate DataType="{x:Type vm:ImplementerLine}">
-                                                <Border Style="{StaticResource ImplementerChip}">
-                                                    <Button Style="{StaticResource LinkBtn}" Content="{Binding TicketId}" VerticalAlignment="Center"
-                                                            Command="{Binding DataContext.GoToCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding TicketId}"
-                                                            AutomationProperties.Name="{Binding SpokenName, StringFormat='{}{0}: go to it'}" ToolTip="{Binding Summary}" />
-                                                </Border>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </StackPanel>
-                            </Grid>
+                        <DataTemplate DataType="{x:Type vm:TreeNodeViewModel}">
+                            <WrapPanel Margin="0,3,0,3" AutomationProperties.Name="{Binding SpokenName}">
+                                <Border Width="{Binding IndentWidth}" />
+                                <Button Style="{StaticResource MaToolButton}" Width="22" Height="22" FontSize="11" Margin="0,0,4,0"
+                                        Command="{Binding DataContext.ToggleTreeNodeCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
+                                        Content="{Binding ChevronGlyph}" AutomationProperties.Name="{Binding ToggleName}"
+                                        ToolTip="Expand or collapse this node" />
+                                <TextBlock Text="{Binding Id}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                <Border Style="{StaticResource Chip}" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding LevelText}" FontSize="11" />
+                                </Border>
+                                <TextBlock Text="{Binding Title}" MaxWidth="420" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding StatusText}" FontSize="12" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding RollupText}" Style="{StaticResource Muted}" FontSize="12" />
+                            </WrapPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
                 <TextBlock Grid.Row="1" Style="{StaticResource Muted}" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0"
-                           Text="No stories match." AutomationProperties.LiveSetting="Polite" IsHitTestVisible="False">
+                           Text="No milestones yet." AutomationProperties.LiveSetting="Polite" IsHitTestVisible="False">
                     <TextBlock.Visibility>
-                        <Binding Path="StoryRows.Count" Converter="{x:Static vm:Converters.ZeroToVisible}" />
+                        <Binding Path="TreeRows.Count" Converter="{x:Static vm:Converters.ZeroToVisible}" />
                     </TextBlock.Visibility>
                 </TextBlock>
             </Grid>
