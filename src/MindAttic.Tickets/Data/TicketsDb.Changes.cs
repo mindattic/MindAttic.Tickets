@@ -404,6 +404,11 @@ public sealed partial class TicketsDb
         "CHANGE_TRACKING_CURRENT_VERSION() IS NOT NULL AND (SELECT COUNT_BIG(*) FROM sys.change_tracking_tables WHERE object_id IN (" +
         string.Join(", ", TableOrder.Select(t => $"OBJECT_ID(N'{t}')")) + $")) = {TableOrder.Length}";
 
+    private static string ChangeTrackingOn() => string.Create(CultureInfo.InvariantCulture,
+        $"ALTER DATABASE CURRENT SET CHANGE_TRACKING = ON (CHANGE_RETENTION = {TicketsServer.ChangeRetentionDays()} DAYS, AUTO_CLEANUP = ON)");
+
+    private static string TrackTable(string table) => $"ALTER TABLE {table} ENABLE CHANGE_TRACKING WITH (TRACK_COLUMNS_UPDATED = OFF)";
+
     private static bool IsTracked(DbConnection connection, DbTransaction? tx) =>
         Convert.ToInt32(ScalarOn(connection, tx, $"SELECT CASE WHEN {TrackedCondition()} THEN 1 ELSE 0 END"), CultureInfo.InvariantCulture) == 1;
 
@@ -437,8 +442,7 @@ public sealed partial class TicketsDb
                 return false;
             }
             if (Convert.ToInt64(ScalarOn(c, null, "SELECT COUNT_BIG(*) FROM sys.change_tracking_databases WHERE database_id = DB_ID()"), CultureInfo.InvariantCulture) == 0)
-                Raw(c, null, string.Create(CultureInfo.InvariantCulture,
-                    $"ALTER DATABASE CURRENT SET CHANGE_TRACKING = ON (CHANGE_RETENTION = {TicketsServer.ChangeRetentionDays()} DAYS, AUTO_CLEANUP = ON)"));
+                Raw(c, null, ChangeTrackingOn());
             var on = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using (var cmd = c.CreateCommand())
             {
@@ -447,7 +451,7 @@ public sealed partial class TicketsDb
                 while (r.Read()) if (!r.IsDBNull(0)) on.Add(r.GetString(0));
             }
             foreach (var table in TableOrder.Where(t => !on.Contains(t)))
-                Raw(c, null, $"ALTER TABLE {table} ENABLE CHANGE_TRACKING WITH (TRACK_COLUMNS_UPDATED = OFF)");
+                Raw(c, null, TrackTable(table));
             ChangeTrackingError = null;
         }
         catch (SqlException ex) { ChangeTrackingError = $"Change tracking couldn't be turned on: {ex.Message}"; }

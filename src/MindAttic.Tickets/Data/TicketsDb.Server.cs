@@ -292,17 +292,21 @@ public sealed partial class TicketsDb
             if (Convert.ToInt32(ScalarOn(connection, null, SchemaIsCurrent), System.Globalization.CultureInfo.InvariantCulture) is >= 1 and var current) return current == 2;
         }
         catch (SqlException) { } // the question itself refused: the steps below ask one at a time, as they always did
+        // A node login on the shared server holds data rights only (M.ORCH-T2604): the schema is the owner step's to change.
+        if (!CanChangeSchema(connection)) throw new InvalidOperationException(OwnerStepNeeded($"{describe}'s schema is behind this build (schema {SchemaVersion})"));
         ServerTables(connection, null);
         Versioning(connection, describe, backup);
         ServerTriggers(connection, null);
         // Tried once as the schema rises to 9; a server that refuses keeps the whole-table copy, and the version still rises.
         var tracking = ChangeTracking(connection);
         // Unversioned (only between a migration's copy and its versioning step), it's 5's tables plus the estimate.
-        var version = IsVersioned(connection, null) ? SchemaVersion : 5;
-        Raw(connection, null, $"IF NOT EXISTS (SELECT 1 FROM meta WHERE [key] = 'schema_version') INSERT INTO meta ([key], value) VALUES ('schema_version', '{version}') " +
-                              $"ELSE UPDATE meta SET value = '{version}' WHERE [key] = 'schema_version' AND CAST(value AS int) < {version}");
+        Raw(connection, null, SchemaVersionStatement(IsVersioned(connection, null) ? SchemaVersion : 5));
         return tracking;
     }
+
+    private static string SchemaVersionStatement(int version) =>
+        $"IF NOT EXISTS (SELECT 1 FROM meta WHERE [key] = 'schema_version') INSERT INTO meta ([key], value) VALUES ('schema_version', '{version}') " +
+        $"ELSE UPDATE meta SET value = '{version}' WHERE [key] = 'schema_version' AND CAST(value AS int) < {version}";
 
     /// <summary>1 when there's nothing for <see cref="ServerSchema"/> to do: every table, the estimate column and every guard
     /// trigger is there (asked as <see cref="ServerTables"/> and <see cref="ServerTriggers"/> ask), the versioned tables are
@@ -320,29 +324,39 @@ public sealed partial class TicketsDb
 
     private static void ServerTables(DbConnection connection, DbTransaction? tx)
     {
+        foreach (var statement in ServerTableStatements()) Raw(connection, tx, statement);
+    }
+
+    private static IEnumerable<string> ServerTableStatements()
+    {
         foreach (var create in TicketsServer.Tables)
         {
             var table = Regex.Match(create, @"CREATE TABLE (\w+)").Groups[1].Value;
-            Raw(connection, tx, $"IF OBJECT_ID(N'{table}', N'U') IS NULL BEGIN {create} END");
+            yield return $"IF OBJECT_ID(N'{table}', N'U') IS NULL BEGIN {create} END";
         }
         // Schema 7 (M.TIX-T75): the effort estimate, added to a table made before it. Nullable, so a system-versioned table takes
         // it as it is (SQL Server adds it to the history table too).
-        Raw(connection, tx, "IF COL_LENGTH(N'ticket_queue', N'estimate') IS NULL ALTER TABLE ticket_queue ADD estimate bigint NULL");
+        yield return "IF COL_LENGTH(N'ticket_queue', N'estimate') IS NULL ALTER TABLE ticket_queue ADD estimate bigint NULL";
         // Schema 13 (M.TIX-T610): a milestone's design, added to a table made before it.
-        Raw(connection, tx, "IF COL_LENGTH(N'milestones', N'design') IS NULL ALTER TABLE milestones ADD design nvarchar(max) NULL");
+        yield return "IF COL_LENGTH(N'milestones', N'design') IS NULL ALTER TABLE milestones ADD design nvarchar(max) NULL";
         // Schema 14 (M.TIX-T537): a claim's fuller agent identity, added to a table made before it.
         foreach (var column in new[] { "role", "subagent", "model" })
-            Raw(connection, tx, $"IF COL_LENGTH(N'ticket_work', N'{column}') IS NULL ALTER TABLE ticket_work ADD {column} nvarchar(450) NULL");
+            yield return $"IF COL_LENGTH(N'ticket_work', N'{column}') IS NULL ALTER TABLE ticket_work ADD {column} nvarchar(450) NULL";
         // Schema 11 (M.TIX-T412): the indexes a ticket's history, the activity feed, the status reads and the queue seek on.
         foreach (var (table, name, columns) in TicketsServer.Indexes)
-            Raw(connection, tx, $"IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'{table}') AND name = N'{name}') CREATE INDEX {name} ON {table} {columns}");
+            yield return $"IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'{table}') AND name = N'{name}') CREATE INDEX {name} ON {table} {columns}";
     }
 
     private static void ServerTriggers(DbConnection connection, DbTransaction? tx)
     {
-        foreach (var (name, body) in TicketsServer.Triggers)
-            Raw(connection, tx, $"IF OBJECT_ID(N'{name}', N'TR') IS NULL EXEC (N'{body.Replace("'", "''", StringComparison.Ordinal)}')");
+        foreach (var statement in ServerTriggerStatements()) Raw(connection, tx, statement);
     }
+
+    private static IEnumerable<string> ServerTriggerStatements() =>
+        TicketsServer.Triggers.Select(t => $"IF OBJECT_ID(N'{t.Name}', N'TR') IS NULL {ExecSql(t.Body)}");
+
+    /// <summary><paramref name="sql"/> as a statement of its own inside another (<c>EXEC (N'...')</c>), compiled when it runs.</summary>
+    private static string ExecSql(string sql) => $"EXEC (N'{sql.Replace("'", "''", StringComparison.Ordinal)}')";
 
     /// <summary>A copy of the whole database beside the file (<c>&lt;file&gt;.&lt;UTC stamp&gt;.bak</c>, a SQLite file either way)
     /// before a bulk rewrite; returns its path.</summary>

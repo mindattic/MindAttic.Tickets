@@ -35,6 +35,7 @@ public sealed partial class TicketsDb
         if (newCode != code) throw new ArgumentException($"{newId} doesn't use {repo}'s code '{code}'; change the code with 'repos recode'.", nameof(newId));
         if (IdTaken(newId)) throw new InvalidOperationException($"{newId} is (or was) already an ID; IDs are never reused.");
 
+        RequireSchemaRights("Reassigning a ticket's ID");
         using (var tx = Begin())
         {
             DeferForeignKeys(tx); // ticket_events follow the ticket within this transaction
@@ -65,6 +66,7 @@ public sealed partial class TicketsDb
         if (Scalar("SELECT 1 FROM id_history WHERE kind = 'code' AND old_id = $c COLLATE NOCASE", null, ("$c", newCode)) is not null)
             throw new InvalidOperationException($"{newCode} was a code before; codes are never reused.");
 
+        RequireSchemaRights("Changing a repo's code");
         var backup = Backup();
         int tickets = 0, stories = 0, epics = 0;
         string Swap(string id) => newCode + id[oldCode.Length..];

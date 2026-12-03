@@ -254,22 +254,13 @@ public sealed partial class TicketsDb
         Raw(c, tx, "IF OBJECT_ID(N'tickets_no_delete', N'TR') IS NOT NULL DROP TRIGGER tickets_no_delete");
         foreach (var v in todo)
         {
-            Raw(c, tx, $"ALTER TABLE {v.Table} ADD valid_from datetime2 NOT NULL CONSTRAINT {v.Table}_valid_from DEFAULT SYSUTCDATETIME(), " +
-                       $"valid_to datetime2 NOT NULL CONSTRAINT {v.Table}_valid_to DEFAULT CONVERT(datetime2, '9999-12-31 23:59:59.9999999')");
+            Raw(c, tx, PeriodColumns(v));
             Raw(c, tx, $"UPDATE {v.Table} SET valid_from = @now", ("@now", now));
-            Raw(c, tx, $"IF OBJECT_ID(N'{v.History}', N'U') IS NULL SELECT TOP 0 * INTO {v.History} FROM {v.Table}");
+            Raw(c, tx, HistoryTable(v));
         }
         var written = Backfill(c, tx, now, todo.Select(v => v.Table).ToHashSet(StringComparer.Ordinal));
         foreach (var v in todo)
-        {
-            Raw(c, tx, $"CREATE CLUSTERED INDEX {v.History}_by_period ON {v.History} (valid_to, valid_from)");
-            Raw(c, tx, $"CREATE INDEX {v.History}_by_{v.Key[0]} ON {v.History} ({v.Key[0]})");
-            Raw(c, tx, $"ALTER TABLE {v.Table} ADD PERIOD FOR SYSTEM_TIME (valid_from, valid_to)");
-            Raw(c, tx, $"ALTER TABLE {v.Table} ALTER COLUMN valid_from ADD HIDDEN");
-            Raw(c, tx, $"ALTER TABLE {v.Table} ALTER COLUMN valid_to ADD HIDDEN");
-            Raw(c, tx, $"ALTER TABLE {v.Table} SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.{v.History}, DATA_CONSISTENCY_CHECK = ON))");
-        }
-        if (todo.Any(v => v.Table == "links")) Raw(c, tx, "CREATE INDEX links_versions_by_to_id ON links_versions (to_id)");
+            foreach (var statement in VersioningOn(v)) Raw(c, tx, statement);
         Raw(c, tx, "ENABLE TRIGGER ALL ON tickets");
         ServerTriggers(c, tx);
 
@@ -282,6 +273,25 @@ public sealed partial class TicketsDb
         tx.Commit();
         VersioningBackup = backupPath;
         VersioningError = null;
+    }
+
+    private static string PeriodColumns((string Table, string History, string[] Key) v) =>
+        $"ALTER TABLE {v.Table} ADD valid_from datetime2 NOT NULL CONSTRAINT {v.Table}_valid_from DEFAULT SYSUTCDATETIME(), " +
+        $"valid_to datetime2 NOT NULL CONSTRAINT {v.Table}_valid_to DEFAULT CONVERT(datetime2, '9999-12-31 23:59:59.9999999')";
+
+    private static string HistoryTable((string Table, string History, string[] Key) v) =>
+        $"IF OBJECT_ID(N'{v.History}', N'U') IS NULL SELECT TOP 0 * INTO {v.History} FROM {v.Table}";
+
+    /// <summary>The statements that make <paramref name="v"/> system-versioned once its period columns and history table are there.</summary>
+    private static IEnumerable<string> VersioningOn((string Table, string History, string[] Key) v)
+    {
+        yield return $"CREATE CLUSTERED INDEX {v.History}_by_period ON {v.History} (valid_to, valid_from)";
+        yield return $"CREATE INDEX {v.History}_by_{v.Key[0]} ON {v.History} ({v.Key[0]})";
+        yield return $"ALTER TABLE {v.Table} ADD PERIOD FOR SYSTEM_TIME (valid_from, valid_to)";
+        yield return $"ALTER TABLE {v.Table} ALTER COLUMN valid_from ADD HIDDEN";
+        yield return $"ALTER TABLE {v.Table} ALTER COLUMN valid_to ADD HIDDEN";
+        yield return $"ALTER TABLE {v.Table} SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.{v.History}, DATA_CONSISTENCY_CHECK = ON))";
+        if (v.Table == "links") yield return "CREATE INDEX links_versions_by_to_id ON links_versions (to_id)";
     }
 
     /// <summary>A copy-only backup of the server database in the instance's backup folder, verified; returns its path.</summary>

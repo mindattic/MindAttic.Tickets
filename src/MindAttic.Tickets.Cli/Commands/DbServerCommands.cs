@@ -81,3 +81,40 @@ public sealed class DbServerBackCommand : Command<WorkspaceSettings>
         return 0;
     }
 }
+
+/// <summary>
+/// <c>tickets db schema --print|--check</c> (hidden, M.TIX-T739): MindAttic.Orchestrator's setup-node.ps1 owner step, as
+/// <c>orchestrator mesh schema</c> is the mesh database's. <c>--print</c> writes the whole idempotent SQL Server schema
+/// (<see cref="TicketsDb.SchemaScript"/>), which setup-node runs on the shared server as its administrator. <c>--check</c> asks
+/// the configured server with this machine's own login: exit 0 when the schema is current and the login is not
+/// <c>db_owner</c>, 2 (with the reason) when the owner step is due, 3 when the database can't be reached, 1 when this machine
+/// keeps its tickets in SQLite.
+/// </summary>
+public sealed class DbSchemaCommand : Command<DbSchemaCommand.Settings>
+{
+    public sealed class Settings : CommandSettings
+    {
+        [CommandOption("--print")]
+        public bool Print { get; init; }
+
+        [CommandOption("--check")]
+        public bool Check { get; init; }
+    }
+
+    public override int Execute(CommandContext context, Settings settings)
+    {
+        if (settings.Print)
+        {
+            Console.Out.Write(TicketsDb.SchemaScript());
+            return 0;
+        }
+        if (!settings.Check) { Console.Error.WriteLine("Give --print (the schema's T-SQL) or --check (whether the owner step is due)."); return 1; }
+        if (TicketsServer.Configured() is not { } connection) { Console.Error.WriteLine("This machine keeps its tickets in SQLite, not SQL Server."); return 1; }
+        TicketsDb.SchemaState state;
+        try { state = TicketsDb.ReadSchemaState(new TicketsServer(connection), MeshDumpLease.ConnectTimeoutSeconds()); }
+        catch (Microsoft.Data.SqlClient.SqlException ex) { Console.Error.WriteLine("The ticket database didn't answer: " + ex.Message); return 3; }
+        if (TicketsDb.OwnerStepDue(state) is { } why) { Console.WriteLine(why); return 2; }
+        Console.WriteLine($"Schema version {state.Version}, this login holds data rights only.");
+        return 0;
+    }
+}

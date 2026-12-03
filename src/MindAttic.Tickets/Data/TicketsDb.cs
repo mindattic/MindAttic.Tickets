@@ -403,6 +403,7 @@ public sealed partial class TicketsDb : IDisposable
             .Where(x => x.Doc.Code is not null)
             .ToList();
 
+        RequireSchemaRights("An import");
         using (var tx = Begin())
         {
             Exec("DROP TRIGGER IF EXISTS tickets_no_delete; DROP TRIGGER IF EXISTS tickets_append_only; DROP TRIGGER IF EXISTS tickets_history;", tx);
@@ -995,6 +996,7 @@ public sealed partial class TicketsDb : IDisposable
         if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("A correction needs a reason.", nameof(reason));
         var t = Ticket(id)?.Ticket ?? throw new KeyNotFoundException($"No ticket {id}.");
         if (t.Type == type) return t;
+        RequireSchemaRights("Correcting a ticket's type");
         using (var tx = Begin())
         {
             Exec("DROP TRIGGER tickets_append_only", tx);
@@ -1020,6 +1022,7 @@ public sealed partial class TicketsDb : IDisposable
         summary = OneLine(summary);
         var t = Ticket(id)?.Ticket ?? throw new KeyNotFoundException($"No ticket {id}.");
         if (t.Summary == summary) return t;
+        RequireSchemaRights("Rewording a ticket's summary");
         using (var tx = Begin())
         {
             Exec("DROP TRIGGER IF EXISTS tickets_append_only", tx);
@@ -1105,6 +1108,7 @@ public sealed partial class TicketsDb : IDisposable
         if (Scalar("SELECT 1 FROM repos WHERE name = $n COLLATE NOCASE", null, ("$n", newName)) is not null)
             throw new InvalidOperationException($"A repo named '{newName}' already exists.");
 
+        RequireSchemaRights("Renaming a repo");
         var backup = Backup();
 
         // SQLite turns its keys off outside the transaction (the pragma does nothing inside one); SQL Server holds its checks off
