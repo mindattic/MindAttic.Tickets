@@ -876,3 +876,6 @@ updated: 2026-10-12
 | M.TIX-T744 | 2026-12-02 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T745 | 2026-12-02 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T746 | 2026-12-02 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T747 | 2026-12-02 | feature | closed | Read the workspace root and Temp/Cache folder from MINDATTIC_WORKSPACE / MINDATTIC_TEMP, then %LOCALAPPDATA%\MindAttic\Setup\setup.json (Workspace, TempFolder), then today's D:\Projects\MindAttic\ and R:\, instead of hardcoding them (epic M.ORCH-T2619) | 0dfb3f1 |
+| M.TIX-T748 | 2026-12-03 | fix | closed | MeshFenceTests.On_SQL_Server_closing_a_parent_is_refused_when_a_child_or_rolled_up_parent_is_claimed_elsewhere: ArgumentException Unknown type 'story' (expected feature/fix/chore/docs/interview) - the test adds a parent with type story; story is a level now (found by /tests at eb35545) | af65f8b |
+| M.TIX-T749 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
