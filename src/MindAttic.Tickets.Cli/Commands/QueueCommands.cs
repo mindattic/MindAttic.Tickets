@@ -200,7 +200,7 @@ public sealed class TicketRejectCommand : Command<TicketRejectCommand.Settings>
     public override int Execute(CommandContext context, Settings settings)
     {
         using var db = Db.Open(settings);
-        var t = db.Reject(settings.Id, settings.Reason);
+        var t = db.Reject(settings.Id, settings.Reason, MeshFence.Load());
         Db.Rerender(db, settings);
         Console.WriteLine($"{t.Id} rejected ({t.Status})");
         return 0;

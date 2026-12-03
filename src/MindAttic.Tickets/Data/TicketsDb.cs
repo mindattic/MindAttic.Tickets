@@ -747,8 +747,8 @@ public sealed partial class TicketsDb : IDisposable
     /// Moves a ticket to closed or wont-do, setting Ref when one is given. Any ticket closes, approved or not: finished
     /// work is closed when it's done (M.TIX-T253 removed M.TIX-T229's approval gate).
     /// </summary>
-    public Ticket Close(string id, string status = TicketRules.Closed, string? reference = null) =>
-        CloseTree(id, status, reference).Closed.First(t => string.Equals(t.Id, Ticket(id)?.Ticket.Id ?? id, StringComparison.OrdinalIgnoreCase));
+    public Ticket Close(string id, string status = TicketRules.Closed, string? reference = null, MeshFence? fence = null) =>
+        CloseTree(id, status, reference, fence: fence).Closed.First(t => string.Equals(t.Id, Ticket(id)?.Ticket.Id ?? id, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>The ref a parent closed by <see cref="RollUp"/> gets (M.TIX-T364).</summary>
     public const string ChildrenDoneRef = "children done";
@@ -793,8 +793,9 @@ public sealed partial class TicketsDb : IDisposable
     /// <paramref name="withChildren"/>: an epic/feature/story can't finish before its parts. A feature or epic with two or
     /// more (non-wont-do) parts never rolls up without a membrane among them (M.TIX-T630, pyramid order enforced, not just
     /// checked): it's returned in <c>Withheld</c> instead, and stays open. With a <paramref name="fence"/> and the database on
-    /// its SQL Server instance, the ticket's mesh claim is checked in the same transaction and a close by anyone but its
-    /// holder is refused (M.ORCH-T2584, see <see cref="MeshFence"/>).
+    /// its SQL Server instance, the mesh claim of every ticket it closes (descendants and roll-ups too, M.TIX-T738) is checked
+    /// in the same transaction and the whole close is refused if any is held by anyone but this caller (M.ORCH-T2584, see
+    /// <see cref="MeshFence"/>).
     /// </summary>
     public (IReadOnlyList<Ticket> Closed, IReadOnlyList<WithheldRollUp> Withheld) CloseTree(string id, string status = TicketRules.Closed, string? reference = null, bool withChildren = false, MeshFence? fence = null)
     {
@@ -805,8 +806,6 @@ public sealed partial class TicketsDb : IDisposable
         InWrite(() =>
         {
             var t = Ticket(id)?.Ticket ?? throw new KeyNotFoundException($"No ticket {id}.");
-            if (fence is not null && server is not null && fence.SameInstance(server.ConnectionString))
-                CheckMeshClaim(t.Id, fence);
             if (t.Status == TicketRules.Open)
             {
                 var open = OpenChildren(t.Id);
@@ -819,26 +818,45 @@ public sealed partial class TicketsDb : IDisposable
             }
             closed.Add(CloseOne(t, status, reference));
             RollUp(t.Id, closed, withheld);
+            CheckMeshClaims(t.Id, closed.Select(c => c.Id), fence);
         });
         return (closed, withheld);
     }
 
-    /// <summary>Throws when <paramref name="fence"/> refuses this caller's close of <paramref name="id"/>: one round trip in the
-    /// write transaction, its claim row locked until the close commits.</summary>
-    private void CheckMeshClaim(string id, MeshFence fence)
+    /// <summary>Throws, rolling the whole write back, when <paramref name="fence"/> refuses this caller's close of any of
+    /// <paramref name="ids"/>, the tickets closing <paramref name="root"/> closed (M.TIX-T738): one round trip in the write
+    /// transaction for them all, their claim rows locked until the close commits. No fence, or the ticket database on another
+    /// instance than the mesh's: no check.</summary>
+    private void CheckMeshClaims(string root, IEnumerable<string> ids, MeshFence? fence)
     {
-        using var cmd = db.CreateCommand();
-        cmd.CommandText = fence.CheckSql();
-        cmd.Transaction = ambient;
-        var p = cmd.CreateParameter();
-        p.ParameterName = "@ticket";
-        p.Value = id.ToUpperInvariant();
-        cmd.Parameters.Add(p);
-        using var r = cmd.ExecuteReader();
-        if (!r.Read()) return;
-        var refusal = fence.Refusal(id, r.IsDBNull(0) ? null : r.GetString(0), r.IsDBNull(1) ? null : r.GetInt32(1),
-            r.IsDBNull(2) ? null : r.GetString(2), MeshFence.CallingCli);
-        if (refusal is not null) throw new InvalidOperationException(refusal);
+        if (fence is null || server is null || !fence.SameInstance(server.ConnectionString)) return;
+        var all = ids.Select(i => i.ToUpperInvariant()).Distinct().ToList();
+        var callerCli = new Lazy<int?>(MeshFence.CallingCli);
+        // SQL Server takes at most 2100 parameters a request, so a close of over 1000 tickets takes more than one round trip.
+        foreach (var chunk in all.Chunk(1000))
+        {
+            using var cmd = db.CreateCommand();
+            cmd.CommandText = fence.CheckSql(chunk.Length);
+            cmd.Transaction = ambient;
+            for (var i = 0; i < chunk.Length; i++)
+            {
+                var p = cmd.CreateParameter();
+                p.ParameterName = "@ticket" + i;
+                p.Value = chunk[i];
+                cmd.Parameters.Add(p);
+            }
+            var refusals = new List<string>();
+            using (var r = cmd.ExecuteReader())
+                while (r.Read())
+                {
+                    var ticket = r.GetString(0);
+                    var refusal = fence.Refusal(ticket, r.IsDBNull(1) ? null : r.GetString(1), r.IsDBNull(2) ? null : r.GetInt32(2),
+                        r.IsDBNull(3) ? null : r.GetString(3), () => callerCli.Value);
+                    if (refusal is not null)
+                        refusals.Add(string.Equals(ticket, root, StringComparison.OrdinalIgnoreCase) ? refusal : $"Closing {root} would also close {ticket}: {refusal}");
+                }
+            if (refusals.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, refusals));
+        }
     }
 
     /// <summary>Closes <paramref name="id"/>'s open part-of descendants, deepest first, then <paramref name="id"/> itself.</summary>

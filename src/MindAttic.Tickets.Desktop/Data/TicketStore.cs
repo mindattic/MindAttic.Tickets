@@ -448,11 +448,11 @@ public sealed class TicketStore(string root)
     public void SetEstimate(string id, long? tokens) =>
         Write(tokens is { } t ? $"estimate {id} at {t} tokens" : $"clear {id}'s estimate", db => db.SetEstimate(id, tokens), render: false);
     public TicketChange Unapprove(string id) => Change($"unapprove {id}", [id], db => db.Unapprove(id), render: false);
-    public TicketChange Reject(string id, string reason) => Change($"reject {id}: {reason}", [id], db => db.Reject(id, reason));
+    public TicketChange Reject(string id, string reason) => Change($"reject {id}: {reason}", [id], db => db.Reject(id, reason, MeshFence.Load()));
     public TicketChange Move(string id, IReadOnlyList<string> newOrder) =>
         Change($"move {id} to position {newOrder.ToList().IndexOf(id) + 1}", [id, .. newOrder.Where(x => !string.Equals(x, id, StringComparison.OrdinalIgnoreCase))],
             db => db.Move(id, newOrder), render: false);
-    public TicketChange Close(string id, string status, string? reference) => Change($"{status} {id} ({reference})", [id], db => db.Close(id, status, reference));
+    public TicketChange Close(string id, string status, string? reference) => Change($"{status} {id} ({reference})", [id], db => db.Close(id, status, reference, MeshFence.Load()));
     public void SetRef(string id, string reference) => Write($"ref {id} ({reference})", db => db.SetRef(id, reference));
     public void CorrectType(string id, string type, string reason) => Write($"correct {id} to {type}: {reason}", db => db.CorrectType(id, type, reason));
     public void CorrectSummary(string id, string summary, string reason) => Write($"reword {id} to '{summary}': {reason}", db => db.CorrectSummary(id, summary, reason));
@@ -521,7 +521,7 @@ public sealed class TicketStore(string root)
                     if (db.QueueState(t).Approval != TicketsDb.Approved) db.Approve(t);
                     if (!db.Work(t).IsWorking) db.SetWorking(t, null, Board.HandSession);
                     break;
-                case BoardColumn.Done: db.Close(t, TicketRules.Closed, reference); break;
+                case BoardColumn.Done: db.Close(t, TicketRules.Closed, reference, MeshFence.Load()); break;
             }
         }, render: to == BoardColumn.Done);
 
@@ -537,7 +537,7 @@ public sealed class TicketStore(string root)
     public BulkResult RejectMany(IReadOnlyList<string> ids, string reason)
     {
         if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("A rejection needs a reason.", nameof(reason));
-        return Bulk($"reject ({reason.Trim()})", ids, (db, id) => db.Reject(id, reason));
+        return Bulk($"reject ({reason.Trim()})", ids, (db, id) => db.Reject(id, reason, MeshFence.Load()));
     }
 
     /// <summary>Closes each open ticket in <paramref name="ids"/> as <paramref name="status"/>, setting <paramref name="reference"/>
@@ -549,7 +549,7 @@ public sealed class TicketStore(string root)
         {
             var t = db.Ticket(id) ?? throw new KeyNotFoundException($"No ticket {id}.");
             if (t.Ticket.Status != TicketRules.Open) throw new InvalidOperationException($"{t.Ticket.Id} is already {t.Ticket.Status}.");
-            db.Close(t.Ticket.Id, status, reference);
+            db.Close(t.Ticket.Id, status, reference, MeshFence.Load());
         });
     }
 

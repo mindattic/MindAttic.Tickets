@@ -85,15 +85,18 @@ public sealed record MeshFence(string Server, string Database, string Machine)
         return slash < 0 ? host : host + s[slash..];
     }
 
-    /// <summary>One batch: the ticket's claim row (holder, cli, session), read with an update lock held to the end of the
-    /// transaction, so no re-grant lands between the check and the close; no row when the mesh database or its table isn't there.</summary>
-    internal string CheckSql()
+    /// <summary>One batch: the claim rows (ticket, holder, cli, session) of the <paramref name="count"/> tickets passed as
+    /// <c>@ticket0</c>..<c>@ticketN</c>, read with an update lock held to the end of the transaction, so no re-grant lands
+    /// between the check and the close (M.TIX-T738: every ticket a close closes, in one round trip); no rows when the mesh
+    /// database or its table isn't there.</summary>
+    internal string CheckSql(int count)
     {
-        var table = $"[{Database.Replace("]", "]]")}].dbo.mesh_claims";
+        var table = $"[{Database.Replace("]", "]]")}].dbo.mesh_claims".Replace("'", "''");
+        var range = Enumerable.Range(0, count).ToList();
         return $"""
-            IF OBJECT_ID(N'{table.Replace("'", "''")}') IS NOT NULL
-                EXEC sp_executesql N'SELECT holder, cli, session FROM {table.Replace("'", "''")} WITH (UPDLOCK, HOLDLOCK) WHERE ticket = @t;',
-                    N'@t NVARCHAR(64)', @t = @ticket;
+            IF OBJECT_ID(N'{table}') IS NOT NULL
+                EXEC sp_executesql N'SELECT ticket, holder, cli, session FROM {table} WITH (UPDLOCK, HOLDLOCK) WHERE ticket IN ({string.Join(", ", range.Select(i => $"@t{i}"))});',
+                    N'{string.Join(", ", range.Select(i => $"@t{i} NVARCHAR(64)"))}', {string.Join(", ", range.Select(i => $"@t{i} = @ticket{i}"))};
             """;
     }
 

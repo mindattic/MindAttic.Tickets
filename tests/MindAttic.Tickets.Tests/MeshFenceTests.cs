@@ -100,6 +100,47 @@ public sealed class MeshFenceTests
         Assert.That(db.CloseTree(t.Id, fence: rig).Closed.Select(c => c.Id), Does.Contain(t.Id));
     }
 
+    [Test]
+    public void On_SQL_Server_closing_a_parent_is_refused_when_a_child_or_rolled_up_parent_is_claimed_elsewhere()
+    {
+        Assume.That(Environment.GetEnvironmentVariable(TicketsServer.TestEnvVar), Is.Null.Or.Empty, "a scratch server of its own");
+        var repo = Path.Combine(root, "Alpha");
+        Directory.CreateDirectory(Path.Combine(repo, "docs"));
+        Directory.CreateDirectory(Path.Combine(repo, ".git"));
+        File.WriteAllText(Path.Combine(repo, "docs", "USER_STORIES.md"), StoryFile.NewFileText("Alpha", "AL", "2026-12-02"));
+        var tickets = Scratch("MindAttic.Tickets.Test-");
+        var mesh = Scratch("MindAttic.Mesh.Test-");
+        var meshConnection = TestConnections.Patient(TicketsServer.DefaultConnection(database: mesh));
+        Run(meshConnection, """
+            CREATE TABLE dbo.mesh_claims (ticket NVARCHAR(64) NOT NULL PRIMARY KEY, holder NVARCHAR(128) NULL, cli INT NULL,
+                session NVARCHAR(128) NULL, generation BIGINT NOT NULL DEFAULT 0);
+            """);
+        var file = Path.Combine(root, "copy", "Tickets.db");
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        var laptop = new MeshFence("localhost", mesh, "laptop");
+
+        using var db = TicketsDb.OpenOn(file, new TicketsServer(TestConnections.Patient(TicketsServer.DefaultConnection(database: tickets))), backup: false);
+        db.Import([new Repo("Alpha", repo)]);
+        var parent = db.Add("Alpha", "story", "open", "parent", "—");
+        var child = db.Add("Alpha", "fix", "open", "child", "—");
+        db.AddLink(child.Id, parent.Id, "part-of");
+
+        // The child is the rig's: closing the parent with its children from the laptop would close it too.
+        Run(meshConnection, $"INSERT dbo.mesh_claims (ticket, holder, cli, generation) VALUES (N'{child.Id.ToUpperInvariant()}', N'rig', 3, 1);");
+        Assert.That(() => db.CloseTree(parent.Id, withChildren: true, fence: laptop),
+            Throws.InvalidOperationException.With.Message.Contains($"would also close {child.Id.ToUpperInvariant()}: {child.Id.ToUpperInvariant()} is claimed on rig (CLI 3)"));
+        Assert.That(() => db.Close(parent.Id, fence: laptop), Throws.InvalidOperationException, "still has an open child");
+        Assert.That(db.Ticket(child.Id)!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open), "the refused close rolled back");
+        Assert.That(db.Ticket(parent.Id)!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open));
+
+        // The parent is the rig's: the laptop closing (or rejecting) its last child would roll the parent up closed.
+        Run(meshConnection, $"UPDATE dbo.mesh_claims SET ticket = N'{parent.Id.ToUpperInvariant()}';");
+        Assert.That(() => db.Close(child.Id, fence: laptop), Throws.InvalidOperationException.With.Message.Contains($"would also close {parent.Id.ToUpperInvariant()}"));
+        Assert.That(() => db.Reject(child.Id, "not needed", laptop), Throws.InvalidOperationException.With.Message.Contains(parent.Id.ToUpperInvariant()));
+        Assert.That(db.Ticket(child.Id)!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open), "the refused close rolled back");
+        Assert.That(db.Ticket(parent.Id)!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open));
+    }
+
     private string Scratch(string prefix)
     {
         var database = prefix + Guid.NewGuid().ToString("N")[..12];

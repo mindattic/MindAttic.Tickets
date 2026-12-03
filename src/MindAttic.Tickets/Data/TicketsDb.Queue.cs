@@ -140,8 +140,10 @@ public sealed partial class TicketsDb
     /// <summary>Puts a ticket back to proposed (neither approved nor rejected).</summary>
     public void Unapprove(string id) => InWrite(() => SetApprovalCore(RequireTicket(id).Id, Proposed));
 
-    /// <summary>Rejects an open ticket: approval becomes rejected and it closes as wont-do with <paramref name="reason"/> as its ref.</summary>
-    public Ticket Reject(string id, string reason)
+    /// <summary>Rejects an open ticket: approval becomes rejected and it closes as wont-do with <paramref name="reason"/> as its ref.
+    /// With a <paramref name="fence"/>, refused as <see cref="CloseTree"/> refuses a close of a ticket held by another
+    /// machine or CLI, roll-ups included (M.TIX-T738).</summary>
+    public Ticket Reject(string id, string reason, MeshFence? fence = null)
     {
         if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("A rejection needs a reason.", nameof(reason));
         Ticket closed = null!;
@@ -151,7 +153,9 @@ public sealed partial class TicketsDb
             SetApprovalCore(t.Id, Rejected);
             closed = t with { Status = TicketRules.WontDo, Ref = reason.Trim() };
             Exec("UPDATE tickets SET status = $s, ref = $ref WHERE id = $id", null, ("$s", closed.Status), ("$ref", closed.Ref), ("$id", t.Id));
-            RollUp(t.Id, [], []); // a rejected last child finishes its parent too (M.TIX-T364)
+            var rolled = new List<Ticket>();
+            RollUp(t.Id, rolled, []); // a rejected last child finishes its parent too (M.TIX-T364)
+            CheckMeshClaims(t.Id, [t.Id, .. rolled.Select(r => r.Id)], fence);
         });
         return closed;
     }
