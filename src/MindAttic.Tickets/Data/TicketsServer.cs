@@ -171,13 +171,15 @@ public sealed class TicketsServer(string connectionString)
 
     /// <summary>Opens the database. A paused serverless Azure SQL database fails its first connect (40613, 40197, 40501) or
     /// times out while it resumes (~1 min), so the connect timeout is at least 60s and a transient resume failure is retried once
-    /// (M.TIX-T374).</summary>
-    public SqlConnection Open()
+    /// (M.TIX-T374). Given <paramref name="connectTimeoutSeconds"/>, that is the timeout instead: a shared server that may be
+    /// unreachable costs seconds, not a minute (M.ORCH-T2596).</summary>
+    public SqlConnection Open(int? connectTimeoutSeconds = null)
     {
         TicketsTrace.Listen();
         EntraTokenCache.Use(ConnectionString);
         var builder = new SqlConnectionStringBuilder(ConnectionString);
-        if (builder.ConnectTimeout < ResumeConnectTimeoutSeconds) builder.ConnectTimeout = ResumeConnectTimeoutSeconds;
+        if (connectTimeoutSeconds is > 0 and var t) builder.ConnectTimeout = t;
+        else if (builder.ConnectTimeout < ResumeConnectTimeoutSeconds) builder.ConnectTimeout = ResumeConnectTimeoutSeconds;
         var connectionString = builder.ConnectionString;
         for (var attempt = 1; ; attempt++)
         {
@@ -200,6 +202,16 @@ public sealed class TicketsServer(string connectionString)
             }
         }
     }
+
+    /// <summary>Whether this server is on this machine (localhost, ".", "(local)", 127.0.0.1 or the machine's own name).</summary>
+    public bool IsLocal() =>
+        MeshFence.Instance(new SqlConnectionStringBuilder(ConnectionString).DataSource) is var i &&
+        (i.Equals("localhost", StringComparison.OrdinalIgnoreCase) || i.StartsWith("localhost\\", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Whether <paramref name="e"/>, from an open, says the server couldn't be reached at all (no route, no name, no
+    /// answer in time), not that it refused this login or this database.</summary>
+    public static bool IsUnreachable(SqlException e) =>
+        e.Number is -2 or -1 or 2 or 40 or 53 or 64 or 121 or 258 or 1231 or 10053 or 10054 or 10060 or 10061 or 10065 or 11001 or 11002 or 11004;
 
     private const int ResumeConnectTimeoutSeconds = 60;
     private const int ResumeRetryDelaySeconds = 5;

@@ -59,6 +59,7 @@ public sealed partial class TicketsDb
 
     private Tx Begin()
     {
+        RefuseWhileOffline();
         if (server is not null)
         {
             // The lock is the session's, taken before the transaction begins (M.TIX-T137): a system-versioned table stamps every

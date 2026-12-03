@@ -77,12 +77,21 @@ public sealed partial class TicketsDb : IDisposable
     private TicketsDb(string path, TicketsServer? server, bool backup = true)
     {
         Path = System.IO.Path.GetFullPath(path);
-        this.server = server;
         backupBeforeVersioning = backup;
+        var onServer = server is null ? null : OpenServer(server);
+        this.server = onServer is null ? null : server;
+        if (server is not null && onServer is null) OfflineCopyFrom = File.GetLastWriteTime(Path);
         // Pooling off: a pooled connection keeps the file open after Dispose, and git (or a delete) on Windows needs it closed.
-        db = server is null ? new SqliteConnection($"Data Source={Path};Pooling=False;Foreign Keys=True") : server.Open();
+        db = onServer ?? new SqliteConnection($"Data Source={Path};Pooling=False;" + (OfflineCopyFrom is null ? "Foreign Keys=True" : "Mode=ReadOnly"));
         try
         {
+            if (OfflineCopyFrom is not null)
+            {
+                db.Open();
+                Exec("PRAGMA busy_timeout = 15000;");
+                WarnOffline();
+                return;
+            }
             if (server is null)
             {
                 db.Open();
@@ -1635,6 +1644,7 @@ public sealed partial class TicketsDb : IDisposable
 
     private DbCommand Command(string sql, DbTransaction? tx, (string Name, object? Value)[] args)
     {
+        if (WriteTarget().IsMatch(sql)) RefuseWhileOffline();
         var cmd = db.CreateCommand();
         cmd.CommandText = server is null ? sql : ToTransactSql(sql);
         // A write transaction open on the connection takes every command: SQL Server refuses one without it.

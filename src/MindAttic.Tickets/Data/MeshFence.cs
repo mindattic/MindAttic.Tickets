@@ -72,7 +72,7 @@ public sealed record MeshFence(string Server, string Database, string Machine)
     public bool SameInstance(string ticketsConnection) =>
         string.Equals(Instance(Server), Instance(new SqlConnectionStringBuilder(ticketsConnection).DataSource), StringComparison.OrdinalIgnoreCase);
 
-    private static string Instance(string dataSource)
+    internal static string Instance(string dataSource)
     {
         var s = dataSource.Trim();
         if (s.StartsWith("tcp:", StringComparison.OrdinalIgnoreCase)) s = s[4..];

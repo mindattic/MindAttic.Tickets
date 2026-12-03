@@ -45,6 +45,22 @@ public sealed class MeshDumpLease(string connection, string machine, int leaseMi
         return new(connection, fence.Machine, lease, grace, timeout);
     }
 
+    /// <summary>The Orchestrator's <c>meshConnectTimeoutSeconds</c>, 5 when unset: how long a connect to the shared server waits.</summary>
+    public static int ConnectTimeoutSeconds(string? settingsPath = null)
+    {
+        try
+        {
+            var file = settingsPath ?? OrchestratorSettingsPath;
+            if (File.Exists(file))
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(file));
+                if (Number(doc.RootElement, "meshConnectTimeoutSeconds") is > 0 and var n) return n;
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { }
+        return 5;
+    }
+
     private static int? Number(JsonElement root, string name) =>
         root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n) ? n : null;
 
