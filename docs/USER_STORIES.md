@@ -895,3 +895,4 @@ updated: 2026-10-12
 | M.TIX-T763 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T764 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T765 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T766 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
