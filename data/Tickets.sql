@@ -11114,6 +11114,11 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T524', 'MindAttic.Agency', 524, '2026-12-02', 'chore', 'open', 'Run allocation on the Ultra login(s) only, buy no seat, and record a dated throughput baseline', '—', 523, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T525', 'MindAttic.Agency', 525, '2026-12-02', 'docs', 'open', 'After two weekly windows, record a dated throughput result and a seat recommendation for the owner', '—', 524, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T526', 'MindAttic.Agency', 526, '2026-12-02', 'docs', 'closed', 'Write a Claude for Chrome prompt to order the Hetzner Robot Windows Server 2025 host, parallel to the Cloud/Ubuntu one (MAT-T228)', '—', 525, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T527', 'MindAttic.Agency', 527, '2026-12-02', 'chore', 'wont-do', 'Hand off and set up Ryan''s spare HP OmniBook Ultra Flip (16GB) as the Orchestrator host, in place of the Hetzner box, to test whether offloading execution solves the RAM-pegging problem at zero cost', '—', 526, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T528', 'MindAttic.Agency', 528, '2026-12-02', 'docs', 'closed', 'Write docs/plans/spare-laptop-host-plan.md: the plan to try Ryan''s spare HP OmniBook (16GB) as the Orchestrator host before any Hetzner spend, with its known limits and the fallback paths', '—', 527, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T529', 'MindAttic.Agency', 529, '2026-12-02', 'docs', 'closed', 'Consolidate the spare-laptop host plan into the complete end-to-end plan: continuous concurrent CLIs on a second machine, controlled/viewed from the idling main rig through the same Orchestrator UI, with second-machine spec guidance', '—', 528, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T530', 'MindAttic.Agency', 530, '2026-12-02', 'chore', 'open', 'Set up the spare laptop as a standalone host (not client) and add it to Ryan''s rig as a named gateway remote, so the rig keeps full local Orchestrator capability while also watching the laptop''s CLIs in the same Team Wall', '—', 529, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T531', 'MindAttic.Agency', 531, '2026-12-02', 'chore', 'closed', 'Remove the rea MCP server from every login''s user config: it loads ~254 MB of node into every Claude CLI (M.ORCH-T1738)', 'config-only: claude mcp remove rea -s user on all 7 configs; backups in scratchpad rea-backup', 530, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T1', 'MindAttic.Authentication', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.AUTH-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T2', 'MindAttic.Authentication', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.LoginAsync core pipeline (Services/AuthenticationService.cs; only its alert side effects are tested today): account- or IP-throttled login calls VerifyDecoy, audits Throttled/Locked and returns Failed without a user lookup; unknown and inactive users both run the decoy and audit UnknownUser vs Disabled; bad password records failures on both Account and Ip scopes and audits BadPassword; success resets both throttles, applies ApplyRehash only when Verify reports NeedsRehash, stamps LastLoginUtc, creates an AuthSession with hashed IP, 512-char-truncated user agent and AbsoluteExpiry = now + AbsoluteTimeout; MfaEnabled users get MfaRequired with no session and no claims; claims include NameIdentifier, UserId, Name, Role, SecurityStamp, SessionId, amr=pwd, plus MustChangePassword/MustEnrollMfa flags only when set - this is the login gate, so regressions here are security bugs', 'fed920d', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T3', 'MindAttic.Authentication', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.ConfirmMfaAsync (Services/AuthenticationService.cs): missing, inactive or non-MFA user returns Failed; locked account audits MfaChallenge Throttled; valid TOTP succeeds and persists LastTotpStepUsed so the same code cannot be replayed; TOTP with no enabled secret or an unprotectable (tampered) SecretEncrypted fails without throwing; recovery code is trimmed, matched against unused codes only, marks UsedUtc and cannot be reused; failure records Account+Ip failures and audits MfaBad; success resets throttles, creates a session, audits RecoveryUsed vs MfaChallenge, and returns claims with amr pwd and mfa - second-factor correctness and replay protection', 'AuthenticationServiceConfirmMfaTests', 2, NULL);
@@ -11880,6 +11885,9 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T22', 'MindAttic.Docs.Wiki', 22, '2026-12-01', 'feature', 'open', 'Membrane of E2: the wiki stands on its own end to end. The engine here (DW-T11/T12) is what both callers run: the Scheduler''s MindAttic.Docs.Wiki.Sync job runs engine/sync-docs-wiki.ps1 from this repo, and Prose''s GLMZ sync imports wikiapi from here (PRS-T1411), so Prose''s tools/wiki holds no docs-wiki code; this repo''s docs (DW-T13/T14) describe that engine as the one in use; then one recorded scheduled tick publishes a docs change and llms.txt and the front page show every public repo', '—', 21, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T23', 'MindAttic.Docs.Wiki', 23, '2026-12-01', 'fix', 'closed', 'sync-docs-wiki.ps1 depends on the calling shell: ''tar'' resolves to Git''s GNU tar under Git Bash, which reads ''C:'' as a remote host (could not unpack origin/main), and Windows PowerShell 5.1 strips the double quotes inside gh''s --jq filter (function not defined: completed/0), so the in-flight rebuild count is always 0 and a running MindAttic.Docs rebuild is never seen; call Windows'' own tar.exe by path and count run statuses in PowerShell', '62b2673', 22, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T24', 'MindAttic.Docs.Wiki', 24, '2026-12-01', 'chore', 'open', 'engine/md2wiki.py''s own secret scan is replaced by a call to Vault''s shared scanner (M.VALT-T241); delete the local patterns', '—', 23, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T25', 'MindAttic.Docs.Wiki', 25, '2026-12-02', 'feature', 'open', 'New wiki at mindattic.com/wiki/orchestrator on the shared engine (own site folder, table prefix, Cyberspace skin), fed from MindAttic.Orchestrator''s docs/ by a Scheduler sync every 5 minutes so the Orchestrator documents itself (owner ask 2026-12-02)', '—', 24, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T26', 'MindAttic.Docs.Wiki', 26, '2026-12-02', 'chore', 'open', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', '—', 25, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('DW-T27', 'MindAttic.Docs.Wiki', 27, '2026-12-02', 'chore', 'open', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', '—', 26, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T1', 'MindAttic.Export', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.EXPT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T2', 'MindAttic.Export', 2, '2026-10-16', 'chore', 'closed', 'install.ps1 adds this repo''s 15 .prose/commands stubs for the shared global commands, so any LLM client finds them', 'mindattic-agent-standard/install.ps1 run 2026-10-16', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.EXPT-T3', 'MindAttic.Export', 3, '2026-10-16', 'chore', 'closed', 'Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing', '6054a7f; pass 4 clean', 2, NULL);
@@ -15424,6 +15432,56 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2535', 'MindAttic.Orchestrator', 2535, '2026-12-01', 'fix', 'closed', 'Fix StatusAggregatorTests.A_one_off_aggregator_whose_lease_is_held_elsewhere test teardown IOException: RepoLocalWorkReader.Get (src/MindAttic.Orchestrator.Core/RepoLocalWorkReader.cs) starts an un-awaited background Task via ''new Task(...).Start(TaskScheduler.Default)'' that calls ReadRepo (default ReadNow) -> MindAttic.Tickets.Repos.RepoStatus.Read, which runs real git subprocesses with cwd set to the repo path (ws\A in the test). StatusAggregator.BuildOwn (src/MindAttic.Orchestrator.Core/StatusAggregator.cs:417) calls LocalWork.Get(repo.Name, repo.Path, now) on every Refresh() with no override in StatusAggregatorTests'' Aggregator()/Leased() helpers, so every Refresh() against a fresh repo path kicks off a real git subprocess in the background and returns immediately, racing the test''s TearDown (which deletes the temp dir with a 20x250ms retry that is not always enough). Fix needs to either (a) have StatusAggregatorTests stub LocalWork/RepoLocalWorkReader.ReadRepo in the Aggregator()/Leased() helpers so no real git process touches the temp workspace in tests, or (b) have TearDown wait on pending local-work reads before deleting (RepoLocalWorkReader.WaitForReads exists but isn''t reachable from the test since each StatusAggregator owns its own internal LocalWork instance and multiple aggregators are created per test). Check whether sibling ticket M.ORCH-T2528 (same test class, same TearDown IOException symptom, different test method) shares this exact root cause before duplicating the fix.', '19c4781c03c1fff36e2fe629ec699be6076a73c4', 2534, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2536', 'MindAttic.Orchestrator', 2536, '2026-12-02', 'fix', 'open', '[pace-ledger blind] window Dec 1 8:10 PM–1:10 AM closed blind: ohleo199@mindattic.com: Claude''s meter unseen for 1h while 817.1k were spent, peak 9%, 12 calls held (1.3 min). The pace ran on its own estimate this long without Claude''s meter: make sure it gets a fresh reading whenever tokens are being spent.', 'data/orchestrator.db pace_ledger', 2535, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2537', 'MindAttic.Orchestrator', 2537, '2026-12-02', 'feature', 'closed', 'setup-host.ps1 gives the remote host an R: (R:\MindAttic\Apps, R:\Temp) as it gives D:, so deploy-lib and TempRoot work there', '—', 2536, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2538', 'MindAttic.Orchestrator', 2538, '2026-12-02', 'feature', 'open', 'Run MindAttic.Orchestrator.Daemon on Linux (Ubuntu) hosts, avoiding Windows Server licensing where a GUI isn''t needed', '—', 2537, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2539', 'MindAttic.Orchestrator', 2539, '2026-12-02', 'feature', 'closed', 'Let the dashboard request interact (not just watch) scope for a gateway-remote''s CLI tiles, so a standalone machine can type commands into another machine''s CLIs it has added via ''gateway remote add'', not only view them', 'children done', 2538, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2540', 'MindAttic.Orchestrator', 2540, '2026-12-02', 'feature', 'open', 'N standalone Orchestrators on one tailnet form a symmetric mesh: any machine starts a CLI on any login, and every machine sees and types into it; a new machine joins with one command', '—', 2539, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2541', 'MindAttic.Orchestrator', 2541, '2026-12-02', 'docs', 'open', 'The mesh''s design (authority, trust, interact, pacing, placement, failure, migration, verification) is written and signed off by the owner before any mesh code is approved', '—', 2540, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2542', 'MindAttic.Orchestrator', 2542, '2026-12-02', 'docs', 'open', 'The owner reads one design document that settles every open question of the mesh and approves the build from it', '—', 2541, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2543', 'MindAttic.Orchestrator', 2543, '2026-12-02', 'docs', 'closed', 'Write docs/MESH_ARCHITECTURE.md, an ADR settling topology/authority, peer trust, interact, cluster pacing, placement, failure modes, migration and verification, each with rejected alternatives', '47492e64', 2542, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2544', 'MindAttic.Orchestrator', 2544, '2026-12-02', 'feature', 'closed', 'From any machine''s dashboard, the owner opens a CLI running on another of his machines and types into it, with a link that never lapses', 'children done', 2543, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2545', 'MindAttic.Orchestrator', 2545, '2026-12-02', 'feature', 'open', 'A machine on the owner''s tailnet joins the mesh with one command and is paired both ways, without becoming an open door', '—', 2544, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2546', 'MindAttic.Orchestrator', 2546, '2026-12-02', 'feature', 'open', 'The owner installs Orchestrator on a tailnet machine, runs one command, and every machine''s dashboard shows it', '—', 2545, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2547', 'MindAttic.Orchestrator', 2547, '2026-12-02', 'feature', 'open', 'Every machine reads and writes one ticket queue through the mesh''s authority; a ticket is claimed exactly once across machines, and the mesh survives a lost machine', '—', 2546, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2548', 'MindAttic.Orchestrator', 2548, '2026-12-02', 'feature', 'open', 'Two machines working the same queue never both claim one ticket, and every ticket filed anywhere lands in the one queue', '—', 2547, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2549', 'MindAttic.Orchestrator', 2549, '2026-12-02', 'feature', 'open', 'A machine that sleeps, drops off the tailnet or crashes, a coordinator that goes down, or a peer on another build never corrupts work or strands a ticket', '—', 2548, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2550', 'MindAttic.Orchestrator', 2550, '2026-12-02', 'feature', 'open', 'No login ever passes its 5-hour or weekly cutoff, whichever machines its CLIs run on', '—', 2549, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2551', 'MindAttic.Orchestrator', 2551, '2026-12-02', 'feature', 'open', 'The owner runs one login on several machines and its combined burn stays under its cutoffs', '—', 2550, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2552', 'MindAttic.Orchestrator', 2552, '2026-12-02', 'feature', 'open', 'The Orchestrator assigns each ticket to the best machine and login by machine and login headroom, and keeps working until accounts reach their thresholds, never over', '—', 2551, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2553', 'MindAttic.Orchestrator', 2553, '2026-12-02', 'feature', 'open', 'The owner approves tickets and the mesh decides where each runs, with logins and limits abstracted away', '—', 2552, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2554', 'MindAttic.Orchestrator', 2554, '2026-12-02', 'feature', 'open', 'The rig and the laptop pass an owner-run acceptance check as one mesh', '—', 2553, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2555', 'MindAttic.Orchestrator', 2555, '2026-12-02', 'feature', 'open', 'The owner runs a written checklist on the rig and the laptop and every mesh promise holds', '—', 2554, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2556', 'MindAttic.Orchestrator', 2556, '2026-12-02', 'feature', 'closed', 'gateway remote add takes the peer credential the design picks (today''s SealedOwnerKey path in GatewayRemote.cs/GatewayClient.MintIfDueAsync, written by machine connect only) so a standalone machine''s remote mints its own interact tokens and never lapses; Cli/GatewayRemoteCommands.cs. Outcome: build passes; gateway remote list shows it self-renewing, no handoff, local daemon untouched', '15984976', 2555, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2557', 'MindAttic.Orchestrator', 2557, '2026-12-02', 'feature', 'closed', 'Team Wall offers typing wherever a peer CLI is listed interact: the phone-layout card (TeamWallWindow.cs:427 hardcodes interact:false) and the tile header follow WallSession.CanInteract, per the design''s interact rules; Wpf/TeamWallWindow.cs, Wpf/TeamWallTile.cs. Outcome: build passes; an interact-listed peer CLI opens typeable from both layouts', '5bf47983', 2556, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2558', 'MindAttic.Orchestrator', 2558, '2026-12-02', 'feature', 'closed', 'Two machines typing into one CLI follow the design''s input-ownership rule: the gateway tracks who holds input and every viewer shows it; Gateway/TermBridge.cs, TermViewer/RemoteViewer.cs, Wpf/TeamWallTile.cs. Outcome: build passes; NUnit tests for the rule added (not run)', '5145c200', 2557, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2559', 'MindAttic.Orchestrator', 2559, '2026-12-02', 'feature', 'open', 'orchestrator mesh serve: turns the gateway on bound to this machine''s Tailscale 100.x address (tailscale ip -4), adds its MagicDNS name to DevCertNames, shares every session per the design, and prints the join line; new Cli/MeshCommands.cs, reusing GatewayCommand settings. Outcome: build passes; the command is idempotent and prints url, pin and how to join', '—', 2558, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2560', 'MindAttic.Orchestrator', 2560, '2026-12-02', 'feature', 'open', 'orchestrator mesh join <peer>: adds the peer as a self-renewing remote and registers this machine back on the peer through the admission step the design picks (new gateway endpoint in Gateway/GatewayApp.cs), so pairing is symmetric from one command; Cli/MeshCommands.cs. Outcome: build passes; NUnit tests for admission refusal added (not run)', '—', 2559, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2561', 'MindAttic.Orchestrator', 2561, '2026-12-02', 'feature', 'open', 'orchestrator mesh peers: lists tailnet machines (tailscale status --json) whose gateway answers /health on its port, marking which are joined; new Core/Mesh/TailnetPeers.cs, Cli/MeshCommands.cs. Outcome: build passes; parsing covered by NUnit tests (not run)', '—', 2560, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2562', 'MindAttic.Orchestrator', 2562, '2026-12-02', 'feature', 'open', 'Verify, no build: each machine signs its own Claude logins in with orchestrator login (DPAPI-sealed per Windows user, REMOTE_HOST.md Secrets stay put) and a mesh peer needs nothing more; read LoginCommand.cs and the account roster, note the finding on epic M.ORCH-T2540, and file a fix only if a real gap shows. Outcome: a dated note on the epic', '—', 2561, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2563', 'MindAttic.Orchestrator', 2563, '2026-12-02', 'feature', 'open', 'Each machine keeps the mesh''s members, its authority (coordinator) and each peer''s build number in one record the design names, shown by orchestrator machine; Core/Setup/MachineRole.cs, new Core/Mesh/MeshState.cs. Outcome: build passes; record round-trip NUnit tests added (not run)', '—', 2562, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2564', 'MindAttic.Orchestrator', 2564, '2026-12-02', 'feature', 'open', 'A non-coordinator peer''s tickets CLI writes to the coordinator''s queue through the gateway /tickets route (the machine connect shim in MachineSetup.cs, installed without the handoff); Core/Setup/MachineSetup.cs. Outcome: build passes; a ticket filed on the laptop is in the rig''s queue', '—', 2563, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2565', 'MindAttic.Orchestrator', 2565, '2026-12-02', 'feature', 'open', 'A claim carries its machine and a lease renewed by heartbeat; the authority refuses a second claim and frees an expired lease; Core/Scheduling/NamedClaim.cs and the claim path. Outcome: build passes; NUnit tests for double-claim refusal and lease expiry added (not run)', '—', 2564, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2566', 'MindAttic.Orchestrator', 2566, '2026-12-02', 'feature', 'open', 'When the coordinator is gone past the design''s timeout, the mesh moves authority as the design decides, with no split brain and no lost claim; Core/Mesh. Outcome: build passes; failover decision NUnit tests added (not run)', '—', 2565, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2567', 'MindAttic.Orchestrator', 2567, '2026-12-02', 'feature', 'open', 'Every dashboard shows a peer that slept, left the tailnet or crashed, its stranded CLIs and claims, and when its leases free; Wpf/TeamWallWindow.cs, Core/Sessions/TeamWall.cs. Outcome: build passes; the wall marks an unreachable peer and its claims', '—', 2566, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2568', 'MindAttic.Orchestrator', 2568, '2026-12-02', 'feature', 'open', 'Peers exchange build number and protocol; a mismatched peer is shown and kept from writes as the design decides; Gateway/GatewayApp.cs /health, Core/Mesh. Outcome: build passes; compatibility check NUnit tests added (not run)', '—', 2567, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2569', 'MindAttic.Orchestrator', 2569, '2026-12-02', 'feature', 'open', 'The commit path survives several machines committing to the same repos on main (fetch and rebase before push, push races retried) per the design''s git rules; Orchestrator side only, a mindattic-agent-standard change is its own task. Outcome: build passes; the rule is documented in the design''s git section', '—', 2568, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2570', 'MindAttic.Orchestrator', 2570, '2026-12-02', 'feature', 'open', 'Each peer publishes its per-login usage (rl-status.json state, burn since window start) to the mesh as the design decides; Gateway/GatewayApp.cs, Core/Budget. Outcome: build passes; the payload is covered by NUnit tests (not run)', '—', 2569, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2571', 'MindAttic.Orchestrator', 2571, '2026-12-02', 'feature', 'open', 'AccountPacer and Pacer.WeeklyPace gate each login on its mesh-wide burn, so its 5-hour and weekly cutoffs hold across machines; Core/Budget/AccountPacer.cs, Core/Budget/Pacer.cs. Outcome: build passes; NUnit tests for a login split across two machines added (not run)', '—', 2570, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2572', 'MindAttic.Orchestrator', 2572, '2026-12-02', 'feature', 'open', 'The dashboard shows each login''s mesh-wide usage and which machines burn it; Wpf account surfaces. Outcome: build passes; a login running on two machines shows one combined figure', '—', 2571, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2573', 'MindAttic.Orchestrator', 2573, '2026-12-02', 'feature', 'open', 'Each peer publishes free RAM, CPU and running CLIs (the existing machine probes, MemoryReclaim/memory guard) to the mesh; Core/Mesh, Gateway/GatewayApp.cs. Outcome: build passes; payload NUnit tests added (not run)', '—', 2572, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2574', 'MindAttic.Orchestrator', 2574, '2026-12-02', 'feature', 'open', 'A pure scorer ranks (machine x login) candidates for a ticket from machine and login headroom as the design specifies; new Core/Scheduling/Placement.cs. Outcome: build passes; scoring NUnit tests added (not run)', '—', 2573, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2575', 'MindAttic.Orchestrator', 2575, '2026-12-02', 'feature', 'open', 'The authority hands a claimed ticket to the chosen peer, which starts the CLI on the chosen login and holds the claim lease; Core/Scheduling, Gateway/GatewayApp.cs. Outcome: build passes; a ticket approved on the rig can start on the laptop', '—', 2574, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2576', 'MindAttic.Orchestrator', 2576, '2026-12-02', 'feature', 'open', 'The dispatch loop keeps placing approved tickets until every login reaches its threshold, never over, and resumes as headroom returns; Core/Scheduling. Outcome: build passes; loop-stop NUnit tests added (not run)', '—', 2575, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2577', 'MindAttic.Orchestrator', 2577, '2026-12-02', 'feature', 'open', 'Write docs/MESH_ACCEPTANCE.md from the design''s verification section: the owner-run two-machine check (rig and laptop) for join, interact both ways, one queue, exactly-once claims, lost peer, pacing and placement, with a dated results table the owner fills. Outcome: the checklist is committed', '—', 2576, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2578', 'MindAttic.Orchestrator', 2578, '2026-12-02', 'docs', 'closed', 'Revise docs/MESH_ARCHITECTURE.md with the owner''s answers: the ticket database (and the mesh''s claims, membership and pacing tables) moves to a shared SQL Server on a Hetzner box reached over Tailscale, read/write from every machine; all Team seats plus Ultra signed in by hand on each machine; defaults kept and tuned once it runs', 'c689c5b2', 2577, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2579', 'MindAttic.Orchestrator', 2579, '2026-12-02', 'chore', 'open', 'Host the mesh''s shared ticket/claims/org databases on the existing Gadfly server mindattic-01 (Hetzner CX33, Falkenstein, SQL Server 2025 Express already running): add the databases, bind 1433 to the Tailscale address only, a SQL login per machine, TLS, nightly + log backups pulled to the rig, documented restore', '—', 2578, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2580', 'MindAttic.Orchestrator', 2580, '2026-12-02', 'feature', 'open', 'Share the organization tables (members, organizations, org_members) on the mesh connection: the Orchestrator store opens those three on the shared MindAttic.Mesh database when a mesh config exists, local otherwise (docs/MESH_ARCHITECTURE.md a, Built so far)', '—', 2579, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2581', 'MindAttic.Orchestrator', 2581, '2026-12-02', 'feature', 'open', 'Fenced close: tickets ticket close checks mesh_claims holder+generation in one cross-database transaction with the status update, and commit-gate.py''s close check asks mesh_claims instead of ticket_work when a mesh config exists; tell a CLI whose lease was lost that its ticket moved', '—', 2580, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2582', 'MindAttic.Orchestrator', 2582, '2026-12-02', 'docs', 'open', 'Full user and operator documentation of the mesh (adding a machine with the one-click script, claims, pacing, interact, failure behaviour, shared database) in README, docs/ and the GitHub Pages site; no public IPs or secrets (public repo)', '—', 2581, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2583', 'MindAttic.Orchestrator', 2583, '2026-12-02', 'feature', 'open', 'Hundreds to thousands of NUnit tests that emulate a mesh of N Windows machines in one process: each simulated machine has its own name, config, fake clock and gateway; they share a throwaway test database, never the live MindAttic.Mesh. Covers claim races at scale, lease expiry, grace and recovered_at, stale-generation fencing, database outage and partition with fault injection, pull-before-work, keyboard handoff, cluster pacing sums at 98%/90%, join/revoke, version skew and lost peers. The owner asked for it and wants it run, with every failure fixed (2026-12-02)', '—', 2582, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2584', 'MindAttic.Orchestrator', 2584, '2026-12-02', 'feature', 'open', 'Fenced close in the Tickets CLI: with a mesh config (%APPDATA%\MindAttic\Mesh\database.json or MINDATTIC_MESH_SQLSERVER, read as MindAttic.Orchestrator Mesh/MeshConfig.cs does), ''tickets ticket close'' runs the status update and a check of mesh_claims (MindAttic.Mesh db, same SQL Server instance: holder = this machine and generation is the newest, or no row) in one transaction across the two databases (three-part name MindAttic.Mesh.dbo.mesh_claims on the tickets store''s server connection); refused on a stale holder; no mesh config = no check. Needs CloseTree in the server store to take the check inside its transaction. Coordinate with M.TIX-T734 (perf) in DbCommands.cs/Program.cs. NUnit test: stale generation close refused.', '—', 2583, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2585', 'MindAttic.Orchestrator', 2585, '2026-12-02', 'feature', 'closed', 'commit-gate.py close check asks mesh_claims when the mesh is configured: one query (~110 ms) for holder machine + cli/session of the ticket, refuse a close when another machine (or another CLI here) holds it; fail open with a logged warning when unreachable or when no SQL driver is available (pyodbc is not guaranteed; consider shelling to ''orchestrator'' for the check). Deploy through install-hooks.ps1 / Orchestrator''s hook ownership (project_hook_ownership).', 'bcf67261', 2584, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2586', 'MindAttic.Orchestrator', 2586, '2026-12-02', 'feature', 'open', 'data/orchestrator.db commit and data/orchestrator.sql dump hold only the shared tables (members, organizations, org_members, mesh membership) in a mesh; per-machine tables no longer committed (docs/MESH_ARCHITECTURE.md f, Many machines on main). After M.ORCH-T2580.', '—', 2585, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2587', 'MindAttic.Orchestrator', 2587, '2026-12-02', 'feature', 'open', 'Ask MindAttic.Tickets for a ticket: tickets db sync takes the same mesh dump_commit lease (MeshLeases.DumpCommitKey(''MindAttic.Tickets''), mesh_claims in MindAttic.Mesh) before staging Tickets.db; peers without it never stage it.', '—', 2586, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T1', 'MindAttic.Orchestrator.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T2', 'MindAttic.Orchestrator.SIDEBAR', 2, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.The_org_login_toolbar_is_the_Logins_dialogs_body — Assert.That(code, Does.Not.Contain("SettingsModal").And.Not.Contain("SizeSettings")) Expected: not String containing "SettingsModal" and not containing "SizeSettings" But was: "using System.Collections.Specialized; using System.Runtime.InteropServices; using System.Windows; using System.Windows.A... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T3', 'MindAttic.Orchestrator.SIDEBAR', 3, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.LibraryOnlyXamlTests.Every_xaml_element_is_a_library_control_or_library_styled — Assert.That(Violations(files), Is.Empty) Expected: <empty> But was: < "MainWindow.xaml:33 <Style>: a style with a template or resources of its own", "MainWindow.xaml:42 <ControlTemplate>: neither a library control nor library-styled", "MainWindow.xaml:43 <Border>: Background="{TemplateBinding Bac... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 2, NULL);
@@ -16827,6 +16885,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T731', 'MindAttic.Tickets', 731, '2026-12-02', 'chore', 'closed', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', 'children done', 730, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T732', 'MindAttic.Tickets', 732, '2026-12-02', 'fix', 'closed', 'Locate and fix the Assign to... submenu''s ''Assign to the global login (N tasks)'' entry: extensive grep across src/MindAttic.Tickets.Desktop found only one ''Assign to...'' menu item (RoadmapWindow.xaml.cs Row_ContextMenuOpening, line 65), which is a single leaf item opening an email-prompt dialog, not a per-member submenu listing Amy/Erin/Jordan/Ultra/API key with task counts. The literal phrase ''the global login'' and ''Assign to {alias}'' per-member menu building code do not exist anywhere in this repo''s src/ or docs/ (only in Tickets.sql/USER_STORIES.md/SPEC.md ticket text). Next agent should either (a) run the Desktop app and reproduce the right-click on the Epics board to find the actual control/window rendering this submenu (it may be built from a shared MindAttic.Components.Wpf control, or constructed at runtime from OrchestratorState''s members table in a file not yet grepped), or (b) confirm with the reporter which window/view shows it.', '—', 731, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T733', 'MindAttic.Tickets', 733, '2026-12-02', 'fix', 'closed', 'Decide whether RoadmapWindow''s Assign to... still needs the old fixed per-member submenu (Amy/Erin/Jordan/global login/Ultra/API key, each with a task count), given M.TIX-T541/T614 (2026-11-30) replaced it with a free-text email-prompt dialog that has no generic-label bug; if still wanted, build it as a new feature (M.TIX-T732 investigation note has full context)', 'b472720', 732, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T734', 'MindAttic.Tickets', 734, '2026-12-02', 'fix', 'closed', 'Every tickets command against the shared server on mindattic-01 (110 ms away over Tailscale) takes 5-10 s (show 6.9 s, note 10.5 s, 2026-12-02): cut round trips per command - batch the SQLite mirror refresh and the reads into one or a few round trips, reuse one connection, so a command costs about 1 s at 110 ms', '146cffb', 733, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T735', 'MindAttic.Tickets', 735, '2026-12-02', 'chore', 'closed', 'Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong', 'children done', 734, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -210142,6 +210202,691 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205720, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205721, 'MAT-T526', '2026-12-02T21:30:56Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205722, 'MAT-T526', '2026-12-02T21:34:04Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205723, 'MAT-T526', '2026-12-02T21:34:04Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205724, 'M.LEGN-T26', '2026-12-02T21:50:16Z', 'working', 'ryandebraal@gmail.com (e2e68c6a-8b43-40e6-8687-149916e97efd)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205725, 'M.ORCH-T2538', '2026-12-02T21:52:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205726, 'M.ORCH-T2538', '2026-12-02T21:52:51Z', 'name', NULL, 'Headless daemon on Linux');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205727, 'M.ORCH-T2538', '2026-12-02T21:52:51Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205728, 'M.ORCH-T2538', '2026-12-02T21:52:51Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205729, 'M.ORCH-T2538', '2026-12-02T21:52:52Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205730, 'MAT-T527', '2026-12-02T21:59:36Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205731, 'MAT-T527', '2026-12-02T21:59:36Z', 'name', NULL, 'Spare laptop as Orchestrator host');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205732, 'MAT-T527', '2026-12-02T21:59:37Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205733, 'MAT-T527', '2026-12-02T21:59:37Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205734, 'MAT-T527', '2026-12-02T21:59:38Z', 'link', NULL, 'part-of MAT-T505');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205735, 'MAT-T505', '2026-12-02T21:59:38Z', 'link', NULL, 'MAT-T527 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205736, 'MAT-T527', '2026-12-02T21:59:38Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205737, 'MAT-T527', '2026-12-02T21:59:41Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205738, 'MAT-T528', '2026-12-02T22:02:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205739, 'MAT-T528', '2026-12-02T22:02:44Z', 'name', NULL, 'Spare-laptop host plan doc');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205740, 'MAT-T528', '2026-12-02T22:02:44Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205741, 'MAT-T528', '2026-12-02T22:02:45Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205742, 'MAT-T528', '2026-12-02T22:02:45Z', 'link', NULL, 'part-of MAT-T505');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205743, 'MAT-T505', '2026-12-02T22:02:46Z', 'link', NULL, 'MAT-T528 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205744, 'MAT-T528', '2026-12-02T22:02:46Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205745, 'MAT-T528', '2026-12-02T22:02:46Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205746, 'MAT-T528', '2026-12-02T22:03:38Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205747, 'MAT-T528', '2026-12-02T22:03:38Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205748, 'MAT-T529', '2026-12-02T22:08:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205749, 'MAT-T529', '2026-12-02T22:08:29Z', 'name', NULL, 'Finalize second-computer host plan');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205750, 'MAT-T529', '2026-12-02T22:08:29Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205751, 'MAT-T529', '2026-12-02T22:08:29Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205752, 'MAT-T529', '2026-12-02T22:08:30Z', 'link', NULL, 'part-of MAT-T505');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205753, 'MAT-T505', '2026-12-02T22:08:30Z', 'link', NULL, 'MAT-T529 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205754, 'MAT-T529', '2026-12-02T22:08:30Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205755, 'MAT-T529', '2026-12-02T22:08:31Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205756, 'MAT-T529', '2026-12-02T22:08:39Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205757, 'MAT-T529', '2026-12-02T22:09:10Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205758, 'MAT-T529', '2026-12-02T22:09:10Z', 'closedBy', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205759, 'MAT-T529', '2026-12-02T22:10:03Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205760, 'MAT-T527', '2026-12-02T22:13:25Z', 'status', 'open', 'wont-do');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205761, 'MAT-T527', '2026-12-02T22:13:25Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205762, 'MAT-T530', '2026-12-02T22:13:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205763, 'MAT-T530', '2026-12-02T22:13:44Z', 'name', NULL, 'Add the laptop as a gateway remote');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205764, 'MAT-T530', '2026-12-02T22:13:44Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205765, 'MAT-T530', '2026-12-02T22:13:44Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205766, 'MAT-T530', '2026-12-02T22:13:45Z', 'link', NULL, 'part-of MAT-T505');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205767, 'MAT-T505', '2026-12-02T22:13:45Z', 'link', NULL, 'MAT-T530 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205768, 'MAT-T530', '2026-12-02T22:13:45Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205769, 'MAT-T530', '2026-12-02T22:13:45Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205770, 'M.ORCH-T2539', '2026-12-02T22:13:46Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205771, 'M.ORCH-T2539', '2026-12-02T22:13:46Z', 'name', NULL, 'Interact with a remote Team Wall tile, not just watch');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205772, 'M.ORCH-T2539', '2026-12-02T22:13:46Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205773, 'M.ORCH-T2539', '2026-12-02T22:13:47Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205774, 'M.ORCH-T2539', '2026-12-02T22:13:47Z', 'link', NULL, 'part-of MAT-T505');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205775, 'MAT-T505', '2026-12-02T22:13:48Z', 'link', NULL, 'M.ORCH-T2539 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205776, 'M.ORCH-T2539', '2026-12-02T22:13:48Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205777, 'MAT-T530', '2026-12-02T22:13:56Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205778, 'M.ORCH-T2539', '2026-12-02T22:13:57Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205779, 'M.ORCH-T2539', '2026-12-02T22:14:58Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205780, 'MAT-T530', '2026-12-02T22:14:58Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205781, 'PRS-T1475', '2026-12-02T22:28:46Z', 'working', 'ryandebraal@gmail.com (1e099152-d7c9-4c90-a86e-13a88e2c3f65)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205782, 'M.ORCH-T2540', '2026-12-02T22:44:20Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205783, 'M.ORCH-T2540', '2026-12-02T22:44:20Z', 'name', NULL, 'Orchestrator mesh: every machine a peer');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205784, 'M.ORCH-T2540', '2026-12-02T22:44:20Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205785, 'M.ORCH-T2540', '2026-12-02T22:44:20Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205786, 'M.ORCH-T2540', '2026-12-02T22:44:20Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205787, 'M.ORCH-T2540', '2026-12-02T22:44:25Z', 'link', NULL, 'part-of MAT-T505');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205788, 'MAT-T505', '2026-12-02T22:44:25Z', 'link', NULL, 'M.ORCH-T2540 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205789, 'M.ORCH-T2540', '2026-12-02T22:44:26Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205790, 'M.ORCH-T2541', '2026-12-02T22:44:47Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205791, 'M.ORCH-T2541', '2026-12-02T22:44:47Z', 'name', NULL, 'Mesh architecture decided');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205792, 'M.ORCH-T2541', '2026-12-02T22:44:47Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205793, 'M.ORCH-T2541', '2026-12-02T22:44:48Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205794, 'M.ORCH-T2541', '2026-12-02T22:44:48Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205795, 'M.ORCH-T2540', '2026-12-02T22:44:48Z', 'link', NULL, 'M.ORCH-T2541 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205796, 'M.ORCH-T2541', '2026-12-02T22:44:49Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205797, 'M.ORCH-T2541', '2026-12-02T22:44:50Z', 'priority', '1000', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205798, 'M.ORCH-T2542', '2026-12-02T22:44:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205799, 'M.ORCH-T2542', '2026-12-02T22:44:51Z', 'name', NULL, 'Signed-off mesh ADR');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205800, 'M.ORCH-T2542', '2026-12-02T22:44:51Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205801, 'M.ORCH-T2542', '2026-12-02T22:44:51Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205802, 'M.ORCH-T2542', '2026-12-02T22:44:52Z', 'link', NULL, 'part-of M.ORCH-T2541');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205803, 'M.ORCH-T2541', '2026-12-02T22:44:52Z', 'link', NULL, 'M.ORCH-T2542 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205804, 'M.ORCH-T2542', '2026-12-02T22:44:52Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205805, 'M.ORCH-T2543', '2026-12-02T22:44:53Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205806, 'M.ORCH-T2543', '2026-12-02T22:44:53Z', 'name', NULL, 'Write MESH_ARCHITECTURE.md');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205807, 'M.ORCH-T2543', '2026-12-02T22:44:54Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205808, 'M.ORCH-T2543', '2026-12-02T22:44:54Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205809, 'M.ORCH-T2543', '2026-12-02T22:44:54Z', 'link', NULL, 'part-of M.ORCH-T2542');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205810, 'M.ORCH-T2542', '2026-12-02T22:44:55Z', 'link', NULL, 'M.ORCH-T2543 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205811, 'M.ORCH-T2543', '2026-12-02T22:44:55Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205812, 'M.ORCH-T2543', '2026-12-02T22:44:55Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205813, 'M.ORCH-T2539', '2026-12-02T22:45:24Z', 'link', 'part-of MAT-T505', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205814, 'MAT-T505', '2026-12-02T22:45:24Z', 'link', 'M.ORCH-T2539 part-of', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205815, 'M.ORCH-T2539', '2026-12-02T22:45:25Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205816, 'M.ORCH-T2540', '2026-12-02T22:45:26Z', 'link', NULL, 'M.ORCH-T2539 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205817, 'M.ORCH-T2539', '2026-12-02T22:45:26Z', 'priority', '1000', '1080');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205818, 'M.ORCH-T2539', '2026-12-02T22:45:27Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205819, 'M.ORCH-T2543', '2026-12-02T22:45:28Z', 'link', NULL, 'M.ORCH-T2539 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205820, 'M.ORCH-T2544', '2026-12-02T22:45:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205821, 'M.ORCH-T2544', '2026-12-02T22:45:41Z', 'name', NULL, 'Type into a peer''s CLI');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205822, 'M.ORCH-T2544', '2026-12-02T22:45:41Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205823, 'M.ORCH-T2544', '2026-12-02T22:45:42Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205824, 'M.ORCH-T2544', '2026-12-02T22:45:42Z', 'link', NULL, 'part-of M.ORCH-T2539');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205825, 'M.ORCH-T2539', '2026-12-02T22:45:42Z', 'link', NULL, 'M.ORCH-T2544 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205826, 'M.ORCH-T2544', '2026-12-02T22:45:42Z', 'priority', '0', '1080');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205827, 'M.ORCH-T2544', '2026-12-02T22:45:44Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205828, 'M.ORCH-T2543', '2026-12-02T22:45:44Z', 'link', NULL, 'M.ORCH-T2544 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205829, 'M.ORCH-T2545', '2026-12-02T22:45:45Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205830, 'M.ORCH-T2545', '2026-12-02T22:45:45Z', 'name', NULL, 'A machine joins with one command');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205831, 'M.ORCH-T2545', '2026-12-02T22:45:45Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205832, 'M.ORCH-T2545', '2026-12-02T22:45:45Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205833, 'M.ORCH-T2545', '2026-12-02T22:45:46Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205834, 'M.ORCH-T2540', '2026-12-02T22:45:46Z', 'link', NULL, 'M.ORCH-T2545 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205835, 'M.ORCH-T2545', '2026-12-02T22:45:46Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205836, 'M.ORCH-T2545', '2026-12-02T22:45:47Z', 'priority', '1000', '1070');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205837, 'M.ORCH-T2545', '2026-12-02T22:45:48Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205838, 'M.ORCH-T2543', '2026-12-02T22:45:48Z', 'link', NULL, 'M.ORCH-T2545 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205839, 'M.ORCH-T2546', '2026-12-02T22:45:49Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205840, 'M.ORCH-T2546', '2026-12-02T22:45:49Z', 'name', NULL, 'Plug a machine into the mesh');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205841, 'M.ORCH-T2546', '2026-12-02T22:45:49Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205842, 'M.ORCH-T2546', '2026-12-02T22:45:50Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205843, 'M.ORCH-T2546', '2026-12-02T22:45:50Z', 'link', NULL, 'part-of M.ORCH-T2545');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205844, 'M.ORCH-T2545', '2026-12-02T22:45:50Z', 'link', NULL, 'M.ORCH-T2546 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205845, 'M.ORCH-T2546', '2026-12-02T22:45:51Z', 'priority', '0', '1070');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205846, 'M.ORCH-T2546', '2026-12-02T22:45:52Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205847, 'M.ORCH-T2543', '2026-12-02T22:45:52Z', 'link', NULL, 'M.ORCH-T2546 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205848, 'M.ORCH-T2547', '2026-12-02T22:45:53Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205849, 'M.ORCH-T2547', '2026-12-02T22:45:53Z', 'name', NULL, 'One authority for tickets and claims');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205850, 'M.ORCH-T2547', '2026-12-02T22:45:54Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205851, 'M.ORCH-T2547', '2026-12-02T22:45:54Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205852, 'M.ORCH-T2547', '2026-12-02T22:45:54Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205853, 'M.ORCH-T2540', '2026-12-02T22:45:55Z', 'link', NULL, 'M.ORCH-T2547 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205854, 'M.ORCH-T2547', '2026-12-02T22:45:55Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205855, 'M.ORCH-T2547', '2026-12-02T22:45:56Z', 'priority', '1000', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205856, 'M.ORCH-T2547', '2026-12-02T22:45:57Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205857, 'M.ORCH-T2543', '2026-12-02T22:45:57Z', 'link', NULL, 'M.ORCH-T2547 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205858, 'M.ORCH-T2548', '2026-12-02T22:45:58Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205859, 'M.ORCH-T2548', '2026-12-02T22:45:58Z', 'name', NULL, 'Exactly-once claims across machines');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205860, 'M.ORCH-T2548', '2026-12-02T22:45:59Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205861, 'M.ORCH-T2548', '2026-12-02T22:45:59Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205862, 'M.ORCH-T2548', '2026-12-02T22:46:00Z', 'link', NULL, 'part-of M.ORCH-T2547');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205863, 'M.ORCH-T2547', '2026-12-02T22:46:00Z', 'link', NULL, 'M.ORCH-T2548 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205864, 'M.ORCH-T2548', '2026-12-02T22:46:00Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205865, 'M.ORCH-T2548', '2026-12-02T22:46:02Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205866, 'M.ORCH-T2543', '2026-12-02T22:46:02Z', 'link', NULL, 'M.ORCH-T2548 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205867, 'M.ORCH-T2549', '2026-12-02T22:46:03Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205868, 'M.ORCH-T2549', '2026-12-02T22:46:03Z', 'name', NULL, 'The mesh survives a lost machine');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205869, 'M.ORCH-T2549', '2026-12-02T22:46:03Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205870, 'M.ORCH-T2549', '2026-12-02T22:46:03Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205871, 'M.ORCH-T2549', '2026-12-02T22:46:04Z', 'link', NULL, 'part-of M.ORCH-T2547');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205872, 'M.ORCH-T2547', '2026-12-02T22:46:04Z', 'link', NULL, 'M.ORCH-T2549 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205873, 'M.ORCH-T2549', '2026-12-02T22:46:04Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205874, 'M.ORCH-T2549', '2026-12-02T22:46:05Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205875, 'M.ORCH-T2543', '2026-12-02T22:46:06Z', 'link', NULL, 'M.ORCH-T2549 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205876, 'M.ORCH-T2550', '2026-12-02T22:46:07Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205877, 'M.ORCH-T2550', '2026-12-02T22:46:07Z', 'name', NULL, 'Cluster-wide pacing');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205878, 'M.ORCH-T2550', '2026-12-02T22:46:07Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205879, 'M.ORCH-T2550', '2026-12-02T22:46:07Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205880, 'M.ORCH-T2550', '2026-12-02T22:46:08Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205881, 'M.ORCH-T2540', '2026-12-02T22:46:08Z', 'link', NULL, 'M.ORCH-T2550 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205882, 'M.ORCH-T2550', '2026-12-02T22:46:08Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205883, 'M.ORCH-T2550', '2026-12-02T22:46:09Z', 'priority', '1000', '1050');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205884, 'M.ORCH-T2550', '2026-12-02T22:46:10Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205885, 'M.ORCH-T2543', '2026-12-02T22:46:10Z', 'link', NULL, 'M.ORCH-T2550 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205886, 'M.ORCH-T2551', '2026-12-02T22:46:12Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205887, 'M.ORCH-T2551', '2026-12-02T22:46:12Z', 'name', NULL, 'No login over its limits anywhere');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205888, 'M.ORCH-T2551', '2026-12-02T22:46:12Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205889, 'M.ORCH-T2551', '2026-12-02T22:46:12Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205890, 'M.ORCH-T2551', '2026-12-02T22:46:13Z', 'link', NULL, 'part-of M.ORCH-T2550');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205891, 'M.ORCH-T2550', '2026-12-02T22:46:13Z', 'link', NULL, 'M.ORCH-T2551 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205892, 'M.ORCH-T2551', '2026-12-02T22:46:13Z', 'priority', '0', '1050');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205893, 'M.ORCH-T2551', '2026-12-02T22:46:15Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205894, 'M.ORCH-T2543', '2026-12-02T22:46:15Z', 'link', NULL, 'M.ORCH-T2551 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205895, 'M.ORCH-T2552', '2026-12-02T22:46:16Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205896, 'M.ORCH-T2552', '2026-12-02T22:46:16Z', 'name', NULL, 'Best-candidate placement');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205897, 'M.ORCH-T2552', '2026-12-02T22:46:16Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205898, 'M.ORCH-T2552', '2026-12-02T22:46:16Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205899, 'M.ORCH-T2552', '2026-12-02T22:46:17Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205900, 'M.ORCH-T2540', '2026-12-02T22:46:17Z', 'link', NULL, 'M.ORCH-T2552 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205901, 'M.ORCH-T2552', '2026-12-02T22:46:17Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205902, 'M.ORCH-T2552', '2026-12-02T22:46:18Z', 'priority', '1000', '1040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205903, 'M.ORCH-T2552', '2026-12-02T22:46:19Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205904, 'M.ORCH-T2543', '2026-12-02T22:46:20Z', 'link', NULL, 'M.ORCH-T2552 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205905, 'M.ORCH-T2553', '2026-12-02T22:46:21Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205906, 'M.ORCH-T2553', '2026-12-02T22:46:21Z', 'name', NULL, 'Tickets go to the best machine and login');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205907, 'M.ORCH-T2553', '2026-12-02T22:46:21Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205908, 'M.ORCH-T2553', '2026-12-02T22:46:21Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205909, 'M.ORCH-T2553', '2026-12-02T22:46:21Z', 'link', NULL, 'part-of M.ORCH-T2552');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205910, 'M.ORCH-T2552', '2026-12-02T22:46:22Z', 'link', NULL, 'M.ORCH-T2553 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205911, 'M.ORCH-T2553', '2026-12-02T22:46:22Z', 'priority', '0', '1040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205912, 'M.ORCH-T2553', '2026-12-02T22:46:23Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205913, 'M.ORCH-T2543', '2026-12-02T22:46:23Z', 'link', NULL, 'M.ORCH-T2553 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205914, 'M.ORCH-T2554', '2026-12-02T22:46:24Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205915, 'M.ORCH-T2554', '2026-12-02T22:46:24Z', 'name', NULL, 'Two-machine acceptance');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205916, 'M.ORCH-T2554', '2026-12-02T22:46:24Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205917, 'M.ORCH-T2554', '2026-12-02T22:46:25Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205918, 'M.ORCH-T2554', '2026-12-02T22:46:25Z', 'link', NULL, 'part-of M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205919, 'M.ORCH-T2540', '2026-12-02T22:46:25Z', 'link', NULL, 'M.ORCH-T2554 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205920, 'M.ORCH-T2554', '2026-12-02T22:46:26Z', 'priority', '0', '1000');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205921, 'M.ORCH-T2554', '2026-12-02T22:46:26Z', 'priority', '1000', '1030');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205922, 'M.ORCH-T2554', '2026-12-02T22:46:27Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205923, 'M.ORCH-T2543', '2026-12-02T22:46:27Z', 'link', NULL, 'M.ORCH-T2554 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205924, 'M.ORCH-T2555', '2026-12-02T22:46:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205925, 'M.ORCH-T2555', '2026-12-02T22:46:29Z', 'name', NULL, 'Rig and laptop work as one');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205926, 'M.ORCH-T2555', '2026-12-02T22:46:29Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205927, 'M.ORCH-T2555', '2026-12-02T22:46:29Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205928, 'M.ORCH-T2555', '2026-12-02T22:46:30Z', 'link', NULL, 'part-of M.ORCH-T2554');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205929, 'M.ORCH-T2554', '2026-12-02T22:46:30Z', 'link', NULL, 'M.ORCH-T2555 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205930, 'M.ORCH-T2555', '2026-12-02T22:46:30Z', 'priority', '0', '1030');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205931, 'M.ORCH-T2555', '2026-12-02T22:46:32Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205932, 'M.ORCH-T2543', '2026-12-02T22:46:32Z', 'link', NULL, 'M.ORCH-T2555 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205933, 'M.ORCH-T2556', '2026-12-02T22:47:02Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205934, 'M.ORCH-T2556', '2026-12-02T22:47:02Z', 'name', NULL, 'Self-renewing peer link');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205935, 'M.ORCH-T2556', '2026-12-02T22:47:03Z', 'link', NULL, 'part-of M.ORCH-T2544');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205936, 'M.ORCH-T2544', '2026-12-02T22:47:03Z', 'link', NULL, 'M.ORCH-T2556 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205937, 'M.ORCH-T2556', '2026-12-02T22:47:03Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205938, 'M.ORCH-T2556', '2026-12-02T22:47:03Z', 'priority', '0', '1080');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205939, 'M.ORCH-T2557', '2026-12-02T22:47:03Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205940, 'M.ORCH-T2557', '2026-12-02T22:47:03Z', 'name', NULL, 'Interact from every wall surface');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205941, 'M.ORCH-T2557', '2026-12-02T22:47:03Z', 'link', NULL, 'part-of M.ORCH-T2544');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205942, 'M.ORCH-T2544', '2026-12-02T22:47:03Z', 'link', NULL, 'M.ORCH-T2557 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205943, 'M.ORCH-T2557', '2026-12-02T22:47:03Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205944, 'M.ORCH-T2557', '2026-12-02T22:47:03Z', 'priority', '0', '1080');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205945, 'M.ORCH-T2557', '2026-12-02T22:47:03Z', 'link', NULL, 'requires M.ORCH-T2556');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205946, 'M.ORCH-T2556', '2026-12-02T22:47:03Z', 'link', NULL, 'M.ORCH-T2557 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205947, 'M.ORCH-T2558', '2026-12-02T22:47:04Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205948, 'M.ORCH-T2558', '2026-12-02T22:47:04Z', 'name', NULL, 'Input ownership on a shared CLI');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205949, 'M.ORCH-T2558', '2026-12-02T22:47:04Z', 'link', NULL, 'part-of M.ORCH-T2544');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205950, 'M.ORCH-T2544', '2026-12-02T22:47:04Z', 'link', NULL, 'M.ORCH-T2558 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205951, 'M.ORCH-T2558', '2026-12-02T22:47:04Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205952, 'M.ORCH-T2558', '2026-12-02T22:47:04Z', 'priority', '0', '1080');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205953, 'M.ORCH-T2558', '2026-12-02T22:47:04Z', 'link', NULL, 'requires M.ORCH-T2557');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205954, 'M.ORCH-T2557', '2026-12-02T22:47:04Z', 'link', NULL, 'M.ORCH-T2558 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205955, 'M.ORCH-T2559', '2026-12-02T22:47:05Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205956, 'M.ORCH-T2559', '2026-12-02T22:47:05Z', 'name', NULL, 'Serve this machine to the mesh');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205957, 'M.ORCH-T2559', '2026-12-02T22:47:05Z', 'link', NULL, 'part-of M.ORCH-T2546');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205958, 'M.ORCH-T2546', '2026-12-02T22:47:05Z', 'link', NULL, 'M.ORCH-T2559 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205959, 'M.ORCH-T2559', '2026-12-02T22:47:05Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205960, 'M.ORCH-T2559', '2026-12-02T22:47:05Z', 'priority', '0', '1070');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205961, 'M.ORCH-T2560', '2026-12-02T22:47:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205962, 'M.ORCH-T2560', '2026-12-02T22:47:06Z', 'name', NULL, 'Join a peer both ways');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205963, 'M.ORCH-T2560', '2026-12-02T22:47:06Z', 'link', NULL, 'part-of M.ORCH-T2546');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205964, 'M.ORCH-T2546', '2026-12-02T22:47:06Z', 'link', NULL, 'M.ORCH-T2560 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205965, 'M.ORCH-T2560', '2026-12-02T22:47:06Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205966, 'M.ORCH-T2560', '2026-12-02T22:47:06Z', 'priority', '0', '1070');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205967, 'M.ORCH-T2560', '2026-12-02T22:47:06Z', 'link', NULL, 'requires M.ORCH-T2559');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205968, 'M.ORCH-T2559', '2026-12-02T22:47:06Z', 'link', NULL, 'M.ORCH-T2560 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205969, 'M.ORCH-T2561', '2026-12-02T22:47:06Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205970, 'M.ORCH-T2561', '2026-12-02T22:47:06Z', 'name', NULL, 'Find peers on the tailnet');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205971, 'M.ORCH-T2561', '2026-12-02T22:47:07Z', 'link', NULL, 'part-of M.ORCH-T2546');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205972, 'M.ORCH-T2546', '2026-12-02T22:47:07Z', 'link', NULL, 'M.ORCH-T2561 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205973, 'M.ORCH-T2561', '2026-12-02T22:47:07Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205974, 'M.ORCH-T2561', '2026-12-02T22:47:07Z', 'priority', '0', '1070');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205975, 'M.ORCH-T2561', '2026-12-02T22:47:07Z', 'link', NULL, 'requires M.ORCH-T2560');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205976, 'M.ORCH-T2560', '2026-12-02T22:47:07Z', 'link', NULL, 'M.ORCH-T2561 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205977, 'M.ORCH-T2562', '2026-12-02T22:47:08Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205978, 'M.ORCH-T2562', '2026-12-02T22:47:08Z', 'name', NULL, 'Confirm per-machine logins');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205979, 'M.ORCH-T2562', '2026-12-02T22:47:08Z', 'link', NULL, 'part-of M.ORCH-T2546');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205980, 'M.ORCH-T2546', '2026-12-02T22:47:08Z', 'link', NULL, 'M.ORCH-T2562 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205981, 'M.ORCH-T2562', '2026-12-02T22:47:08Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205982, 'M.ORCH-T2562', '2026-12-02T22:47:08Z', 'priority', '0', '1070');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205983, 'M.ORCH-T2563', '2026-12-02T22:47:09Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205984, 'M.ORCH-T2563', '2026-12-02T22:47:09Z', 'name', NULL, 'Mesh membership record');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205985, 'M.ORCH-T2563', '2026-12-02T22:47:10Z', 'link', NULL, 'part-of M.ORCH-T2548');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205986, 'M.ORCH-T2548', '2026-12-02T22:47:10Z', 'link', NULL, 'M.ORCH-T2563 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205987, 'M.ORCH-T2563', '2026-12-02T22:47:10Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205988, 'M.ORCH-T2563', '2026-12-02T22:47:10Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205989, 'M.ORCH-T2564', '2026-12-02T22:47:10Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205990, 'M.ORCH-T2564', '2026-12-02T22:47:10Z', 'name', NULL, 'Tickets reach the authority');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205991, 'M.ORCH-T2564', '2026-12-02T22:47:11Z', 'link', NULL, 'part-of M.ORCH-T2548');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205992, 'M.ORCH-T2548', '2026-12-02T22:47:11Z', 'link', NULL, 'M.ORCH-T2564 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205993, 'M.ORCH-T2564', '2026-12-02T22:47:11Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205994, 'M.ORCH-T2564', '2026-12-02T22:47:11Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205995, 'M.ORCH-T2564', '2026-12-02T22:47:11Z', 'link', NULL, 'requires M.ORCH-T2563');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205996, 'M.ORCH-T2563', '2026-12-02T22:47:11Z', 'link', NULL, 'M.ORCH-T2564 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205997, 'M.ORCH-T2565', '2026-12-02T22:47:11Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205998, 'M.ORCH-T2565', '2026-12-02T22:47:11Z', 'name', NULL, 'Claim leases across machines');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (205999, 'M.ORCH-T2565', '2026-12-02T22:47:12Z', 'link', NULL, 'part-of M.ORCH-T2548');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206000, 'M.ORCH-T2548', '2026-12-02T22:47:12Z', 'link', NULL, 'M.ORCH-T2565 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206001, 'M.ORCH-T2565', '2026-12-02T22:47:12Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206002, 'M.ORCH-T2565', '2026-12-02T22:47:12Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206003, 'M.ORCH-T2565', '2026-12-02T22:47:12Z', 'link', NULL, 'requires M.ORCH-T2564');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206004, 'M.ORCH-T2564', '2026-12-02T22:47:12Z', 'link', NULL, 'M.ORCH-T2565 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206005, 'M.ORCH-T2566', '2026-12-02T22:47:13Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206006, 'M.ORCH-T2566', '2026-12-02T22:47:13Z', 'name', NULL, 'Authority failover');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206007, 'M.ORCH-T2566', '2026-12-02T22:47:13Z', 'link', NULL, 'part-of M.ORCH-T2549');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206008, 'M.ORCH-T2549', '2026-12-02T22:47:13Z', 'link', NULL, 'M.ORCH-T2566 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206009, 'M.ORCH-T2566', '2026-12-02T22:47:13Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206010, 'M.ORCH-T2566', '2026-12-02T22:47:13Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206011, 'M.ORCH-T2567', '2026-12-02T22:47:13Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206012, 'M.ORCH-T2567', '2026-12-02T22:47:13Z', 'name', NULL, 'Lost peer on every dashboard');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206013, 'M.ORCH-T2567', '2026-12-02T22:47:14Z', 'link', NULL, 'part-of M.ORCH-T2549');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206014, 'M.ORCH-T2549', '2026-12-02T22:47:14Z', 'link', NULL, 'M.ORCH-T2567 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206015, 'M.ORCH-T2567', '2026-12-02T22:47:14Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206016, 'M.ORCH-T2567', '2026-12-02T22:47:14Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206017, 'M.ORCH-T2568', '2026-12-02T22:47:14Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206018, 'M.ORCH-T2568', '2026-12-02T22:47:14Z', 'name', NULL, 'Version skew guard');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206019, 'M.ORCH-T2568', '2026-12-02T22:47:14Z', 'link', NULL, 'part-of M.ORCH-T2549');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206020, 'M.ORCH-T2549', '2026-12-02T22:47:14Z', 'link', NULL, 'M.ORCH-T2568 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206021, 'M.ORCH-T2568', '2026-12-02T22:47:14Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206022, 'M.ORCH-T2568', '2026-12-02T22:47:14Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206023, 'M.ORCH-T2569', '2026-12-02T22:47:15Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206024, 'M.ORCH-T2569', '2026-12-02T22:47:15Z', 'name', NULL, 'Many machines on main');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206025, 'M.ORCH-T2569', '2026-12-02T22:47:15Z', 'link', NULL, 'part-of M.ORCH-T2549');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206026, 'M.ORCH-T2549', '2026-12-02T22:47:15Z', 'link', NULL, 'M.ORCH-T2569 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206027, 'M.ORCH-T2569', '2026-12-02T22:47:15Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206028, 'M.ORCH-T2569', '2026-12-02T22:47:15Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206029, 'M.ORCH-T2570', '2026-12-02T22:47:16Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206030, 'M.ORCH-T2570', '2026-12-02T22:47:16Z', 'name', NULL, 'Publish login burn');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206031, 'M.ORCH-T2570', '2026-12-02T22:47:17Z', 'link', NULL, 'part-of M.ORCH-T2551');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206032, 'M.ORCH-T2551', '2026-12-02T22:47:17Z', 'link', NULL, 'M.ORCH-T2570 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206033, 'M.ORCH-T2570', '2026-12-02T22:47:17Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206034, 'M.ORCH-T2570', '2026-12-02T22:47:17Z', 'priority', '0', '1050');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206035, 'M.ORCH-T2571', '2026-12-02T22:47:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206036, 'M.ORCH-T2571', '2026-12-02T22:47:17Z', 'name', NULL, 'Pace on cluster burn');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206037, 'M.ORCH-T2571', '2026-12-02T22:47:18Z', 'link', NULL, 'part-of M.ORCH-T2551');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206038, 'M.ORCH-T2551', '2026-12-02T22:47:18Z', 'link', NULL, 'M.ORCH-T2571 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206039, 'M.ORCH-T2571', '2026-12-02T22:47:18Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206040, 'M.ORCH-T2571', '2026-12-02T22:47:18Z', 'priority', '0', '1050');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206041, 'M.ORCH-T2571', '2026-12-02T22:47:18Z', 'link', NULL, 'requires M.ORCH-T2570');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206042, 'M.ORCH-T2570', '2026-12-02T22:47:18Z', 'link', NULL, 'M.ORCH-T2571 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206043, 'M.ORCH-T2572', '2026-12-02T22:47:18Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206044, 'M.ORCH-T2572', '2026-12-02T22:47:18Z', 'name', NULL, 'Show cluster usage');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206045, 'M.ORCH-T2572', '2026-12-02T22:47:18Z', 'link', NULL, 'part-of M.ORCH-T2551');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206046, 'M.ORCH-T2551', '2026-12-02T22:47:18Z', 'link', NULL, 'M.ORCH-T2572 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206047, 'M.ORCH-T2572', '2026-12-02T22:47:18Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206048, 'M.ORCH-T2572', '2026-12-02T22:47:18Z', 'priority', '0', '1050');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206049, 'M.ORCH-T2572', '2026-12-02T22:47:19Z', 'link', NULL, 'requires M.ORCH-T2571');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206050, 'M.ORCH-T2571', '2026-12-02T22:47:19Z', 'link', NULL, 'M.ORCH-T2572 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206051, 'M.ORCH-T2573', '2026-12-02T22:47:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206052, 'M.ORCH-T2573', '2026-12-02T22:47:19Z', 'name', NULL, 'Publish machine headroom');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206053, 'M.ORCH-T2573', '2026-12-02T22:47:20Z', 'link', NULL, 'part-of M.ORCH-T2553');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206054, 'M.ORCH-T2553', '2026-12-02T22:47:20Z', 'link', NULL, 'M.ORCH-T2573 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206055, 'M.ORCH-T2573', '2026-12-02T22:47:20Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206056, 'M.ORCH-T2573', '2026-12-02T22:47:20Z', 'priority', '0', '1040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206057, 'M.ORCH-T2574', '2026-12-02T22:47:20Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206058, 'M.ORCH-T2574', '2026-12-02T22:47:20Z', 'name', NULL, 'Placement scorer');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206059, 'M.ORCH-T2574', '2026-12-02T22:47:20Z', 'link', NULL, 'part-of M.ORCH-T2553');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206060, 'M.ORCH-T2553', '2026-12-02T22:47:20Z', 'link', NULL, 'M.ORCH-T2574 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206061, 'M.ORCH-T2574', '2026-12-02T22:47:20Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206062, 'M.ORCH-T2574', '2026-12-02T22:47:20Z', 'priority', '0', '1040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206063, 'M.ORCH-T2574', '2026-12-02T22:47:21Z', 'link', NULL, 'requires M.ORCH-T2573');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206064, 'M.ORCH-T2573', '2026-12-02T22:47:21Z', 'link', NULL, 'M.ORCH-T2574 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206065, 'M.ORCH-T2575', '2026-12-02T22:47:21Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206066, 'M.ORCH-T2575', '2026-12-02T22:47:21Z', 'name', NULL, 'Dispatch to the chosen peer');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206067, 'M.ORCH-T2575', '2026-12-02T22:47:21Z', 'link', NULL, 'part-of M.ORCH-T2553');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206068, 'M.ORCH-T2553', '2026-12-02T22:47:21Z', 'link', NULL, 'M.ORCH-T2575 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206069, 'M.ORCH-T2575', '2026-12-02T22:47:21Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206070, 'M.ORCH-T2575', '2026-12-02T22:47:21Z', 'priority', '0', '1040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206071, 'M.ORCH-T2575', '2026-12-02T22:47:21Z', 'link', NULL, 'requires M.ORCH-T2574');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206072, 'M.ORCH-T2574', '2026-12-02T22:47:21Z', 'link', NULL, 'M.ORCH-T2575 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206073, 'M.ORCH-T2576', '2026-12-02T22:47:22Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206074, 'M.ORCH-T2576', '2026-12-02T22:47:22Z', 'name', NULL, 'Work until thresholds');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206075, 'M.ORCH-T2576', '2026-12-02T22:47:22Z', 'link', NULL, 'part-of M.ORCH-T2553');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206076, 'M.ORCH-T2553', '2026-12-02T22:47:22Z', 'link', NULL, 'M.ORCH-T2576 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206077, 'M.ORCH-T2576', '2026-12-02T22:47:22Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206078, 'M.ORCH-T2576', '2026-12-02T22:47:22Z', 'priority', '0', '1040');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206079, 'M.ORCH-T2576', '2026-12-02T22:47:22Z', 'link', NULL, 'requires M.ORCH-T2575');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206080, 'M.ORCH-T2575', '2026-12-02T22:47:22Z', 'link', NULL, 'M.ORCH-T2576 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206081, 'M.ORCH-T2577', '2026-12-02T22:47:23Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206082, 'M.ORCH-T2577', '2026-12-02T22:47:23Z', 'name', NULL, 'Mesh acceptance checklist');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206083, 'M.ORCH-T2577', '2026-12-02T22:47:24Z', 'link', NULL, 'part-of M.ORCH-T2555');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206084, 'M.ORCH-T2555', '2026-12-02T22:47:24Z', 'link', NULL, 'M.ORCH-T2577 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206085, 'M.ORCH-T2577', '2026-12-02T22:47:24Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206086, 'M.ORCH-T2577', '2026-12-02T22:47:24Z', 'priority', '0', '1030');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206087, 'M.ORCH-T2556', '2026-12-02T22:47:34Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206088, 'M.ORCH-T2543', '2026-12-02T22:47:34Z', 'link', NULL, 'M.ORCH-T2556 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206089, 'M.ORCH-T2557', '2026-12-02T22:47:35Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206090, 'M.ORCH-T2543', '2026-12-02T22:47:35Z', 'link', NULL, 'M.ORCH-T2557 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206091, 'M.ORCH-T2558', '2026-12-02T22:47:37Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206092, 'M.ORCH-T2543', '2026-12-02T22:47:37Z', 'link', NULL, 'M.ORCH-T2558 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206093, 'M.ORCH-T2559', '2026-12-02T22:47:38Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206094, 'M.ORCH-T2543', '2026-12-02T22:47:38Z', 'link', NULL, 'M.ORCH-T2559 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206095, 'M.ORCH-T2560', '2026-12-02T22:47:40Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206096, 'M.ORCH-T2543', '2026-12-02T22:47:40Z', 'link', NULL, 'M.ORCH-T2560 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206097, 'M.ORCH-T2561', '2026-12-02T22:47:42Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206098, 'M.ORCH-T2543', '2026-12-02T22:47:42Z', 'link', NULL, 'M.ORCH-T2561 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206099, 'M.ORCH-T2563', '2026-12-02T22:47:44Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206100, 'M.ORCH-T2543', '2026-12-02T22:47:44Z', 'link', NULL, 'M.ORCH-T2563 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206101, 'M.ORCH-T2564', '2026-12-02T22:47:46Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206102, 'M.ORCH-T2543', '2026-12-02T22:47:47Z', 'link', NULL, 'M.ORCH-T2564 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206103, 'M.ORCH-T2565', '2026-12-02T22:47:49Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206104, 'M.ORCH-T2543', '2026-12-02T22:47:49Z', 'link', NULL, 'M.ORCH-T2565 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206105, 'M.ORCH-T2566', '2026-12-02T22:47:50Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206106, 'M.ORCH-T2543', '2026-12-02T22:47:50Z', 'link', NULL, 'M.ORCH-T2566 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206107, 'M.ORCH-T2567', '2026-12-02T22:47:53Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206108, 'M.ORCH-T2543', '2026-12-02T22:47:53Z', 'link', NULL, 'M.ORCH-T2567 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206109, 'M.ORCH-T2568', '2026-12-02T22:47:55Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206110, 'M.ORCH-T2543', '2026-12-02T22:47:55Z', 'link', NULL, 'M.ORCH-T2568 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206111, 'M.ORCH-T2569', '2026-12-02T22:47:56Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206112, 'M.ORCH-T2543', '2026-12-02T22:47:57Z', 'link', NULL, 'M.ORCH-T2569 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206113, 'M.ORCH-T2570', '2026-12-02T22:47:58Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206114, 'M.ORCH-T2543', '2026-12-02T22:47:58Z', 'link', NULL, 'M.ORCH-T2570 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206115, 'M.ORCH-T2571', '2026-12-02T22:47:59Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206116, 'M.ORCH-T2543', '2026-12-02T22:47:59Z', 'link', NULL, 'M.ORCH-T2571 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206117, 'M.ORCH-T2572', '2026-12-02T22:48:02Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206118, 'M.ORCH-T2543', '2026-12-02T22:48:02Z', 'link', NULL, 'M.ORCH-T2572 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206119, 'M.ORCH-T2573', '2026-12-02T22:48:03Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206120, 'M.ORCH-T2543', '2026-12-02T22:48:03Z', 'link', NULL, 'M.ORCH-T2573 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206121, 'M.ORCH-T2574', '2026-12-02T22:48:05Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206122, 'M.ORCH-T2543', '2026-12-02T22:48:05Z', 'link', NULL, 'M.ORCH-T2574 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206123, 'M.ORCH-T2575', '2026-12-02T22:48:06Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206124, 'M.ORCH-T2543', '2026-12-02T22:48:06Z', 'link', NULL, 'M.ORCH-T2575 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206125, 'M.ORCH-T2576', '2026-12-02T22:48:08Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206126, 'M.ORCH-T2543', '2026-12-02T22:48:08Z', 'link', NULL, 'M.ORCH-T2576 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206127, 'M.ORCH-T2577', '2026-12-02T22:48:10Z', 'link', NULL, 'requires M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206128, 'M.ORCH-T2543', '2026-12-02T22:48:10Z', 'link', NULL, 'M.ORCH-T2577 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206129, 'M.ORCH-T2559', '2026-12-02T22:48:11Z', 'link', NULL, 'requires M.ORCH-T2556');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206130, 'M.ORCH-T2556', '2026-12-02T22:48:11Z', 'link', NULL, 'M.ORCH-T2559 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206131, 'M.ORCH-T2560', '2026-12-02T22:48:13Z', 'link', NULL, 'requires M.ORCH-T2556');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206132, 'M.ORCH-T2556', '2026-12-02T22:48:13Z', 'link', NULL, 'M.ORCH-T2560 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206133, 'M.ORCH-T2566', '2026-12-02T22:48:14Z', 'link', NULL, 'requires M.ORCH-T2565');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206134, 'M.ORCH-T2565', '2026-12-02T22:48:15Z', 'link', NULL, 'M.ORCH-T2566 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206135, 'M.ORCH-T2567', '2026-12-02T22:48:16Z', 'link', NULL, 'requires M.ORCH-T2565');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206136, 'M.ORCH-T2565', '2026-12-02T22:48:16Z', 'link', NULL, 'M.ORCH-T2567 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206137, 'M.ORCH-T2568', '2026-12-02T22:48:18Z', 'link', NULL, 'requires M.ORCH-T2563');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206138, 'M.ORCH-T2563', '2026-12-02T22:48:18Z', 'link', NULL, 'M.ORCH-T2568 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206139, 'M.ORCH-T2570', '2026-12-02T22:48:19Z', 'link', NULL, 'requires M.ORCH-T2563');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206140, 'M.ORCH-T2563', '2026-12-02T22:48:19Z', 'link', NULL, 'M.ORCH-T2570 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206141, 'M.ORCH-T2573', '2026-12-02T22:48:21Z', 'link', NULL, 'requires M.ORCH-T2563');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206142, 'M.ORCH-T2563', '2026-12-02T22:48:21Z', 'link', NULL, 'M.ORCH-T2573 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206143, 'M.ORCH-T2575', '2026-12-02T22:48:22Z', 'link', NULL, 'requires M.ORCH-T2565');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206144, 'M.ORCH-T2565', '2026-12-02T22:48:23Z', 'link', NULL, 'M.ORCH-T2575 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206145, 'M.ORCH-T2576', '2026-12-02T22:48:24Z', 'link', NULL, 'requires M.ORCH-T2571');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206146, 'M.ORCH-T2571', '2026-12-02T22:48:24Z', 'link', NULL, 'M.ORCH-T2576 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206147, 'MAT-T530', '2026-12-02T22:48:27Z', 'link', NULL, 'related M.ORCH-T2540');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206148, 'M.ORCH-T2540', '2026-12-02T22:48:27Z', 'link', NULL, 'MAT-T530 related');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206149, 'M.ORCH-T2556', '2026-12-02T22:49:55Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206150, 'M.ORCH-T2557', '2026-12-02T22:49:55Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206151, 'M.ORCH-T2558', '2026-12-02T22:49:56Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206152, 'M.ORCH-T2559', '2026-12-02T22:49:57Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206153, 'M.ORCH-T2560', '2026-12-02T22:49:57Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206154, 'M.ORCH-T2561', '2026-12-02T22:49:58Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206155, 'M.ORCH-T2562', '2026-12-02T22:49:59Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206156, 'M.ORCH-T2563', '2026-12-02T22:49:59Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206157, 'M.ORCH-T2564', '2026-12-02T22:50:00Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206158, 'M.ORCH-T2565', '2026-12-02T22:50:01Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206159, 'M.ORCH-T2566', '2026-12-02T22:50:03Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206160, 'M.ORCH-T2567', '2026-12-02T22:50:04Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206161, 'M.ORCH-T2568', '2026-12-02T22:50:04Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206162, 'M.ORCH-T2569', '2026-12-02T22:50:05Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206163, 'M.ORCH-T2570', '2026-12-02T22:50:05Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206164, 'M.ORCH-T2571', '2026-12-02T22:50:07Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206165, 'M.ORCH-T2572', '2026-12-02T22:50:11Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206166, 'M.ORCH-T2573', '2026-12-02T22:50:11Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206167, 'M.ORCH-T2574', '2026-12-02T22:50:12Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206168, 'M.ORCH-T2575', '2026-12-02T22:50:13Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206169, 'M.ORCH-T2576', '2026-12-02T22:50:15Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206170, 'M.ORCH-T2577', '2026-12-02T22:50:16Z', 'label', NULL, 'source:auto');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206171, 'M.ORCH-T2543', '2026-12-02T22:51:29Z', 'working', NULL, 'ryandebraal@gmail.com');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206172, 'M.ORCH-T2543', '2026-12-02T22:51:31Z', 'working', 'ryandebraal@gmail.com', 'ryandebraal@gmail.com (d45f0455-e6d3-4aa4-aa47-d6841957fc85)');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206173, 'M.ORCH-T2543', '2026-12-02T22:55:53Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206174, 'M.ORCH-T2543', '2026-12-02T22:55:53Z', 'ref', '—', '47492e64');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206175, 'M.ORCH-T2543', '2026-12-02T22:55:53Z', 'closedBy', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206176, 'M.ORCH-T2542', '2026-12-02T22:55:53Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206177, 'M.ORCH-T2542', '2026-12-02T22:55:53Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206178, 'M.ORCH-T2542', '2026-12-02T22:55:53Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206179, 'M.ORCH-T2542', '2026-12-02T22:55:53Z', 'rollup', NULL, 'M.ORCH-T2543');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206180, 'M.ORCH-T2541', '2026-12-02T22:55:53Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206181, 'M.ORCH-T2541', '2026-12-02T22:55:53Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206182, 'M.ORCH-T2541', '2026-12-02T22:55:53Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206183, 'M.ORCH-T2541', '2026-12-02T22:55:53Z', 'rollup', NULL, 'M.ORCH-T2542');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206184, 'M.ORCH-T2543', '2026-12-02T22:56:03Z', 'working', 'ryandebraal@gmail.com (d45f0455-e6d3-4aa4-aa47-d6841957fc85)', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206185, 'M.ORCH-T2542', '2026-12-02T22:56:12Z', 'status', 'closed', 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206186, 'M.ORCH-T2542', '2026-12-02T22:56:12Z', 'ref', 'children done', '—');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206187, 'M.ORCH-T2542', '2026-12-02T22:56:12Z', 'reopen', 'closed', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206188, 'M.ORCH-T2541', '2026-12-02T22:56:13Z', 'status', 'closed', 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206189, 'M.ORCH-T2541', '2026-12-02T22:56:13Z', 'ref', 'children done', '—');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206190, 'M.ORCH-T2541', '2026-12-02T22:56:13Z', 'reopen', 'closed', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206191, 'MAT-T531', '2026-12-02T23:56:27Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206192, 'MAT-T531', '2026-12-02T23:56:27Z', 'name', NULL, 'Turn off rea MCP');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206193, 'MAT-T531', '2026-12-02T23:56:27Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206194, 'MAT-T531', '2026-12-02T23:56:28Z', 'link', NULL, 'part-of MAT-T504');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206195, 'MAT-T504', '2026-12-02T23:56:28Z', 'link', NULL, 'MAT-T531 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206196, 'MAT-T531', '2026-12-02T23:56:28Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206197, 'MAT-T531', '2026-12-02T23:56:28Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206198, 'MAT-T531', '2026-12-02T23:56:59Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206199, 'MAT-T531', '2026-12-02T23:56:59Z', 'ref', '—', 'config-only: claude mcp remove rea -s user on all 7 configs; backups in scratchpad rea-backup');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206200, 'MAT-T531', '2026-12-02T23:56:59Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206201, 'M.ORCH-T2578', '2026-12-02T23:58:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206202, 'M.ORCH-T2578', '2026-12-02T23:58:51Z', 'name', NULL, 'Mesh doc: shared ticket DB');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206203, 'M.ORCH-T2578', '2026-12-02T23:58:52Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206204, 'M.ORCH-T2578', '2026-12-02T23:58:52Z', 'link', NULL, 'part-of M.ORCH-T2542');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206205, 'M.ORCH-T2542', '2026-12-02T23:58:52Z', 'link', NULL, 'M.ORCH-T2578 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206206, 'M.ORCH-T2578', '2026-12-02T23:58:53Z', 'priority', '0', '1090');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206207, 'M.ORCH-T2578', '2026-12-02T23:58:53Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206208, 'M.ORCH-T2578', '2026-12-02T23:59:03Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206209, 'M.ORCH-T2578', '2026-12-03T00:05:48Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206210, 'M.ORCH-T2578', '2026-12-03T00:05:48Z', 'ref', '—', 'c689c5b2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206211, 'M.ORCH-T2578', '2026-12-03T00:05:48Z', 'closedBy', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206212, 'M.ORCH-T2542', '2026-12-03T00:05:48Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206213, 'M.ORCH-T2542', '2026-12-03T00:05:48Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206214, 'M.ORCH-T2542', '2026-12-03T00:05:48Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206215, 'M.ORCH-T2542', '2026-12-03T00:05:48Z', 'rollup', NULL, 'M.ORCH-T2578');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206216, 'M.ORCH-T2541', '2026-12-03T00:05:48Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206217, 'M.ORCH-T2541', '2026-12-03T00:05:48Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206218, 'M.ORCH-T2541', '2026-12-03T00:05:48Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206219, 'M.ORCH-T2541', '2026-12-03T00:05:48Z', 'rollup', NULL, 'M.ORCH-T2542');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206220, 'M.ORCH-T2542', '2026-12-03T00:06:01Z', 'status', 'closed', 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206221, 'M.ORCH-T2542', '2026-12-03T00:06:01Z', 'ref', 'children done', '—');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206222, 'M.ORCH-T2542', '2026-12-03T00:06:01Z', 'reopen', 'closed', 'awaiting owner sign-off');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206223, 'M.ORCH-T2541', '2026-12-03T00:06:02Z', 'status', 'closed', 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206224, 'M.ORCH-T2541', '2026-12-03T00:06:02Z', 'ref', 'children done', '—');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206225, 'M.ORCH-T2541', '2026-12-03T00:06:02Z', 'reopen', 'closed', 'awaiting owner sign-off');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206226, 'M.ORCH-T2578', '2026-12-03T00:07:05Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206227, 'M.ORCH-T2579', '2026-12-03T00:14:14Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206228, 'M.ORCH-T2579', '2026-12-03T00:14:14Z', 'name', NULL, 'Shared DB on mindattic-01');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206229, 'M.ORCH-T2579', '2026-12-03T00:14:15Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206230, 'M.ORCH-T2579', '2026-12-03T00:14:15Z', 'link', NULL, 'part-of M.ORCH-T2547');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206231, 'M.ORCH-T2547', '2026-12-03T00:14:15Z', 'link', NULL, 'M.ORCH-T2579 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206232, 'M.ORCH-T2579', '2026-12-03T00:14:15Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206233, 'M.ORCH-T2579', '2026-12-03T00:14:16Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206234, 'M.ORCH-T2540', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206235, 'M.ORCH-T2539', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206236, 'M.ORCH-T2541', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206237, 'M.ORCH-T2545', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206238, 'M.ORCH-T2547', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206239, 'M.ORCH-T2550', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206240, 'M.ORCH-T2552', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206241, 'M.ORCH-T2554', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206242, 'M.ORCH-T2544', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206243, 'M.ORCH-T2542', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206244, 'M.ORCH-T2546', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206245, 'M.ORCH-T2548', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206246, 'M.ORCH-T2549', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206247, 'M.ORCH-T2551', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206248, 'M.ORCH-T2553', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206249, 'M.ORCH-T2555', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206250, 'M.ORCH-T2556', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206251, 'M.ORCH-T2557', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206252, 'M.ORCH-T2558', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206253, 'M.ORCH-T2559', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206254, 'M.ORCH-T2560', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206255, 'M.ORCH-T2561', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206256, 'M.ORCH-T2562', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206257, 'M.ORCH-T2563', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206258, 'M.ORCH-T2564', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206259, 'M.ORCH-T2565', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206260, 'M.ORCH-T2566', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206261, 'M.ORCH-T2567', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206262, 'M.ORCH-T2568', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206263, 'M.ORCH-T2569', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206264, 'M.ORCH-T2570', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206265, 'M.ORCH-T2571', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206266, 'M.ORCH-T2572', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206267, 'M.ORCH-T2573', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206268, 'M.ORCH-T2574', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206269, 'M.ORCH-T2575', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206270, 'M.ORCH-T2576', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206271, 'M.ORCH-T2577', '2026-12-03T00:14:33Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206272, 'M.ORCH-T2579', '2026-12-03T00:14:49Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206273, 'M.TIX-T734', '2026-12-03T00:19:49Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206274, 'M.TIX-T734', '2026-12-03T00:19:50Z', 'name', NULL, 'Fast over a far server');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206275, 'M.TIX-T734', '2026-12-03T00:19:52Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206276, 'M.TIX-T735', '2026-12-03T00:20:19Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206277, 'M.TIX-T735', '2026-12-03T00:20:19Z', 'name', NULL, 'Intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206278, 'M.TIX-T735', '2026-12-03T00:20:21Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206279, 'M.TIX-T735', '2026-12-03T00:20:22Z', 'label', NULL, 'intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206280, 'M.TIX-T735', '2026-12-03T00:20:26Z', 'link', NULL, 'part-of M.TIX-T710');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206281, 'M.TIX-T710', '2026-12-03T00:20:27Z', 'link', NULL, 'M.TIX-T735 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206282, 'M.TIX-T734', '2026-12-03T00:20:30Z', 'link', NULL, 'part-of M.TIX-T735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206283, 'M.TIX-T735', '2026-12-03T00:20:31Z', 'link', NULL, 'M.TIX-T734 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206284, 'M.TIX-T734', '2026-12-03T00:20:33Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206285, 'M.TIX-T734', '2026-12-03T00:20:34Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206286, 'M.TIX-T734', '2026-12-03T00:22:03Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206287, 'M.ORCH-T2563', '2026-12-03T00:22:04Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206288, 'M.ORCH-T2556', '2026-12-03T00:24:16Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206289, 'M.ORCH-T2579', '2026-12-03T00:24:17Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206290, 'M.ORCH-T2563', '2026-12-03T00:29:39Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206291, 'M.ORCH-T2563', '2026-12-03T00:29:39Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206292, 'M.ORCH-T2580', '2026-12-03T00:29:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206293, 'M.ORCH-T2580', '2026-12-03T00:29:44Z', 'link', NULL, 'part-of M.ORCH-T2563');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206294, 'M.ORCH-T2563', '2026-12-03T00:29:45Z', 'link', NULL, 'M.ORCH-T2580 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206295, 'M.ORCH-T2580', '2026-12-03T00:29:45Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206296, 'M.ORCH-T2580', '2026-12-03T00:29:46Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206297, 'M.ORCH-T2580', '2026-12-03T00:29:46Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206298, 'M.ORCH-T2565', '2026-12-03T00:29:50Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206299, 'M.ORCH-T2565', '2026-12-03T00:29:50Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206300, 'M.ORCH-T2581', '2026-12-03T00:29:51Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206301, 'M.ORCH-T2581', '2026-12-03T00:29:55Z', 'link', NULL, 'part-of M.ORCH-T2565');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206302, 'M.ORCH-T2565', '2026-12-03T00:29:55Z', 'link', NULL, 'M.ORCH-T2581 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206303, 'M.ORCH-T2581', '2026-12-03T00:29:56Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206304, 'M.ORCH-T2581', '2026-12-03T00:29:56Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206305, 'M.ORCH-T2581', '2026-12-03T00:29:56Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206306, 'M.ORCH-T2563', '2026-12-03T00:30:19Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206307, 'M.ORCH-T2569', '2026-12-03T00:31:26Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206308, 'M.ORCH-T2580', '2026-12-03T00:31:28Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206309, 'M.ORCH-T2581', '2026-12-03T00:31:29Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206310, 'DW-T25', '2026-12-03T00:31:39Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206311, 'DW-T25', '2026-12-03T00:31:39Z', 'name', NULL, 'Orchestrator wiki instance');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206312, 'DW-T25', '2026-12-03T00:31:41Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206313, 'DW-T26', '2026-12-03T00:31:45Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206314, 'DW-T26', '2026-12-03T00:31:46Z', 'name', NULL, 'Intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206315, 'DW-T26', '2026-12-03T00:31:47Z', 'label', NULL, 'level:epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206316, 'DW-T26', '2026-12-03T00:31:47Z', 'label', NULL, 'epic');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206317, 'DW-T26', '2026-12-03T00:31:49Z', 'label', NULL, 'intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206318, 'DW-T27', '2026-12-03T00:31:50Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206319, 'DW-T27', '2026-12-03T00:31:51Z', 'name', NULL, 'Intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206320, 'DW-T27', '2026-12-03T00:31:52Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206321, 'DW-T27', '2026-12-03T00:31:53Z', 'label', NULL, 'intake');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206322, 'DW-T27', '2026-12-03T00:31:58Z', 'link', NULL, 'part-of DW-T26');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206323, 'DW-T26', '2026-12-03T00:31:59Z', 'link', NULL, 'DW-T27 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206324, 'DW-T25', '2026-12-03T00:32:02Z', 'link', NULL, 'part-of DW-T27');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206325, 'DW-T27', '2026-12-03T00:32:03Z', 'link', NULL, 'DW-T25 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206326, 'DW-T25', '2026-12-03T00:32:05Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206327, 'DW-T25', '2026-12-03T00:32:06Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206328, 'M.ORCH-T2582', '2026-12-03T00:32:10Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206329, 'M.ORCH-T2582', '2026-12-03T00:32:10Z', 'name', NULL, 'Document the mesh');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206330, 'M.ORCH-T2582', '2026-12-03T00:32:12Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206331, 'M.ORCH-T2582', '2026-12-03T00:32:40Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206332, 'M.ORCH-T2534', '2026-12-03T00:32:41Z', 'link', NULL, 'M.ORCH-T2582 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206333, 'M.ORCH-T2582', '2026-12-03T00:32:42Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206334, 'M.ORCH-T2582', '2026-12-03T00:32:44Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206335, 'M.ORCH-T2583', '2026-12-03T00:34:33Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206336, 'M.ORCH-T2583', '2026-12-03T00:34:34Z', 'name', NULL, 'Mesh emulator test suite');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206337, 'M.ORCH-T2583', '2026-12-03T00:34:36Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206338, 'M.ORCH-T2583', '2026-12-03T00:34:40Z', 'link', NULL, 'part-of M.ORCH-T2554');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206339, 'M.ORCH-T2554', '2026-12-03T00:34:41Z', 'link', NULL, 'M.ORCH-T2583 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206340, 'M.ORCH-T2583', '2026-12-03T00:34:42Z', 'priority', '0', '1030');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206341, 'M.ORCH-T2583', '2026-12-03T00:34:43Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206342, 'M.TIX-T734', '2026-12-03T00:34:51Z', 'label', NULL, 'perf-trace-1');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206343, 'M.TIX-T734', '2026-12-03T00:34:55Z', 'label', NULL, 'perf-trace-2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206344, 'M.TIX-T734', '2026-12-03T00:34:59Z', 'label', 'perf-trace-1', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206345, 'M.TIX-T734', '2026-12-03T00:34:59Z', 'label', 'perf-trace-2', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206346, 'DW-T25', '2026-12-03T00:35:54Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206347, 'M.ORCH-T2581', '2026-12-03T00:36:15Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206348, 'M.ORCH-T2581', '2026-12-03T00:36:15Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206349, 'M.ORCH-T2584', '2026-12-03T00:36:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206350, 'M.ORCH-T2584', '2026-12-03T00:36:20Z', 'link', NULL, 'part-of M.ORCH-T2581');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206351, 'M.ORCH-T2581', '2026-12-03T00:36:21Z', 'link', NULL, 'M.ORCH-T2584 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206352, 'M.ORCH-T2584', '2026-12-03T00:36:21Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206353, 'M.ORCH-T2584', '2026-12-03T00:36:22Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206354, 'M.ORCH-T2584', '2026-12-03T00:36:22Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206355, 'M.ORCH-T2585', '2026-12-03T00:36:23Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206356, 'M.ORCH-T2585', '2026-12-03T00:36:26Z', 'link', NULL, 'part-of M.ORCH-T2581');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206357, 'M.ORCH-T2581', '2026-12-03T00:36:26Z', 'link', NULL, 'M.ORCH-T2585 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206358, 'M.ORCH-T2585', '2026-12-03T00:36:27Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206359, 'M.ORCH-T2585', '2026-12-03T00:36:27Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206360, 'M.ORCH-T2585', '2026-12-03T00:36:27Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206361, 'M.ORCH-T2581', '2026-12-03T00:37:14Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206362, 'M.ORCH-T2585', '2026-12-03T00:39:02Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206363, 'M.ORCH-T2556', '2026-12-03T00:39:38Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206364, 'M.ORCH-T2556', '2026-12-03T00:39:38Z', 'ref', '—', '15984976');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206365, 'M.ORCH-T2556', '2026-12-03T00:39:38Z', 'closedBy', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206366, 'M.ORCH-T2557', '2026-12-03T00:39:42Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206367, 'M.ORCH-T2557', '2026-12-03T00:39:42Z', 'ref', '—', '5bf47983');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206368, 'M.ORCH-T2557', '2026-12-03T00:39:42Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206369, 'M.ORCH-T2558', '2026-12-03T00:39:46Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206370, 'M.ORCH-T2558', '2026-12-03T00:39:46Z', 'ref', '—', '5145c200');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206371, 'M.ORCH-T2558', '2026-12-03T00:39:46Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206372, 'M.ORCH-T2544', '2026-12-03T00:39:47Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206373, 'M.ORCH-T2544', '2026-12-03T00:39:47Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206374, 'M.ORCH-T2544', '2026-12-03T00:39:47Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206375, 'M.ORCH-T2544', '2026-12-03T00:39:47Z', 'rollup', NULL, 'M.ORCH-T2558');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206376, 'M.ORCH-T2539', '2026-12-03T00:39:49Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206377, 'M.ORCH-T2539', '2026-12-03T00:39:49Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206378, 'M.ORCH-T2539', '2026-12-03T00:39:49Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206379, 'M.ORCH-T2539', '2026-12-03T00:39:49Z', 'rollup', NULL, 'M.ORCH-T2544');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206380, 'M.ORCH-T2556', '2026-12-03T00:41:27Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206381, 'M.ORCH-T2585', '2026-12-03T00:41:48Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206382, 'M.ORCH-T2585', '2026-12-03T00:41:48Z', 'ref', '—', 'bcf67261');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206383, 'M.ORCH-T2585', '2026-12-03T00:41:48Z', 'closedBy', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206384, 'M.ORCH-T2585', '2026-12-03T00:42:47Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206385, 'M.TIX-T734', '2026-12-03T00:43:47Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206386, 'M.TIX-T734', '2026-12-03T00:43:47Z', 'ref', '—', '146cffb');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206387, 'M.TIX-T734', '2026-12-03T00:43:47Z', 'closedBy', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206388, 'M.TIX-T735', '2026-12-03T00:43:49Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206389, 'M.TIX-T735', '2026-12-03T00:43:49Z', 'ref', '—', 'children done');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206390, 'M.TIX-T735', '2026-12-03T00:43:49Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206391, 'M.TIX-T735', '2026-12-03T00:43:49Z', 'rollup', NULL, 'M.TIX-T734');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206392, 'M.TIX-T710', '2026-12-03T00:43:51Z', 'membrane-missing', NULL, '3 parts closed, no membrane among them');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206393, 'M.ORCH-T2569', '2026-12-03T00:43:58Z', 'label', 'level:task', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206394, 'M.ORCH-T2569', '2026-12-03T00:43:58Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206395, 'M.ORCH-T2586', '2026-12-03T00:43:59Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206396, 'M.ORCH-T2586', '2026-12-03T00:44:03Z', 'link', NULL, 'part-of M.ORCH-T2569');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206397, 'M.ORCH-T2569', '2026-12-03T00:44:03Z', 'link', NULL, 'M.ORCH-T2586 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206398, 'M.ORCH-T2586', '2026-12-03T00:44:04Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206399, 'M.ORCH-T2586', '2026-12-03T00:44:04Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206400, 'M.ORCH-T2586', '2026-12-03T00:44:04Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206401, 'M.ORCH-T2587', '2026-12-03T00:44:05Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206402, 'M.ORCH-T2587', '2026-12-03T00:44:08Z', 'link', NULL, 'part-of M.ORCH-T2569');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206403, 'M.ORCH-T2569', '2026-12-03T00:44:08Z', 'link', NULL, 'M.ORCH-T2587 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206404, 'M.ORCH-T2587', '2026-12-03T00:44:09Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206405, 'M.ORCH-T2587', '2026-12-03T00:44:09Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206406, 'M.ORCH-T2587', '2026-12-03T00:44:10Z', 'priority', '0', '1060');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206407, 'M.ORCH-T2569', '2026-12-03T00:44:25Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (206408, 'M.TIX-T734', '2026-12-03T00:44:26Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -210561,6 +211306,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T22', 'approved', 0, '2026-12-01T09:33:55Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T23', 'approved', 990, '2026-12-01T10:14:59Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T24', 'approved', 990, '2026-12-01T12:38:05Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('DW-T25', 'approved', 0, '2026-12-03T00:32:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T12', 'approved', 871, '2026-11-20T22:53:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T13', 'approved', 870, '2026-11-20T22:53:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('ET-T14', 'approved', 869, '2026-11-20T22:53:54Z', NULL);
@@ -215575,7 +216321,56 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2534', 'approved', 0, '2026-12-02T07:50:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2535', 'proposed', 1124, '2026-12-01T21:06:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2537', 'proposed', 790, '2026-12-02T19:10:08Z', 60000);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2539', 'approved', 1080, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2540', 'approved', 1000, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2541', 'approved', 1090, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2542', 'approved', 1090, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2543', 'approved', 1090, '2026-12-02T22:44:55Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2544', 'approved', 1080, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2545', 'approved', 1070, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2546', 'approved', 1070, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2547', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2548', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2549', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2550', 'approved', 1050, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2551', 'approved', 1050, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2552', 'approved', 1040, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2553', 'approved', 1040, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2554', 'approved', 1030, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2555', 'approved', 1030, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2556', 'approved', 1080, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2557', 'approved', 1080, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2558', 'approved', 1080, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2559', 'approved', 1070, '2026-12-03T00:14:33Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T256', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2560', 'approved', 1070, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2561', 'approved', 1070, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2562', 'approved', 1070, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2563', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2564', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2565', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2566', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2567', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2568', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2569', 'approved', 1060, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2570', 'approved', 1050, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2571', 'approved', 1050, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2572', 'approved', 1050, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2573', 'approved', 1040, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2574', 'approved', 1040, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2575', 'approved', 1040, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2576', 'approved', 1040, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2577', 'approved', 1030, '2026-12-03T00:14:33Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2578', 'approved', 1090, '2026-12-02T23:58:53Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2579', 'approved', 1060, '2026-12-03T00:14:16Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2580', 'approved', 1060, '2026-12-03T00:29:46Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2581', 'approved', 1060, '2026-12-03T00:29:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2582', 'approved', 0, '2026-12-03T00:32:44Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2583', 'approved', 1030, '2026-12-03T00:34:43Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2584', 'approved', 1060, '2026-12-03T00:36:22Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2585', 'approved', 1060, '2026-12-03T00:36:27Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2586', 'approved', 1060, '2026-12-03T00:44:04Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2587', 'approved', 1060, '2026-12-03T00:44:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T284', 'proposed', 1, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T285', 'proposed', 100, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T387', 'proposed', 200, '2026-10-18T08:37:30Z', NULL);
@@ -216552,6 +217347,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T730', 'approved', 2000, '2026-12-02T18:38:10Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T732', 'approved', 660, '2026-12-02T18:51:16Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T733', 'approved', 660, '2026-12-02T18:56:44Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T734', 'approved', 0, '2026-12-03T00:20:34Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T74', 'approved', 0, '2026-10-25T21:04:39Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T75', 'approved', 0, '2026-10-25T21:04:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T76', 'approved', 0, '2026-10-25T21:04:40Z', NULL);
@@ -217139,7 +217935,12 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T524', 'proposed', 1050, '2026-12-02T19:10:13Z', 40000);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T525', 'proposed', 1050, '2026-12-02T19:10:14Z', 40000);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T526', 'approved', 1090, '2026-12-02T21:30:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T527', 'approved', 1000, '2026-12-02T21:59:41Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T528', 'approved', 1000, '2026-12-02T22:02:46Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T529', 'approved', 1000, '2026-12-02T22:08:31Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T53', 'approved', 0, '2026-10-24T05:53:11Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T530', 'approved', 1000, '2026-12-02T22:13:45Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T531', 'approved', 0, '2026-12-02T23:56:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T67', 'approved', 0, '2026-10-27T16:16:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T68', 'approved', 0, '2026-10-27T16:16:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T69', 'approved', 0, '2026-10-27T16:16:30Z', NULL);
@@ -220781,6 +221582,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('US-T998', 'approved', 570, '2026-11-30T13:44:25Z', NULL);
 
 -- ticket_work
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('DW-T25', NULL, 0, NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', '2026-12-03T00:35:54Z', '2026-12-03T00:35:54Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T1115', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:36Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T1123', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:52:32Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T1127', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:51:54Z', NULL, NULL, NULL);
@@ -220883,8 +221685,8 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T498', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:05Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T573', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:18Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T596', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:21Z', NULL, NULL, NULL);
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.LEGN-T26', NULL, 0, 'ryandebraal@gmail.com', 'e2e68c6a-8b43-40e6-8687-149916e97efd', '2026-12-02T09:30:53Z', '2026-12-02T09:30:53Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.LNCH-T80', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:47Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2580', NULL, 0, NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', '2026-12-03T00:31:27Z', '2026-12-03T00:31:28Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T534', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:00Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T758', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-27T21:16:49Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T768', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:01Z', NULL, NULL, NULL);
@@ -221003,7 +221805,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T58', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:02:45Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T59', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:10:13Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('PRS-T1431', NULL, 0, 'ryandebraal@gmail.com', NULL, '2026-12-02T16:23:04Z', '2026-12-02T16:23:04Z', NULL, NULL, NULL);
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('PRS-T1475', NULL, 0, 'ryandebraal@gmail.com', '1e099152-d7c9-4c90-a86e-13a88e2c3f65', '2026-12-02T10:40:52Z', '2026-12-02T10:40:52Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('PRS-T1476', NULL, 0, 'ryandebraal@gmail.com', '1e099152-d7c9-4c90-a86e-13a88e2c3f65', '2026-12-02T10:40:52Z', '2026-12-02T10:40:52Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T109', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:35:28Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T110', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:35:57Z', NULL, NULL, NULL);
@@ -227590,6 +228391,50 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33568, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33569, 'MAT-T514', 'ryand', '2026-12-02T19:10:15Z', 'The Orchestrator R: gap is M.ORCH-T2537; plan a volume for R: as well as D:.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33570, 'M.ORCH-T2250', 'ryand', '2026-12-02T21:30:01Z', 'Decision: R: follows the same pattern as D: (Ensure-DDrive/Ensure-RDrive in setup-host.ps1) - a spare second disk becomes R:, else C:\MindAttic-R is mapped as R: at every boot. No interactive drive-letter choice: the ~30 existing R:\MindAttic\Apps / R:\Temp references across deploy-lib.ps1, TempRoot.cs etc. already fix the letter, so the gap was only that nothing provisioned it, not that it was hardcoded wrongly. Implemented in M.ORCH-T2537 (b6c336f6).');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33571, 'MAT-T514', 'ryand', '2026-12-02T21:32:31Z', 'Ryan''s decision (2026-12-02): keep C: for Windows only; order the server with disks so D: (workspace/dev) and R: (deploy/temp/cache) are separate real volumes, not folder-mapped on C:. setup-host.ps1''s Ensure-DDrive/Ensure-RDrive already claim spare disks in that order (first RAW disk -> D:, next -> R:), so ordering >=2 extra disks beyond the OS disk gets this for free; falls back to folder-mapping on C: only if fewer disks are available. The Chrome prompt (MAT-T526) should ask for/report the dedicated-server line''s actual disk options (EX44-class etc. may default to a RAID1 NVMe pair, not 2 independent disks) so this can be finalized.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33572, 'MAT-T514', 'ryand', '2026-12-02T21:45:50Z', 'Chrome prompt (MAT-T526) ran: EX44 no longer exists. Order form filled in for the closest match,
+EX63-1 (Intel Core Ultra 7 265, 64GB DDR5, 2x1TB NVMe pair, no independent-disk option), FSN1,
+Windows Server 2025 Standard Edition (not Datacenter). Confirmed correct via screenshot.
+
+Real monthly cost: $172.10 server + $1.90 IPv4 + $83.00 Windows Standard licence = ~$257.00/mo
+(USD, account currency) + $84 one-time setup. Higher than the original ~$108/mo (EUR, EX44-class)
+estimate - EX44 is gone and Windows licensing on Robot runs higher than first assumed. Still
+cheaper than ~2.5 Team Premium seats if it replaces that much concurrency.
+
+Disk decision: no independent disks available on EX63-1 (shared NVMe pair only). Accepted -
+setup-host.ps1''s Ensure-DDrive/Ensure-RDrive fallback (folder-mapped D:/R: on C:, M.ORCH-T2537)
+already handles this; NVMe speed matters more than volume isolation for dev builds. Rejected
+alternatives: SX65-1 ($324/mo, HDDs - too slow for builds), AX102-4 ($1,399/mo - overkill).
+
+Order form screenshot: ![order form](../../MindAttic.Tickets/data/attachments/MAT-T514/2026-12-02-image-2.png)
+
+Ryan: "yes, order EX63-1 in FSN1 with Windows Standard" authorizes placing the order via MAT-T526''s
+Chrome session.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33573, 'MAT-T505', 'ryand', '2026-12-02T21:59:34Z', 'Pivot (2026-12-02): the 57/mo EX63-1 Windows dedicated box (MAT-T514/MAT-T526) is too expensive just to relocate execution, especially stacked on top of the existing Claude membership spend. Trying a /usr/bin/bash-marginal-cost spare machine first - Ryan''s spare HP OmniBook Ultra Flip 14-fh0xxx, 16GB RAM (soldered, non-upgradeable). setup-host.ps1''s own doc comment already names ''a spare PC'' as a supported host, so no new capability is needed, just execution. Realistic expectation at 16GB (~1.24GB/CLI tree, M.ORCH-T1738): 2-3 concurrent CLIs, well short of Hetzner''s headroom but a real test of whether offloading execution solves the RAM-pegging problem at all before spending anything. MAT-T506 (Hetzner Windows host) stays proposed/unbuilt as Plan B if 16GB proves insufficient - a one-time 32-64GB mini PC (~00-700 + a ~$150 Windows 11 Pro key) would then beat Hetzner''s recurring $257/mo on cost within ~3 months.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33574, 'MAT-T527', 'ryand', '2026-12-02T22:13:24Z', 'Superseded: this task''s plan (machine handoff / machine connect) is the wrong mechanism. Ryan''s actual requirement (2026-12-02) is to keep his main rig fully standalone (full local daemon/CLIs, nothing lost) while ALSO viewing/aggregating multiple other machines - a ''swarm'' of hosts feeding one dashboard, not a one-host client handoff. ''machine connect'' forces the connecting PC into client role and stops its own daemon entirely (MachineSetup.ConnectCoreAsync -> Handoff -> StopLocalOrchestrator), which is the opposite of what''s wanted. The right mechanism is ''orchestrator gateway remote add'' (independent of machine.json role; GatewaySettings.Remotes, TeamWallWindow merges local + every remote concurrently) - already built for M.ORCH-T936 teammates-watching-teammates, confirmed by research this session. Closing wont-do; replaced by a corrected task.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33575, 'MAT-T505', 'ryand', '2026-12-02T22:13:54Z', 'Swarm model confirmed viable (2026-12-02): Ryan wants the rig to stay fully standalone (nothing lost locally) while aggregating N other machines into one dashboard - a ''swarm'', not a one-host handoff. ''machine connect'' (MAT-T527, wont-do) was the wrong mechanism - it forces client role and stops the rig''s own daemon. The right mechanism already exists and is mostly built: ''orchestrator gateway remote add'' (M.ORCH-T936) lets a standalone machine add multiple named remotes; the Team Wall merges local + every remote''s CLIs live. Real gap: every remote tile is watch-only today - no wired path to type commands into a remote''s CLI from the aggregating dashboard (M.ORCH-T2539, proposed). Corrected laptop task: MAT-T530.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33576, 'M.ORCH-T2539', 'ryand', '2026-12-02T22:45:28Z', 'Folded into epic M.ORCH-T2540 as its interact feature (re-parented from MAT-T505, 2026-12-02). Correction after reading source: a remote tile is not watch-only everywhere. TeamWallTile''s Interact button pops out TermViewer with --remote <name> --session <id> --interact (TeamWall.PopOutArguments, TermViewer/RemoteViewer.cs), shown when the gateway lists the session with access=interact (owner subject or an interact grant). Still watch-only: the inline tile stream (TeamWallWindow.cs:191) and the phone-layout card (TeamWallWindow.cs:427). The real gap is the credential: a --token remote lapses within 60 minutes, while only machine connect stores the self-renewing SealedOwnerKey (GatewayClient.MintIfDueAsync mints scope=interact). Split into tasks under the story below; all require the design task M.ORCH-T2543.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33577, 'MAT-T530', 'ryand', '2026-12-02T22:48:28Z', 'Mesh epic M.ORCH-T2540 (2026-12-02) supersedes the design behind this task: the laptop and rig become mesh peers once docs/MESH_ARCHITECTURE.md (M.ORCH-T2543) is signed off. Correction to the description: a remote tile can already be typed into via its Interact button (TermViewer --remote --interact) when the gateway lists the session as interact; the --token link lapses within 60 minutes, which M.ORCH-T2556 addresses.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33578, 'M.ORCH-T2566', 'ryand', '2026-12-02T22:55:31Z', 'MESH_ARCHITECTURE.md (M.ORCH-T2543) narrows this: fenced owner-run ''mesh take-authority'' + epoch demotion; automatic majority failover only with 3+ peers. Milestone 2.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33579, 'M.ORCH-T2573', 'ryand', '2026-12-02T22:55:31Z', 'MESH_ARCHITECTURE.md (M.ORCH-T2543): milestone 2; milestone 1 uses per-machine /allocate claiming through the authority.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33580, 'M.ORCH-T2574', 'ryand', '2026-12-02T22:55:32Z', 'MESH_ARCHITECTURE.md (M.ORCH-T2543): milestone 2; milestone 1 uses per-machine /allocate claiming through the authority.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33581, 'M.ORCH-T2575', 'ryand', '2026-12-02T22:55:33Z', 'MESH_ARCHITECTURE.md (M.ORCH-T2543): milestone 2; milestone 1 uses per-machine /allocate claiming through the authority.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33582, 'M.ORCH-T2576', 'ryand', '2026-12-02T22:55:34Z', 'MESH_ARCHITECTURE.md (M.ORCH-T2543): milestone 2; milestone 1 uses per-machine /allocate claiming through the authority.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33583, 'MAT-T530', 'ryand', '2026-12-02T22:55:36Z', 'Superseded by M.ORCH-T2560 (join both ways with a self-renewing peer key), per MindAttic.Orchestrator docs/MESH_ARCHITECTURE.md (M.ORCH-T2543).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33584, 'M.ORCH-T2542', 'ryand', '2026-12-02T22:56:15Z', 'Reopened: closing M.ORCH-T2543 (the ADR draft, 47492e64) auto-closed this story, but the owner hasn''t signed the design off yet. Closes when Ryan approves the code tickets under M.ORCH-T2540.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33585, 'M.ORCH-T2579', 'ryand', '2026-12-03T00:19:17Z', 'Tickets DB restored on mindattic-01 (row counts match); the rig''s database.json points at it over Tailscale. Local copy kept READ_ONLY as rollback.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33586, 'M.TIX-T734', 'ryand', '2026-12-03T00:25:09Z', 'Baseline trace (before changes): ticket show 28 sequential round trips at ~115 ms each plus a ~790 ms connection open.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33587, 'M.ORCH-T2538', 'ryand', '2026-12-03T00:33:49Z', 'Owner 2026-12-02: an Ubuntu version is a future idea only, not planned. For the foreseeable future every mesh node is a Windows 11 PC. Mesh choices already keep the door open: SQL Server has Linux clients, and Tailscale/the gateway are cross-platform.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33588, 'M.TIX-T734', 'ryand', '2026-12-03T00:33:54Z', 'Trace check from the dev build (copy reads, remembered schema check, lock released with the copy''s first question).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33589, 'M.TIX-T734', 'ryand', '2026-12-03T00:34:34Z', 'Dev-build trace 2: after a write the copy goes straight to the whole change batch, the write lock released with it.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33590, 'M.ORCH-T2581', 'ryand', '2026-12-03T00:36:40Z', 'Landed cbcda063 (v343): the daemon''s mesh lease pass runs on a background task off the tick (owner decision), with MeshConnectTimeoutSeconds (Vault, default 5) on every mesh connection; a CLI whose local claim is held on another machine gets a nudge-<pid>-mesh-moved.txt in its session (''this ticket moved to <MACHINE>; commit or drop your work''), once per grant. Remaining split into M.ORCH-T2584 (fenced close in Tickets CLI) and M.ORCH-T2585 (commit-gate.py asks mesh_claims).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33591, 'M.ORCH-T2569', 'ryand', '2026-12-03T00:36:43Z', 'Not done in this pass (budget): the dump_commit lease. Needs: a lease row in MindAttic.Mesh (reuse MeshClaims.Claim with ticket key ''dump_commit:<repo>''), taken by whatever commits data/orchestrator.db (and tickets db sync), plus the dump change so the committed file/dump hold only shared tables (members, organizations, org_members, mesh membership); peers without the lease never stage it (commit-gate-shared.json currently lets orchestrator.db pass for everyone).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33592, 'M.ORCH-T2580', 'ryand', '2026-12-03T00:36:45Z', 'Not done in this pass. Needs: OrchestratorDb to open members/organizations/org_members on a second connection (MeshConfig.ConnectionString, database MindAttic.Mesh) when a mesh config exists; every reader/writer of those tables (OrchestratorDb.cs :456/:476/:482 and their callers, Org commands, Members UI) routed through that connection; a one-time copy of local rows to the shared db on first join; tests against the mesh config. Left open.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33593, 'M.ORCH-T2585', 'ryand', '2026-12-03T00:41:51Z', 'Gate side committed in the workspace root as ea0b156 (mindattic-agent-standard/shared/hooks/commit-gate.py; live from the shared path install-hooks.ps1 already wires). Until the Orchestrator is redeployed with may-close (v345), a meshed machine''s gate fails open and logs to mesh-close.log.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33594, 'M.TIX-T734', 'ryand', '2026-12-03T00:43:30Z', 'Installed-build timing (146cffb, 110 ms RTT to mindattic-01): ticket show 6.9 s -> ~2.2-2.7 s (in-process DB part ~0.9 s: open ~750 ms + one head query ~130 ms; the rest is git log for commits and graph building); db server 5.2 s -> see report; note 10.5 s -> ~2 s (open + lock + begin + 2 statements + commit + one change batch carrying the lock release).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33595, 'M.TIX-T734', 'ryand', '2026-12-03T00:43:33Z', 'Second timed note write for the measurement.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33596, 'M.TIX-T734', 'ryand', '2026-12-03T00:43:44Z', 'Measured on the installed tool (wall clock, busy machine): ticket show 2.8-3.0 s (was 6.9-8.4 s; 28 round trips -> 1 after open), db server 1.6-2.4 s (was 5.2 s; 27 -> 3), ticket queue 1.6 s, ticket list 2.1 s, ticket note 2.4-3.0 s (was 3.2-10.5 s). The ~750 ms connection open (TCP+prelogin+TLS+login at 110 ms RTT) is now the largest single cost; ticket show also spends ~0.5 s in git log for its commits. MINDATTIC_TICKETS_TRACE=1 prints every round trip.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33597, 'M.ORCH-T2569', 'ryand', '2026-12-03T00:43:53Z', 'Landed 996e097b (v346): the daemon''s data/orchestrator.db sync takes the repo''s dump_commit lease (mesh_claims row DUMP_COMMIT:<repo>, MeshLeases.TakeDumpCommit/ReleaseDumpCommit; the lease pass skips the prefix) and stages nothing without it. Earlier: pull-before-work. Left: shared-tables-only commit/dump (depends on M.ORCH-T2580 moving the org tables to the mesh connection) and tickets db sync taking the same lease (MindAttic.Tickets, its own repo''s ticket).');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33598, 'M.ORCH-T2580', 'ryand', '2026-12-03T00:44:16Z', 'Not started in the 2026-12-03 pass (budget went to M.ORCH-T2585 and the dump_commit lease of M.ORCH-T2569). The previous note''s plan still stands; M.ORCH-T2586 (shared-tables-only dump) waits on this. Mesh tests now use a throwaway database (MeshClaimsTests OneTimeSetUp creates MindAttic.Mesh.Test.<guid>, drops it after); reuse that pattern for the org-table tests.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -246293,6 +247138,135 @@ boot), following the R: layout decision (M.ORCH-T2250), and say so in `docs/REMO
 
 Needed by the Hetzner workspace host epic in MindAttic.Agency (MAT). Acceptance: a fresh run (or re-run) of
 `setup-host.ps1` leaves `R:\MindAttic\Apps` and `R:\Temp` present after a restart; build passes. Commit names this ticket.', '2026-12-02T19:08:57Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2538', 'Spike (MAT-T526/MAT-T514, 2026-12-02) found that MindAttic.Orchestrator.Daemon.exe is already a
+separate, headless, WPF-free console process - it, not the WPF Desktop app, does the real engine
+work (gateway lifecycle, pacing/budget, CLI subprocess management, ticket/app bus) when a machine
+becomes a host via `orchestrator machine host`. The WPF Desktop app is an optional local viewer,
+not required for the daemon to run (confirmed from source: MachineHostCommand -> MachineSetup.HostAsync
+-> Installer.EnsureDaemon launches Daemon.exe directly, windowless, independent of the Desktop exe''s
+process lifetime).
+
+This means the ~$83/mo Windows Server 2025 licensing cost on a hosted machine (see MAT-T514''s Hetzner
+sizing decision) is not actually required by the engine itself - it is required today only by about a
+dozen Windows-only API touchpoints inside MindAttic.Orchestrator.Core:
+
+- DPAPI-sealed secrets and Windows Credential Manager (per-member Claude login secrets, owner key)
+- Windows Registry (Setup/Installer.cs: Run key)
+- `schtasks` scheduled-task integration (Setup/Installer.cs, the RunOnce/admin-task resume flow)
+- Win32 process-tree APIs (Sessions/ProcessTree.cs, ProcessReaper.cs)
+- `CreateProcessWithLogonW` for per-member Windows account isolation (the hub/member feature,
+  docs/REMOTE_HOST.md''s multi-member access)
+- Sessions/HostSessionScanner.cs, Sessions/Foreground.cs, Activity/MachineHealth.cs,
+  Activity/MemoryReclaim.cs, Settings/GatewaySettings.cs, Settings/OrchestratorVaultSettings.cs,
+  Settings/GatewayRemote.cs, Sessions/LoginTokens.cs, Setup/SingleInstance.cs, Setup/MachineSetup.cs
+
+No `System.Windows.*` usage exists anywhere in Core - confirmed by grep. The porting cost is these
+Windows-platform touchpoints, not the UI framework.
+
+Outcome: a MindAttic.Orchestrator.Daemon (and its Core dependencies) that runs on Ubuntu, with each
+Windows-only touchpoint replaced by a cross-platform equivalent or an abstraction with a per-OS
+implementation:
+- Secrets: likely routes through MindAttic.Vault (already the shared secrets store) instead of DPAPI/
+  Credential Manager directly.
+- Registry/schtasks: a Linux host would use systemd units/timers instead.
+- `CreateProcessWithLogonW` (per-member account isolation): has no direct Linux analog: needs its own
+  design (e.g. Linux user accounts + sudo/runuser, or containers/namespaces) before a Linux host can
+  support the hub/multi-member feature at all - may be out of scope for a first Linux host that only
+  needs to run the owner''s own CLIs, not a multi-member hub.
+- Win32 process-tree walking: replace with /proc-based Linux equivalents.
+
+Does NOT replace the Windows path - MAT-T505''s Hetzner Windows host (and Unreal Engine''s native-build
+need for Windows/MSVC, confirmed separately: Unreal''s Linux Editor exists but cross-compiling Windows
+targets from Linux isn''t practical here) stays as the primary host for GUI-dependent and
+Windows-toolchain-dependent work. This epic is for a cheaper, licence-free daemon-only host (e.g. a
+Hetzner Cloud or Robot Linux box) for CLI/agent concurrency that doesn''t need a GUI or Windows-only
+builds - likely cheaper and faster to provision than Robot''s Windows dedicated line.
+
+Proposed, not approved: this is a real multi-week engineering project (porting ~14 files'' worth of
+Windows-only coupling, plus a product decision on whether the multi-member hub feature is in scope
+for a first Linux host), filed to capture the finding before it''s lost, not to commit to building it
+now. See MAT-T505 (the active Hetzner Windows epic) for the host being built today.', '2026-12-02T21:52:51Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2539', 'Found during MAT-T505''s spare-machine investigation (2026-12-02): GatewayClient already supports an ''interact'' permission scope server-side (Sessions/GatewayClient.cs:39,153), but the dashboard''s Team Wall never requests it for a gateway-remote tile - TeamWallWindow.cs:191 hardcodes watch:true when connecting to a remote''s CLI, and its pop-out window (TeamWallWindow.cs:427) hardcodes interact:false. This is the real gap behind Ryan''s ''view and control N machines from one central rig'' goal: the viewing half (multiple remotes merged into one Team Wall) already works (M.ORCH-T936); only sending input back to a remote machine''s CLI from this dashboard is unbuilt.
+
+Outcome: a remote tile (or its pop-out) can request interact scope - same as a local or machine-connect-client tile already can - subject to whatever permission the remote machine''s gateway grants the connecting token (the server-side scope check already exists, this is client-side wiring plus whatever UI affordance makes sense, e.g. a per-tile watch/interact toggle). Needs a design pass first (how a remote''s gateway decides to grant interact to a ''gateway remote'' caller vs. a machine-connect client, whether it differs from the hub''s existing consent-gated member typing) before being split into tasks.
+
+Proposed, not approved: real design + implementation work, not a quick fix. Filed to capture the finding, not to commit to building it now.', '2026-12-02T22:13:46Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2540', 'Every machine on the owner''s tailnet runs MindAttic.Orchestrator **standalone** (its own daemon, its own CLIs, nothing
+given up) and joins one mesh: any machine starts a CLI on whichever Claude login it chooses, and that CLI is visible
+**and typeable** from every other machine''s dashboard. Adding a machine is "join the tailnet, run one command". This is
+the paradigm the application moves to, so it is designed first (docs/MESH_ARCHITECTURE.md) and built only after the
+owner signs the design off.
+
+Owner''s words (2026-12-02): "get it working so that 1 rig and 1 laptop are both sharing orchestrator and I can enter
+CLIs from either computer and write to the other, all X computers need to be synchronized and writing code ... add
+another computer via Tailscale ... ''plug right in'' ... login to the accounts I want to use and start CLIs which would
+be available to see and edit on the computer running the CLI and on any of the other computers". Amended: "the entire
+paradigm of the application going forward", "airtight, bulletproof architected and executed".
+
+## What exists (verified in source 2026-12-02)
+- `machine host` / `machine connect` (MachineSetup.ConnectCoreAsync -> Handoff -> StopLocalOrchestrator) makes one
+  machine a pure client. Wrong model for this epic; it is a migration input, not the base.
+- `gateway remote add` (GatewayRemoteCommands.cs) + Team Wall (TeamWallWindow.RefreshAsync) already merge this
+  machine''s CLIs with N remotes'' CLIs, standalone.
+- Interact already exists for a remote tile, but only via the tile''s Interact button -> TermViewer
+  `--remote <name> --session <id> --interact` (TeamWall.PopOutArguments, RemoteViewer.cs), shown only when the
+  gateway lists the session with access=interact (owner subject, or an interact grant). The inline tile stream
+  (TeamWallWindow.cs:191) and the phone-layout card (:427) are watch-only.
+- A remote added with `--token` lasts at most 60 minutes (GatewayOptions.MaxTokenMinutes). A remote holding a
+  SealedOwnerKey (GatewayRemote.cs) mints interact tokens itself and never lapses (GatewayClient.MintIfDueAsync), but
+  only `machine connect` writes one, and it forces the client handoff.
+- The gateway is off and bound to 127.0.0.1 by default (GatewaySettings); broadcast shares nothing by default.
+- Per-machine Claude logins: DPAPI-sealed per Windows user per machine (REMOTE_HOST.md "Secrets stay put"), signed
+  in per machine with `orchestrator login`. Expected not to be a gap; one verification task confirms it.
+
+## Build order
+1. Mesh architecture (design, owner sign-off) - the only approved leaf.
+2. Type into a peer''s CLI (M.ORCH-T2539, folded in).
+3. A machine joins with one command (Tailscale onboarding).
+4. One authority for tickets and claims (exactly-once claims, failover, git, version skew).
+5. Cluster-wide pacing (no login over its 5-hour or weekly cutoff, wherever its CLIs run).
+6. Best-candidate placement (machine x login scheduler).
+7. Two-machine acceptance on the rig and the laptop.
+
+Every code ticket requires the design task and stays proposed until the owner approves it.', '2026-12-02T22:44:20Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2543', 'Write `docs/MESH_ARCHITECTURE.md`, an ADR-style design for epic M.ORCH-T2540 (read its description first). One commit,
+docs only, no code. Each section states **the decision**, **why**, and **the rejected alternatives and why not**. The owner
+signs it off by approving the code tickets under M.ORCH-T2540; every one of them requires this task.
+
+Sections it must settle:
+
+a. **Topology and authority.** Every machine works and views; who writes orchestrator.db and the ticket database? Today
+   there is deliberately one writer (MachineRole.cs host role; docs/DATA_STORES.md; machine.json kept out of
+   orchestrator.db). Weigh one elected coordinator (single writer, owns claims and placement) with failover against fully
+   peer-to-peer with distributed locks. Ticket claims must be exactly-once across machines (Scheduling/NamedClaim.cs,
+   ClaimOwnerTests): two machines must never both claim one ticket.
+b. **Identity, trust and auth over Tailscale.** Replace the 1-60 minute bearer token of `gateway remote add` with a
+   self-renewing credential (today only `machine connect` stores a SealedOwnerKey; GatewayClient.MintIfDueAsync).
+   Is sharing a machine''s owner key with a peer acceptable (it also unlocks /tickets and /branches, GatewayApp.cs), or
+   does the mesh need a peer key of its own? How a new machine is admitted ("plug right in" without an open door):
+   tailnet membership alone, an invite, a one-time code shown on an existing peer, or Tailscale identity (whois).
+c. **Interact semantics.** Two machines typing into one CLI at once; input ownership and how the other viewers see it;
+   what HubPolicy.cs / TermHubPolicy.cs consent gating means for the owner''s own peers (expected: none, same person).
+d. **Cluster-wide pacing.** The pacer reads per-login state per machine (Budget/AccountPacer.cs, Budget/Pacer.cs
+   WeeklyPace, rl-status.json in each Claude home). One login on two machines splits its burn. Decide how no login ever
+   passes its 5-hour or weekly cutoff wherever its CLIs run.
+e. **Placement / scheduling.** End state: logins and limits abstracted away; the Orchestrator assigns each ticket to the
+   best (machine x login) by machine RAM/CPU headroom and login headroom, and keeps working until accounts reach their
+   thresholds, never over. Design for the end state; say what milestone 1 builds.
+f. **Failure modes.** A machine sleeps, leaves the tailnet or crashes mid-ticket (claim leases and expiry, CLI ownership,
+   what other dashboards show); the coordinator goes down; version skew between builds; many machines committing to the
+   same repos on main (the layer-on-top / commit-gate rules assume one machine''s shared checkout).
+g. **Migration.** How standalone, host and client roles (MachineRole.cs, MachineSetup.cs, docs/REMOTE_HOST.md) and the
+   gateway-remote / Team Wall plumbing (M.ORCH-T936) map onto the mesh, so nothing breaks in the transition and the rig
+   never loses local capability.
+h. **Verification.** Agents never run test suites unasked: say what the owner runs (/test), which NUnit tests each
+   feature adds, and what the two-machine acceptance check on the rig and the laptop looks like.
+
+Close with a short "Build plan" that maps each decision to the feature tickets already filed under M.ORCH-T2540
+(Type into a peer''s CLI, Join with one command, One authority, Cluster-wide pacing, Best-candidate placement, Acceptance)
+and names any ticket the design changes or retires (note it on that ticket; do not approve anything).
+
+Outcome: docs/MESH_ARCHITECTURE.md committed with a decided answer and rejected alternatives for each of a-h.', '2026-12-02T22:44:53Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T833', 'Symptom: Inside the Orchestrator''s embedded Terminals panel (TerminalPanesHost), when a CLI running
 in a pane shows an interactive, arrow-key-driven menu (e.g. a selection list or permission prompt),
 the Up/Down/Left/Right keys don''t reach the CLI. It looks like the WPF app is intercepting/consuming
@@ -248714,6 +249688,10 @@ the owner''s.
 Acceptance: dated decision note in the runbook and the recommendation noted on the epic; the Team Premium logins go
 back into allocation unless the owner says otherwise. Commit names this ticket.', '2026-12-02T19:09:16Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T526', 'MindAttic.Agency/docs/ops/hetzner-windows-bootstrap-chrome-prompt.md: a reusable Claude for Chrome prompt, pointed at console.hetzner.com/robot (not console.hetzner.cloud, which is Cloud-only). Orders a dedicated server with the Windows Server 2025 licence add-on, confirms Desktop Experience (not Server Core) on the Windows install, enables OpenSSH Server, adds the mindattic-hetzner public key for the administrator, and reports back the server ID, location and public IP for MAT-T515. Notes that the Tailscale join reuses the exact steps already used for Gadfly (mindattic-agent-standard/docs/ops/hetzner-deploy-pipeline.md) once the box answers SSH.', '2026-12-02T21:30:55Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T527', 'Use the existing remote-host flow (M.ORCH-T1473, MindAttic.Orchestrator/docs/REMOTE_HOST.md) unchanged - it already supports ''a spare PC'' as a host, so no new capability, just execution: on Ryan''s PC, ''orchestrator machine handoff --kit <folder>''; copy the kit to the laptop; on the laptop, ''setup-host.ps1 -Kit <kit>''; then on the PC, the ''orchestrator machine connect ...'' line it prints. Acceptance: the laptop becomes the host (machine.json role=host), the PC''s dashboard shows it as a live Team Wall, and Ryan''s own RAM/CPU usage while agents work is measured and compared to the 80-95% baseline (MAT-T505''s Done-when #2).', '2026-12-02T21:59:36Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T528', 'Captures today''s pivot (MAT-T505 note, 2026-12-02): $257/mo Hetzner Windows dedicated (MAT-T506/514/526) is deprioritized in favor of testing the existing remote-host feature (M.ORCH-T1473) on Ryan''s spare laptop first, at zero marginal cost, before spending anything. The laptop (16GB RAM, soldered, non-upgradeable) is explicitly not a replacement for Ryan''s main rig - a interim/test step to see whether offloading execution at all relieves the RAM-pegging problem, with realistic 2-3 concurrent CLI headroom. Document: the goal, why Hetzner was deprioritized (cost stacked on existing membership spend), the laptop''s real limits, the exact handoff/setup/connect steps and who does each (agent runs handoff + connect, owner runs setup-host.ps1 on the laptop itself), acceptance criteria tying back to MAT-T505''s Done-when, and the fallback ladder if 16GB proves insufficient (a one-time 32-64GB mini PC with its own Windows 11 Pro key, cheaper than Hetzner within ~3 months; or the parked M.ORCH-T2538 Linux-daemon port for a no-OS-licensing cloud box later).', '2026-12-02T22:02:44Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T529', 'Extends docs/plans/spare-laptop-host-plan.md (MAT-T528) with: an explicit ''what this gets you'' end-state description (owner enters commands on the main rig while it idles; the second machine - the spare laptop today, a dedicated mini PC later if needed - carries the CPU/RAM load of concurrent CLIs; same Orchestrator dashboard UI either way, no new view); and a second-machine spec-guidance section (no GPU needed - Unity/Unreal/GPU game work stays on the rig per MAT-T505''s own scope; RAM is the dominant constraint at ~1.24GB/CLI tree; a mid-range 6-8 core CPU, not bargain-bin, since the box also runs .NET builds across every repo and a hook on every tool call; NVMe SSD for speed, not just HDD-class capacity, since SQL Server and .NET compiles are I/O-latency-sensitive).', '2026-12-02T22:08:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T530', 'Replaces MAT-T527 (wont-do - used the wrong mechanism). Use ''orchestrator gateway remote add'', not ''machine handoff''/''machine connect'': the laptop stays in its own standalone or host role running its own daemon/CLIs (setup-host.ps1, same as before), but Ryan''s rig stays standalone too (nothing stopped locally) and runs ''orchestrator gateway remote add <name> --url <laptop-gateway-url> --token <bearer-token>'' (Cli/GatewayCommand.cs) to add it. TeamWallWindow.RefreshAsync already merges LocalSource() (the rig''s own CLIs) with RemoteSourceAsync() for every added remote (Wpf/TeamWallWindow.cs:208-268) - confirmed by research this session, M.ORCH-T936''s existing teammates-watching-teammates plumbing. Known limit: every remote tile is watch-only today (TeamWallWindow.cs:191 hardcodes watch:true, pop-out uses interact:false) - typing commands into the laptop''s CLIs from the rig''s dashboard isn''t wired up yet; see the separate interact-mode ticket. Acceptance: the rig''s Team Wall shows the laptop''s CLIs live, alongside the rig''s own local CLIs, with the rig never losing its own daemon/local-CLI capability.', '2026-12-02T22:13:44Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T65', 'The user (2026-10-27): ''NO! always same worktree/branch'', ''never ever EVER make separate branches'', ''ALWAYS LAYER CODE ON TOP; this is a GOLDEN RULE'', ''write it globally''. Written into MINDATTIC_AGENT.md (local, untracked), mindattic-agent-standard/AGENTS.md (Branches) and shared/commands/test.md (fix subagents no longer get their own worktrees).', '2026-10-27T15:00:11Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T66', 'The user (2026-10-27): ''Make sure any request becomes a new ticket, or is appended to an existing ticket so that every action that writes code in the system is aligned to a ticket GLOBAL GOLDEN RULE''. Written into MINDATTIC_AGENT.md (local) and mindattic-agent-standard/AGENTS.md.', '2026-10-27T15:24:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T67', 'The user (2026-10-27): refactor all deploy.ps1 and deploy.bat in all MindAttic projects to have a Menu that says 1.) Deploy & Run 2.) Run - so double-clicking the desktop icon lets them choose, before it copies over the whole version, whether to redeploy or just run the deployed app. Covers each repo''s deploy.ps1 and the launcher .bat it generates in C:\Apps (and repo-root deploy.bat for the Unity/REA repos). Step 1 of 3.', '2026-10-27T16:16:10Z');
@@ -257552,6 +258530,9 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T21', 'Wiki sett
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T22', 'The docs wiki stands on its own works as one', '2026-12-01T09:32:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T23', 'Sync runs from any shell', '2026-12-01T10:14:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T24', 'Use Vault secret scan', '2026-12-01T12:38:01Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T25', 'Orchestrator wiki instance', '2026-12-03T00:31:39Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T26', 'Intake', '2026-12-03T00:31:46Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T27', 'Intake', '2026-12-03T00:31:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T3', 'Site and theme', '2026-11-30T19:07:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T4', 'Themed wiki at /wiki/docs', '2026-11-30T19:07:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('DW-T5', 'Settings deploy with rollback', '2026-11-30T19:07:11Z');
@@ -262178,6 +263159,50 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2532', 'Pau
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2533', 'Intake', '2026-12-01T20:09:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2534', 'Intake', '2026-12-01T20:09:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2537', 'Host gets an R: drive', '2026-12-02T19:08:57Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2538', 'Headless daemon on Linux', '2026-12-02T21:52:51Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2539', 'Interact with a remote Team Wall tile, not just watch', '2026-12-02T22:13:46Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2540', 'Orchestrator mesh: every machine a peer', '2026-12-02T22:44:20Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2541', 'Mesh architecture decided', '2026-12-02T22:44:47Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2542', 'Signed-off mesh ADR', '2026-12-02T22:44:51Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2543', 'Write MESH_ARCHITECTURE.md', '2026-12-02T22:44:53Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2544', 'Type into a peer''s CLI', '2026-12-02T22:45:41Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2545', 'A machine joins with one command', '2026-12-02T22:45:45Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2546', 'Plug a machine into the mesh', '2026-12-02T22:45:49Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2547', 'One authority for tickets and claims', '2026-12-02T22:45:53Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2548', 'Exactly-once claims across machines', '2026-12-02T22:45:58Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2549', 'The mesh survives a lost machine', '2026-12-02T22:46:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2550', 'Cluster-wide pacing', '2026-12-02T22:46:07Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2551', 'No login over its limits anywhere', '2026-12-02T22:46:12Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2552', 'Best-candidate placement', '2026-12-02T22:46:16Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2553', 'Tickets go to the best machine and login', '2026-12-02T22:46:21Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2554', 'Two-machine acceptance', '2026-12-02T22:46:24Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2555', 'Rig and laptop work as one', '2026-12-02T22:46:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2556', 'Self-renewing peer link', '2026-12-02T22:47:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2557', 'Interact from every wall surface', '2026-12-02T22:47:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2558', 'Input ownership on a shared CLI', '2026-12-02T22:47:04Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2559', 'Serve this machine to the mesh', '2026-12-02T22:47:05Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2560', 'Join a peer both ways', '2026-12-02T22:47:06Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2561', 'Find peers on the tailnet', '2026-12-02T22:47:06Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2562', 'Confirm per-machine logins', '2026-12-02T22:47:08Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2563', 'Mesh membership record', '2026-12-02T22:47:09Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2564', 'Tickets reach the authority', '2026-12-02T22:47:10Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2565', 'Claim leases across machines', '2026-12-02T22:47:11Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2566', 'Authority failover', '2026-12-02T22:47:13Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2567', 'Lost peer on every dashboard', '2026-12-02T22:47:13Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2568', 'Version skew guard', '2026-12-02T22:47:14Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2569', 'Many machines on main', '2026-12-02T22:47:15Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2570', 'Publish login burn', '2026-12-02T22:47:16Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2571', 'Pace on cluster burn', '2026-12-02T22:47:17Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2572', 'Show cluster usage', '2026-12-02T22:47:18Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2573', 'Publish machine headroom', '2026-12-02T22:47:19Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2574', 'Placement scorer', '2026-12-02T22:47:20Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2575', 'Dispatch to the chosen peer', '2026-12-02T22:47:21Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2576', 'Work until thresholds', '2026-12-02T22:47:22Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2577', 'Mesh acceptance checklist', '2026-12-02T22:47:23Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2578', 'Mesh doc: shared ticket DB', '2026-12-02T23:58:51Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2579', 'Shared DB on mindattic-01', '2026-12-03T00:14:14Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2582', 'Document the mesh', '2026-12-03T00:32:10Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2583', 'Mesh emulator test suite', '2026-12-03T00:34:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T44', 'Exhaustive bughunt', '2026-11-24T07:00:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T50', 'MindAttic.Psst on R:', '2026-11-27T00:01:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T51', 'Every notification arrives', '2026-11-30T18:34:57Z');
@@ -262632,6 +263657,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T711', 'Intak
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T725', 'Owner-unblock visibility', '2026-12-02T18:16:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T726', 'Weekly owner-unblock digest', '2026-12-02T18:16:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T731', 'Intake', '2026-12-02T18:38:04Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T734', 'Fast over a far server', '2026-12-03T00:19:50Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T735', 'Intake', '2026-12-03T00:20:19Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -263312,6 +264339,11 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T523', 'Cut ove
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T524', 'Start the Ultra-only trial', '2026-12-02T19:09:14Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T525', 'Record the seat decision', '2026-12-02T19:09:16Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T526', 'Hetzner Windows Chrome prompt', '2026-12-02T21:30:55Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T527', 'Spare laptop as Orchestrator host', '2026-12-02T21:59:36Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T528', 'Spare-laptop host plan doc', '2026-12-02T22:02:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T529', 'Finalize second-computer host plan', '2026-12-02T22:08:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T530', 'Add the laptop as a gateway remote', '2026-12-02T22:13:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T531', 'Turn off rea MCP', '2026-12-02T23:56:27Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T18', 'Shared headless mode', '2026-11-07T04:32:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T20', 'Rename code', '2026-11-22T06:45:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T21', 'Rename repo and folder', '2026-11-22T06:45:45Z');
@@ -266844,6 +267876,13 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T22', 'membrane'
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T23', 'level:task', '2026-12-01T10:14:57Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T24', 'debt', '2026-12-01T12:38:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T24', 'level:story', '2026-12-01T12:38:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T25', 'level:task', '2026-12-03T00:31:41Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T25', 'needs-parent', '2026-12-03T00:32:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T26', 'epic', '2026-12-03T00:31:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T26', 'intake', '2026-12-03T00:31:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T26', 'level:epic', '2026-12-03T00:31:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T27', 'intake', '2026-12-03T00:31:53Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T27', 'level:feature', '2026-12-03T00:31:52Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T3', 'level:feature', '2026-11-30T19:07:02Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T4', 'level:story', '2026-11-30T19:07:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('DW-T5', 'level:story', '2026-11-30T19:07:11Z');
@@ -272252,6 +273291,99 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2534', 'int
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2534', 'level:feature', '2026-12-01T20:09:40Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2535', 'level:task', '2026-12-01T21:06:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2537', 'level:task', '2026-12-02T19:08:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2538', 'epic', '2026-12-02T21:52:51Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2538', 'level:epic', '2026-12-02T21:52:51Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2538', 'source:auto', '2026-12-02T21:52:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2539', 'level:feature', '2026-12-02T22:13:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2539', 'source:auto', '2026-12-02T22:13:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2540', 'epic', '2026-12-02T22:44:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2540', 'level:epic', '2026-12-02T22:44:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2540', 'source:auto', '2026-12-02T22:44:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2541', 'level:feature', '2026-12-02T22:44:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2541', 'source:auto', '2026-12-02T22:44:48Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2542', 'level:story', '2026-12-02T22:44:51Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2542', 'source:auto', '2026-12-02T22:44:51Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2543', 'level:task', '2026-12-02T22:44:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2543', 'source:auto', '2026-12-02T22:44:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2544', 'level:story', '2026-12-02T22:45:41Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2544', 'source:auto', '2026-12-02T22:45:42Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2545', 'level:feature', '2026-12-02T22:45:45Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2545', 'source:auto', '2026-12-02T22:45:45Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2546', 'level:story', '2026-12-02T22:45:49Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2546', 'source:auto', '2026-12-02T22:45:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2547', 'level:feature', '2026-12-02T22:45:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2547', 'source:auto', '2026-12-02T22:45:54Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2548', 'level:story', '2026-12-02T22:45:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2548', 'source:auto', '2026-12-02T22:45:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2549', 'level:story', '2026-12-02T22:46:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2549', 'source:auto', '2026-12-02T22:46:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2550', 'level:feature', '2026-12-02T22:46:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2550', 'source:auto', '2026-12-02T22:46:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2551', 'level:story', '2026-12-02T22:46:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2551', 'source:auto', '2026-12-02T22:46:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2552', 'level:feature', '2026-12-02T22:46:16Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2552', 'source:auto', '2026-12-02T22:46:16Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2553', 'level:story', '2026-12-02T22:46:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2553', 'source:auto', '2026-12-02T22:46:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2554', 'level:feature', '2026-12-02T22:46:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2554', 'source:auto', '2026-12-02T22:46:25Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2555', 'level:story', '2026-12-02T22:46:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2555', 'source:auto', '2026-12-02T22:46:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2556', 'level:task', '2026-12-02T22:47:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2556', 'source:auto', '2026-12-02T22:49:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2557', 'level:task', '2026-12-02T22:47:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2557', 'source:auto', '2026-12-02T22:49:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2558', 'level:task', '2026-12-02T22:47:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2558', 'source:auto', '2026-12-02T22:49:56Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2559', 'level:task', '2026-12-02T22:47:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2559', 'source:auto', '2026-12-02T22:49:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2560', 'level:task', '2026-12-02T22:47:06Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2560', 'source:auto', '2026-12-02T22:49:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2561', 'level:task', '2026-12-02T22:47:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2561', 'source:auto', '2026-12-02T22:49:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2562', 'level:task', '2026-12-02T22:47:08Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2562', 'source:auto', '2026-12-02T22:49:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2563', 'level:story', '2026-12-03T00:29:39Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2563', 'source:auto', '2026-12-02T22:49:59Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2564', 'level:task', '2026-12-02T22:47:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2564', 'source:auto', '2026-12-02T22:50:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2565', 'level:story', '2026-12-03T00:29:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2565', 'source:auto', '2026-12-02T22:50:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2566', 'level:task', '2026-12-02T22:47:13Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2566', 'source:auto', '2026-12-02T22:50:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2567', 'level:task', '2026-12-02T22:47:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2567', 'source:auto', '2026-12-02T22:50:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2568', 'level:task', '2026-12-02T22:47:14Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2568', 'source:auto', '2026-12-02T22:50:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2569', 'level:story', '2026-12-03T00:43:58Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2569', 'source:auto', '2026-12-02T22:50:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2570', 'level:task', '2026-12-02T22:47:17Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2570', 'source:auto', '2026-12-02T22:50:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2571', 'level:task', '2026-12-02T22:47:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2571', 'source:auto', '2026-12-02T22:50:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2572', 'level:task', '2026-12-02T22:47:18Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2572', 'source:auto', '2026-12-02T22:50:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2573', 'level:task', '2026-12-02T22:47:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2573', 'source:auto', '2026-12-02T22:50:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2574', 'level:task', '2026-12-02T22:47:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2574', 'source:auto', '2026-12-02T22:50:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2575', 'level:task', '2026-12-02T22:47:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2575', 'source:auto', '2026-12-02T22:50:13Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2576', 'level:task', '2026-12-02T22:47:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2576', 'source:auto', '2026-12-02T22:50:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2577', 'level:task', '2026-12-02T22:47:24Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2577', 'source:auto', '2026-12-02T22:50:16Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2578', 'level:task', '2026-12-02T23:58:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2579', 'level:task', '2026-12-03T00:14:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2580', 'level:task', '2026-12-03T00:29:45Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2581', 'level:story', '2026-12-03T00:36:15Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2582', 'level:task', '2026-12-03T00:32:12Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2582', 'needs-parent', '2026-12-03T00:32:42Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2583', 'level:story', '2026-12-03T00:34:36Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2584', 'level:task', '2026-12-03T00:36:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2585', 'level:task', '2026-12-03T00:36:27Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2586', 'level:task', '2026-12-03T00:44:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2587', 'level:task', '2026-12-03T00:44:09Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');
@@ -272966,6 +274098,10 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T731', 'intak
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T731', 'level:feature', '2026-12-02T18:38:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T732', 'level:task', '2026-12-02T18:51:16Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T733', 'level:task', '2026-12-02T18:56:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T734', 'level:task', '2026-12-03T00:19:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T734', 'needs-parent', '2026-12-03T00:20:33Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T735', 'intake', '2026-12-03T00:20:22Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T735', 'level:feature', '2026-12-03T00:20:20Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T74', 'level:story', '2026-11-30T06:42:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T75', 'level:story', '2026-11-30T06:43:21Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T76', 'level:story', '2026-11-30T06:44:09Z');
@@ -273813,6 +274949,16 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T525', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T525', 'owner-decision', '2026-12-02T19:10:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T526', 'level:task', '2026-12-02T21:30:55Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T526', 'source:auto', '2026-12-02T21:30:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T527', 'level:task', '2026-12-02T21:59:36Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T527', 'source:auto', '2026-12-02T21:59:37Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T528', 'level:task', '2026-12-02T22:02:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T528', 'source:auto', '2026-12-02T22:02:45Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T529', 'level:task', '2026-12-02T22:08:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T529', 'source:auto', '2026-12-02T22:08:29Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T530', 'level:task', '2026-12-02T22:13:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T530', 'source:auto', '2026-12-02T22:13:44Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T531', 'level:task', '2026-12-02T23:56:27Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T531', 'needs-parent', '2026-12-02T23:56:28Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T55', 'level:task', '2026-11-22T05:37:48Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T60', 'level:task', '2026-11-22T05:37:50Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T72', 'level:story', '2026-11-22T06:30:39Z');
@@ -281961,6 +283107,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T22', 'PRS-T1411', 'r
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T23', 'DW-T7', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T24', 'DW-T11', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T24', 'M.VALT-T241', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T25', 'DW-T27', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T27', 'DW-T26', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T3', 'DW-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T4', 'DW-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('DW-T5', 'DW-T3', 'part-of', NULL);
@@ -290719,6 +291867,109 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2534', 'M.ORCH-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2535', 'M.ORCH-T2529', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2537', 'M.ORCH-T2250', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2537', 'M.ORCH-T2360', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2539', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2539', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2540', 'MAT-T505', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2541', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2542', 'M.ORCH-T2541', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2543', 'M.ORCH-T2542', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2544', 'M.ORCH-T2539', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2544', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2545', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2545', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2546', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2546', 'M.ORCH-T2545', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2547', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2547', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2548', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2548', 'M.ORCH-T2547', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2549', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2549', 'M.ORCH-T2547', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2550', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2550', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2551', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2551', 'M.ORCH-T2550', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2552', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2552', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2553', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2553', 'M.ORCH-T2552', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2554', 'M.ORCH-T2540', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2554', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2555', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2555', 'M.ORCH-T2554', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2556', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2556', 'M.ORCH-T2544', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2557', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2557', 'M.ORCH-T2544', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2557', 'M.ORCH-T2556', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2558', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2558', 'M.ORCH-T2544', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2558', 'M.ORCH-T2557', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2559', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2559', 'M.ORCH-T2546', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2559', 'M.ORCH-T2556', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2560', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2560', 'M.ORCH-T2546', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2560', 'M.ORCH-T2556', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2560', 'M.ORCH-T2559', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2561', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2561', 'M.ORCH-T2546', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2561', 'M.ORCH-T2560', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2562', 'M.ORCH-T2546', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2563', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2563', 'M.ORCH-T2548', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2564', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2564', 'M.ORCH-T2548', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2564', 'M.ORCH-T2563', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2565', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2565', 'M.ORCH-T2548', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2565', 'M.ORCH-T2564', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2566', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2566', 'M.ORCH-T2549', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2566', 'M.ORCH-T2565', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2567', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2567', 'M.ORCH-T2549', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2567', 'M.ORCH-T2565', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2568', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2568', 'M.ORCH-T2549', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2568', 'M.ORCH-T2563', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2569', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2569', 'M.ORCH-T2549', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2570', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2570', 'M.ORCH-T2551', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2570', 'M.ORCH-T2563', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2571', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2571', 'M.ORCH-T2551', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2571', 'M.ORCH-T2570', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2572', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2572', 'M.ORCH-T2551', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2572', 'M.ORCH-T2571', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2573', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2573', 'M.ORCH-T2553', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2573', 'M.ORCH-T2563', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2574', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2574', 'M.ORCH-T2553', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2574', 'M.ORCH-T2573', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2575', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2575', 'M.ORCH-T2553', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2575', 'M.ORCH-T2565', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2575', 'M.ORCH-T2574', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2576', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2576', 'M.ORCH-T2553', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2576', 'M.ORCH-T2571', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2576', 'M.ORCH-T2575', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2577', 'M.ORCH-T2543', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2577', 'M.ORCH-T2555', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2578', 'M.ORCH-T2542', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2579', 'M.ORCH-T2547', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2580', 'M.ORCH-T2563', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2581', 'M.ORCH-T2565', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2582', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2583', 'M.ORCH-T2554', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2584', 'M.ORCH-T2581', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2585', 'M.ORCH-T2581', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2586', 'M.ORCH-T2569', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2587', 'M.ORCH-T2569', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T43', 'M.ORCH-T44', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T45', 'M.ORCH-T9', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T475', 'M.SCHD-T5', 'requires', NULL);
@@ -291965,6 +293216,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T730', 'M.TIX-T731
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T731', 'M.TIX-T710', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T732', 'M.TIX-T417', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T733', 'M.TIX-T417', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T734', 'M.TIX-T735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T735', 'M.TIX-T710', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T74', 'M.TIX-T505', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T74', 'M.TIX-US-H3', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T75', 'M.TIX-T510', 'part-of', NULL);
@@ -293082,6 +294335,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T524', 'MAT-T523', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T525', 'MAT-T510', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T525', 'MAT-T524', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T526', 'MAT-T506', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T527', 'MAT-T505', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T528', 'MAT-T505', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T529', 'MAT-T505', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T530', 'M.ORCH-T2540', 'related', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T530', 'MAT-T505', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T531', 'MAT-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T60', 'M.ORCH-T879', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T68', 'MAT-T67', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T69', 'MAT-T68', 'requires', NULL);
@@ -306395,7 +307654,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-139', 1, 'build', 'The Windows player builds with fuel, stranding and the hub in (run.ps1 -Redeploy)', 'TownWalker', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-139', 2, 'exists', 'TownWalker 1.0 Release player on R:', 'TownWalker', 'R:\MindAttic\Apps\TownWalker\Release\TownWalker.exe', 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-139', 3, 'signoff', 'The owner plays 1.0 (Release player and APK) end to end and records the verdict in docs/BIBLE.md', 'TownWalker', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-14', 1, 'build', 'tools/build.ps1 builds the editor target clean on main and tools/bench.ps1 matches Bench/expected-digests.json', 'SpaceGod.Unreal', NULL, 'pass', '2026-12-02T18:00:06Z', 'SpaceGod.Unreal on main at b8b2196 has no solution at its root; nothing to build');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-14', 1, 'build', 'tools/build.ps1 builds the editor target clean on main and tools/bench.ps1 matches Bench/expected-digests.json', 'SpaceGod.Unreal', NULL, 'pass', '2026-12-03T00:14:37Z', 'SpaceGod.Game on main at b8b2196 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-14', 2, 'exists', 'R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe (Shipping) exists and launches', 'SpaceGod.Unreal', 'R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe', 'pass', '2026-11-27T19:04:14Z', 'R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-14', 3, 'signoff', 'Owner plays the Fly-this loop end to end (Quick Start, Fly this or a mission, fight, debrief, back to god view) in both gameplay and realistic scale', 'SpaceGod.Unreal', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-140', 1, 'build', 'IdeaCms.slnx builds clean on main', 'IdeaCms', NULL, 'unknown', NULL, NULL);
@@ -306420,7 +307679,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-148', 3, 'signoff', 'The owner and a friend play the co-op loop over LAN in both scales', 'SpaceGod.Unreal', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-149', 1, 'build', 'tools/build.ps1 builds clean on main and tools/bench.ps1 matches Bench/expected-digests.json', 'SpaceGod.Unreal', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-149', 2, 'signoff', 'The owner plays the whole game end to end, solo and co-op, both scales, from the Shipping package', 'SpaceGod.Unreal', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-15', 1, 'build', 'MindAttic.Tickets.slnx builds clean (0 warnings) on main', 'MindAttic.Tickets', 'MindAttic.Tickets.slnx', 'pass', '2026-12-02T18:20:12Z', 'MindAttic.Tickets on main at 5e9cb02 builds');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-15', 1, 'build', 'MindAttic.Tickets.slnx builds clean (0 warnings) on main', 'MindAttic.Tickets', 'MindAttic.Tickets.slnx', 'pass', '2026-12-03T00:15:08Z', 'MindAttic.Tickets on main at 3b9015a builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-15', 2, 'exists', '7.0.0 Tickets Desktop exe deployed in R:\MindAttic\Apps\MindAttic.Tickets\Release', 'MindAttic.Tickets', 'R:\MindAttic\Apps\MindAttic.Tickets\Release\MindAttic.Tickets.Desktop.exe', 'pass', '2026-11-27T09:56:04Z', 'R:\MindAttic\Apps\MindAttic.Tickets\Release\MindAttic.Tickets.Desktop.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-15', 3, 'signoff', 'Owner opens Tickets Desktop, sees MS-15''s tree with rollups, closes a task and sees only that row refresh; legacy story tables are gone (archive in data/)', 'MindAttic.Tickets', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-150', 1, 'build', 'AutoGamePlay.slnx builds clean on main with the parity and triage code', 'Auto.GamePlay', NULL, 'unknown', NULL, NULL);
@@ -306461,8 +307720,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'pass', '2026-12-02T00:59:22Z', 'AssetForge on main at d91af79 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'pass', '2026-12-01T17:11:51Z', 'R:\MindAttic\Apps\AssetForge\Release exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-02T18:55:28Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at aa44fdd');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-02T18:55:28Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at aa44fdd');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-03T00:37:04Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at d54411d');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-03T00:37:06Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at d54411d');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-01T11:11:07Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-01T11:11:08Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at 00cdfee');
@@ -306492,7 +307751,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-22', 2, 'exists', 'Release deploy by the shared run menu at R:\MindAttic\Apps\Prose\Release\Hub.exe; .github/workflows/azure-deploy.yml gone', 'Prose', 'R:\MindAttic\Apps\Prose\Release\Hub.exe', 'fail', '2026-11-27T10:08:00Z', 'R:\MindAttic\Apps\Prose\Release\Hub.exe doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-22', 3, 'signoff', 'Owner reads the Season 1 books on mindattic.com/glmz and decides the KDP exports (PRS-T792)', 'Prose.Wiki.GLMZ', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-22', 4, 'harness', 'prose --factory status shows F1-F7 green for every GLMZ canon book in Prose.Wiki.GLMZ\glmz.books.json', 'Prose', 'F1-F7 green for every GLMZ canon book', 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-23', 1, 'build', 'MindAttic.Orchestrator.slnx builds clean on main', 'MindAttic.Orchestrator', NULL, 'pass', '2026-12-02T09:34:05Z', 'MindAttic.Orchestrator on main at 011bbed builds (its main-line suite passed there)');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-23', 1, 'build', 'MindAttic.Orchestrator.slnx builds clean on main', 'MindAttic.Orchestrator', NULL, 'pass', '2026-12-03T00:20:24Z', 'MindAttic.Orchestrator on main at 9d7f733 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-23', 2, 'exists', 'Release deploy on R:\MindAttic\Apps\MindAttic.Orchestrator\Release; C:\Apps\MindAttic.Orchestrator gone', 'MindAttic.Orchestrator', 'R:\MindAttic\Apps\MindAttic.Orchestrator\Release', 'pass', '2026-11-27T11:10:30Z', 'R:\MindAttic\Apps\MindAttic.Orchestrator\Release exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-23', 3, 'signoff', 'Owner leaves /allocate running a week, checks in only over Tailscale+RDP, finds every landed ticket intact on main', 'MindAttic.Orchestrator', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-24', 1, 'build', 'OpenCredentials.sln builds clean on main', 'OpenCredentials', 'OpenCredentials.sln', 'pass', '2026-12-02T00:45:23Z', 'OpenCredentials on main at 3fcb280 builds');
@@ -306505,7 +307764,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 1, 'build', 'MindAttic.Vault.slnx builds clean on main with no Azure project', 'MindAttic.Vault', 'MindAttic.Vault.slnx', 'pass', '2026-12-02T08:36:41Z', 'MindAttic.Vault on main at acb833f builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 2, 'exists', 'Vault.Desktop Release deploy exists', 'MindAttic.Vault', 'R:\MindAttic\Apps\MindAttic.Vault\Release\MindAttic.Vault.Desktop.Wpf.exe', 'fail', '2026-11-27T10:03:20Z', 'R:\MindAttic\Apps\MindAttic.Vault\Release\MindAttic.Vault.Desktop.Wpf.exe doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-26', 3, 'signoff', 'Owner opens Vault.Desktop from an app cog, edits a key and a setting on the Local profile, the app picks it up; no Azure profile anywhere', 'MindAttic.Vault', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 1, 'build', 'pwsh tools/build.ps1 -Release -Platform Android writes Build/AndroidRelease/GridGame.aab with zero error CS', 'GridGame.Unity', 'Build/AndroidRelease/GridGame.aab', 'pass', '2026-12-02T02:52:13Z', 'GridGame.Unity on main at 145e560 has no solution at its root; nothing to build');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 1, 'build', 'pwsh tools/build.ps1 -Release -Platform Android writes Build/AndroidRelease/GridGame.aab with zero error CS', 'GridGame.Unity', 'Build/AndroidRelease/GridGame.aab', 'pass', '2026-12-03T00:16:18Z', 'Convergence.Game on main at 145e560 has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 2, 'exists', 'docs/release/StoreReadiness.md has every Google Play row done or accepted by the owner', 'GridGame.Unity', 'docs/release/StoreReadiness.md', 'pass', '2026-12-02T18:52:14Z', 'docs/release/StoreReadiness.md is in Convergence.Game on main at 145e560');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 3, 'signoff', 'Owner installs the production build from Google Play and plays a fresh install from the splash through the drills into the campaign', 'GridGame.Unity', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-27', 4, 'harness', 'The release stability check (GG-T1570), run once on the RC build, records no crash, hang or texture drift in docs/EndlessStability.md', 'GridGame.Unity', 'endless 300 --leakprobe: no crash, hang or drift', 'unknown', NULL, NULL);
@@ -306538,7 +307797,7 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-35', 1, 'build', 'python -m py_compile jellyfin_poster.py vault.py passes', 'JellyFinPoster', NULL, 'pass', '2026-12-02T00:51:09Z', 'JellyFinPoster on main at c4e3b2d has no solution at its root; nothing to build');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-35', 2, 'signoff', 'Owner sees all four library tiles refreshed by the nightly run', 'JellyFinPoster', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-35', 3, 'signoff', 'scripts/register_scheduled_task.ps1 and the \MindAttic\JellyFinPoster\JellyfinPosterRefresh task are gone; the Scheduler job JellyFinPoster.Refresh is the only runner', 'JellyFinPoster', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 1, 'build', 'dotnet build GridGame.Studio.sln builds clean on main', 'GridGame.Studio', NULL, 'pass', '2026-12-02T17:33:38Z', 'GridGame.Studio on main at 7c48e28 builds (its main-line suite passed there)');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 1, 'build', 'dotnet build GridGame.Studio.sln builds clean on main', 'GridGame.Studio', NULL, 'pass', '2026-12-03T00:16:40Z', 'Convergence.Studio on main at 7c48e28 builds');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 2, 'exists', 'R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe deployed by the run menu', 'GridGame.Studio', 'R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe', 'pass', '2026-12-02T17:07:46Z', 'R:\MindAttic\Apps\GridGame.Studio\Release\GridGame.Studio.exe exists');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-36', 3, 'signoff', 'Owner edits a GridGame 1.0 content file (a banner or offer) in the Studio and the game''s validate agrees', 'GridGame.Studio', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-37', 1, 'build', 'dotnet build of the repo''s .NET projects (src, server, tests) is clean on main', 'Unity.Multiplayer', NULL, 'pass', '2026-12-02T18:00:56Z', 'Unity.Multiplayer on main at 6769cb6 has no solution at its root; nothing to build');
@@ -309814,6 +311073,20 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (30
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3072, 'MS-27', '2026-12-02T18:52:14Z', 'check-result', '#2 pass', '#2 pass (docs/release/StoreReadiness.md is in Convergence.Game on main at 145e560)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3073, 'MS-165', '2026-12-02T18:55:28Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at aa44fdd)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3074, 'MS-165', '2026-12-02T18:55:28Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at aa44fdd)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3075, 'MS-165', '2026-12-02T21:45:58Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 14f3001)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3076, 'MS-165', '2026-12-02T21:49:21Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 14f3001)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3077, 'MS-165', '2026-12-02T23:05:53Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 75a5641)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3078, 'MS-165', '2026-12-02T23:05:54Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 75a5641)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3079, 'MS-14', '2026-12-03T00:14:37Z', 'check-result', '#1 pass', '#1 pass (SpaceGod.Game on main at b8b2196 has no solution at its root; nothing to build)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3080, 'MS-15', '2026-12-03T00:15:08Z', 'check-result', '#1 pass', '#1 pass (MindAttic.Tickets on main at 3b9015a builds)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3081, 'MS-23', '2026-12-03T00:16:17Z', 'check-result', '#1 pass', '#1 pass (MindAttic.Orchestrator on main at 5438f55 builds)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3082, 'MS-27', '2026-12-03T00:16:18Z', 'check-result', '#1 pass', '#1 pass (Convergence.Game on main at 145e560 has no solution at its root; nothing to build)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3083, 'MS-36', '2026-12-03T00:16:40Z', 'check-result', '#1 pass', '#1 pass (Convergence.Studio on main at 7c48e28 builds)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3084, 'MS-165', '2026-12-03T00:17:54Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 3fde79e)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3085, 'MS-165', '2026-12-03T00:17:54Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 3fde79e)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3086, 'MS-23', '2026-12-03T00:20:24Z', 'check-result', '#1 pass', '#1 pass (MindAttic.Orchestrator on main at 9d7f733 builds)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3087, 'MS-165', '2026-12-03T00:37:04Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at d54411d)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3088, 'MS-165', '2026-12-03T00:37:06Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at d54411d)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
