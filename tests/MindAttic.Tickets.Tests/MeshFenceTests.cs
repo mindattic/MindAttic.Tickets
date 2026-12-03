@@ -121,7 +121,7 @@ public sealed class MeshFenceTests
 
         using var db = TicketsDb.OpenOn(file, new TicketsServer(TestConnections.Patient(TicketsServer.DefaultConnection(database: tickets))), backup: false);
         db.Import([new Repo("Alpha", repo)]);
-        var parent = db.Add("Alpha", "story", "open", "parent", "—");
+        var parent = db.Add("Alpha", "feature", "open", "parent", "—");
         var child = db.Add("Alpha", "fix", "open", "child", "—");
         db.AddLink(child.Id, parent.Id, "part-of");
 
