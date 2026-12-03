@@ -12,7 +12,7 @@ namespace MindAttic.Tickets.Cli.Commands;
 public class WorkspaceSettings : CommandSettings
 {
     [CommandOption("--root <DIR>")]
-    [Description("Workspace root holding every repo. Default: D:\\Projects\\MindAttic.")]
+    [Description("Workspace root holding every repo. Default: MINDATTIC_WORKSPACE, then setup.json's Workspace, then D:\\Projects\\MindAttic.")]
     public string Root { get; init; } = Workspace.DefaultRoot;
 
     public Workspace Workspace => new(Root);

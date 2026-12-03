@@ -14,7 +14,8 @@ public sealed record Repo(string Name, string Path)
 /// </summary>
 public sealed class Workspace(string root)
 {
-    public const string DefaultRoot = @"D:\Projects\MindAttic";
+    /// <summary>The workspace root this machine's setup chose (<see cref="SetupConfig"/>).</summary>
+    public static string DefaultRoot => SetupConfig.Current.Workspace;
 
     public string Root { get; } = System.IO.Path.GetFullPath(root);
 
