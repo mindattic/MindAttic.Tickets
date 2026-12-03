@@ -11,7 +11,7 @@ public sealed record BuildOrderRow(string Repo, string Kind, int Files, double K
 /// <summary>
 /// The build order (M.TIX-T553): every repo ranked from simplest to most complex, the order in which repos are built up
 /// from their lowest leaves. Complexity = thousands of lines of tracked source (what the comb must account for) + open
-/// leaf tickets (the work still to build). The owner's four most complex products (Prose, Gadfly, GridGame/Convergence,
+/// leaf tickets (the work still to build). The owner's four most complex products (Prose, Gadfly, Convergence,
 /// SpaceGod and their satellites) are pinned to the end; dissertations are writing, not code, and are listed apart.
 /// A leaf a repo <c>requires</c> in another repo is pulled forward and built first (mindattic-agent-standard/docs/build-up.md).
 /// </summary>
@@ -24,7 +24,7 @@ public sealed class BuildOrder(IReadOnlyList<BuildOrderRow> rows)
     public const string RelativeDir = @"docs\buildup";
 
     // Owner, 2026-11-30: these come last. Order among them is by measured complexity.
-    private static readonly Regex[] Pinned = [new("^Prose($|\\.)"), new("^Gadfly($|\\.)"), new("^GridGame\\."), new("^SpaceGod\\.")];
+    private static readonly Regex[] Pinned = [new("^Prose($|\\.)"), new("^Gadfly($|\\.)"), new("^Convergence\\."), new("^SpaceGod\\.")];
 
     private static readonly string[] KindRank = [BuildKind, PinnedKind, WritingKind, NoOpenWorkKind, ArchivedKind, NoTicketsKind, EmptyKind];
 
@@ -90,7 +90,7 @@ public sealed class BuildOrder(IReadOnlyList<BuildOrderRow> rows)
         md.Append("# Build order: simplest repo first (MAT-T484)\n\n");
         md.Append($"Generated {generated.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)} by `tickets order`. Method:\n");
         md.Append("`mindattic-agent-standard/docs/build-up.md`. Complexity = KLOC of tracked source + open leaf tickets. The owner's\n");
-        md.Append("four most complex products (Prose, Gadfly, GridGame/Convergence, SpaceGod) are pinned last. A leaf a repo `requires`\n");
+        md.Append("four most complex products (Prose, Gadfly, Convergence, SpaceGod) are pinned last. A leaf a repo `requires`\n");
         md.Append("in another repo is pulled forward and built first, wherever that repo sits in this list. Unnumbered rows are not\n");
         md.Append("built in this order: writing (dissertations), no open work (finished, or an archive candidate awaiting the owner),\n");
         md.Append("archived on GitHub, no tickets (code with no plan at all: an owner decision), or empty.\n\n");
