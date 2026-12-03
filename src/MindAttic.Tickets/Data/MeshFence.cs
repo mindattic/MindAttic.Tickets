@@ -28,6 +28,27 @@ public sealed record MeshFence(string Server, string Database, string Machine)
     /// <summary>This machine's mesh fence, or null when it isn't in a mesh (or the config can't be read).</summary>
     public static MeshFence? Load(string? path = null)
     {
+        var (connection, machine) = Read(path);
+        if (string.IsNullOrWhiteSpace(connection)) return null;
+        SqlConnectionStringBuilder b;
+        try { b = new SqlConnectionStringBuilder(connection); }
+        catch (Exception ex) when (ex is ArgumentException or FormatException or KeyNotFoundException) { return null; }
+        return new(b.DataSource, string.IsNullOrWhiteSpace(b.InitialCatalog) ? "MindAttic.Mesh" : b.InitialCatalog,
+            string.IsNullOrWhiteSpace(machine) ? Environment.MachineName.ToLowerInvariant() : machine.Trim());
+    }
+
+    /// <summary>The mesh database's full connection string as configured (credentials included), its database this fence's
+    /// <see cref="Database"/>; null when it isn't configured or can't be read.</summary>
+    public string? ConnectionString(string? path = null)
+    {
+        var (connection, _) = Read(path);
+        if (string.IsNullOrWhiteSpace(connection)) return null;
+        try { return new SqlConnectionStringBuilder(connection) { InitialCatalog = Database }.ConnectionString; }
+        catch (Exception ex) when (ex is ArgumentException or FormatException or KeyNotFoundException) { return null; }
+    }
+
+    private static (string? Connection, string? Machine) Read(string? path)
+    {
         string? connection = Environment.GetEnvironmentVariable(EnvVar);
         string? machine = null;
         try
@@ -43,12 +64,7 @@ public sealed record MeshFence(string Server, string Database, string Machine)
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { }
-        if (string.IsNullOrWhiteSpace(connection)) return null;
-        SqlConnectionStringBuilder b;
-        try { b = new SqlConnectionStringBuilder(connection); }
-        catch (Exception ex) when (ex is ArgumentException or FormatException or KeyNotFoundException) { return null; }
-        return new(b.DataSource, string.IsNullOrWhiteSpace(b.InitialCatalog) ? "MindAttic.Mesh" : b.InitialCatalog,
-            string.IsNullOrWhiteSpace(machine) ? Environment.MachineName.ToLowerInvariant() : machine.Trim());
+        return (connection, machine);
     }
 
     /// <summary>Whether the ticket database at <paramref name="ticketsConnection"/> is on the mesh database's instance, so one

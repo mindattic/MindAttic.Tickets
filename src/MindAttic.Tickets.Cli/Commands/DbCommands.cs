@@ -180,6 +180,25 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
             return 0;
         }
 
+        // In a mesh only the dump_commit lease holder commits these files (M.ORCH-T2587); a peer regenerates them and stops.
+        var lease = MeshDumpLease.For(MeshFence.Load());
+        long? generation = null;
+        if (lease is not null)
+        {
+            generation = lease.Take(out var refused);
+            if (generation is null)
+            {
+                File.WriteAllText(Path.Combine(self.Path, TicketsDb.DumpRelativePath.Replace('/', Path.DirectorySeparatorChar)), dump, new UTF8Encoding(false));
+                AnsiConsole.MarkupLine($"[grey]Regenerated the ticket database here, not staged: {Output.Esc(refused ?? "")}.[/]");
+                return 0;
+            }
+        }
+        try { return Commit(settings, self, before, dump); }
+        finally { if (lease is not null && generation is { } g) lease.Release(g); }
+    }
+
+    private static int Commit(Settings settings, Repo self, string? before, string dump)
+    {
         var files = new List<string> { TicketsDb.RelativePath, TicketsDb.DumpRelativePath };
         var subject = SyncCommit.Subject(SyncCommit.ChangedTickets(before, dump), settings.Ticket);
         try
