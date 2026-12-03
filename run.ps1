@@ -6,18 +6,17 @@
 .DESCRIPTION
     A thin wrapper over the shared deploy-lib.ps1 (Invoke-AppRun, MAT-T177). run.bat beside it (written by
     deploy-lib.ps1's Write-RunBat) opens the same menu on a double-click.
-      1) Redeploy     builds Tickets Desktop to R:\MindAttic\Apps\MindAttic.Tickets\{Debug,Release}
-                      Debug   framework-dependent (fast rebuilds, the dev/test copy)
-                      Release self-contained single-file win-x64 (no .NET runtime needed)
-      2) Run Debug    R:\...\Debug\MindAttic.Tickets.Desktop.exe in this console; extra arguments pass through
-      3) Run Release  R:\...\Release\MindAttic.Tickets.Desktop.exe, started the way a double-click would start it
+      1) Redeploy     builds Tickets Desktop Release (self-contained single-file win-x64) flat into
+                      <Release folder>\MindAttic.Tickets (R:\Apps\MindAttic.Tickets, MAT-T550); Debug isn't deployed
+      2) Run Debug    the repo's Debug build in this console; extra arguments pass through
+      3) Run Release  the deployed MindAttic.Tickets.Desktop.exe, started the way a double-click would start it
     Picks combine: 13 is Deploy & Run.
 
     Tickets' own differences, in the override block below:
       - Plan names the Desktop project; the repo's other exes (the tickets CLI, the old Workflow apps) aren't deployed.
       - PostBuild runs the exe with --write-settings-manifest so MindAttic Vault shows this build's settings (LAMP step 7,
         M.TIX-T271). After the Release build it also reinstalls the tickets CLI (tools\install.ps1, unless -SkipCli) and
-        points the Desktop and Start-menu shortcuts at this repo's run.bat, with the app's icon.
+        points the Desktop and Start-menu shortcuts at the deployed exe.
 
     Callers from before the shared menu: the old C:\Apps\MindAttic.Tickets.Desktop\run.bat passes -Republish -Launch;
     -Republish means -Redeploy and -Launch means -RunRelease, so it still deploys and opens the app.
@@ -60,8 +59,8 @@ $Override = @{
                              (Join-Path ([Environment]::GetFolderPath('Programs')) 'MindAttic\MindAttic Tickets.lnk')) {
             New-Item -ItemType Directory -Force -Path (Split-Path $lnkPath) | Out-Null
             $lnk = $shell.CreateShortcut($lnkPath)
-            $lnk.TargetPath = Join-Path $repoRoot 'run.bat'
-            $lnk.WorkingDirectory = $repoRoot
+            $lnk.TargetPath = $exe
+            $lnk.WorkingDirectory = $Out
             $lnk.WindowStyle = 1
             $lnk.IconLocation = "$exe,0"
             $lnk.Description = 'Every MindAttic repo''s tickets: queue, approve, reject, reorder.'

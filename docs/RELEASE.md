@@ -15,8 +15,8 @@ copy) and run workspace-wide repo jobs.
 
 ## 2. The milestone: MindAttic.Tickets 7.0, the planning tree {#milestone}
 - **Milestone:** MS-15, "MindAttic.Tickets 7.0: the planning tree"
-- **Published means:** an internal tool. Tickets Desktop 7.0.0 in `R:\MindAttic\Apps\MindAttic.Tickets\Debug` and
-  `\Release`, and the `tickets` CLI 7.0.0 reinstalled from it.
+- **Published means:** an internal tool. Tickets Desktop 7.0.0 in the Release folder, `R:\Apps\MindAttic.Tickets`
+  (MAT-T550), and the `tickets` CLI 7.0.0 reinstalled from it.
 - **The natural stopping point:** the ticket tree (milestone > epic > feature > story > task, built from part-of
   links and level labels) is the only planning model. The legacy stories/epics/backlog tables are archived and
   dropped. Tickets Desktop shows that tree, refreshes by delta instead of reloading 5,500+ tickets on every change,
@@ -27,7 +27,7 @@ copy) and run workspace-wide repo jobs.
 Each line is also a `tickets milestone check` on MS-15.
 1. build — `MindAttic.Tickets.slnx` builds clean (0 warnings) on main.
 2. exists — the 7.0.0 Tickets Desktop exe is deployed at
-   `R:\MindAttic\Apps\MindAttic.Tickets\Release\MindAttic.Tickets.Desktop.exe`.
+   `R:\Apps\MindAttic.Tickets\MindAttic.Tickets.Desktop.exe`.
 3. signoff — the owner opens Tickets Desktop, sees MS-15's tree with rollups, closes a task and sees only that row
    refresh; the legacy story tables are gone, with their archive in `data/`.
 

@@ -22,7 +22,7 @@ public sealed class SetupConfigTests
         Assert.That(setup.Workspace, Is.EqualTo(@"D:\Projects\MindAttic"));
         Assert.That(setup.TempFolder, Is.EqualTo(@"R:\"));
         Assert.That(setup.ReleaseExe("MindAttic.Browser", "MindAttic.Browser.exe"),
-            Is.EqualTo(@"R:\MindAttic\Apps\MindAttic.Browser\Release\MindAttic.Browser.exe"));
+            Is.EqualTo(@"R:\Apps\MindAttic.Browser\MindAttic.Browser.exe"));
     }
 
     [Test]

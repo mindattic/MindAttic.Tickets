@@ -15,15 +15,16 @@ public static partial class OrchestratorLink
     /// <summary>Set to the Orchestrator's exe to use it instead of the usual install places.</summary>
     public const string ExeEnvVar = "MINDATTIC_ORCHESTRATOR_EXE";
 
-    /// <summary>Where the Orchestrator is installed: the variable, else C:\Apps, else its per-user install; the dashboard
+    /// <summary>Where the Orchestrator is installed: the variable, else the Release folder, else its per-user install; the dashboard
     /// installs as MindAttic.Orchestrator.Desktop.exe (tried first), the old MindAttic.Orchestrator.exe is legacy.</summary>
     public static IEnumerable<string> Candidates()
     {
         if (Environment.GetEnvironmentVariable(ExeEnvVar) is { Length: > 0 } env) yield return env;
         var perUser = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "MindAttic.Orchestrator");
-        yield return @"C:\Apps\MindAttic.Orchestrator\MindAttic.Orchestrator.Desktop.exe";
+        var deployed = SetupConfig.Current.ReleaseAppFolder("MindAttic.Orchestrator");
+        yield return Path.Combine(deployed, "MindAttic.Orchestrator.Desktop.exe");
         yield return Path.Combine(perUser, "MindAttic.Orchestrator.Desktop.exe");
-        yield return @"C:\Apps\MindAttic.Orchestrator\MindAttic.Orchestrator.exe";
+        yield return Path.Combine(deployed, "MindAttic.Orchestrator.exe");
         yield return Path.Combine(perUser, "MindAttic.Orchestrator.exe");
     }
 

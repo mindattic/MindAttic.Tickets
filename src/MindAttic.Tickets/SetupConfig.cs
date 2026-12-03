@@ -25,14 +25,8 @@ public sealed record SetupConfig(string Workspace, string TempFolder)
     /// <summary>This machine's setup, read once per process.</summary>
     public static SetupConfig Current => current.Value;
 
-    /// <summary>
-    /// Where deployed apps lived before MAT-T550: <c>&lt;TempFolder&gt;\MindAttic\Apps\&lt;repo&gt;\{Debug,Release}</c>.
-    /// Superseded by <see cref="ReleaseFolder"/>; kept until the apps are migrated.
-    /// </summary>
-    public string AppsRoot => Path.Combine(TempFolder, "MindAttic", "Apps");
-
-    /// <summary>The Release build of <paramref name="repo"/>'s <paramref name="exe"/> under <see cref="AppsRoot"/>.</summary>
-    public string ReleaseExe(string repo, string exe) => Path.Combine(AppsRoot, repo, "Release", exe);
+    /// <summary>The deployed Release build of <paramref name="repo"/>'s <paramref name="exe"/>, in <see cref="ReleaseAppFolder"/>.</summary>
+    public string ReleaseExe(string repo, string exe) => Path.Combine(ReleaseAppFolder(repo), exe);
 
     private string? releaseFolder;
 
