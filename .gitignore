@@ -19,3 +19,25 @@ data/*.db-wal
 data/*.db-shm
 # Database backups the tool writes beside the file (<file>.<UTC stamp>.bak) stay local.
 data/*.bak
+# Screenshots that show 2FA/TOTP secrets, the owner's server consoles, hostnames or IPs, API key lists
+# or email addresses: kept local only, never in this public repo (MAT-T541 sweep).
+data/attachments/GAD-T866/2026-11-28-image-11.png
+data/attachments/M.AUTH-T58/2026-11-28-image-10.png
+data/attachments/M.AUTH-T61/2026-11-28-image-12.png
+data/attachments/M.AUTH-T62/2026-11-28-image-13.png
+data/attachments/M.ORCH-T2190/2026-11-25-image-1.png
+data/attachments/MAT-T514/2026-12-02-image-2.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-1.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-2.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-3.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-4.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-5.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-10.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-11.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-12.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-13.png
+data/attachments/_inbox/01397852-bd22-4e7e-9052-5191821bc245/2026-11-28-image-14.png
+data/attachments/_inbox/0c21a065-51aa-414d-b6e5-fb65b1e27c3c/2026-12-01-image-2.png
+data/attachments/_inbox/cd5b6369-5e13-47e2-a787-e5aaf1517a2a/2026-11-25-image-1.png
+# Transient WPF design-time project files.
+*_wpftmp.csproj
