@@ -438,9 +438,20 @@ public sealed partial class TicketsDb
     {
         using var file = new SqliteConnection($"Data Source={Path};Pooling=False;Mode=ReadOnly");
         file.Open();
-        return [.. TableOrder.Select(t => (t,
-            Convert.ToInt64(ScalarOn(db, null, $"SELECT COUNT(*) FROM {t}"), System.Globalization.CultureInfo.InvariantCulture),
-            Convert.ToInt64(ScalarOn(file, null, $"SELECT COUNT(*) FROM {t}"), System.Globalization.CultureInfo.InvariantCulture)))];
+        // One row of every table's count, one round trip to the server rather than one a table (M.TIX-T734).
+        var sql = "SELECT " + string.Join(", ", TableOrder.Select(t => $"(SELECT COUNT(*) FROM {t})"));
+        var store = CountsRow(db, sql);
+        var copied = CountsRow(file, sql);
+        return [.. TableOrder.Select((t, i) => (t, store[i], copied[i]))];
+    }
+
+    private static long[] CountsRow(DbConnection connection, string sql)
+    {
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = sql;
+        using var r = cmd.ExecuteReader();
+        r.Read();
+        return [.. Enumerable.Range(0, r.FieldCount).Select(i => Convert.ToInt64(r.GetValue(i), System.Globalization.CultureInfo.InvariantCulture))];
     }
 
     private static string TriggerTable(string trigger) =>
