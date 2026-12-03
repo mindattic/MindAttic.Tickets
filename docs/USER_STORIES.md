@@ -915,3 +915,4 @@ updated: 2026-10-12
 | M.TIX-T783 | 2026-12-03 | fix | closed | SetupConfig.ReleaseExe and users point at the flat Release folder; redeploy (MAT-T550) | 9a3af05 |
 | M.TIX-T784 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T785 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T786 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
