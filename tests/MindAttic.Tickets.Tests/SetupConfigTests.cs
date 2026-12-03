@@ -53,6 +53,32 @@ public sealed class SetupConfigTests
     }
 
     [Test]
+    public void Release_folder_defaults_to_temp_apps()
+    {
+        File.WriteAllText(file, """{ "TempFolder": "S:\\" }""");
+
+        var setup = SetupConfig.Load(file, NoEnvironment);
+
+        Assert.That(setup.ReleaseFolder, Is.EqualTo(@"S:\Apps"));
+        Assert.That(setup.ReleaseAppFolder("MindAttic.Browser"), Is.EqualTo(@"S:\Apps\MindAttic.Browser"));
+        Assert.That(SetupConfig.Load(file + ".missing", NoEnvironment).ReleaseFolder, Is.EqualTo(@"R:\Apps"));
+    }
+
+    [Test]
+    public void Release_folder_variable_beats_the_file_which_beats_the_default()
+    {
+        File.WriteAllText(file, """{ "TempFolder": "S:\\", "ReleaseFolder": " F:\\Builds\\ " }""");
+
+        Assert.That(SetupConfig.Load(file, NoEnvironment).ReleaseFolder, Is.EqualTo(@"F:\Builds"));
+        Assert.That(SetupConfig.Load(file, name => name == SetupConfig.ReleaseVariable ? @"G:" : null).ReleaseFolder,
+            Is.EqualTo(@"G:\"));
+    }
+
+    [Test]
+    public void ReleaseAppFolder_requires_a_repo() =>
+        Assert.Throws<ArgumentException>(() => SetupConfig.Load(file, NoEnvironment).ReleaseAppFolder(" "));
+
+    [Test]
     public void A_malformed_file_is_the_defaults()
     {
         File.WriteAllText(file, "{ not json");
