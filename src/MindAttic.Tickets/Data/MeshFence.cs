@@ -40,12 +40,14 @@ public sealed record MeshFence(string Server, string Database, string Machine)
             string.IsNullOrWhiteSpace(machine) ? Environment.MachineName.ToLowerInvariant() : machine.Trim());
     }
 
-    /// <summary>The mesh database's full connection string as configured (credentials included), its database this fence's
+    /// <summary>The mesh database's full connection string as configured (credentials included: a password left out of the
+    /// file comes from the sealed <c>sql-login.json</c> beside it, <see cref="MeshSqlLogin.Fill"/>), its database this fence's
     /// <see cref="Database"/>; null when it isn't configured or can't be read.</summary>
     public string? ConnectionString(string? path = null)
     {
         var (connection, _) = Read(path);
         if (string.IsNullOrWhiteSpace(connection)) return null;
+        connection = MeshSqlLogin.Fill(connection, path is null ? null : Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "sql-login.json"))!;
         try { return new SqlConnectionStringBuilder(connection) { InitialCatalog = Database }.ConnectionString; }
         catch (Exception ex) when (ex is ArgumentException or FormatException or KeyNotFoundException) { return null; }
     }

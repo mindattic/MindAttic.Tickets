@@ -51,7 +51,8 @@ public sealed class TicketsServer(string connectionString)
     private static readonly Lock CacheLock = new();
 
     /// <summary>The connection configured for the workspace database, or null for SQLite alone; read again whenever the file
-    /// changes, so <c>tickets db server migrate</c> reaches every running process at its next open.</summary>
+    /// changes, so <c>tickets db server migrate</c> reaches every running process at its next open. A connection with a User ID
+    /// and no Password gets the mesh login's sealed password (<see cref="MeshSqlLogin.Fill"/>, M.TIX-T805).</summary>
     public static string? Configured()
     {
         if (Environment.GetEnvironmentVariable(EnvVar) is { Length: > 0 } env)
@@ -66,7 +67,7 @@ public sealed class TicketsServer(string connectionString)
                 if (File.Exists(ConfigFile))
                     using (var doc = JsonDocument.Parse(File.ReadAllText(ConfigFile)))
                         if (doc.RootElement.TryGetProperty("SqlServer", out var s) && s.ValueKind == JsonValueKind.String && s.GetString() is { Length: > 0 } c)
-                            connection = c;
+                            connection = MeshSqlLogin.Fill(c);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { return cached.Connection; }
             cached = (stamp, connection);
