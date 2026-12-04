@@ -11246,6 +11246,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T562', 'MindAttic.Agency', 562, '2026-12-04', 'docs', 'open', 'M.ORCH-T2704 added ''orchestrator tell <pid|login|folder|session|agt-id> "..."'' and ''orchestrator mail who'': any CLI (any product, any login) can leave another running CLI a message, delivered by the daemon into its next prompt via the existing mailbox (M.ORCH-T1745). Add it to mindattic-agent-standard/AGENTS.md (and the claude-only-abilities/hook-contract notes saying cross-login SendMessage has no equivalent) as the standard way for one CLI to tell another something.', '—', 561, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T563', 'MindAttic.Agency', 563, '2026-12-04', 'fix', 'closed', 'enable-sql-tailnet: firewall rule admitted 100.64.0.0/10 on every adapter, and the ISP''s CGNAT LAN is 100.72.x, so other ISP customers could reach SQL Server; limit it to the Tailscale adapter', '—', 562, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T564', 'MindAttic.Agency', 564, '2026-12-04', 'fix', 'closed', 'run.bat menu: 1 = Release (what /release does: Release-only deploy to R:\Apps\<repo>), 2 = Run, 3 = Quit; drop Redeploy''s Debug+Stage build and Run Debug', '—', 563, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T565', 'MindAttic.Agency', 565, '2026-12-04', 'chore', 'open', 'paths.ps1 and mindattic_paths.py fall back to C:\MindAttic folders and gain an explicit Cache folder (Get-MindAtticCache / cache_root)', '—', 564, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T566', 'MindAttic.Agency', 566, '2026-12-04', 'chore', 'open', 'Run template, flush-disk, brochure and wakeup scripts resolve folders via paths.ps1; no D:/R: literals or examples', '—', 565, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T1', 'MindAttic.Authentication', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.AUTH-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T2', 'MindAttic.Authentication', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.LoginAsync core pipeline (Services/AuthenticationService.cs; only its alert side effects are tested today): account- or IP-throttled login calls VerifyDecoy, audits Throttled/Locked and returns Failed without a user lookup; unknown and inactive users both run the decoy and audit UnknownUser vs Disabled; bad password records failures on both Account and Ip scopes and audits BadPassword; success resets both throttles, applies ApplyRehash only when Verify reports NeedsRehash, stamps LastLoginUtc, creates an AuthSession with hashed IP, 512-char-truncated user agent and AbsoluteExpiry = now + AbsoluteTimeout; MfaEnabled users get MfaRequired with no session and no claims; claims include NameIdentifier, UserId, Name, Role, SecurityStamp, SessionId, amr=pwd, plus MustChangePassword/MustEnrollMfa flags only when set - this is the login gate, so regressions here are security bugs', 'fed920d', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T3', 'MindAttic.Authentication', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.ConfirmMfaAsync (Services/AuthenticationService.cs): missing, inactive or non-MFA user returns Failed; locked account audits MfaChallenge Throttled; valid TOTP succeeds and persists LastTotpStepUsed so the same code cannot be replayed; TOTP with no enabled secret or an unprotectable (tampered) SecretEncrypted fails without throwing; recovery code is trimmed, matched against unused codes only, marks UsedUtc and cannot be reused; failure records Account+Ip failures and audits MfaBad; success resets throttles, creates a session, audits RecoveryUsed vs MfaChallenge, and returns claims with amr pwd and mfa - second-factor correctness and replay protection', 'AuthenticationServiceConfirmMfaTests', 2, NULL);
@@ -12411,6 +12413,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T241', 'MindAttic.Launcher', 241, '2026-12-03', 'chore', 'closed', 'Commit regenerated USER_STORIES; unstage a stale staged csproj version downgrade (45 to 34) that the working tree had already undone (MAT-T541)', '3402556', 240, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T242', 'MindAttic.Launcher', 242, '2026-12-03', 'feature', 'closed', 'SetupConfig reads the Release folder (MINDATTIC_RELEASE, setup.json ReleaseFolder, default <Temp>\Apps) for deployed apps (MAT-T550)', 'ab32722', 241, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T243', 'MindAttic.Launcher', 243, '2026-12-03', 'fix', 'closed', 'Launcher deploy dir is SetupConfig.ReleaseAppFolder; drop AppsRoot\..\Release and C:\Apps paths; redeploy (MAT-T550)', '5e6e6e9', 242, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LNCH-T244', 'MindAttic.Launcher', 244, '2026-12-04', 'chore', 'open', 'Launcher SetupConfig, ExePath extra roots, Prose Hub lookup, setup.ps1 and run.ps1 use the configured folders, not D:/R:', '—', 243, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T1', 'MindAttic.Legion', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.LEGN-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T2', 'MindAttic.Legion', 2, '2026-10-13', 'fix', 'closed', 'Restore LlmProviderCatalog to live-verified model ids (all 13 providers) and expand the default trusted/voting set from 4 to 9 providers', 'M.LEGN-LAW-5, ActiveProviderIds_DefaultAllowedSet_IsTheTrustedProviders, AskCommandTests.TrustedProviderIds_MatchesCatalogDefaultSet', 1, '| M.LEGN-T2 | 2026-10-13 | fix | closed | Restore LlmProviderCatalog to live-verified model ids (all 13 providers) and expand the default trusted/voting set from 4 to 9 providers | M.LEGN-LAW-5, ActiveProviderIds_DefaultAllowedSet_IsTheTrustedProviders, AskCommandTests.TrustedProviderIds_MatchesCatalogDefaultSet |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.LEGN-T3', 'MindAttic.Legion', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for LegionConfig (Models/LegionConfig.cs): LoadFromDirectory walks up parent dirs to find legion.json (stops after 12 levels, null when absent or path invalid), LoadFromFile tolerates comments/trailing commas/case-insensitive keys and returns null on malformed JSON, ApplyTo replaces AllowedProviderIds only when voters is non-empty (case-insensitive set), sets JudgeProviderId only when non-blank, merges models/apiKeys skipping blank keys or values, applies maxConcurrency; this is how every project declares its voter panel and the CLI vote command depends on it', 'MindAttic.Legion.Tests/LegionConfigTests.cs (cdea439)', 2, NULL);
@@ -15805,6 +15808,14 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2720', 'MindAttic.Orchestrator', 2720, '2026-12-04', 'feature', 'closed', 'Shared databases on a Windows node, part 2: mesh backups (15-minute log backups, nightly full, pull to another machine, nightly restore test) run on a Windows host node as they do on the Linux server, and mesh-move bumps the restore epoch through orchestrator mesh restore-epoch --bump (MarkRecovered included) instead of raw SQL', '61dec2a4', 2719, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2721', 'MindAttic.Orchestrator', 2721, '2026-12-04', 'fix', 'closed', 'Mainline suite (c77934e7, 6064/6070): meshDbPasswordChars trips the manifest''s no-secrets check (rename it meshDbCredentialChars) and gateway:maxStartPromptChars has no LampSettingsTests case (lost in the shared-file commits)', '4308646a', 2720, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2722', 'MindAttic.Orchestrator', 2722, '2026-12-04', 'chore', 'closed', 'Move the Orchestrator to MindAttic.Tickets 7.1.0 (now in C:\LocalNuGet) and make MeshDoctor''s same-instance check call MeshFence instead of its own copy of the normalisation, which already drifted once (M.TIX-T808: ''.'' was emptied)', '12cc9510', 2721, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2723', 'MindAttic.Orchestrator', 2723, '2026-12-04', 'feature', 'closed', 'Status bar: notifications icon opening a copyable modal of the red and orange messages; drop the Ctrl+Tab next login hint', '4aad343f', 2722, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2724', 'MindAttic.Orchestrator', 2724, '2026-12-04', 'feature', 'open', 'Mesh node on a C:-only machine (omni): apps, temp and cache folders all configurable, no D:/R: required', '—', 2723, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2725', 'MindAttic.Orchestrator', 2725, '2026-12-04', 'feature', 'open', 'New mesh node pulls the owner''s settings, keys and state from SnowCrash automatically once it has joined', '—', 2724, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2726', 'MindAttic.Orchestrator', 2726, '2026-12-04', 'feature', 'open', 'MindAttic.Orchestrator.Scout: one Taildropped file + one UAC prompt and a running node installs, configures and keeps the new PC in sync', '—', 2725, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2727', 'MindAttic.Orchestrator', 2727, '2026-12-04', 'chore', 'open', 'Orchestrator Term SetupConfig defaults to C:\MindAttic folders and adds CacheFolder; temp-root messages drop R:', '—', 2726, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2728', 'MindAttic.Orchestrator', 2728, '2026-12-04', 'chore', 'open', 'Mesh tools, release.ps1, run.ps1 and the Inno installer default to the configured or C:\MindAttic folders, no D:/R: probes', '—', 2727, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2729', 'MindAttic.Orchestrator', 2729, '2026-12-04', 'chore', 'open', 'setup-node/setup-common/setup-host propose C:\MindAttic defaults and record a CacheFolder (MINDATTIC_CACHE)', '—', 2728, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2730', 'MindAttic.Orchestrator', 2730, '2026-12-04', 'chore', 'open', 'Once the core apps read the configured folders, setup stops mapping D:/R: (opt-in -MapLegacyDrives only), lists unconverted repos and documents the four folders', '—', 2729, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T1', 'MindAttic.Orchestrator.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T2', 'MindAttic.Orchestrator.SIDEBAR', 2, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.The_org_login_toolbar_is_the_Logins_dialogs_body — Assert.That(code, Does.Not.Contain("SettingsModal").And.Not.Contain("SizeSettings")) Expected: not String containing "SettingsModal" and not containing "SizeSettings" But was: "using System.Collections.Specialized; using System.Runtime.InteropServices; using System.Windows; using System.Windows.A... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T3', 'MindAttic.Orchestrator.SIDEBAR', 3, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.LibraryOnlyXamlTests.Every_xaml_element_is_a_library_control_or_library_styled — Assert.That(Violations(files), Is.Empty) Expected: <empty> But was: < "MainWindow.xaml:33 <Style>: a style with a template or resources of its own", "MainWindow.xaml:42 <ControlTemplate>: neither a library control nor library-styled", "MainWindow.xaml:43 <Border>: Background="{TemplateBinding Bac... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 2, NULL);
@@ -16350,6 +16361,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T155', 'MindAttic.Scheduler', 155, '2026-12-04', 'fix', 'closed', 'Sql.BackupLocalNightly hangs every night on LocalDB Prose: the 19 GB .bak.part is written by 01:41 and the job then idles for hours (near-zero CPU) without finishing, two nights running; give the backup/verify a bounded timeout, report the failure, and find why the LocalDB step stalls', 'd6f5d89', 154, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T156', 'MindAttic.Scheduler', 156, '2026-12-04', 'feature', 'open', 'Intake works as one: wire its stories together and prove the feature''s acceptance end to end', '—', 155, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T157', 'MindAttic.Scheduler', 157, '2026-12-04', 'fix', 'closed', 'mesh-jobs.log on snowcrash says ''MindAttic.Docs.Wiki.Sync ran on snowcrash at 04:17; skipped here'': when the lease holder is this machine the skip must say it already ran here this firing (or the duplicate firing on one machine is itself the bug); find which and fix', 'a05a8d3', 156, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T158', 'MindAttic.Scheduler', 158, '2026-12-04', 'chore', 'open', 'Scheduler WorkspacePaths, install.ps1, run.ps1 and Backup-LocalSql.ps1 use the configured folders, not D:/R:', '—', 157, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T1', 'MindAttic.SpeechRecognition', 1, '2026-11-20', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T2', 'MindAttic.SpeechRecognition', 2, '2026-11-20', 'chore', 'closed', 'Bootstrap the repo: AGENTS.md/CLAUDE.md forwarders, .NET 10 solution (MindAttic.SpeechRecognition, .AspNetCore) plus the @mindattic/speechrecognition npm package, NuGet.config for C:\LocalNuGet, commit-msg hook, README skeleton, docs site', '5049458', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T3', 'MindAttic.SpeechRecognition', 3, '2026-11-20', 'feature', 'closed', 'Core contracts: ISpeechRecognizer streaming session, TranscriptSegment (partial/final, words with timings, confidence, speaker), audio conventions (16 kHz mono PCM16), provider options', 'cf217ad', 2, NULL);
@@ -17318,6 +17330,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T807', 'MindAttic.Tickets', 807, '2026-12-04', 'chore', 'closed', 'Wave 1 landed in MindAttic.Tickets - close this to start the gate:tests run', '—', 806, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T808', 'MindAttic.Tickets', 808, '2026-12-04', 'fix', 'closed', 'Fails the feature gate: MindAttic.Tickets.Tests.OfflineReadsTests.A_server_on_this_machine_is_never_read_from_the_copy — Assert.That(new TicketsServer(TicketsServer.DefaultConnection(@".\SQLEXPRESS")).IsLocal(), Is.True) Expected: True But was: False (holds back M.TIX-T806)', '269424a', 807, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T809', 'MindAttic.Tickets', 809, '2026-12-04', 'chore', 'closed', 'Sync the ticket database for changes that touched no ticket (story, epic or backlog edits)', '—', 808, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.TIX-T810', 'MindAttic.Tickets', 810, '2026-12-04', 'chore', 'open', 'Tickets SetupConfig defaults to C:\MindAttic folders, adds CacheFolder; --root help and run.ps1 drop D:\', '—', 809, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T1', 'MindAttic.Vault', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.VALT-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T2', 'MindAttic.Vault', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for Dashboard HealthMonitorStore (MindAttic.Vault.Dashboard/Services/HealthMonitorStore.cs; add a Dashboard ProjectReference to MindAttic.Vault.Tests first): RecordUptime running percentage per provider and case-insensitive ids, Previous returns null before first commit, Commit replaces snapshots and evicts providers missing from the fresh set, sets LastSweepUtc, clears SweepInProgress and fires OnChanged, Snapshots ordered trusted-first then alphabetical, TrustedPanelHealthy false when no trusted snapshots exist or any trusted one is not Healthy - this is the headline confidence verdict the dashboard leads with', 'MindAttic.Vault.Tests/HealthMonitorStoreTests.cs', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T3', 'MindAttic.Vault', 3, '2026-10-14', 'chore', 'wont-do', 'NUnit tests for Dashboard AlertDispatcher (Services/AlertDispatcher.cs): with a fake IHttpClientFactory/HttpMessageHandler verify every non-blank webhook gets a JSON POST with provider, displayName, status, previous, diagnosis, detail, atUtc fields; blank webhook urls skipped; no channels configured means no work; a webhook that throws or returns non-2xx is logged and does not stop other webhooks or fault DispatchAsync; email channel skipped when Host is blank or To is empty, and an SMTP failure is swallowed - alerts must be best-effort and isolated so one bad channel never breaks a sweep', 'portfolio reset: Vault.Dashboard out of scope (docs/RELEASE.md)', 2, NULL);
@@ -17589,6 +17602,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T269', 'MindAttic.Vault', 269, '2026-12-03', 'fix', 'closed', 'Release Vault.Desktop to the flat Release folder; docs/run.ps1 drop old layout (MAT-T550)', 'a5915eb', 268, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T270', 'MindAttic.Vault', 270, '2026-12-03', 'fix', 'closed', 'Vault keeps a second copy in %LOCALAPPDATA%\MindAttic\Vault.Desktop (mindattic-vault:// and VaultSettings.Open use it): use the one Release-folder copy (MAT-T550)', '370ce9c', 269, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T271', 'MindAttic.Vault', 271, '2026-12-04', 'feature', 'open', 'DatabaseRegistry: a Databases bucket per node (host, database, user, password, serverCertificate), Resolve(name) to a connection string, projection into ConnectionStrings:<Name>, manifest entry, NUnit tests', '—', 270, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.VALT-T272', 'MindAttic.Vault', 272, '2026-12-04', 'chore', 'open', 'Vault WorkspacePaths defaults to C:\MindAttic folders, adds the Cache folder; run.ps1 drops the D: workspace root', '—', 271, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T1', 'MindAttic.Web', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.WEB-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T2', 'MindAttic.Web', 2, '2026-10-13', 'feature', 'closed', 'ryandebraal.com rebuilt with the slower Sand theme; capture.ps1 launches the Browser''s deploy.bat (launch.bat no longer exists)', 'ryandebraal.com/index.htm, capture.ps1', 1, '| M.WEB-T2 | 2026-10-13 | feature | closed | ryandebraal.com rebuilt with the slower Sand theme; capture.ps1 launches the Browser''s deploy.bat (launch.bat no longer exists) | ryandebraal.com/index.htm, capture.ps1 |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.WEB-T3', 'MindAttic.Web', 3, '2026-10-13', 'chore', 'closed', 'Pages rebuilt with the default-tag site build: stamp lines take the page''s line endings, Cyberspace banner no longer mentions cdnTag', 'MindAttic.Components build-sites.mjs', 2, '| M.WEB-T3 | 2026-10-13 | chore | closed | Pages rebuilt with the default-tag site build: stamp lines take the page''s line endings, Cyberspace banner no longer mentions cdnTag | MindAttic.Components build-sites.mjs |');
@@ -216569,6 +216583,100 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211526, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211527, 'M.ORCH-T2722', '2026-12-04T12:25:42Z', 'status', 'open', 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211528, 'M.ORCH-T2722', '2026-12-04T12:25:42Z', 'ref', '—', '12cc9510');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211529, 'M.ORCH-T2722', '2026-12-04T12:25:43Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211530, 'M.ORCH-T2723', '2026-12-04T14:59:33Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211531, 'M.ORCH-T2723', '2026-12-04T14:59:34Z', 'name', NULL, 'Status bar notifications modal');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211532, 'M.ORCH-T2723', '2026-12-04T14:59:35Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211533, 'M.ORCH-T2723', '2026-12-04T14:59:37Z', 'link', NULL, 'part-of M.ORCH-T2534');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211534, 'M.ORCH-T2534', '2026-12-04T14:59:37Z', 'link', NULL, 'M.ORCH-T2723 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211535, 'M.ORCH-T2723', '2026-12-04T14:59:39Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211536, 'M.ORCH-T2723', '2026-12-04T14:59:40Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211537, 'M.ORCH-T2724', '2026-12-04T15:10:48Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211538, 'M.ORCH-T2724', '2026-12-04T15:10:49Z', 'name', NULL, 'C-only node folders');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211539, 'M.ORCH-T2724', '2026-12-04T15:10:50Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211540, 'M.ORCH-T2724', '2026-12-04T15:10:51Z', 'link', NULL, 'part-of M.ORCH-T2708');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211541, 'M.ORCH-T2708', '2026-12-04T15:10:52Z', 'link', NULL, 'M.ORCH-T2724 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211542, 'M.ORCH-T2724', '2026-12-04T15:10:54Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211543, 'M.ORCH-T2725', '2026-12-04T15:10:58Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211544, 'M.ORCH-T2725', '2026-12-04T15:10:59Z', 'name', NULL, 'Transfer user info to new node');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211545, 'M.ORCH-T2725', '2026-12-04T15:11:00Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211546, 'M.ORCH-T2725', '2026-12-04T15:11:01Z', 'link', NULL, 'part-of M.ORCH-T2708');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211547, 'M.ORCH-T2708', '2026-12-04T15:11:02Z', 'link', NULL, 'M.ORCH-T2725 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211548, 'M.ORCH-T2723', '2026-12-04T15:11:32Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211549, 'M.ORCH-T2723', '2026-12-04T15:11:32Z', 'ref', '—', '4aad343f');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211550, 'M.ORCH-T2723', '2026-12-04T15:11:33Z', 'closedBy', NULL, 'owner');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211551, 'M.ORCH-T2725', '2026-12-04T15:12:44Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211552, 'MAT-T565', '2026-12-04T15:19:03Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211553, 'MAT-T565', '2026-12-04T15:19:04Z', 'name', NULL, 'C-only paths helpers');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211554, 'MAT-T565', '2026-12-04T15:19:05Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211555, 'MAT-T565', '2026-12-04T15:19:06Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211556, 'M.ORCH-T2724', '2026-12-04T15:19:07Z', 'link', NULL, 'MAT-T565 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211557, 'MAT-T565', '2026-12-04T15:19:09Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211558, 'M.ORCH-T2726', '2026-12-04T15:19:30Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211559, 'M.ORCH-T2726', '2026-12-04T15:19:30Z', 'name', NULL, 'Scout self-install');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211560, 'M.ORCH-T2726', '2026-12-04T15:19:32Z', 'label', NULL, 'level:feature');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211561, 'M.ORCH-T2726', '2026-12-04T15:19:33Z', 'link', NULL, 'part-of M.ORCH-T2708');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211562, 'M.ORCH-T2708', '2026-12-04T15:19:34Z', 'link', NULL, 'M.ORCH-T2726 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211563, 'M.ORCH-T2726', '2026-12-04T15:19:36Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211564, 'MAT-T566', '2026-12-04T15:19:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211565, 'MAT-T566', '2026-12-04T15:19:42Z', 'name', NULL, 'C-only run template and scripts');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211566, 'MAT-T566', '2026-12-04T15:19:43Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211567, 'MAT-T566', '2026-12-04T15:19:44Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211568, 'M.ORCH-T2724', '2026-12-04T15:19:45Z', 'link', NULL, 'MAT-T566 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211569, 'MAT-T566', '2026-12-04T15:19:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211570, 'M.VALT-T272', '2026-12-04T15:20:23Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211571, 'M.VALT-T272', '2026-12-04T15:20:23Z', 'name', NULL, 'C-only Vault folders');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211572, 'M.VALT-T272', '2026-12-04T15:20:24Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211573, 'M.VALT-T272', '2026-12-04T15:20:26Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211574, 'M.ORCH-T2724', '2026-12-04T15:20:27Z', 'link', NULL, 'M.VALT-T272 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211575, 'M.VALT-T272', '2026-12-04T15:20:29Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211576, 'M.TIX-T810', '2026-12-04T15:20:32Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211577, 'M.TIX-T810', '2026-12-04T15:20:32Z', 'name', NULL, 'C-only Tickets folders');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211578, 'M.TIX-T810', '2026-12-04T15:20:33Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211579, 'M.TIX-T810', '2026-12-04T15:20:35Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211580, 'M.ORCH-T2724', '2026-12-04T15:20:36Z', 'link', NULL, 'M.TIX-T810 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211581, 'M.TIX-T810', '2026-12-04T15:20:38Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211582, 'M.LNCH-T244', '2026-12-04T15:20:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211583, 'M.LNCH-T244', '2026-12-04T15:20:41Z', 'name', NULL, 'C-only Launcher folders');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211584, 'M.LNCH-T244', '2026-12-04T15:20:42Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211585, 'M.LNCH-T244', '2026-12-04T15:20:44Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211586, 'M.ORCH-T2724', '2026-12-04T15:20:45Z', 'link', NULL, 'M.LNCH-T244 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211587, 'M.LNCH-T244', '2026-12-04T15:20:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211588, 'M.SCHD-T158', '2026-12-04T15:20:50Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211589, 'M.SCHD-T158', '2026-12-04T15:20:50Z', 'name', NULL, 'C-only Scheduler folders');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211590, 'M.SCHD-T158', '2026-12-04T15:20:52Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211591, 'M.SCHD-T158', '2026-12-04T15:20:53Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211592, 'M.ORCH-T2724', '2026-12-04T15:20:54Z', 'link', NULL, 'M.SCHD-T158 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211593, 'M.SCHD-T158', '2026-12-04T15:20:56Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211594, 'M.ORCH-T2727', '2026-12-04T15:20:59Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211595, 'M.ORCH-T2727', '2026-12-04T15:20:59Z', 'name', NULL, 'C-only SetupConfig and Cache');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211596, 'M.ORCH-T2727', '2026-12-04T15:21:01Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211597, 'M.ORCH-T2727', '2026-12-04T15:21:03Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211598, 'M.ORCH-T2724', '2026-12-04T15:21:03Z', 'link', NULL, 'M.ORCH-T2727 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211599, 'M.ORCH-T2727', '2026-12-04T15:21:05Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211600, 'M.ORCH-T2728', '2026-12-04T15:21:08Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211601, 'M.ORCH-T2728', '2026-12-04T15:21:09Z', 'name', NULL, 'C-only mesh tools and installer');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211602, 'M.ORCH-T2728', '2026-12-04T15:21:10Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211603, 'M.ORCH-T2728', '2026-12-04T15:21:12Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211604, 'M.ORCH-T2724', '2026-12-04T15:21:13Z', 'link', NULL, 'M.ORCH-T2728 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211605, 'M.ORCH-T2728', '2026-12-04T15:21:15Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211606, 'M.ORCH-T2729', '2026-12-04T15:21:18Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211607, 'M.ORCH-T2729', '2026-12-04T15:21:18Z', 'name', NULL, 'Setup asks C-only defaults and Cache');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211608, 'M.ORCH-T2729', '2026-12-04T15:21:19Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211609, 'M.ORCH-T2729', '2026-12-04T15:21:21Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211610, 'M.ORCH-T2724', '2026-12-04T15:21:22Z', 'link', NULL, 'M.ORCH-T2729 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211611, 'M.ORCH-T2729', '2026-12-04T15:21:24Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211612, 'M.ORCH-T2730', '2026-12-04T15:21:45Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211613, 'M.ORCH-T2730', '2026-12-04T15:21:46Z', 'name', NULL, 'Drop D/R drive mapping');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211614, 'M.ORCH-T2730', '2026-12-04T15:21:47Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211615, 'M.ORCH-T2730', '2026-12-04T15:21:49Z', 'link', NULL, 'part-of M.ORCH-T2724');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211616, 'M.ORCH-T2724', '2026-12-04T15:21:50Z', 'link', NULL, 'M.ORCH-T2730 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211617, 'M.ORCH-T2730', '2026-12-04T15:21:51Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211618, 'MAT-T566', '2026-12-04T15:22:08Z', 'link', NULL, 'requires MAT-T565');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211619, 'MAT-T565', '2026-12-04T15:22:09Z', 'link', NULL, 'MAT-T566 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211620, 'M.VALT-T272', '2026-12-04T15:22:13Z', 'link', NULL, 'requires MAT-T566');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211621, 'MAT-T566', '2026-12-04T15:22:14Z', 'link', NULL, 'M.VALT-T272 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211622, 'M.TIX-T810', '2026-12-04T15:22:17Z', 'link', NULL, 'requires MAT-T566');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211623, 'MAT-T566', '2026-12-04T15:22:26Z', 'link', NULL, 'M.TIX-T810 requires');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -221174,6 +221282,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T239', 'proposed', 1507, '2026-12-04T07:04:21Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T240', 'proposed', 1506, '2026-12-04T07:04:22Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T241', 'approved', 0, '2026-12-03T09:20:37Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T244', 'approved', 0, '2026-12-04T15:20:46Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T25', 'proposed', 235, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T33', 'approved', 5, '2026-10-21T04:35:35Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.LNCH-T34', 'approved', 0, '2026-10-18T08:37:30Z', NULL);
@@ -222186,6 +222295,14 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2698', 'proposed', 1503, '2026-12-04T07:04:26Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2699', 'proposed', 1502, '2026-12-04T07:04:27Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2700', 'proposed', 1501, '2026-12-04T07:04:28Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2723', 'approved', 0, '2026-12-04T14:59:40Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2724', 'approved', 0, '2026-12-04T15:10:54Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2725', 'approved', 0, '2026-12-04T15:12:43Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2726', 'approved', 0, '2026-12-04T15:19:36Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2727', 'approved', 0, '2026-12-04T15:21:05Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2728', 'approved', 0, '2026-12-04T15:21:14Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2729', 'approved', 0, '2026-12-04T15:21:24Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2730', 'approved', 0, '2026-12-04T15:21:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T284', 'proposed', 1, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T285', 'proposed', 100, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T387', 'proposed', 200, '2026-10-18T08:37:30Z', NULL);
@@ -222668,6 +222785,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T137', 'approved', 0, '2026-12-03T05:49:48Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T140', 'approved', 0, '2026-12-03T09:23:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T146', 'rejected', 0, '2026-12-03T17:09:07Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T158', 'approved', 0, '2026-12-04T15:20:56Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T16', 'approved', 0, '2026-10-21T04:34:53Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T18', 'approved', 5, '2026-10-21T04:35:36Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.SCHD-T2', 'approved', 0, '2026-10-19T01:44:30Z', NULL);
@@ -223186,6 +223304,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T80', 'approved', 0, '2026-10-25T21:04:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T808', 'approved', 0, '2026-12-04T09:52:42Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T81', 'approved', 0, '2026-10-25T21:04:40Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T810', 'approved', 0, '2026-12-04T15:20:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T82', 'approved', 0, '2026-10-25T21:04:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T83', 'approved', 0, '2026-10-25T21:04:40Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.TIX-T84', 'approved', 0, '2026-10-25T21:04:41Z', NULL);
@@ -223317,6 +223436,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T265', 'approved', 0, '2026-12-03T09:04:13Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T266', 'proposed', 1501, '2026-12-03T15:17:38Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T267', 'proposed', 1505, '2026-12-04T07:04:23Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T272', 'approved', 0, '2026-12-04T15:20:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T28', 'proposed', 0, '2026-10-31T13:37:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T29', 'proposed', 0, '2026-10-31T13:37:25Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.VALT-T30', 'proposed', 0, '2026-10-31T13:37:26Z', NULL);
@@ -223793,6 +223913,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T545', 'approved', 0, '2026-12-03T09:15:01Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T546', 'approved', 0, '2026-12-03T09:48:33Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T547', 'approved', 0, '2026-12-03T09:57:51Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T565', 'approved', 0, '2026-12-04T15:19:09Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T566', 'approved', 0, '2026-12-04T15:19:47Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T67', 'approved', 0, '2026-10-27T16:16:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T68', 'approved', 0, '2026-10-27T16:16:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T69', 'approved', 0, '2026-10-27T16:16:30Z', NULL);
@@ -234461,6 +234583,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33624, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33625, 'M.ORCH-T2707', 'ryand', '2026-12-04T07:50:56Z', 'User asked to fix the three left-unfixed items too: (1) mail is trusted like user context and --from is free-form; (2) duplicate delivery across a daemon restart (mailLeft in memory only); (3) only Claude CLIs can receive.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33626, 'M.ORCH-T2707', 'ryand', '2026-12-04T09:24:40Z', 'Handoff: Fixed the three left-unfixed items on commit 7a05ea2e (v418): (1) mail no longer trusted like user context - Nudge() header now says it is not from the user, treat it as information, check before acting on it, and reply via orchestrator tell; --from removed, sender is always the real MINDATTIC_AGENT_ID/login. (2) duplicate delivery across a daemon restart fixed - handed-out mail is now persisted to mail-left.json (temp file + atomic move) and reloaded on startup, so a restart can''t re-deliver what was already handed out; a file taken while down is still marked read. (3) any CLI product can now receive, not just Claude - ContextCycler.IsCliRunning accepts codex/kimi/gemini/node/agy/antigravity by process name when the start time can''t be read, fixing a bug where dead CLI pids reused by svchost were miscounted as live. Added MailTargetsTests.cs and MailDeliveryTests.cs; dotnet build is clean (tests not run per GOLDEN RULE, run only on request). Needs a /release for the deployed daemon/CLI to pick this up.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33627, 'M.TIX-T806', 'orchestrator (feature gate)', '2026-12-04T09:52:43Z', 'Feature gate: 1 failing on main@feadfe3 (MindAttic.Tickets.Tests.OfflineReadsTests.A_server_on_this_machine_is_never_read_from_the_copy). Filed M.TIX-T808 under it; it runs again once they close.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33628, 'M.ORCH-T2723', 'ryand', '2026-12-04T14:59:47Z', 'Screenshot: ![image 2](file:///D:/Projects/MindAttic/MindAttic.Tickets/data/attachments/M.ORCH-T2723/2026-12-04-image-2.png)');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33629, 'M.ORCH-T2708', 'ryand', '2026-12-04T15:02:29Z', '2026-12-04: shared mesh schema upgraded v4 -> v5 on mindattic-01 via setup-node.ps1 (owner approved Tailscale SSH check); orchestrator mesh schema --check: version 5, mesh_snowcrash data rights only.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33630, 'M.ORCH-T2725', 'ryand', '2026-12-04T15:12:42Z', 'Owner decision 2026-12-04: YES, copy the Claude login credentials too (encrypted over Tailscale, re-sealed for omni''s Windows user). This reverses setup-node.ps1 step 11''s ''credentials never leave the machine'' for the owner''s own nodes.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -248444,6 +248569,24 @@ Steps:
 5. Note the two exe paths on this ticket. If an old copy of this repo''s build exists anywhere other than R:\MindAttic\Apps (beyond what a cleanup ticket already covers), say so in that note.
 
 Do not delete any old C:\Apps copy here. That is the separate cleanup ticket under MAT-T261, which requires this one, so nothing is removed before the R:\ copy is proven. Never touch R:\MindAttic\Capture, \Media or \Preview. Verification is build-and-launch only, with no test suites. Commit in this repo by path, with this ticket''s ID.', '2026-11-26T23:59:53Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LNCH-T244', 'Repo: MindAttic.Launcher. One commit.
+
+Files and change:
+- `MindAttic.Launcher/Services/SetupConfig.cs` lines 16-17: defaults -> `C:\MindAttic\Projects` / `C:\MindAttic\`; add `CacheFolder` (MINDATTIC_CACHE, setup.json, else `<TempFolder>\Cache`).
+- `MindAttic.Launcher/Services/ExePath.cs` line 63: `ExtraWorkspaceRoots = [@"D:\Projects\GunGreenEyes"]` -> the `GunGreenEyes` sibling of the setup''s workspace (same as Orchestrator''s `OrchestratorOptions.DefaultExtraWorkspaceRoots`).
+- `MindAttic.Launcher/Services/ProjectCompanionService.cs` lines 85-86: Prose Hub lookups under `<Release folder>` first, the `C:\Apps` ones only as legacy.
+- `setup.ps1` line 59 `else { ''R:\Apps'' }` -> `<TempFolder>\Apps` from setup.json / C: default; help line 30.
+- `run.ps1` lines 61/63/72: workspace from setup.json, messages say `<Release folder>`.
+- `Commands/BootstrapCommand.cs` lines 25/29: descriptions without D:/R: examples.
+
+Outcome: build + tests pass; no `D:\`/`R:\` literal left in Launcher code (comments that describe history excepted).
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:20:41Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.LNCH-T88', 'Seen live: opening the Launcher as api-key@mindattic.vault printed ''isn''t signed in on this machine yet. Signing it in first (orchestrator login --account api-key@mindattic.vault)...'' and opened a claude.ai OAuth browser flow, exactly like a normal Team member who''s never signed in.
 
 Cause: AccountScope.IsSignedIn (Services/AccountScope.cs) only checks .claude.json''s oauthAccount.emailAddress. The API-key login (MindAttic.Orchestrator.Core''s ApiKeyPerson) never gets an oauthAccount — ApiKeyPerson.EnsureConfig only sets hasCompletedOnboarding and approves the Vault key in customApiKeyResponses.approved. So AccountScope.Ensure always thinks it''s never signed in and runs ''orchestrator login --account'', which drives a real claude.ai OAuth sign-in for an email that was never meant to have a claude.ai account.
@@ -253295,6 +253438,105 @@ and names any ticket the design changes or retires (note it on that ticket; do n
 Outcome: docs/MESH_ARCHITECTURE.md committed with a decided answer and rejected alternatives for each of a-h.', '2026-12-02T22:44:53Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2642', 'M.ORCH-T2634 put both shared databases in FULL recovery with 15-minute log backups, but a restore of both can only be brought to the same STOPAT time, not to a transactionally consistent point. Marking needs a write in each database, so it is a src change: when the Orchestrator closes (and optionally on a timer), run BEGIN TRAN MeshMark_<utc> WITH MARK ''mesh consistency point'' touching one row in each database (a small mesh_marks table, an expand schema step, see docs/MESH_OPERATIONS.md Rolling upgrade), COMMIT. Then the restore runbook (docs/MESH_OPERATIONS.md, Restore both databases to one point) can use STOPATMARK. Also add MeshLogBackupMinutes (default 15, 1-1440) to the Vault settings so it is live-dialable; tools/mesh-backup-pull.ps1 already reads meshLogBackupMinutes from settings.json and pushes it to the server.', '2026-12-03T07:24:14Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2690', 'Symptom: paged pool climbed from ~12 GB (2026-12-02 handoff note) to 19.06 GB (2026-12-03 flush-ram.ps1 measurement), no handle owner found yet. Flagged in docs/plans/mesh-build-status.md under Rig health. Cause: unknown, suspect a non-Microsoft kernel driver (candidates: Razer Cortex, Logitech G Hub, ProtonVPN, NVIDIA, Tailscale, Defender). Test: identify driver via pool tag lookup + bisection (stop/disable candidates one at a time, watch Toke tag growth); fix is either remove/update the offending driver or document reboot as the standing workaround.', '2026-12-04T04:16:44Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2723', 'The dashboard''s bottom status bar shows problems as truncated coloured text (red: "104 problems reading the workspace, hover for details"; orange: "Shared mesh schema is version 4, this build''s is 5: run setup-node.ps1 ..."). The owner can''t read or copy them.
+
+- Add a notifications icon at the lower right of the status bar (coloured/counted by the worst item).
+- Clicking it opens a modal listing every red (error) and orange (warning) status message in full, as selectable, copyable text (plus Copy all).
+- Remove the "Ctrl+Tab next login" hint from the status bar: beside the schema warning it reads as if it relates to it, and the owner didn''t know what it meant.
+
+![image 2](file:///D:/Projects/MindAttic/MindAttic.Tickets/data/attachments/_inbox/807807ee-2206-46f7-8573-105db4b7d185/2026-12-04-image-2.png)', '2026-12-04T14:59:33Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2724', 'The laptop omni has only a C:\ drive. Setting it up as a mesh node must put the apps (Release folder), the Temp folder and the Cache folder all on C:\, each configurable, with no D:\ or R:\ required.
+
+Today setup-node.ps1 asks Workspace, TempFolder and ReleaseFolder (MINDATTIC_WORKSPACE / MINDATTIC_TEMP / MINDATTIC_RELEASE), but where a machine has no D: or R: it still maps a hidden C:\MindAttic-D folder as D: and the Temp folder as R: "for the repos that still expect them". That means hard-coded D:\ and R:\ paths remain in the apps.
+
+Acceptance:
+- On a C:-only machine, every core app (Vault, Tickets, Launcher, Orchestrator, Scheduler), the agent standard (prose-agent.ps1, hooks, schedule-wakeup) and setup itself use the configured Workspace, Temp, Cache and Release folders. No literal D:\ or R:\ remains in code paths that run on a node.
+- The Cache folder is configurable, either as its own setting or explicitly as part of the Temp and Cache folder, and documented.
+- setup-node.ps1''s D:/R: drive mapping is no longer needed for those apps. Keep it only as a fallback for repos not yet converted, and list those repos.
+- The defaults on omni (only C:) are sensible, e.g. C:\MindAttic\Projects, C:\MindAttic\Temp, C:\MindAttic\Apps, and you can choose others at the setup prompt.', '2026-12-04T15:10:48Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2725', 'Once omni (the laptop) is set up and has joined the mesh, the owner''s user information on SnowCrash should move to it automatically, without copying files by hand.
+
+Scope to settle before building (owner decision pending):
+- Settings and state: Orchestrator settings.json, Vault settings, Launcher and Scheduler config, setup.json answers.
+- Secrets: %APPDATA%\MindAttic\LLM\providers.json and the other keys (fal, ideogram, runpod, vast), and the Vault credentials. These need to be sent over the tailnet (e.g. Taildrop or the gateway), encrypted, and re-sealed with DPAPI on the receiving machine. They must never be written in plain text or committed.
+- Claude logins: today the design is "sign each login in by hand; credentials never leave the machine" (setup-node.ps1 step 11). Copying the OAuth credentials across reverses that, so it needs the owner''s explicit yes.
+- Machine-specific values that must NOT be copied: mesh_<machine> SQL login and sql-login.json (each node has its own), the gateway bind address, drive paths (omni is C:-only, see the companion ticket).
+
+Acceptance: running setup-node.ps1 on omni (or a `orchestrator node pull-from snowcrash` step it calls) brings over every item in the agreed scope, re-sealed for omni''s Windows user. It is safe to run again, and it reports what it copied and what it skipped.', '2026-12-04T15:10:58Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2726', 'Owner: "I want the mesh node to install itself from a currently running mesh node so that the setup is seamless ... I just want this to work out of the box instead of trying to match version installations and struggle with keeping them in sync." Also: SnowCrash is the main computer and runs the local SQL Server databases, so cross-machine communication must be rock solid.
+
+Today a new PC needs enable-mesh-install.cmd -FromNode <node> run by hand (one UAC prompt) before `orchestrator node install <name>` can drive setup-node.ps1 over SSH (M.ORCH-T2628). Windows Tailscale has no Tailscale SSH server, so something must run once on the new PC with admin rights. That is the security floor: no tailnet peer can take over a PC that never agreed.
+
+Build MindAttic.Orchestrator.Scout:
+- One small self-contained file sent from a running node to the new PC through Taildrop (an `orchestrator node invite <name>` command, or a dashboard button that appears when a new Tailscale peer shows up).
+- The owner double-clicks it and approves one UAC prompt. That is the only manual step.
+- Scout checks the environment: drives (C:-only defaults, M.ORCH-T2724), Tailscale state, the reachability of the inviting node''s gateway, and the Windows edition. It enables key-only SSH on the Tailscale address (what enable-mesh-install.ps1 does), then calls back to the inviting node''s gateway to say "ready".
+- The inviting node then runs `node install` itself, streaming progress to the owner, and carries over the owner''s user information (M.ORCH-T2725).
+- Keeping versions in sync: after each Release deploy on any node, every other node is updated over the same channel (node install --redeploy, or a pull of the same build), so the versions never drift. The dashboard shows each node''s version and flags any mismatch.
+- Rock-solid connections: retries and health checks on the node-to-node channel and the SQL connections, and `orchestrator mesh doctor` runs automatically after install. Failures surface in the status-bar notifications window (M.ORCH-T2723).', '2026-12-04T15:19:30Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2727', 'Repo: MindAttic.Orchestrator. One commit (src only).
+
+Files and change:
+- `src/MindAttic.Orchestrator.Term/SetupConfig.cs` lines 18-19: `DefaultWorkspace = @"D:\Projects\MindAttic"` -> `@"C:\MindAttic\Projects"`, `DefaultTempFolder = @"R:\"` -> `@"C:\MindAttic\"`; add `CacheFolder` (MINDATTIC_CACHE, setup.json CacheFolder, else `<TempFolder>\Cache`); update the doc comment (lines 8-9).
+- `src/MindAttic.Orchestrator.Term/TempRoot.cs` line 16 doc; `src/MindAttic.Orchestrator.Cli/SchedulingCommands.cs` line 824 message "like C:\MindAttic\Temp".
+- `src/MindAttic.Orchestrator.Core/Setup/MachineSetup.cs` line 265 / `Scheduling/MilestoneAcceptance.cs` line 36 `C:\LocalNuGet`: fine on C:, leave; `OrchestratorOptions.cs` line 31 and `Wpf/TicketsApp.cs` line 78 `C:\Apps` stay as legacy lookups after the Release folder.
+
+Outcome: build + tests pass (add a SetupConfig defaults test); run `.\version.ps1` and report the version.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:20:59Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2728', 'Repo: MindAttic.Orchestrator. One commit (scripts + installer).
+
+Files and change:
+- `tools/mesh-backup-common.ps1` line 40, `tools/mesh-restore-test.ps1` line 45, `tools/mesh-backup-pull.ps1` line 47: fallback `''R:\''` -> `''C:\MindAttic\''`; `tools/mesh-move.ps1` line 124 `''R:\Apps''` -> `''C:\MindAttic\Apps''`.
+- `release.ps1` line 122: `if (Test-Path ''R:\'') { ''R:\Apps'' } else { ''C:\Apps'' }` -> Release folder from setup.json / MINDATTIC_RELEASE, else `C:\MindAttic\Apps`; help lines 14/168.
+- `run.ps1` line 108 `$roots += ''D:\Projects\MindAttic''` -> setup.json workspace (regenerate from the agent-standard template (MAT-T566) if it is generated).
+- `installer/MindAttic-Orchestrator-Setup.iss` lines 142-151, 328, 332: default Workspace `C:\MindAttic\Projects\`, Temp `C:\MindAttic\`, no `DirExists(''D:\'')`/`(''R:\'')` probes except reading a saved setup.json; the example path in the error message is C:.
+- `installer/build.ps1` line 11 help.
+
+Outcome: `installer/build.ps1` builds; the mesh tools parse (`powershell -NoProfile -Command { [ScriptBlock]::Create((gc ...)) }`) and Pester tests pass.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:21:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2729', 'Repo: MindAttic.Orchestrator. One commit (setup scripts).
+
+Files and change:
+- `setup-common.ps1` lines 200-227: the folder defaults on a machine with no saved setup become `C:\MindAttic\Projects\` (Workspace) and `C:\MindAttic\` (Temp), still offered at the prompt so the user can type others; the `$known` shortcut (line 210) keys off setup.json, not `Test-Path ''D:\Projects\MindAttic''`.
+- Add a Cache folder question/record: `CacheFolder` in setup.json and `MINDATTIC_CACHE` user env var, default `<Temp folder>\Cache`; point NUGET_PACKAGES (and the other persistent caches setup already sets, if any) at it.
+- `setup-node.ps1` line 586 `''D:\Projects\MindAttic\''` fallback -> C: default; help lines 14-22/55 describe Workspace, Temp, Cache, Release and the C:-only defaults.
+- `setup-host.ps1` lines 125-128: `$Apps = ''C:\Apps''` -> the Release folder.
+
+Outcome: on a C:-only test (or `-WhatIf` / Pester with mocked drives), setup-node proposes `C:\MindAttic\Projects`, `C:\MindAttic\`, `C:\MindAttic\Apps`, `C:\MindAttic\Cache` and writes all four to setup.json and env. Run `.\version.ps1` only if src changes.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:21:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2730', 'Repo: MindAttic.Orchestrator. Final task: requires every other child of M.ORCH-T2724 closed (MAT-T565, MAT-T566, M.VALT-T272, M.TIX-T810, M.LNCH-T244, M.SCHD-T158, M.ORCH-T2727, M.ORCH-T2728, M.ORCH-T2729). One commit.
+
+Change:
+- `setup-common.ps1` `Ensure-DDrive` / `Ensure-RDrive` (lines ~353-470) and their calls in `setup-node.ps1` / `setup-host.ps1`: stop mapping D: and R: by default. Keep the mapping only behind an opt-in switch (`-MapLegacyDrives`) for repos not yet converted; remove the `Fail ''There is no D: drive...''` / `R:` checks (lines 465/470) and `setup-node.ps1` line 235''s need-drives test.
+- List the repos still reading D:/R: (survey with `rg ''\b[DR]:[\\/]''` over the workspace, non-core repos only, e.g. IdiotProof''s D:\IdiotProofData, Prose) in the switch''s help and in `docs/` (the mesh/setup doc) with the four folder settings and their C:-only defaults.
+- `setup-node.ps1` help lines 29/36 no longer promise the D:/R: mapping.
+
+Outcome: setup-node on a C:-only machine finishes with no subst/DOS-device entries for D: or R:, and the core apps start (smoke: `orchestrator status`, `tickets ticket list`, Vault and Launcher open).
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:21:45Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T833', 'Symptom: Inside the Orchestrator''s embedded Terminals panel (TerminalPanesHost), when a CLI running
 in a pane shows an interactive, arrow-key-driven menu (e.g. a selection list or permission prompt),
 the Up/Down/Left/Right keys don''t reach the CLI. It looks like the WPF app is intercepting/consuming
@@ -254001,6 +254243,24 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T153'
 +                AND ticket NOT LIKE N''DUMP[_]COMMIT:%'' AND ticket NOT LIKE N''SCHED[_]JOB:%'';
 
 Plus: setup-node.ps1 / the node installer install MindAttic.Scheduler (publish + install.ps1) on every node.', '2026-12-03T17:27:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T158', 'Repo: MindAttic.Scheduler. One commit.
+
+Files and change:
+- `src/MindAttic.Scheduler.Core/WorkspacePaths.cs` lines 17-18: defaults -> `C:\MindAttic\Projects\` / `C:\MindAttic\`; add Cache (MINDATTIC_CACHE, setup.json, else `<Temp>\Cache`).
+- `install.ps1` lines 94-102: the `Get-WorkspaceFolder` fallbacks `''D:\Projects\MindAttic''`, `''R:\''` -> the C: defaults (or dot-source the agent standard''s `shared\paths.ps1`); help line 52.
+- `run.ps1` line 65 roots + help lines 9/20.
+- `scripts/Backup-LocalSql.ps1` line 35: `$Root = ''R:\Backup\MindAttic\sql''` -> `<Temp folder>\Backup\MindAttic\sql` resolved at run time; help line 7.
+- `src/MindAttic.Scheduler.Cli/MindAttic.Scheduler.Cli.csproj` line 9 comment.
+- `jobs.json` line 91 (IdiotProof mirror, D:\IdiotProofData -> R:\Backup): note it as rig-only (pin to the host) rather than convert; IdiotProof is not a core app.
+
+Outcome: build + tests pass; `install.ps1 -WhatIf`-style dry run on a machine without D:/R: resolves C: paths.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:20:50Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T31', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:06:24Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T38', '## Story
 
@@ -254600,6 +254860,22 @@ Rebuild the ''Assign to...'' picker as a closed choice over the workspace''s kno
 ## Context
 
 M.TIX-T417 reported a label bug in a per-member submenu that M.TIX-T541/T614 had already replaced with free text (M.TIX-T732''s investigation). This ticket is the product decision that followed: free text is not acceptable; it must be list-driven.', '2026-12-02T18:59:53Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T810', 'Repo: MindAttic.Tickets. One commit.
+
+Files and change:
+- `src/MindAttic.Tickets/SetupConfig.cs` lines 13-14: `DefaultWorkspace = @"D:\Projects\MindAttic"` -> `@"C:\MindAttic\Projects"`, `DefaultTempFolder = @"R:\"` -> `@"C:\MindAttic\"`; add `CacheFolder` (MINDATTIC_CACHE, setup.json CacheFolder, else `<TempFolder>\Cache`).
+- `src/MindAttic.Tickets.Cli/Commands/Common.cs` line 15: `--root` description says the C: default, not D:\Projects\MindAttic.
+- `run.ps1` line 78 `$roots += ''D:\Projects\MindAttic''`: regenerate from the agent standard template (MAT-T566) or read setup.json; help lines 10/21 neutral.
+- Leave `spikes/` and `C:\LocalNuGet` (C: exists on every node).
+
+Outcome: build + tests pass; a test covers the defaults; `tickets ticket new --help` no longer prints D:\.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:20:32Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T104', 'Exhaustive bug hunt for this repo, no time limit (the /bughunt skill with no argument).
 
 1. Search the whole repo for real bugs: crashes, wrong results, data loss, races, resource leaks, broken error paths, stale paths/names after renames, dead config, security holes. Read code, don''t run the test suite unless a user asks (/test).
@@ -254655,6 +254931,20 @@ Given an app class with a credential-group declaration for Notifications, when i
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T25', 'assets/logo.ico landed (multi-size Windows icon). Copy it into MindAttic.Vault.Dashboard/wwwroot and replace App.razor''s placeholder empty favicon link (<link rel="icon" href="data:," />) with it, so the tab-host shell carries real branding instead of a blank tab icon.', '2026-10-31T03:34:22Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T26', 'Rename MindAttic.Vault.Dashboard to MindAttic.Vault.Web (unchanged scope: cloud-hostable LLM health monitor, now also the optional, secured web host for Razor-kind settings tabs). Add a new native MindAttic.Vault.Desktop (WPF, MindAttic.Components.Wpf chrome) as the universal settings-tab host -- every app''s tab is guaranteed to work there; Web is secondary and opt-in per tab. Neither ships in the published MindAttic.Vault package (M.VALT-LAW-5). Document why: Vault the library is a config/credential resolution layer plus the Azure deployment wrapper; it does not also become a UI, and nor does bolting a settings editor onto the existing cloud health-monitor web app without deliberate security work (see M.VALT-T31).', '2026-10-31T03:48:06Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T27', 'Project/namespace/folder rename only, scope unchanged. Carry forward wwwroot/favicon.ico and the App.razor <link rel="icon"> from M.VALT-T25 so the rename doesn''t regress it.', '2026-10-31T03:48:08Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T272', 'Repo: MindAttic.Vault. One commit.
+
+Files and change:
+- `MindAttic.Vault/Paths/WorkspacePaths.cs` lines 24/27: `DefaultWorkspace = @"D:\Projects\MindAttic"` -> `@"C:\MindAttic\Projects"`, `DefaultTemp = @"R:\"` -> `@"C:\MindAttic\"`; add a `Cache` property (MINDATTIC_CACHE, setup.json CacheFolder, else `<Temp>\Cache`) beside the existing Temp/Release ones.
+- `run.ps1` line 62 `$roots += ''D:\Projects\MindAttic''`: regenerate from the agent standard''s `shared/templates/run.ps1` (after MAT-T566 lands) or use the workspace from setup.json; line 10 help says `<Release folder>`.
+
+Outcome: `dotnet build` + `dotnet test` pass; a unit test shows the defaults with env and setup.json absent; no `D:\`/`R:\` literal in Vault code.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:20:23Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T28', 'New net10.0-windows WPF project in this repo, NOT part of the published package (same carve-out as the web app, M.VALT-LAW-5). References MindAttic.Vault as a package (like any consumer, no project reference) and MindAttic.Components.Wpf for chrome. MaWindow shell, empty tab host for now.', '2026-10-31T03:48:09Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T29', 'MindAttic.Components.Wpf already has MaTabControl (Controls/MaTabControl.cs) -- adapt it rather than building a new tab strip. One tab per registered app; tab content is either a native UserControl or a BlazorWebView hosting a portable Razor component (see M.COMP-T151).', '2026-10-31T03:48:10Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.VALT-T30', 'Desktop enumerates installed settings-tab packages (DI registration or assembly scan against the contract in M.COMP-T151) and builds its tab list from that. Adding a new app''s tab must not require a code change in Desktop itself.', '2026-10-31T03:48:12Z');
@@ -255744,6 +256034,38 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T530', '
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T534', '## Why
 
 The owner (2026-12-02): every PC he owns becomes a mesh node so hardware stops being the limit and only tokens and accounts remain. Buying hardware before the limit is RAM wastes money; this feature makes each purchase follow a measurement.', '2026-12-03T00:59:08Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T565', 'Repo: MindAttic.Agency (the canonical agent standard; the workspace-root mindattic-agent-standard folder is its mirror, refresh it with sync-workspace-copy.ps1 after committing). One commit.
+
+Files and change:
+- `shared/paths.ps1`: `Get-MindAtticWorkspace` fallback `''D:\Projects\MindAttic''` -> `''C:\MindAttic\Projects''`; `Get-MindAtticTemp` fallback `''R:\''` -> `''C:\MindAttic\''`; add `Get-MindAtticCache` (MINDATTIC_CACHE, setup.json CacheFolder, else `Join-Path (Get-MindAtticTemp) ''Cache''`); fix the help text (lines 11-12) and the `R:\Apps today` comment.
+- `shared/hooks/mindattic_paths.py`: `DEFAULT_WORKSPACE`/`DEFAULT_TEMP` to the same C: values; add `cache_root()`; fix the docstring (line 5).
+- `shared/hooks/pace-gate.py` lines 11-12: the import-failure fallbacks `D:\Projects\MindAttic` / `R:\Apps` -> the C: defaults.
+
+Outcome: the existing tests under `tests/` pass, and with MINDATTIC_* unset and no setup.json, `Get-MindAtticWorkspace/Temp/Release/Cache` return `C:\MindAttic\Projects`, `C:\MindAttic\`, `C:\MindAttic\Apps`, `C:\MindAttic\Cache` (add a Pester/pytest case). No `D:\`/`R:\` literal left in these three files'' code.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:19:03Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T566', 'Repo: MindAttic.Agency (the canonical agent standard; the workspace-root mindattic-agent-standard folder is its mirror, refresh it with sync-workspace-copy.ps1 after committing). Requires MAT-T565 (Get-MindAtticCache). One commit.
+
+Files and change:
+- `shared/templates/run.ps1` line 65: `$roots += if ($ws) { $ws } else { ''D:\Projects\MindAttic'' }` -> dot-source `shared\paths.ps1` and use `Get-MindAtticWorkspace`; help lines 22-23 drop the D: examples.
+- `shared/flush/flush-disk.ps1` line 15 and its skip rule: protect `Get-MindAtticCache` instead of the literal `R:\Cache`.
+- `shared/brochure/adopt-brochure.ps1` line 22: `-Workspace` default from `Get-MindAtticWorkspace`.
+- `schedule-wakeup.ps1` line 102, `shared/deploy-lib.ps1` lines 14/108/115, `shared/release-app.ps1` line 4, `shared/migrate-apps-flat.ps1` line 8, `sync-workspace-copy.ps1` line 7, `shared/brochure/build-brochure.ps1` line 27, `shared/docs-site/build-docs-site.ps1` line 21: help/examples say `<Workspace>` / `<Release folder>` instead of D:\ / R:\ paths.
+- Confirm `prose-agent.ps1`, `clone-repo.ps1` and `shared/hooks/*` resolve folders only through paths.ps1 / mindattic_paths.py (survey found no literals).
+
+Outcome: `rg ''\b[DR]:[\\/]''` over the repo (excluding docs/tests/maintenance one-offs) returns nothing; existing tests pass.
+
+## Shared folder rule (same in every repo, M.ORCH-T2724)
+- Workspace: `MINDATTIC_WORKSPACE`, else setup.json `Workspace`, else `C:\MindAttic\Projects`.
+- Temp folder (the R:-root equivalent): `MINDATTIC_TEMP`, else setup.json `TempFolder`, else `C:\MindAttic\`. The TEMP root stays `<Temp folder>\Temp`.
+- Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
+- Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
+setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:19:41Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T65', 'The user (2026-10-27): ''NO! always same worktree/branch'', ''never ever EVER make separate branches'', ''ALWAYS LAYER CODE ON TOP; this is a GOLDEN RULE'', ''write it globally''. Written into MINDATTIC_AGENT.md (local, untracked), mindattic-agent-standard/AGENTS.md (Branches) and shared/commands/test.md (fix subagents no longer get their own worktrees).', '2026-10-27T15:00:11Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T66', 'The user (2026-10-27): ''Make sure any request becomes a new ticket, or is appended to an existing ticket so that every action that writes code in the system is aligned to a ticket GLOBAL GOLDEN RULE''. Written into MINDATTIC_AGENT.md (local) and mindattic-agent-standard/AGENTS.md.', '2026-10-27T15:24:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T67', 'The user (2026-10-27): refactor all deploy.ps1 and deploy.bat in all MindAttic projects to have a Menu that says 1.) Deploy & Run 2.) Run - so double-clicking the desktop icon lets them choose, before it copies over the whole version, whether to redeploy or just run the deployed app. Covers each repo''s deploy.ps1 and the launcher .bat it generates in C:\Apps (and repo-root deploy.bat for the Unity/REA repos). Step 1 of 3.', '2026-10-27T16:16:10Z');
@@ -268528,6 +268850,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T234', 'Inta
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T235', 'Opening a CLI on a missing repo clones it', '2026-12-03T04:47:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T238', 'Launcher reads the workspace and Temp folders', '2026-12-03T05:49:08Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T241', 'Commit uncommitted work before the workspace reset', '2026-12-03T09:20:28Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T244', 'C-only Launcher folders', '2026-12-04T15:20:41Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T29', 'Log store abstraction', '2026-11-22T06:39:01Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T30', 'SQL Server store', '2026-11-22T06:39:02Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T31', 'Reader discovery', '2026-11-22T06:39:04Z');
@@ -269444,6 +269767,14 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2690', 'Rig
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2704', 'CLI-to-CLI messaging (tell)', '2026-12-04T07:18:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2705', 'orchestrator --help crashes on --machine markup', '2026-12-04T07:24:25Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2707', 'Bughunt: CLI-to-CLI messaging (tell/mail)', '2026-12-04T07:43:24Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2723', 'Status bar notifications modal', '2026-12-04T14:59:34Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2724', 'C-only node folders', '2026-12-04T15:10:48Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2725', 'Transfer user info to new node', '2026-12-04T15:10:58Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2726', 'Scout self-install', '2026-12-04T15:19:30Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2727', 'C-only SetupConfig and Cache', '2026-12-04T15:20:59Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2728', 'C-only mesh tools and installer', '2026-12-04T15:21:09Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2729', 'Setup asks C-only defaults and Cache', '2026-12-04T15:21:18Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2730', 'Drop D/R drive mapping', '2026-12-04T15:21:46Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T44', 'Exhaustive bughunt', '2026-11-24T07:00:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T50', 'MindAttic.Psst on R:', '2026-11-27T00:01:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T51', 'Every notification arrives', '2026-11-30T18:34:57Z');
@@ -269672,6 +270003,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T151', 'Mesh
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T152', 'Job scopes in jobs.json', '2026-12-03T17:19:14Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T153', 'Orchestrator side of mesh jobs', '2026-12-03T17:19:20Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T156', 'Intake works as one', '2026-12-04T09:30:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T158', 'C-only Scheduler folders', '2026-12-04T15:20:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T33', 'GridGame nightly job', '2026-11-17T05:50:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T36', 'Azure backup jobs', '2026-11-18T06:37:38Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T37', 'Retire Azure.NightlySync', '2026-11-18T09:00:22Z');
@@ -269932,6 +270264,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T747', 'Ticke
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T748', 'MeshFence test uses the old story type', '2026-12-03T07:19:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T750', 'Commit uncommitted work before the workspace reset', '2026-12-03T09:06:21Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T751', 'Commit Desktop tree view and prompt WIP before the reset', '2026-12-03T09:07:05Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T810', 'C-only Tickets folders', '2026-12-04T15:20:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T100', 'Encrypted export/import core', '2026-11-22T06:35:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T101', 'Desktop export/import UI', '2026-11-22T06:35:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T102', 'Cross-process write lock', '2026-11-22T06:49:26Z');
@@ -270018,6 +270351,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T244', 'Inta
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T263', 'Vault reads the workspace and Temp folders', '2026-12-03T05:49:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T264', 'Commit uncommitted docs before the workspace reset', '2026-12-03T09:03:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T265', 'Commit uncommitted code before the workspace reset', '2026-12-03T09:04:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T272', 'C-only Vault folders', '2026-12-04T15:20:23Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T95', 'LlmHealthMonitor sweep tests', '2026-11-22T06:21:16Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T96', 'MonitorBackgroundService tests', '2026-11-22T06:21:51Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.VALT-T97', 'Retry transient reads', '2026-11-22T06:22:40Z');
@@ -270647,6 +270981,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T545', 'Commit 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T546', 'Root agent entry files are in no repo', '2026-12-03T09:48:26Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T547', 'Commit hook shims hardcode the workspace path', '2026-12-03T09:57:45Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T562', 'Document orchestrator tell for CLI-to-CLI messaging', '2026-12-04T07:24:53Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T565', 'C-only paths helpers', '2026-12-04T15:19:03Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T566', 'C-only run template and scripts', '2026-12-04T15:19:41Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T18', 'Shared headless mode', '2026-11-07T04:32:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T20', 'Rename code', '2026-11-22T06:45:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T21', 'Rename repo and folder', '2026-11-22T06:45:45Z');
@@ -279152,6 +279488,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T241', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T241', 'needs-parent', '2026-12-03T09:20:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T242', 'needs-parent', '2026-12-03T16:31:17Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T243', 'needs-parent', '2026-12-03T17:04:20Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T244', 'level:task', '2026-12-04T15:20:42Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T44', 'level:story', '2026-11-30T08:09:14Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T70', 'level:task', '2026-11-22T05:42:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T74', 'level:story', '2026-11-30T08:08:50Z');
@@ -280245,6 +280582,15 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2717', 'lev
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2718', 'level:task', '2026-12-04T09:00:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2719', 'level:task', '2026-12-04T09:25:40Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2720', 'level:task', '2026-12-04T09:38:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2723', 'level:task', '2026-12-04T14:59:35Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2723', 'needs-parent', '2026-12-04T14:59:38Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2724', 'level:story', '2026-12-04T15:10:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2725', 'level:story', '2026-12-04T15:11:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2726', 'level:feature', '2026-12-04T15:19:32Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2727', 'level:task', '2026-12-04T15:21:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2728', 'level:task', '2026-12-04T15:21:10Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2729', 'level:task', '2026-12-04T15:21:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2730', 'level:task', '2026-12-04T15:21:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');
@@ -280606,6 +280952,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T155', 'need
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T156', 'level:story', '2026-12-04T09:30:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T156', 'membrane', '2026-12-04T09:30:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T157', 'needs-parent', '2026-12-04T10:22:56Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T158', 'level:task', '2026-12-04T15:20:51Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T18', 'level:task', '2026-11-22T05:44:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T22', 'level:task', '2026-11-22T05:44:36Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T23', 'level:task', '2026-11-22T05:44:38Z');
@@ -281054,6 +281401,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T807', 'level
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T808', 'gate-fix', '2026-12-04T09:52:41Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T808', 'level:task', '2026-12-04T09:52:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T81', 'level:story', '2026-11-30T06:44:16Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T810', 'level:task', '2026-12-04T15:20:33Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T82', 'level:story', '2026-11-30T06:44:18Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T83', 'level:story', '2026-11-30T06:44:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.TIX-T84', 'level:story', '2026-11-30T06:44:21Z');
@@ -281194,6 +281542,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T268', 'need
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T269', 'needs-parent', '2026-12-03T17:04:12Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T270', 'needs-parent', '2026-12-03T17:58:30Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T271', 'level:task', '2026-12-04T08:19:11Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T272', 'level:task', '2026-12-04T15:20:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T3', 'level:task', '2026-11-22T05:42:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T35', 'level:story', '2026-11-22T05:04:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.VALT-T36', 'level:story', '2026-11-30T06:38:29Z');
@@ -281985,6 +282334,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T562', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T562', 'needs-parent', '2026-12-04T07:24:58Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T563', 'needs-parent', '2026-12-04T07:26:54Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T564', 'needs-parent', '2026-12-04T07:39:00Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T565', 'level:task', '2026-12-04T15:19:05Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T566', 'level:task', '2026-12-04T15:19:43Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T60', 'level:task', '2026-11-22T05:37:50Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T72', 'level:story', '2026-11-22T06:30:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T73', 'level:task', '2026-11-22T05:37:51Z');
@@ -297998,6 +298349,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T240', 'M.LNCH-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T241', 'M.LNCH-T234', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T242', 'M.LNCH-T234', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T243', 'M.LNCH-T234', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T244', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T244', 'MAT-T566', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T3', 'M.LNCH-US-E4', 'implements', 'migrated: story named in ticket');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T3', 'M.LNCH-US-E5', 'implements', 'migrated: story named in ticket');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T42', 'M.SCHD-T6', 'requires', NULL);
@@ -299497,6 +299850,14 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2719', 'M.ORCH-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2720', 'M.ORCH-T2708', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2721', 'M.ORCH-T2708', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2722', 'M.ORCH-T2708', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2723', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2724', 'M.ORCH-T2708', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2725', 'M.ORCH-T2708', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2726', 'M.ORCH-T2708', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2727', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2728', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2729', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2730', 'M.ORCH-T2724', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T43', 'M.ORCH-T44', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T45', 'M.ORCH-T9', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T475', 'M.SCHD-T5', 'requires', NULL);
@@ -300078,6 +300439,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T1
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T150', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T155', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T157', 'M.SCHD-T149', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T158', 'M.ORCH-T2724', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T22', 'M.ORCH-T1216', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T22', 'M.SCHD-T80', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T23', 'M.SCHD-T22', 'duplicates', NULL);
@@ -300815,6 +301177,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T807', 'M.TIX-T806
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T808', 'M.TIX-T806', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T81', 'M.TIX-T521', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T81', 'M.TIX-US-H10', 'implements', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T810', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T810', 'MAT-T566', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T82', 'M.TIX-T521', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T82', 'M.TIX-US-H11', 'implements', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T83', 'M.TIX-T521', 'part-of', NULL);
@@ -301043,6 +301407,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T268', 'M.VALT-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T269', 'M.VALT-T244', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T270', 'M.VALT-T244', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T271', 'M.ORCH-T2708', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T272', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T272', 'MAT-T566', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T36', 'M.VALT-T179', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T36', 'M.VALT-T35', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.VALT-T37', 'M.VALT-T188', 'part-of', NULL);
@@ -301984,6 +302350,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T561', 'MAT-T504', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T562', 'MAT-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T563', 'MAT-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T564', 'MAT-T504', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T565', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T566', 'M.ORCH-T2724', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T566', 'MAT-T565', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T60', 'M.ORCH-T879', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T68', 'MAT-T67', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T69', 'MAT-T68', 'requires', NULL);
