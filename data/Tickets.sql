@@ -16347,6 +16347,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T154', 'MindAttic.Scheduler', 154, '2026-12-04', 'fix', 'closed', 'MeshJobLease reads the mesh database.json raw: fill the SQL password from the DPAPI-sealed sql-login.json when the connection has a User ID and no password (pairs with M.ORCH-T2711), so mesh job leases survive stripping the plain-text password', '456f85b', 153, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T155', 'MindAttic.Scheduler', 155, '2026-12-04', 'fix', 'closed', 'Sql.BackupLocalNightly hangs every night on LocalDB Prose: the 19 GB .bak.part is written by 01:41 and the job then idles for hours (near-zero CPU) without finishing, two nights running; give the backup/verify a bounded timeout, report the failure, and find why the LocalDB step stalls', 'd6f5d89', 154, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T156', 'MindAttic.Scheduler', 156, '2026-12-04', 'feature', 'open', 'Intake works as one: wire its stories together and prove the feature''s acceptance end to end', '—', 155, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.SCHD-T157', 'MindAttic.Scheduler', 157, '2026-12-04', 'fix', 'closed', 'mesh-jobs.log on snowcrash says ''MindAttic.Docs.Wiki.Sync ran on snowcrash at 04:17; skipped here'': when the lease holder is this machine the skip must say it already ran here this firing (or the duplicate firing on one machine is itself the bug); find which and fix', 'a05a8d3', 156, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T1', 'MindAttic.SpeechRecognition', 1, '2026-11-20', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T2', 'MindAttic.SpeechRecognition', 2, '2026-11-20', 'chore', 'closed', 'Bootstrap the repo: AGENTS.md/CLAUDE.md forwarders, .NET 10 solution (MindAttic.SpeechRecognition, .AspNetCore) plus the @mindattic/speechrecognition npm package, NuGet.config for C:\LocalNuGet, commit-msg hook, README skeleton, docs site', '5049458', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('SR-T3', 'MindAttic.SpeechRecognition', 3, '2026-11-20', 'feature', 'closed', 'Core contracts: ISpeechRecognizer streaming session, TranscriptSegment (partial/final, words with timings, confidence, speaker), audio conventions (16 kHz mono PCM16), provider options', 'cf217ad', 2, NULL);
@@ -216543,6 +216544,13 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211503, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211504, 'M.TIX-T808', '2026-12-04T09:52:41Z', 'label', NULL, 'gate-fix');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211505, 'M.TIX-T808', '2026-12-04T09:52:42Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211506, 'M.TIX-T809', '2026-12-04T10:11:50Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211507, 'M.SCHD-T157', '2026-12-04T10:22:53Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211508, 'M.SCHD-T157', '2026-12-04T10:22:54Z', 'link', NULL, 'part-of M.SCHD-T149');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211509, 'M.SCHD-T149', '2026-12-04T10:22:55Z', 'link', NULL, 'M.SCHD-T157 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211510, 'M.SCHD-T157', '2026-12-04T10:22:56Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211511, 'M.SCHD-T157', '2026-12-04T10:26:22Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211512, 'M.SCHD-T157', '2026-12-04T10:26:22Z', 'ref', '—', 'a05a8d3');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211513, 'M.SCHD-T157', '2026-12-04T10:26:22Z', 'closedBy', NULL, 'owner');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -280579,6 +280587,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T150', 'need
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T155', 'needs-parent', '2026-12-04T09:25:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T156', 'level:story', '2026-12-04T09:30:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T156', 'membrane', '2026-12-04T09:30:04Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T157', 'needs-parent', '2026-12-04T10:22:56Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T18', 'level:task', '2026-11-22T05:44:34Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T22', 'level:task', '2026-11-22T05:44:36Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.SCHD-T23', 'level:task', '2026-11-22T05:44:38Z');
@@ -300048,6 +300057,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T1
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T149', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T150', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T156', 'M.SCHD-T155', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T157', 'M.SCHD-T149', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T22', 'M.ORCH-T1216', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T22', 'M.SCHD-T80', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T23', 'M.SCHD-T22', 'duplicates', NULL);
