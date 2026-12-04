@@ -724,8 +724,15 @@ public sealed partial class TicketsDb : IDisposable
         var friendly = NormalizeName(name); // checked before anything is written (M.TIX-T313)
 
         // One write transaction (SQLite's BEGIN IMMEDIATE, SQL Server's write lock): the next number is read inside it, so two
-        // agents adding a ticket at once never take the same one. Every command below joins it.
-        using var tx = Begin();
+        // agents adding a ticket at once never take the same one. Every command below joins it, and it joins the caller's
+        // when inside one (a roll-up filing a membrane, M.TIX-T797).
+        Ticket added = null!;
+        InWrite(() => added = AddCore(repo, type, status, summary, reference, date, description, friendly));
+        return added;
+    }
+
+    private Ticket AddCore(string repo, string type, string status, string summary, string reference, string? date, string? description, string? friendly)
+    {
         var (repoName, code) = FindRepoRow(repo)
             ?? throw new InvalidOperationException($"{repo} isn't in the ticket database; run 'tickets db migrate' (or 'tickets repos rollout tickets --apply').");
         var next = (long)(Scalar("SELECT COALESCE(MAX(number), 0) + 1 FROM tickets WHERE repo = $r", null, ("$r", repoName)) ?? 1L);
@@ -740,7 +747,27 @@ public sealed partial class TicketsDb : IDisposable
         foreach (Match m in BlockedBy().Matches(t.Summary))
             if (Ticket(m.Groups["id"].Value) is { } req && !string.Equals(req.Ticket.Id, t.Id, StringComparison.OrdinalIgnoreCase))
                 AddLinkCore(t.Id, req.Ticket.Id, "requires", "blocked by in summary");
-        tx.Commit();
+        return t;
+    }
+
+    /// <summary>
+    /// Files a skeleton membrane story under <paramref name="containerId"/> (M.TIX-T551, moved here from
+    /// <c>tickets membranes --apply</c> by M.TIX-T797 so a roll-up files it too), in one write transaction that joins the
+    /// caller's: level:story, label <see cref="Membranes.Label"/>, part-of the container, requiring each of
+    /// <paramref name="requires"/>. It's filed open and, like any new ticket, proposed: dispatch picks it up once the owner
+    /// approves it. The agent who works it rewrites the summary to say which parts meet and how.
+    /// </summary>
+    public Ticket FileMembrane(string repo, string containerId, string summary, string name, IEnumerable<string> requires)
+    {
+        Ticket t = null!;
+        InWrite(() =>
+        {
+            t = Add(repo, "feature", TicketRules.Open, summary, "", name: name);
+            AddLink(t.Id, containerId, PartOf);
+            SetLevel(t.Id, LevelStory);
+            AddLabels(t.Id, [Membranes.Label]);
+            foreach (var p in requires) AddLink(t.Id, p, RequiresKind);
+        });
         return t;
     }
 
@@ -923,9 +950,19 @@ public sealed partial class TicketsDb : IDisposable
                     // A feature or epic with two or more parts (wont-do ones aside) needs a membrane among them - the story
                     // that wires its siblings together - before it rolls up closed; the pyramid is enforced, not just checked
                     // by `tickets plan check` (M.TIX-T630). A single-part container, or one below feature level, needs none.
-                    if (parts.Count >= 2 && !parts.Any(p => p.Labels.Contains(Membranes.Label, StringComparer.OrdinalIgnoreCase)))
+                    // Its parts are the ones Membranes.Missing counts (M.TIX-T797), and the missing membrane is filed here
+                    // and now, requiring them, so the container waits on it like any other open part and rolls up when it
+                    // closes. Never a second one: a wont-do membrane already under it is left for the owner.
+                    var joined = parts.Where(p => Membranes.IsPart(p.Status, p.Title)).ToList();
+                    if (Membranes.Lacks([.. joined.Select(p => p.Labels)]))
                     {
-                        var reason = $"{parts.Count} parts closed, no membrane among them";
+                        var reason = $"{joined.Count} parts closed, no membrane among them";
+                        if (!HasWontDoMembrane(parent.Id))
+                        {
+                            var container = new PlanTicket(Ticket(parent.Id)!.Value.Repo, parent.Id, Name(parent.Id), parent.Status, parent.Summary, parent.Ref, labels, level, null);
+                            var m = new MissingMembrane(container, []);
+                            reason += $"; filed membrane {FileMembrane(container.Repo, parent.Id, m.Summary, m.Name, joined.Select(p => p.Id)).Id}";
+                        }
                         Event(parent.Id, MembraneMissingEvent, null, reason);
                         withheld.Add(new WithheldRollUp(parent.Id, reason));
                         continue;
@@ -953,13 +990,20 @@ public sealed partial class TicketsDb : IDisposable
              "AND r.status = $s ORDER BY r.id", r => r.GetString(0), ("$id", id), ("$k", RequiresKind), ("$s", TicketRules.Open));
 
     /// <summary>
-    /// <paramref name="id"/>'s "parts" (M.TIX-T630): its part-of children that aren't wont-do, with their labels - the same
-    /// set <see cref="Membranes.Missing"/> counts, by id instead of a whole-repo <c>PlanTicket</c> listing.
+    /// <paramref name="id"/>'s "parts" (M.TIX-T630): its part-of children that aren't wont-do, with their titles (name, else
+    /// summary) and labels; <see cref="Membranes.IsPart"/> narrows them to the set <see cref="Membranes.Missing"/> counts,
+    /// by id instead of a whole-repo <c>PlanTicket</c> listing.
     /// </summary>
-    private List<(string Id, IReadOnlyList<string> Labels)> PartsOf(string id) =>
-        [.. Rows("SELECT c.id FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " AND l.kind = 'part-of' " +
-                 "AND c.status != $s ORDER BY c.id", r => r.GetString(0), ("$id", id), ("$s", TicketRules.WontDo))
-            .Select(cid => (cid, Labels(cid)))];
+    private List<(string Id, string Status, string Title, IReadOnlyList<string> Labels)> PartsOf(string id) =>
+        [.. Rows("SELECT c.id, c.status, c.summary FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " AND l.kind = 'part-of' " +
+                 "AND c.status != $s ORDER BY c.id", r => (r.GetString(0), r.GetString(1), r.GetString(2)), ("$id", id), ("$s", TicketRules.WontDo))
+            .Select(c => (c.Item1, c.Item2, Name(c.Item1) is { Length: > 0 } n ? n : c.Item3, Labels(c.Item1)))];
+
+    /// <summary>Whether a wont-do membrane already sits under <paramref name="id"/>: roll-up then files no second one (M.TIX-T797).</summary>
+    private bool HasWontDoMembrane(string id) =>
+        Rows("SELECT c.id FROM links l JOIN tickets c ON c.id = l.from_id WHERE " + IdIs("l.to_id", "$id") + " AND l.kind = 'part-of' " +
+             "AND c.status = $s", r => r.GetString(0), ("$id", id), ("$s", TicketRules.WontDo))
+            .Any(c => Labels(c).Contains(Membranes.Label, StringComparer.OrdinalIgnoreCase));
 
     private Ticket CloseOne(Ticket t, string status, string? reference)
     {

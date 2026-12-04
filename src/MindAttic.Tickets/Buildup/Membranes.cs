@@ -37,8 +37,6 @@ public static partial class Membranes
     /// membrane joins, so it never counts as a part - its own docs story requires the membrane instead (M.TIX-T681).</summary>
     private const string PolishPrefix = "Polish and release";
 
-    private static bool IsPolish(PlanTicket t) => t.Title.StartsWith(PolishPrefix, StringComparison.OrdinalIgnoreCase);
-
     [GeneratedRegex(@"^#{3,4}\s+(?<num>[EF]\d+(?:\.\d+)?)\b")]
     private static partial Regex SpecHeadingNumber();
 
@@ -55,15 +53,27 @@ public static partial class Membranes
         return null;
     }
 
-    /// <summary>Every open feature or epic in <paramref name="tickets"/> with two or more OPEN parts and no membrane.
-    /// <paramref name="specNumberOf"/> gives a container's own docs/SPEC.md number, when its repo has one.</summary>
+    /// <summary>Whether a part-of child counts as one of its container's parts for the membrane rule: anything not
+    /// wont-do, open or closed, except the epic's polish feature. <see cref="Missing"/> and the roll-up in
+    /// <see cref="TicketsDb.CloseTree"/> share it, so a container roll-up withholds is always one Missing lists (M.TIX-T797).</summary>
+    public static bool IsPart(string status, string title) =>
+        status != TicketRules.WontDo && !title.StartsWith(PolishPrefix, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Whether a container whose parts carry <paramref name="partLabels"/> lacks its membrane: two or more parts
+    /// and none labelled <see cref="Label"/>.</summary>
+    public static bool Lacks(IReadOnlyCollection<IReadOnlyList<string>> partLabels) =>
+        partLabels.Count >= 2 && !partLabels.Any(l => l.Contains(Label, StringComparer.OrdinalIgnoreCase));
+
+    /// <summary>Every open feature or epic in <paramref name="tickets"/> with two or more parts (<see cref="IsPart"/>, open
+    /// or closed) and no membrane. <paramref name="specNumberOf"/> gives a container's own docs/SPEC.md number, when its
+    /// repo has one.</summary>
     public static IReadOnlyList<MissingMembrane> Missing(IReadOnlyList<PlanTicket> tickets, Func<string, string?>? specNumberOf = null)
     {
-        var kids = tickets.Where(t => t.Parent is not null && t.Status != TicketRules.WontDo && !IsPolish(t))
+        var kids = tickets.Where(t => t.Parent is not null && IsPart(t.Status, t.Title))
             .ToLookup(t => t.Parent!, StringComparer.OrdinalIgnoreCase);
         return [.. tickets
             .Where(c => c.IsOpen && c.Level is TicketsDb.LevelFeature or TicketsDb.LevelEpic)
             .Select(c => new MissingMembrane(c, [.. kids[c.Id]], specNumberOf?.Invoke(c.Id)))
-            .Where(m => m.OpenParts.Count >= 2 && !m.Parts.Any(p => p.HasLabel(Label)))];
+            .Where(m => Lacks([.. m.Parts.Select(p => p.Labels)]))];
     }
 }
