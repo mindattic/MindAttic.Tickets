@@ -215977,6 +215977,7 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210940, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210941, 'M.ORCH-T2534', '2026-12-04T02:04:27Z', 'link', NULL, 'M.ORCH-T2689 part-of');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210942, 'M.ORCH-T2689', '2026-12-04T02:04:28Z', 'label', NULL, 'needs-parent');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210943, 'M.ORCH-T2689', '2026-12-04T02:05:36Z', 'working', NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (210944, 'MAT-T558', '2026-12-04T02:33:49Z', 'working', 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', NULL);
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -227078,7 +227079,6 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T89', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:30:09Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T91', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:09:54Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T105', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-11-07T05:26:05Z', NULL, NULL, NULL);
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T558', NULL, 0, NULL, 'd45f0455-e6d3-4aa4-aa47-d6841957fc85', '2026-12-04T01:59:13Z', '2026-12-04T01:59:14Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T58', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:02:45Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T59', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:10:13Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T109', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:35:28Z', NULL, NULL, NULL);
