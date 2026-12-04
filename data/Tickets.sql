@@ -15824,6 +15824,7 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2728', 'MindAttic.Orchestrator', 2728, '2026-12-04', 'chore', 'open', 'Mesh tools, release.ps1, run.ps1 and the Inno installer default to the configured or C:\MindAttic folders, no D:/R: probes', '—', 2727, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2729', 'MindAttic.Orchestrator', 2729, '2026-12-04', 'chore', 'open', 'setup-node/setup-common/setup-host propose C:\MindAttic defaults and record a CacheFolder (MINDATTIC_CACHE)', '—', 2728, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2730', 'MindAttic.Orchestrator', 2730, '2026-12-04', 'chore', 'open', 'Once the core apps read the configured folders, setup stops mapping D:/R: (opt-in -MapLegacyDrives only), lists unconverted repos and documents the four folders', '—', 2729, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2731', 'MindAttic.Orchestrator', 2731, '2026-12-04', 'fix', 'open', 'Mesh doctor warns show as red [Error] under ''problems reading the workspace''; members warn''s fix text points at manual setup-node.ps1', '—', 2730, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T1', 'MindAttic.Orchestrator.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T2', 'MindAttic.Orchestrator.SIDEBAR', 2, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.The_org_login_toolbar_is_the_Logins_dialogs_body — Assert.That(code, Does.Not.Contain("SettingsModal").And.Not.Contain("SizeSettings")) Expected: not String containing "SettingsModal" and not containing "SizeSettings" But was: "using System.Collections.Specialized; using System.Runtime.InteropServices; using System.Windows; using System.Windows.A... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T3', 'MindAttic.Orchestrator.SIDEBAR', 3, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.LibraryOnlyXamlTests.Every_xaml_element_is_a_library_control_or_library_styled — Assert.That(Violations(files), Is.Empty) Expected: <empty> But was: < "MainWindow.xaml:33 <Style>: a style with a template or resources of its own", "MainWindow.xaml:42 <ControlTemplate>: neither a library control nor library-styled", "MainWindow.xaml:43 <Border>: Background="{TemplateBinding Bac... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 2, NULL);
@@ -216772,6 +216773,13 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211699, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211700, 'AUT-T101', '2026-12-04T15:41:44Z', 'created', NULL, 'open');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211701, 'AUT-T101', '2026-12-04T15:41:45Z', 'label', NULL, 'steward');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211702, 'AUT-T101', '2026-12-04T15:41:45Z', 'label', NULL, 'milestone-check:ms-85/2');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211703, 'M.ORCH-T2731', '2026-12-04T16:45:46Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211704, 'M.ORCH-T2731', '2026-12-04T16:45:47Z', 'name', NULL, 'Doctor warn shown as error');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211705, 'M.ORCH-T2731', '2026-12-04T16:45:48Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211706, 'M.ORCH-T2731', '2026-12-04T16:45:50Z', 'link', NULL, 'part-of M.ORCH-T2723');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211707, 'M.ORCH-T2723', '2026-12-04T16:45:50Z', 'link', NULL, 'M.ORCH-T2731 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211708, 'M.ORCH-T2731', '2026-12-04T16:45:52Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211709, 'M.ORCH-T2731', '2026-12-04T16:46:40Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -222398,6 +222406,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2728', 'approved', 0, '2026-12-04T15:21:14Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2729', 'approved', 0, '2026-12-04T15:21:24Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2730', 'approved', 0, '2026-12-04T15:21:51Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2731', 'approved', 0, '2026-12-04T16:45:52Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T284', 'proposed', 1, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T285', 'proposed', 100, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T387', 'proposed', 200, '2026-10-18T08:37:30Z', NULL);
@@ -227777,6 +227786,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T573', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:18Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T596', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:21Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.LNCH-T80', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:47Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2731', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T16:46:40Z', '2026-12-04T16:46:40Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T534', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:00Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T758', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-27T21:16:49Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T768', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:01Z', NULL, NULL, NULL);
@@ -234681,6 +234691,7 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33627, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33628, 'M.ORCH-T2723', 'ryand', '2026-12-04T14:59:47Z', 'Screenshot: ![image 2](file:///D:/Projects/MindAttic/MindAttic.Tickets/data/attachments/M.ORCH-T2723/2026-12-04-image-2.png)');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33629, 'M.ORCH-T2708', 'ryand', '2026-12-04T15:02:29Z', '2026-12-04: shared mesh schema upgraded v4 -> v5 on mindattic-01 via setup-node.ps1 (owner approved Tailscale SSH check); orchestrator mesh schema --check: version 5, mesh_snowcrash data rights only.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33630, 'M.ORCH-T2725', 'ryand', '2026-12-04T15:12:42Z', 'Owner decision 2026-12-04: YES, copy the Claude login credentials too (encrypted over Tailscale, re-sealed for omni''s Windows user). This reverses setup-node.ps1 step 11''s ''credentials never leave the machine'' for the owner''s own nodes.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33631, 'M.ORCH-T2731', 'ryand', '2026-12-04T16:46:15Z', 'Owner, 2026-12-04: remove the red ''N problem(s) reading the workspace, hover for details'' text (and the orange status text) from the status bar entirely; those messages live only under the notifications bell/window. ![image 3](file:///D:/Projects/MindAttic/MindAttic.Tickets/data/attachments/M.ORCH-T2731/2026-12-04-image-3.png)');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -253688,6 +253699,17 @@ Outcome: setup-node on a C:-only machine finishes with no subst/DOS-device entri
 - Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
 - Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
 setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:21:45Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2731', 'Symptom (owner, from the v433 notifications window, M.ORCH-T2723):
+
+    [Error] 1 problem reading the workspace
+    mesh doctor, members warns: No other machine is in mesh_members. Fix: Run setup-node.ps1 on the other machine.
+
+Three things are wrong:
+1. A mesh doctor *warn* is shown as a red [Error]. Warns should be orange warnings, and only doctor *fail* results should be errors.
+2. It is counted under "problems reading the workspace", but it isn''t a workspace-reading problem. Mesh doctor results need their own heading or line, e.g. "Mesh: 1 warning".
+3. "No other machine is in mesh_members" is a normal state while the owner is still adding a second PC. The fix text should give the remote route instead: on the other PC, double-click the enable-mesh-install file that SnowCrash sends through Taildrop (or run `orchestrator node invite <name>` once M.ORCH-T2726 exists), then run `orchestrator node install <name>` from here. "Run setup-node.ps1 on the other machine" is no longer the way to do it.
+
+Acceptance: with one machine in the mesh, the status bar has no red item. The notifications window lists the members warning in orange under a Mesh heading, with the remote-install fix text.', '2026-12-04T16:45:46Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T833', 'Symptom: Inside the Orchestrator''s embedded Terminals panel (TerminalPanesHost), when a CLI running
 in a pane shows an interactive, arrow-key-driven menu (e.g. a selection list or permission prompt),
 the Up/Down/Left/Right keys don''t reach the CLI. It looks like the WPF app is intercepting/consuming
@@ -269998,6 +270020,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2727', 'C-o
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2728', 'C-only mesh tools and installer', '2026-12-04T15:21:09Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2729', 'Setup asks C-only defaults and Cache', '2026-12-04T15:21:18Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2730', 'Drop D/R drive mapping', '2026-12-04T15:21:46Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2731', 'Doctor warn shown as error', '2026-12-04T16:45:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T44', 'Exhaustive bughunt', '2026-11-24T07:00:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T50', 'MindAttic.Psst on R:', '2026-11-27T00:01:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T51', 'Every notification arrives', '2026-11-30T18:34:57Z');
@@ -280828,6 +280851,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2727', 'lev
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2728', 'level:task', '2026-12-04T15:21:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2729', 'level:task', '2026-12-04T15:21:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2730', 'level:task', '2026-12-04T15:21:47Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2731', 'level:task', '2026-12-04T16:45:48Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');
@@ -300124,6 +300148,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2730', 'M.TIX-T8
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2730', 'M.VALT-T272', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2730', 'MAT-T565', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2730', 'MAT-T566', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2731', 'M.ORCH-T2723', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T43', 'M.ORCH-T44', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T45', 'M.ORCH-T9', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T475', 'M.SCHD-T5', 'requires', NULL);
