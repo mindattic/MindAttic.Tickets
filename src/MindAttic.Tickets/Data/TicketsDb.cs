@@ -763,10 +763,14 @@ public sealed partial class TicketsDb : IDisposable
         InWrite(() =>
         {
             t = Add(repo, "feature", TicketRules.Open, summary, "", name: name);
-            AddLink(t.Id, containerId, PartOf);
+            // The membrane is brand new, so nothing links to it yet and none of its links can close a cycle: they go straight
+            // in, skipping AddLink's whole-graph cycle check. That check loads every ticket once per link, which inside a
+            // roll-up's write transaction held the shared database for minutes and timed out every other writer (M.TIX-T803).
+            LinkNew(t.Id, CurrentId(containerId.Trim()), PartOf);
             SetLevel(t.Id, LevelStory);
             AddLabels(t.Id, [Membranes.Label]);
-            foreach (var p in requires) AddLink(t.Id, p, RequiresKind);
+            foreach (var p in requires.Select(r => CurrentId(r.Trim())).Distinct(StringComparer.OrdinalIgnoreCase))
+                LinkNew(t.Id, p, RequiresKind);
         });
         return t;
     }
@@ -1305,6 +1309,13 @@ public sealed partial class TicketsDb : IDisposable
         }
         if (AddLinkCore(from, to, kind, note)) LinkEvent(from, to, kind, added: true);
         return true;
+    }
+
+    /// <summary>A link from a ticket filed in this same transaction (M.TIX-T803): no cycle check, since nothing links to it yet.</summary>
+    private void LinkNew(string from, string to, string kind)
+    {
+        if (!ItemExists(to)) throw new ArgumentException($"No ticket, story, epic or milestone {to}.", nameof(to));
+        if (AddLinkCore(from, to, kind, null)) LinkEvent(from, to, kind, added: true);
     }
 
     private bool AddLinkCore(string from, string to, string kind, string? note) =>
