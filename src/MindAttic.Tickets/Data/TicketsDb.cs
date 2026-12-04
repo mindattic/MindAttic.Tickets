@@ -861,7 +861,7 @@ public sealed partial class TicketsDb : IDisposable
     /// instance than the mesh's: no check.</summary>
     private void CheckMeshClaims(string root, IEnumerable<string> ids, MeshFence? fence)
     {
-        if (fence is null || server is null || !fence.SameInstance(server.ConnectionString)) return;
+        if (fence is null || server is null || !fence.Fences(server.ConnectionString)) return;
         var all = ids.Select(i => i.ToUpperInvariant()).Distinct().ToList();
         var callerCli = new Lazy<int?>(MeshFence.CallingCli);
         // SQL Server takes at most 2100 parameters a request, so a close of over 1000 tickets takes more than one round trip.

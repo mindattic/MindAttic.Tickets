@@ -58,6 +58,43 @@ public sealed class MeshFenceTests
         Assert.That(Here.SameInstance("Server=100.64.0.9;Database=MindAttic.Tickets;Integrated Security=true"), Is.False);
     }
 
+    [TestCase("tcp:Node1.Example.TS.net.,1433", "node1.example.ts.net")]
+    [TestCase("np:node1.example.ts.net", "node1.example.ts.net")]
+    [TestCase("node1.example.ts.net:1433", "node1.example.ts.net")]
+    [TestCase("100.64.0.9, 1433", "100.64.0.9")]
+    [TestCase("100.64.0.9,1500", "100.64.0.9,1500")]
+    [TestCase("node1\\SQLEXPRESS,1433", "node1\\sqlexpress")]
+    [TestCase("(local)\\SQLEXPRESS", "localhost\\sqlexpress")]
+    [TestCase("fd7a:115c:a1e0::9", "fd7a:115c:a1e0::9")]
+    public void A_data_source_normalises_to_its_instance(string dataSource, string instance) =>
+        Assert.That(MeshFence.Instance(dataSource), Is.EqualTo(instance));
+
+    private static readonly Dictionary<string, IReadOnlyCollection<System.Net.IPAddress>> Dns = new()
+    {
+        ["node1.example.ts.net"] = [System.Net.IPAddress.Parse("100.64.0.9")],
+        ["100.64.0.9"] = [System.Net.IPAddress.Parse("100.64.0.9")],
+        ["node2.example.ts.net"] = [System.Net.IPAddress.Parse("100.64.0.10")],
+        ["db.example.com"] = [System.Net.IPAddress.Parse("100.64.0.9")],
+    };
+
+    private static IReadOnlyCollection<System.Net.IPAddress>? Lookup(string host) => Dns.GetValueOrDefault(host);
+
+    [TestCase("node1", "node1.example.ts.net", true, TestName = "Tailnet short name and FQDN")]
+    [TestCase("NODE1.example.ts.net.", "tcp:node1.example.ts.net,1433", true, TestName = "Case, trailing dot, prefix and default port")]
+    [TestCase("node1.example.ts.net", "100.64.0.9", true, TestName = "FQDN and its tailnet IP")]
+    [TestCase("db.example.com", "node1.example.ts.net", true, TestName = "Two names sharing an address")]
+    [TestCase("node1", "node1.example.com", false, TestName = "Short name and a non-tailnet FQDN")]
+    [TestCase("node1", "node10.example.ts.net", false, TestName = "Short name that is only a prefix of the first label")]
+    [TestCase("node1.example.ts.net", "node2.example.ts.net", false, TestName = "Two tailnet hosts")]
+    [TestCase("node1.example.ts.net", "unknown.example.org", false, TestName = "Unresolvable host")]
+    [TestCase("node1\\SQLEXPRESS", "node1.example.ts.net", false, TestName = "Instance name differs")]
+    [TestCase("node1.example.ts.net,1500", "100.64.0.9", false, TestName = "Port differs")]
+    public void Spellings_of_one_instance_match_and_other_instances_do_not(string mesh, string tickets, bool same)
+    {
+        Assert.That(MeshFence.SameInstance(mesh, tickets, Lookup), Is.EqualTo(same));
+        Assert.That(MeshFence.SameInstance(tickets, mesh, Lookup), Is.EqualTo(same));
+    }
+
     [Test]
     public void No_mesh_config_means_no_fence()
     {

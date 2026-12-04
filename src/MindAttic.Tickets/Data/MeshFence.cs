@@ -1,3 +1,6 @@
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
@@ -70,20 +73,88 @@ public sealed record MeshFence(string Server, string Database, string Machine)
     /// <summary>Whether the ticket database at <paramref name="ticketsConnection"/> is on the mesh database's instance, so one
     /// transaction can span both.</summary>
     public bool SameInstance(string ticketsConnection) =>
-        string.Equals(Instance(Server), Instance(new SqlConnectionStringBuilder(ticketsConnection).DataSource), StringComparison.OrdinalIgnoreCase);
+        SameInstance(Server, new SqlConnectionStringBuilder(ticketsConnection).DataSource, Resolve);
 
+    /// <summary><see cref="SameInstance(string)"/>, and when it isn't, one warning a process on stderr that closes go unfenced.</summary>
+    public bool Fences(string ticketsConnection)
+    {
+        var tickets = new SqlConnectionStringBuilder(ticketsConnection).DataSource;
+        if (SameInstance(Server, tickets, Resolve)) return true;
+        if (Interlocked.Exchange(ref warned, 1) == 0)
+            Console.Error.WriteLine($"warning: the ticket database ({tickets}) and the mesh database ({Server}) are on different SQL Server " +
+                                    "instances, so closes aren't fenced against mesh claims (M.ORCH-T2584)");
+        return false;
+    }
+
+    private static int warned;
+
+    /// <summary>Whether data sources <paramref name="a"/> and <paramref name="b"/> name one SQL Server instance: the same
+    /// instance name and port, and the same host by text, as a tailnet short name and its <c>*.ts.net</c> name, or by sharing
+    /// an address as <paramref name="resolve"/> gives them (null: unresolved, so the text decides).</summary>
+    internal static bool SameInstance(string a, string b, Func<string, IReadOnlyCollection<IPAddress>?> resolve)
+    {
+        var (hostA, restA) = Split(a);
+        var (hostB, restB) = Split(b);
+        if (restA != restB) return false;
+        if (hostA == hostB || TailnetShortName(hostA, hostB) || TailnetShortName(hostB, hostA)) return true;
+        var ipsA = resolve(hostA);
+        var ipsB = ipsA is { Count: > 0 } ? resolve(hostB) : null;
+        return ipsB is { Count: > 0 } && ipsA!.Intersect(ipsB).Any();
+    }
+
+    private static bool TailnetShortName(string shortName, string fqdn) =>
+        !shortName.Contains('.') && !IPAddress.TryParse(shortName, out _) && fqdn.EndsWith(".ts.net", StringComparison.Ordinal) &&
+        fqdn.StartsWith(shortName + ".", StringComparison.Ordinal);
+
+    /// <summary>The data source's instance, normalised: lower case, no <c>tcp:</c>/<c>np:</c> prefix, trailing dot or default
+    /// port, this machine's own names as <c>localhost</c>; the instance name and any other port kept.</summary>
     internal static string Instance(string dataSource)
     {
-        var s = dataSource.Trim();
-        if (s.StartsWith("tcp:", StringComparison.OrdinalIgnoreCase)) s = s[4..];
-        if (s.EndsWith(",1433", StringComparison.Ordinal)) s = s[..^5];
+        var (host, rest) = Split(dataSource);
+        return host + rest;
+    }
+
+    private static (string Host, string Suffix) Split(string dataSource)
+    {
+        var s = dataSource.Trim().ToLowerInvariant();
+        foreach (var prefix in new[] { "tcp:", "np:" })
+            if (s.StartsWith(prefix, StringComparison.Ordinal)) s = s[prefix.Length..];
+        var port = "";
+        var comma = s.LastIndexOf(',');
+        if (comma >= 0) (s, port) = (s[..comma].TrimEnd(), s[(comma + 1)..].Trim());
         var slash = s.IndexOf('\\');
         var host = slash < 0 ? s : s[..slash];
-        if (host is "." or "(local)" or "127.0.0.1" || host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+        var instance = slash < 0 ? "" : s[slash..];
+        var colon = host.LastIndexOf(':');
+        if (port.Length == 0 && colon >= 0 && host.IndexOf(':') == colon && !host.StartsWith('['))
+            (host, port) = (host[..colon], host[(colon + 1)..]);
+        if (port == "1433") port = "";
+        host = host.Trim('[', ']').TrimEnd('.');
+        if (host is "." or "(local)" or "127.0.0.1" or "::1" or "localhost" ||
             host.Equals(Environment.MachineName, StringComparison.OrdinalIgnoreCase))
             host = "localhost";
-        return slash < 0 ? host : host + s[slash..];
+        return (host, instance + (port.Length == 0 ? "" : "," + port));
     }
+
+    private static readonly TimeSpan ResolveTimeout = TimeSpan.FromSeconds(2);
+    private static readonly ConcurrentDictionary<string, IReadOnlyCollection<IPAddress>?> Resolved = new();
+
+    /// <summary>The host's addresses (this machine's own for <c>localhost</c>), cached for the process; null when it doesn't
+    /// resolve in <see cref="ResolveTimeout"/>.</summary>
+    private static IReadOnlyCollection<IPAddress>? Resolve(string host) => Resolved.GetOrAdd(host, static h =>
+    {
+        if (IPAddress.TryParse(h, out var ip)) return [ip];
+        try
+        {
+            var name = h == "localhost" ? Dns.GetHostName() : h;
+            var lookup = Dns.GetHostAddressesAsync(name);
+            if (!lookup.Wait(ResolveTimeout)) return null;
+            var addresses = lookup.Result.ToHashSet();
+            if (h == "localhost") addresses.UnionWith([IPAddress.Loopback, IPAddress.IPv6Loopback]);
+            return addresses;
+        }
+        catch (Exception ex) when (ex is AggregateException or SocketException or ArgumentException) { return null; }
+    });
 
     /// <summary>One batch: the claim rows (ticket, holder, cli, session) of the <paramref name="count"/> tickets passed as
     /// <c>@ticket0</c>..<c>@ticketN</c>, read with an update lock held to the end of the transaction, so no re-grant lands
