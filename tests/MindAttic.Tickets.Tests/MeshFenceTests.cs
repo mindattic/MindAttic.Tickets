@@ -58,6 +58,9 @@ public sealed class MeshFenceTests
         Assert.That(Here.SameInstance("Server=100.64.0.9;Database=MindAttic.Tickets;Integrated Security=true"), Is.False);
     }
 
+    [TestCase(@".\SQLEXPRESS", @"localhost\sqlexpress")]
+    [TestCase(".", "localhost")]
+    [TestCase("tcp:.,1433", "localhost")]
     [TestCase("tcp:Node1.Example.TS.net.,1433", "node1.example.ts.net")]
     [TestCase("np:node1.example.ts.net", "node1.example.ts.net")]
     [TestCase("node1.example.ts.net:1433", "node1.example.ts.net")]

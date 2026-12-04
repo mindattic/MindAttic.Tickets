@@ -131,7 +131,9 @@ public sealed record MeshFence(string Server, string Database, string Machine)
         if (port.Length == 0 && colon >= 0 && host.IndexOf(':') == colon && !host.StartsWith('['))
             (host, port) = (host[..colon], host[(colon + 1)..]);
         if (port == "1433") port = "";
-        host = host.Trim('[', ']').TrimEnd('.');
+        host = host.Trim('[', ']');
+        // "." is this machine: test it before trimming a trailing dot, which would leave nothing (M.TIX-T808).
+        if (host != ".") host = host.TrimEnd('.');
         if (host is "." or "(local)" or "127.0.0.1" or "::1" or "localhost" ||
             host.Equals(Environment.MachineName, StringComparison.OrdinalIgnoreCase))
             host = "localhost";
