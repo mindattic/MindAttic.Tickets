@@ -929,3 +929,4 @@ updated: 2026-10-12
 | M.TIX-T797 | 2026-12-03 | fix | closed | Membranes are filed automatically when roll-up withholds a container for a missing membrane, and Membranes.Missing counts every non-wont-do part like roll-up does, so no container is stuck forever | 48c536c |
 | M.TIX-T798 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T799 | 2026-12-03 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T800 | 2026-12-04 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
