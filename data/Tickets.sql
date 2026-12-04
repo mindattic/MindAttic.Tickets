@@ -11254,6 +11254,8 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T564', 'MindAttic.Agency', 564, '2026-12-04', 'fix', 'closed', 'run.bat menu: 1 = Release (what /release does: Release-only deploy to R:\Apps\<repo>), 2 = Run, 3 = Quit; drop Redeploy''s Debug+Stage build and Run Debug', '—', 563, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T565', 'MindAttic.Agency', 565, '2026-12-04', 'chore', 'open', 'paths.ps1 and mindattic_paths.py fall back to C:\MindAttic folders and gain an explicit Cache folder (Get-MindAtticCache / cache_root)', '—', 564, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T566', 'MindAttic.Agency', 566, '2026-12-04', 'chore', 'open', 'Run template, flush-disk, brochure and wakeup scripts resolve folders via paths.ps1; no D:/R: literals or examples', '—', 565, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T567', 'MindAttic.Agency', 567, '2026-12-04', 'feature', 'open', '/deploy [platform] [configuration] replaces /release (alias kept): windows release by default, room for android release (APK) and other targets', '—', 566, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('MAT-T568', 'MindAttic.Agency', 568, '2026-12-04', 'feature', 'open', 'run.ps1 -Redeploy and /release of a core app run orchestrator mesh deploy after the local deploy; per-node report; opt-out', '—', 567, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T1', 'MindAttic.Authentication', 1, '2026-10-12', 'docs', 'closed', 'Start the permanent ticket log in USER_STORIES.md', '—', 0, '| M.AUTH-T1 | 2026-10-12 | docs | closed | Start the permanent ticket log in USER_STORIES.md | — |');
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T2', 'MindAttic.Authentication', 2, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.LoginAsync core pipeline (Services/AuthenticationService.cs; only its alert side effects are tested today): account- or IP-throttled login calls VerifyDecoy, audits Throttled/Locked and returns Failed without a user lookup; unknown and inactive users both run the decoy and audit UnknownUser vs Disabled; bad password records failures on both Account and Ip scopes and audits BadPassword; success resets both throttles, applies ApplyRehash only when Verify reports NeedsRehash, stamps LastLoginUtc, creates an AuthSession with hashed IP, 512-char-truncated user agent and AbsoluteExpiry = now + AbsoluteTimeout; MfaEnabled users get MfaRequired with no session and no claims; claims include NameIdentifier, UserId, Name, Role, SecurityStamp, SessionId, amr=pwd, plus MustChangePassword/MustEnrollMfa flags only when set - this is the login gate, so regressions here are security bugs', 'fed920d', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.AUTH-T3', 'MindAttic.Authentication', 3, '2026-10-14', 'chore', 'closed', 'NUnit tests for AuthenticationService.ConfirmMfaAsync (Services/AuthenticationService.cs): missing, inactive or non-MFA user returns Failed; locked account audits MfaChallenge Throttled; valid TOTP succeeds and persists LastTotpStepUsed so the same code cannot be replayed; TOTP with no enabled secret or an unprotectable (tampered) SecretEncrypted fails without throwing; recovery code is trimmed, matched against unused codes only, marks UsedUtc and cannot be reused; failure records Account+Ip failures and audits MfaBad; success resets throttles, creates a session, audits RecoveryUsed vs MfaChallenge, and returns claims with amr pwd and mfa - second-factor correctness and replay protection', 'AuthenticationServiceConfirmMfaTests', 2, NULL);
@@ -15828,6 +15830,15 @@ INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2732', 'MindAttic.Orchestrator', 2732, '2026-12-04', 'fix', 'open', 'enable-mesh-install.ps1 -FromNode fails on Windows PowerShell 5.1 (''underlying connection was closed... on a send'') against the gateway''s /mesh/install-key, though curl gets it over TLS 1.2 and 1.3; fall back to curl.exe or fix the gateway''s TLS so Schannel/.NET Framework connects', '—', 2731, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2733', 'MindAttic.Orchestrator', 2733, '2026-12-04', 'fix', 'closed', 'node install''s unsealed install key is written to the temp folder with inherited ACLs (Authenticated Users on R:\Temp), so ssh ignores it as UNPROTECTED and omni refuses the login; write it readable by this user only', 'b1d82e22', 2732, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2734', 'MindAttic.Orchestrator', 2734, '2026-12-04', 'fix', 'open', 'orchestrator node invite with no name: list the tailnet''s Windows peers not yet in mesh_members (tailscale status --json: HostName, DNS name, online/offline) and let the owner pick one by number; non-interactive prints the list and the command. node install with no name does the same for PCs invited but not installed. Docs: add ''or run orchestrator node invite with no name and pick from the list'' to the Which name? note in docs/MESH_OPERATIONS.md.', '—', 2733, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2735', 'MindAttic.Orchestrator', 2735, '2026-12-04', 'feature', 'open', 'Deploying the Orchestrator (or another core app) on one node updates every mesh node to the same build automatically; offline nodes catch up when they return', '—', 2734, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2736', 'MindAttic.Orchestrator', 2736, '2026-12-04', 'feature', 'open', 'mesh_builds table and MeshBuilds: each node''s commit per core app, one shared target/behind rule (commit hash = same build)', '—', 2735, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2737', 'MindAttic.Orchestrator', 2737, '2026-12-04', 'feature', 'open', 'Daemon reports each core app''s .publish.json commit to mesh_builds; orchestrator mesh versions lists them', '—', 2736, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2738', 'MindAttic.Orchestrator', 2738, '2026-12-04', 'feature', 'open', 'update-node-app.ps1 and orchestrator node update <node> --app --commit: fast-forward one repo to a commit and run.ps1 -Redeploy, over SSH or locally', '—', 2737, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2739', 'MindAttic.Orchestrator', 2739, '2026-12-04', 'feature', 'open', 'orchestrator mesh deploy --app: updates every online mesh node to this node''s commit in parallel, one line per node, never rolls back here', '—', 2738, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2740', 'MindAttic.Orchestrator', 2740, '2026-12-04', 'feature', 'open', 'Daemon updates this node''s behind core apps to the mesh target commit when it starts or ticks, once per commit with backoff', '—', 2739, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2741', 'MindAttic.Orchestrator', 2741, '2026-12-04', 'feature', 'open', 'Dashboard mesh sidebar shows each node''s version and commit, behind nodes in orange', '—', 2740, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2742', 'MindAttic.Orchestrator', 2742, '2026-12-04', 'feature', 'open', 'Notifications bell gets an orange notice per mesh node behind on a core app', '—', 2741, NULL);
+INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('M.ORCH-T2743', 'MindAttic.Orchestrator', 2743, '2026-12-04', 'feature', 'open', 'mesh doctor versions check (warn behind, fail behind too long) and MESH_OPERATIONS synchronized-deploy docs', '—', 2742, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T1', 'MindAttic.Orchestrator.SIDEBAR', 1, '2026-11-05', 'docs', 'closed', 'Start the permanent ticket log in the ticket database', '—', 0, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T2', 'MindAttic.Orchestrator.SIDEBAR', 2, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.SettingsModalTests.The_org_login_toolbar_is_the_Logins_dialogs_body — Assert.That(code, Does.Not.Contain("SettingsModal").And.Not.Contain("SizeSettings")) Expected: not String containing "SettingsModal" and not containing "SizeSettings" But was: "using System.Collections.Specialized; using System.Runtime.InteropServices; using System.Windows; using System.Windows.A... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 1, NULL);
 INSERT INTO tickets (id, repo, number, date, type, status, summary, ref, ordinal, row_md) VALUES ('OS-T3', 'MindAttic.Orchestrator.SIDEBAR', 3, '2026-11-05', 'fix', 'closed', 'Fails on main: MindAttic.Orchestrator.Tests.LibraryOnlyXamlTests.Every_xaml_element_is_a_library_control_or_library_styled — Assert.That(Violations(files), Is.Empty) Expected: <empty> But was: < "MainWindow.xaml:33 <Style>: a style with a template or resources of its own", "MainWindow.xaml:42 <ControlTemplate>: neither a library control nor library-styled", "MainWindow.xaml:43 <Border>: Background="{TemplateBinding Bac... (landed on main since the last green run: tickets M.ORCH-T1310 in 864030c4 Cli csproj finds the workspace from any <workspace>.worktrees\<repo>\<name> checkout (drops .worktrees), so the main-tests build resolves MindAttic.Helpers without run.ps1''s MindAtticRoot (M.ORCH-T1310))', 'passes on main@270cb89', 2, NULL);
@@ -216812,6 +216823,102 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211735, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211736, 'M.ORCH-T2732', '2026-12-04T17:07:57Z', 'link', NULL, 'M.ORCH-T2734 part-of');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211737, 'M.ORCH-T2734', '2026-12-04T17:07:57Z', 'label', NULL, 'level:task');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211738, 'M.ORCH-T2734', '2026-12-04T17:07:58Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211739, 'M.ORCH-T2735', '2026-12-04T17:08:54Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211740, 'M.ORCH-T2735', '2026-12-04T17:08:54Z', 'name', NULL, 'Synchronized deploy to all nodes');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211741, 'M.ORCH-T2735', '2026-12-04T17:08:55Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211742, 'M.ORCH-T2735', '2026-12-04T17:08:57Z', 'link', NULL, 'part-of M.ORCH-T2726');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211743, 'M.ORCH-T2726', '2026-12-04T17:08:58Z', 'link', NULL, 'M.ORCH-T2735 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211744, 'M.ORCH-T2735', '2026-12-04T17:09:00Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211745, 'M.ORCH-T2732', '2026-12-04T17:09:25Z', 'working', '807807ee-2206-46f7-8573-105db4b7d185', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211746, 'M.ORCH-T2734', '2026-12-04T17:10:30Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211747, 'MAT-T567', '2026-12-04T17:12:48Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211748, 'MAT-T567', '2026-12-04T17:12:49Z', 'name', NULL, '/deploy platform configuration');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211749, 'MAT-T567', '2026-12-04T17:12:50Z', 'label', NULL, 'level:story');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211750, 'MAT-T567', '2026-12-04T17:12:54Z', 'link', NULL, 'part-of MAT-T504');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211751, 'MAT-T504', '2026-12-04T17:12:55Z', 'link', NULL, 'MAT-T567 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211752, 'MAT-T567', '2026-12-04T17:12:56Z', 'label', NULL, 'needs-parent');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211753, 'MAT-T567', '2026-12-04T17:12:57Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211754, 'M.ORCH-T2736', '2026-12-04T17:15:29Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211755, 'M.ORCH-T2736', '2026-12-04T17:15:29Z', 'name', NULL, 'Mesh builds table');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211756, 'M.ORCH-T2736', '2026-12-04T17:15:31Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211757, 'M.ORCH-T2736', '2026-12-04T17:15:34Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211758, 'M.ORCH-T2735', '2026-12-04T17:15:34Z', 'link', NULL, 'M.ORCH-T2736 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211759, 'M.ORCH-T2736', '2026-12-04T17:15:36Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211760, 'M.ORCH-T2737', '2026-12-04T17:15:41Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211761, 'M.ORCH-T2737', '2026-12-04T17:15:41Z', 'name', NULL, 'Report builds, mesh versions');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211762, 'M.ORCH-T2737', '2026-12-04T17:15:42Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211763, 'M.ORCH-T2737', '2026-12-04T17:15:44Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211764, 'M.ORCH-T2735', '2026-12-04T17:15:45Z', 'link', NULL, 'M.ORCH-T2737 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211765, 'M.ORCH-T2737', '2026-12-04T17:15:47Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211766, 'M.ORCH-T2738', '2026-12-04T17:15:50Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211767, 'M.ORCH-T2738', '2026-12-04T17:15:50Z', 'name', NULL, 'Node update one app');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211768, 'M.ORCH-T2738', '2026-12-04T17:15:52Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211769, 'M.ORCH-T2738', '2026-12-04T17:15:53Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211770, 'M.ORCH-T2735', '2026-12-04T17:15:54Z', 'link', NULL, 'M.ORCH-T2738 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211771, 'M.ORCH-T2738', '2026-12-04T17:15:56Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211772, 'M.ORCH-T2739', '2026-12-04T17:15:59Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211773, 'M.ORCH-T2739', '2026-12-04T17:15:59Z', 'name', NULL, 'Mesh deploy fan-out');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211774, 'M.ORCH-T2739', '2026-12-04T17:16:01Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211775, 'M.ORCH-T2739', '2026-12-04T17:16:02Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211776, 'M.ORCH-T2735', '2026-12-04T17:16:03Z', 'link', NULL, 'M.ORCH-T2739 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211777, 'M.ORCH-T2739', '2026-12-04T17:16:05Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211778, 'MAT-T568', '2026-12-04T17:16:08Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211779, 'MAT-T568', '2026-12-04T17:16:08Z', 'name', NULL, 'Release fans out to mesh');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211780, 'MAT-T568', '2026-12-04T17:16:10Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211781, 'MAT-T568', '2026-12-04T17:16:12Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211782, 'M.ORCH-T2735', '2026-12-04T17:16:12Z', 'link', NULL, 'MAT-T568 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211783, 'MAT-T568', '2026-12-04T17:16:14Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211784, 'M.ORCH-T2740', '2026-12-04T17:16:17Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211785, 'M.ORCH-T2740', '2026-12-04T17:16:18Z', 'name', NULL, 'Daemon catches up builds');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211786, 'M.ORCH-T2740', '2026-12-04T17:16:19Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211787, 'M.ORCH-T2740', '2026-12-04T17:16:21Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211788, 'M.ORCH-T2735', '2026-12-04T17:16:21Z', 'link', NULL, 'M.ORCH-T2740 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211789, 'M.ORCH-T2740', '2026-12-04T17:16:23Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211790, 'M.ORCH-T2741', '2026-12-04T17:16:26Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211791, 'M.ORCH-T2741', '2026-12-04T17:16:27Z', 'name', NULL, 'Sidebar shows node versions');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211792, 'M.ORCH-T2741', '2026-12-04T17:16:28Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211793, 'M.ORCH-T2741', '2026-12-04T17:16:30Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211794, 'M.ORCH-T2735', '2026-12-04T17:16:30Z', 'link', NULL, 'M.ORCH-T2741 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211795, 'M.ORCH-T2741', '2026-12-04T17:16:32Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211796, 'M.ORCH-T2742', '2026-12-04T17:16:35Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211797, 'M.ORCH-T2742', '2026-12-04T17:16:36Z', 'name', NULL, 'Bell notice for behind nodes');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211798, 'M.ORCH-T2742', '2026-12-04T17:16:37Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211799, 'M.ORCH-T2742', '2026-12-04T17:16:39Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211800, 'M.ORCH-T2735', '2026-12-04T17:16:39Z', 'link', NULL, 'M.ORCH-T2742 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211801, 'M.ORCH-T2742', '2026-12-04T17:16:41Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211802, 'M.ORCH-T2743', '2026-12-04T17:16:44Z', 'created', NULL, 'open');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211803, 'M.ORCH-T2743', '2026-12-04T17:16:45Z', 'name', NULL, 'Mesh doctor versions check');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211804, 'M.ORCH-T2743', '2026-12-04T17:16:46Z', 'label', NULL, 'level:task');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211805, 'M.ORCH-T2743', '2026-12-04T17:16:48Z', 'link', NULL, 'part-of M.ORCH-T2735');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211806, 'M.ORCH-T2735', '2026-12-04T17:16:48Z', 'link', NULL, 'M.ORCH-T2743 part-of');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211807, 'M.ORCH-T2743', '2026-12-04T17:16:50Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211808, 'M.ORCH-T2737', '2026-12-04T17:17:18Z', 'link', NULL, 'requires M.ORCH-T2736');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211809, 'M.ORCH-T2736', '2026-12-04T17:17:19Z', 'link', NULL, 'M.ORCH-T2737 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211810, 'M.ORCH-T2739', '2026-12-04T17:17:22Z', 'link', NULL, 'requires M.ORCH-T2736');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211811, 'M.ORCH-T2736', '2026-12-04T17:17:23Z', 'link', NULL, 'M.ORCH-T2739 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211812, 'M.ORCH-T2740', '2026-12-04T17:17:24Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211813, 'M.ORCH-T2739', '2026-12-04T17:17:25Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211814, 'M.ORCH-T2738', '2026-12-04T17:17:27Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211815, 'M.ORCH-T2739', '2026-12-04T17:17:27Z', 'link', NULL, 'requires M.ORCH-T2738');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211816, 'M.ORCH-T2737', '2026-12-04T17:17:28Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211817, 'M.ORCH-T2738', '2026-12-04T17:17:29Z', 'link', NULL, 'M.ORCH-T2739 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211818, 'M.ORCH-T2736', '2026-12-04T17:17:30Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211819, 'MAT-T568', '2026-12-04T17:17:31Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211820, 'M.ORCH-T2741', '2026-12-04T17:17:33Z', 'working', NULL, '807807ee-2206-46f7-8573-105db4b7d185');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211821, 'MAT-T568', '2026-12-04T17:17:33Z', 'link', NULL, 'requires M.ORCH-T2739');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211822, 'M.ORCH-T2739', '2026-12-04T17:17:34Z', 'link', NULL, 'MAT-T568 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211823, 'M.ORCH-T2740', '2026-12-04T17:17:41Z', 'link', NULL, 'requires M.ORCH-T2737');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211824, 'M.ORCH-T2737', '2026-12-04T17:17:41Z', 'link', NULL, 'M.ORCH-T2740 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211825, 'M.ORCH-T2740', '2026-12-04T17:17:45Z', 'link', NULL, 'requires M.ORCH-T2738');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211826, 'M.ORCH-T2738', '2026-12-04T17:17:46Z', 'link', NULL, 'M.ORCH-T2740 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211827, 'M.ORCH-T2741', '2026-12-04T17:17:50Z', 'link', NULL, 'requires M.ORCH-T2737');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211828, 'M.ORCH-T2737', '2026-12-04T17:17:51Z', 'link', NULL, 'M.ORCH-T2741 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211829, 'M.ORCH-T2742', '2026-12-04T17:17:55Z', 'link', NULL, 'requires M.ORCH-T2737');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211830, 'M.ORCH-T2737', '2026-12-04T17:17:56Z', 'link', NULL, 'M.ORCH-T2742 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211831, 'M.ORCH-T2743', '2026-12-04T17:18:01Z', 'link', NULL, 'requires M.ORCH-T2737');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211832, 'M.ORCH-T2737', '2026-12-04T17:18:02Z', 'link', NULL, 'M.ORCH-T2743 requires');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211833, 'M.ORCH-T2743', '2026-12-04T17:18:05Z', 'link', NULL, 'requires M.ORCH-T2739');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (211834, 'M.ORCH-T2739', '2026-12-04T17:18:06Z', 'link', NULL, 'M.ORCH-T2743 requires');
 
 -- ticket_queue
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AES-T10', 'proposed', 380, '2026-11-24T19:47:20Z', NULL);
@@ -222442,6 +222549,15 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2732', 'approved', 0, '2026-12-04T16:49:54Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2733', 'approved', 0, '2026-12-04T16:56:14Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2734', 'approved', 0, '2026-12-04T17:07:58Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2735', 'approved', 0, '2026-12-04T17:08:59Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2736', 'approved', 0, '2026-12-04T17:15:36Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2737', 'approved', 0, '2026-12-04T17:15:47Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2738', 'approved', 0, '2026-12-04T17:15:56Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2739', 'approved', 0, '2026-12-04T17:16:05Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2740', 'approved', 0, '2026-12-04T17:16:23Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2741', 'approved', 0, '2026-12-04T17:16:32Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2742', 'approved', 0, '2026-12-04T17:16:41Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T2743', 'approved', 0, '2026-12-04T17:16:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T284', 'proposed', 1, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T285', 'proposed', 100, '2026-10-18T08:37:30Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('M.ORCH-T387', 'proposed', 200, '2026-10-18T08:37:30Z', NULL);
@@ -224054,6 +224170,8 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T547', 'approved', 0, '2026-12-03T09:57:51Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T565', 'approved', 0, '2026-12-04T15:19:09Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T566', 'approved', 0, '2026-12-04T15:19:47Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T567', 'approved', 0, '2026-12-04T17:12:57Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T568', 'approved', 0, '2026-12-04T17:16:14Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T67', 'approved', 0, '2026-10-27T16:16:28Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T68', 'approved', 0, '2026-10-27T16:16:29Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('MAT-T69', 'approved', 0, '2026-10-27T16:16:30Z', NULL);
@@ -227821,7 +227939,13 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T573', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:18Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('GG-T596', 'ryandebraal@mindattic.com', 0, NULL, NULL, NULL, '2026-11-26T23:54:21Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.LNCH-T80', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:01:47Z', NULL, NULL, NULL);
-INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2732', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T16:59:04Z', '2026-12-04T16:59:04Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2734', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:10:30Z', '2026-12-04T17:10:30Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2736', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:30Z', '2026-12-04T17:17:29Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2737', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:28Z', '2026-12-04T17:17:28Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2738', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:27Z', '2026-12-04T17:17:27Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2739', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:25Z', '2026-12-04T17:17:25Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2740', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:24Z', '2026-12-04T17:17:24Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T2741', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:33Z', '2026-12-04T17:17:33Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T534', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:00Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T758', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-27T21:16:49Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.ORCH-T768', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T20:46:01Z', NULL, NULL, NULL);
@@ -227936,6 +228060,7 @@ INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, u
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T89', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:30:09Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('M.TIX-T91', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T23:09:54Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T105', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-11-07T05:26:05Z', NULL, NULL, NULL);
+INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T568', NULL, 0, NULL, '807807ee-2206-46f7-8573-105db4b7d185', '2026-12-04T17:17:31Z', '2026-12-04T17:17:31Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T58', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:02:45Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('MAT-T59', 'pdftransferjr@mindattic.com', 0, NULL, NULL, NULL, '2026-10-26T02:10:13Z', NULL, NULL, NULL);
 INSERT INTO ticket_work (ticket_id, assignee, reserved, login, session, since, updated, role, subagent, model) VALUES ('RTB-T109', 'waffle@mindattic.com', 0, NULL, NULL, NULL, '2026-10-25T07:35:28Z', NULL, NULL, NULL);
@@ -234729,6 +234854,9 @@ INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33630, '
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33631, 'M.ORCH-T2731', 'ryand', '2026-12-04T16:46:15Z', 'Owner, 2026-12-04: remove the red ''N problem(s) reading the workspace, hover for details'' text (and the orange status text) from the status bar entirely; those messages live only under the notifications bell/window. ![image 3](file:///D:/Projects/MindAttic/MindAttic.Tickets/data/attachments/M.ORCH-T2731/2026-12-04-image-3.png)');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33632, 'M.ORCH-T2732', 'ryand', '2026-12-04T16:57:53Z', 'Owner, 2026-12-04: make the file the owner ran on omni the definitive, verified way in. Scope now: (1) enable-mesh-install.ps1 -FromNode works on Windows PowerShell 5.1 (fetch the key with curl.exe, which ships with Windows 10/11, falling back to Invoke-WebRequest; or fix the gateway''s TLS for Schannel). (2) New ''orchestrator node invite <tailnet-name>'': writes Allow-<thisnode>-Now.cmd (one UAC prompt, -File, no argument quoting) + Allow-<thisnode>.ps1 (public install key embedded) + enable-mesh-install.ps1 and sends them to the new PC with ''tailscale file cp'', then waits for its sshd and prints the next command. Verified 2026-12-04 on omni with the hand-made Allow-SnowCrash-Now.cmd / Allow-SnowCrash.ps1 (in R:\Temp\claude\s\052811460221\scratchpad\omni-drop). (3) docs/MESH_OPERATIONS.md: the one documented path is: Tailscale signed in on the new PC -> ''orchestrator node invite <name>'' here -> double-click on the new PC -> ''orchestrator node install <name>''. (4) The older Allow-SnowCrash-To-Install pattern (-FromNode via the .cmd wrapper) is retired.');
 INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33633, 'M.ORCH-T2732', 'ryand', '2026-12-04T17:01:13Z', 'Owner, 2026-12-04: once proven, the definitive pair is named Add-This-PC-As-Mesh-Node.cmd + Add-This-PC-As-Mesh-Node.ps1, just those two files with no third (the .ps1 holds the key and the enable-mesh-install logic). ''Easy to install and not have a bunch of cruft.''');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33634, 'M.ORCH-T2735', 'ryand', '2026-12-04T17:09:27Z', 'Owner, 2026-12-04: ''that means /release will need to run an install on 2+ computers.'' The /release command (mindattic-agent-standard, source in MindAttic.Agency) must, after deploying an app here, run the same synchronized install on every other mesh node and report per node; ''/release all'' likewise.');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33635, 'MAT-T567', 'ryand', '2026-12-04T17:14:02Z', 'Owner, 2026-12-04, confirmed: /publish = put things online; /deploy = compile for a platform and build profile and deploy to its folder. The default platform name is ''windows11'': bare /deploy means ''/deploy windows11 release'' (use windows11 in the catalog, help and docs, not ''windows'').');
+INSERT INTO ticket_notes (seq, ticket_id, author, at, markdown) VALUES (33636, 'MAT-T567', 'ryand', '2026-12-04T17:14:37Z', 'Owner, 2026-12-04: each /deploy target sends its output to an install folder assigned beforehand in the Vault. One Vault setting per platform+profile (e.g. Deploy:windows11:release = R:\Apps\, Deploy:android:release = <some folder>), editable in the Vault app and per machine (omni: C:\MindAttic\Apps\). windows11 release defaults to today''s Release folder (MINDATTIC_RELEASE / setup.json ReleaseFolder) when unset. /deploy refuses, naming the setting to fill in, when a target has no folder.');
 
 -- ticket_descriptions
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('AES-T12', 'First confirm the folder is a MindAttic deploy output and no shortcut, scheduled task, startup entry or PATH entry still points into it; never touch anything else under C:\Apps.', '2026-11-26T04:46:51Z');
@@ -253749,6 +253877,138 @@ Three things are wrong:
 Acceptance: with one machine in the mesh, the status bar has no red item. The notifications window lists the members warning in orange under a Mesh heading, with the remote-install fix text.', '2026-12-04T16:45:46Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2732', 'Seen on omni 2026-12-04 10:47 and on snowcrash itself from PS 5.1 Invoke-WebRequest with Tls12 and the cert callback set. curl.exe -sk https://<node>:7443/mesh/install-key returns 200 over TLS 1.2 and 1.3. Workaround used: Taildropped Allow-SnowCrash.ps1 with -PublicKey embedded.', '2026-12-04T16:49:47Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2733', 'Seen 2026-12-04 running orchestrator node install omni --check after omni ran enable-mesh-install: ''Bad permissions. Try removing permissions for user: NT AUTHORITY\Authenticated Users (S-1-5-11) on file R:/Temp/mindattic-install-key-...''. MeshInstallKey.UnsealToTempFile relied on the temp folder''s own ACL, which on a mapped/shared temp folder is too open.', '2026-12-04T16:56:08Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2735', 'Owner, 2026-12-04: "every time I deploy a new orchestrator it needs to automatically do a synchronized install with all mesh nodes."
+
+Today `run.ps1 -Redeploy` (and /release) deploys only on the machine it runs on. Each other node stays on its old build until someone runs `orchestrator node install <name> --redeploy` against it, so the versions drift.
+
+Build:
+- After a successful Release deploy of the Orchestrator on any node, that node updates every other online member in mesh_members to the same commit: `node install <name> --redeploy` over the mesh install key, or a lighter pull-and-run.ps1 of the same commit. Each node runs it in parallel. The deploying window streams one line per node.
+- An offline node is updated when it next comes online: the daemon compares its version with the mesh''s newest and catches itself up.
+- The same applies to the other core apps (Vault, Tickets, Launcher, Scheduler) when they''re deployed.
+- The dashboard shows each node''s version. A node that''s behind gets an orange notice under the bell (M.ORCH-T2723), and `mesh doctor` gets a "versions" check.
+- A failed update on a node never rolls back the deploying node. It is reported, with the node''s log.
+
+Related: M.ORCH-T2726 (Scout) lists this as one of its parts; this ticket carries it.', '2026-12-04T17:08:54Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2736', 'Repo: MindAttic.Orchestrator. First task of M.ORCH-T2735; no prerequisites. One commit.
+
+Change:
+- New mesh table `dbo.mesh_builds` (machine, app, commit_sha, version_label, dirty, published_at, reported_at; key machine+app) added through `MeshSchema` (next schema version, the way `MeshMembers.Schema` / `MeshClaims.EpochVersion` gate their columns) and granted in `MeshOwners` so a machine writes only its own rows (like mesh_members).
+- New `src\MindAttic.Orchestrator.Core\Mesh\MeshBuilds.cs`: `Report(app, commit, label, dirty, publishedAt)` (upsert own row), `List()`, and a pure `Targets(rows)` / `Behind(rows)` that apply the target rule below, so callers (doctor, dashboard, catch-up) share one rule.
+- Tests for `Targets`/`Behind` (dirty never a target, newest publishedAt wins, a node with no row for an app isn''t "behind" it) and the schema gate.
+
+Outcome: `dotnet test` passes with the new MeshBuilds tests; a mesh database at the new schema version has `mesh_builds`.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:15:29Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2737', 'Repo: MindAttic.Orchestrator. Requires the MeshBuilds task (mesh_builds table). One commit.
+
+Change:
+- Daemon (`src\MindAttic.Orchestrator.Core\Daemon.cs`, beside the mesh ticks at ~line 724): each mesh tick reads `.publish.json` for every core app under this node''s Release folder (`SetupConfig.Current` ReleaseFolder) and calls `MeshBuilds.Report` when one changed (commit, dirty, publishedAt; version label from the app''s own version: the Orchestrator''s `vN`, the others'' file/assembly version). A missing or unreadable sidecar is skipped, never a crash.
+- CLI `orchestrator mesh versions`: a table of node x core app showing short commit + label, behind cells marked, with `--json`.
+- Tests for the sidecar reader (good, missing, malformed, dirty).
+
+Outcome: after a daemon tick, `orchestrator mesh versions` lists this node''s five core apps with the commits in their `.publish.json`.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:15:41Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2738', 'Repo: MindAttic.Orchestrator. No prerequisites. One commit.
+
+Change:
+- New script `update-node-app.ps1` (repo root, beside setup-node.ps1): `-App <repo> -Commit <sha> [-Log <file>]`. In that node''s workspace checkout of the repo (configured Workspace): refuse if the working tree is dirty or not on main; `git fetch`; `git merge --ff-only <sha>` (fail clearly if it isn''t a fast-forward or the commit isn''t on origin); then the repo''s `run.ps1 -Redeploy` with `MINDATTIC_MESH_SYNC=1`; log to `<Temp folder>\MindAttic\Setup\update-<app>.log`; exit code says which step failed. Works locally too (the daemon''s catch-up uses it). The Orchestrator updating itself must survive its files being replaced (see how run.ps1 -Redeploy handles a running daemon/dashboard).
+- `src\MindAttic.Orchestrator.Cli\NodeCommands.cs`: add it to `NodeInstall.Scripts`; new `orchestrator node update <tailnet-name> --app <repo> --commit <sha>` that, like `node install`, unseals the mesh install key (`MeshInstallKey`), `--check`s, copies the scripts and runs `update-node-app.ps1` over SSH with its log streaming; `NodeInstall.UpdateScript(...)` built and validated (app name in the core list, sha is 7-40 hex) like `SetupScript`.
+- Tests for `UpdateScript` and validation.
+
+Outcome: `orchestrator node update <node> --app MindAttic.Tickets --commit <sha>` leaves that node''s Tickets `.publish.json` at that commit; unit tests pass.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:15:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2739', 'Repo: MindAttic.Orchestrator. Requires the MeshBuilds task and the `node update` task. One commit.
+
+Change:
+- New CLI `orchestrator mesh deploy --app <repo>[,<repo>...] [--commit <sha>]` (commit defaults to this node''s `.publish.json` commit for that app). Refuses when the build is dirty or the commit isn''t on origin (`git branch -r --contains` / `ls-remote`), saying why.
+- Targets every other `mesh_members` row that is online (last_seen within the mesh''s existing staleness window); offline ones are listed as "offline, catches up when it returns".
+- Runs `node update` for each node in parallel (setting `MeshDeployParallel`, Settings modal + CLI, per the numbers-are-settings rule), each node''s output to `<Temp folder>\MindAttic\MeshDeploy\<app>-<node>-<time>.log`; the window prints one line per node as it finishes (ok + new commit, or failed + exit step + log path). Never touches this node''s deploy; exits nonzero only to report node failures.
+- Pure planner (`MeshDeployPlan`: which nodes, which skipped and why) with tests.
+
+Outcome: `orchestrator mesh deploy --app MindAttic.Tickets` on one node brings every online node''s Tickets to the same commit (checked with `orchestrator mesh versions`); planner tests pass.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:15:59Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2740', 'Repo: MindAttic.Orchestrator. Requires the daemon build-reporting task and the `node update` task. One commit.
+
+Change:
+- Daemon catch-up (`Daemon.cs` mesh ticks, new `MeshCatchUp` beside `MeshLeases` etc.): each tick (and right after the daemon starts, so a node coming back online catches up) compare this node''s `mesh_builds` rows with `MeshBuilds.Targets`; for a behind core app whose target commit is on origin, start `update-node-app.ps1 -App <repo> -Commit <sha>` locally, detached (the Orchestrator''s own update replaces the daemon''s files), with `MINDATTIC_MESH_SYNC=1`.
+- One attempt per (app, commit) with a backoff (settings `MeshCatchUp` on/off, default on, and `MeshCatchUpRetryMinutes`; Settings modal + CLI); a failure is a warn line in the daemon log naming the update log; never retries in a loop.
+- Pure decision function with tests (behind / up to date / dirty target / already tried).
+
+Outcome: a node whose Tickets build is older than the mesh target updates itself within one daemon tick of starting; decision tests pass.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:16:17Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2741', 'Repo: MindAttic.Orchestrator. Requires the daemon build-reporting task. One commit.
+
+Change:
+- Dashboard mesh sidebar (`src\MindAttic.Orchestrator.Wpf\ViewModels\MainViewModel.Mesh.cs`, `MeshSidebarMachine`): each node shows its Orchestrator version label + short commit; its tooltip lists all five core apps. A node behind on any core app (`MeshBuilds.Behind`) shows its version in orange. Reads `mesh_builds` off the UI thread on the existing mesh refresh.
+- Mind the login-tree last-node elbow rule when touching the sidebar rows.
+- Test for the row text / behind flag mapping.
+
+Outcome: the dashboard''s mesh sidebar shows each node''s version, behind nodes in orange; tests pass.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:16:26Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2742', 'Repo: MindAttic.Orchestrator. Requires the daemon build-reporting task. One commit.
+
+Change:
+- Notifications bell (`src\MindAttic.Orchestrator.Wpf\NoticesWindow.cs`, M.ORCH-T2723): an orange notice per behind node, e.g. "omni: Tickets behind (abc1234, mesh has def5678); it catches up when its daemon next runs, or run orchestrator mesh deploy --app MindAttic.Tickets". The notice clears when the node catches up.
+- Test for the notice text and clearing.
+
+Outcome: with a node behind, the bell shows its orange notice; it disappears once `mesh versions` shows it current.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:16:35Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T2743', 'Repo: MindAttic.Orchestrator. Requires the daemon build-reporting task; docs part describes `mesh deploy` / `node update` (write it last if those aren''t in yet). One commit.
+
+Change:
+- `src\MindAttic.Orchestrator.Core\Mesh\MeshDoctor.cs`: a `versions` check (Guard like `clock`): Ok when every online node matches each core app''s target; Warn (orange, under the Mesh heading per M.ORCH-T2731) for a behind node; Fail when one is behind longer than setting `MeshVersionsBehindAlertHours`. Fix line: `orchestrator mesh deploy --app <repo>` or `orchestrator node update <node> ...`. A database below the mesh_builds schema version reports that, not a crash.
+- Tests for the check''s verdicts.
+- docs (MESH_OPERATIONS): a "Synchronized deploy" section: commit hash = same build, the fan-out on run.ps1 -Redeploy and /release, offline catch-up, opting out, reading the per-node logs.
+
+Outcome: `orchestrator mesh doctor` prints a versions line; tests pass.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:16:44Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T833', 'Symptom: Inside the Orchestrator''s embedded Terminals panel (TerminalPanesHost), when a CLI running
 in a pane shows an interactive, arrow-key-driven menu (e.g. a selection list or permission prompt),
 the Up/Down/Left/Right keys don''t reach the CLI. It looks like the WPF app is intercepting/consuming
@@ -256302,6 +256562,30 @@ Outcome: `rg ''\b[DR]:[\\/]''` over the repo (excluding docs/tests/maintenance o
 - Release folder: `MINDATTIC_RELEASE`, else setup.json `ReleaseFolder`, else `<Temp folder>\Apps`.
 - Cache folder (new, explicit): `MINDATTIC_CACHE`, else setup.json `CacheFolder`, else `<Temp folder>\Cache` (persistent caches: NuGet packages, AVDs, Gradle, pip/npm; never inside the TEMP root, M.ORCH-T2226).
 setup.json is `%LOCALAPPDATA%\MindAttic\Setup\setup.json`. The rig keeps D:/R: through its own setup.json and env vars, so the fallbacks carry no D:\ or R:\ literal. `C:\LocalNuGet` and legacy `C:\Apps` lookups are C:-only and may stay.', '2026-12-04T15:19:41Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T567', 'Owner, 2026-12-04: "/release should actually revert back to /deploy or /deploy release so that it can compile and deploy it to a specific location; in the future it might be something like /deploy windows release or /deploy android release (to generate an apk in a certain folder)."
+
+- `/deploy [platform] [configuration]` replaces `/release`, reversing that part of MAT-T550. `/deploy` with no words means `/deploy windows release`: build this repo''s Release build and deploy it to `<Release folder>\<repo>`, exactly as `/release` does today.
+- The platform and configuration are separate words, so later targets slot in: e.g. `/deploy android release` builds the APK into `<Release folder>\<repo>\android\`. A platform the repo has no build for is refused, and the refusal names the platforms it does have.
+- `/deploy all` and `/deploy dry run` work as `/release all` and `/release dry run` do today.
+- `/release` stays as an alias of `/deploy` for now and is retired later.
+- Mesh sync (M.ORCH-T2735) hangs off `/deploy`: a Windows deploy updates every mesh PC too.
+- `/publish` is unchanged: it puts a website or mod online.
+- Update the command catalog, the skill descriptions, and the docs that say "/release".', '2026-12-04T17:12:48Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T568', 'Repo: MindAttic.Agency (synced to mindattic-agent-standard by sync-workspace-copy.ps1). Requires the `orchestrator mesh deploy` task (M.ORCH). One commit.
+
+Change:
+- `shared\deploy-lib.ps1` (`Invoke-AppRun` ~line 725 / the Redeploy path and `Publish-AppConfig`) and `shared\release-app.ps1`: after a successful Release deploy of a core app, when `MINDATTIC_MESH_SYNC` isn''t set, the build isn''t dirty and the orchestrator CLI and a mesh connection exist, run `orchestrator mesh deploy --app <repo> --commit <sha>` and stream its per-node lines. Any node failure is reported, never fails or rolls back the local deploy. Opt-out: `-NoMeshSync` on release-app.ps1 and env `MINDATTIC_MESH_SYNC=0`. `/release all` deploys everything locally first, then one `mesh deploy --app a,b,...` for the core apps it deployed. `-DryRun` prints the fan-out it would run.
+- Check that each core repo''s run.ps1 reaches `Invoke-AppRun` so `run.ps1 -Redeploy` gets it with no per-repo edit; list any that don''t in the ticket.
+- `shared\commands\release.md` (+ `shared\abilities\release.md` / `roles\release.md` where they describe the steps): the mesh step and its closing per-node table. Run `sync-workspace-copy.ps1` after committing.
+
+Outcome: `release-app.ps1 -Repo MindAttic.Tickets -DryRun` prints the mesh deploy it would run; a real `/release` of a core app on a mesh node ends with one line per other node.
+
+## Shared rules (M.ORCH-T2735)
+- "Same build" is the commit hash per app, read from `<Release folder>\<repo>\.publish.json` (`commit`, `dirty`, `publishedAt`, written by Agency''s deploy-lib.ps1 `Write-PublishSidecar`). The version label (Orchestrator `vN` from version.ps1 = commits touching src\, the other apps their own) is display only, never compared.
+- Core apps: MindAttic.Vault, MindAttic.Tickets, MindAttic.Orchestrator, MindAttic.Launcher, MindAttic.Scheduler.
+- An app''s mesh target is the non-dirty commit with the newest `publishedAt` among the nodes'' rows; a node is behind when its commit differs. A dirty build is never a target (other nodes can''t build an uncommitted tree).
+- Recursion guard: a deploy started by a mesh update runs with env `MINDATTIC_MESH_SYNC=1` and never fans out again.
+- A node''s failure never rolls back or fails the deploying node''s own deploy; it is reported with its log.', '2026-12-04T17:16:08Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T65', 'The user (2026-10-27): ''NO! always same worktree/branch'', ''never ever EVER make separate branches'', ''ALWAYS LAYER CODE ON TOP; this is a GOLDEN RULE'', ''write it globally''. Written into MINDATTIC_AGENT.md (local, untracked), mindattic-agent-standard/AGENTS.md (Branches) and shared/commands/test.md (fix subagents no longer get their own worktrees).', '2026-10-27T15:00:11Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T66', 'The user (2026-10-27): ''Make sure any request becomes a new ticket, or is appended to an existing ticket so that every action that writes code in the system is aligned to a ticket GLOBAL GOLDEN RULE''. Written into MINDATTIC_AGENT.md (local) and mindattic-agent-standard/AGENTS.md.', '2026-10-27T15:24:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T67', 'The user (2026-10-27): refactor all deploy.ps1 and deploy.bat in all MindAttic projects to have a Menu that says 1.) Deploy & Run 2.) Run - so double-clicking the desktop icon lets them choose, before it copies over the whole version, whether to redeploy or just run the deployed app. Covers each repo''s deploy.ps1 and the launcher .bat it generates in C:\Apps (and repo-root deploy.bat for the Unity/REA repos). Step 1 of 3.', '2026-10-27T16:16:10Z');
@@ -270062,6 +270346,15 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2730', 'Dro
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2731', 'Doctor warn shown as error', '2026-12-04T16:45:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2732', 'Install key fetch fails PS5.1', '2026-12-04T16:49:47Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2733', 'Install key temp file ACL', '2026-12-04T16:56:08Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2735', 'Synchronized deploy to all nodes', '2026-12-04T17:08:54Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2736', 'Mesh builds table', '2026-12-04T17:15:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2737', 'Report builds, mesh versions', '2026-12-04T17:15:41Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2738', 'Node update one app', '2026-12-04T17:15:50Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2739', 'Mesh deploy fan-out', '2026-12-04T17:15:59Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2740', 'Daemon catches up builds', '2026-12-04T17:16:17Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2741', 'Sidebar shows node versions', '2026-12-04T17:16:26Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2742', 'Bell notice for behind nodes', '2026-12-04T17:16:35Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.ORCH-T2743', 'Mesh doctor versions check', '2026-12-04T17:16:45Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T44', 'Exhaustive bughunt', '2026-11-24T07:00:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T50', 'MindAttic.Psst on R:', '2026-11-27T00:01:33Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.PSST-T51', 'Every notification arrives', '2026-11-30T18:34:57Z');
@@ -271270,6 +271563,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T547', 'Commit 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T562', 'Document orchestrator tell for CLI-to-CLI messaging', '2026-12-04T07:24:53Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T565', 'C-only paths helpers', '2026-12-04T15:19:03Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T566', 'C-only run template and scripts', '2026-12-04T15:19:41Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T567', '/deploy platform configuration', '2026-12-04T17:12:48Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T568', 'Release fans out to mesh', '2026-12-04T17:16:08Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T18', 'Shared headless mode', '2026-11-07T04:32:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T20', 'Rename code', '2026-11-22T06:45:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T21', 'Rename repo and folder', '2026-11-22T06:45:45Z');
@@ -280896,6 +281191,15 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2731', 'lev
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2732', 'level:story', '2026-12-04T17:07:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2733', 'level:task', '2026-12-04T16:56:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2734', 'level:task', '2026-12-04T17:07:57Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2735', 'level:story', '2026-12-04T17:08:55Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2736', 'level:task', '2026-12-04T17:15:31Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2737', 'level:task', '2026-12-04T17:15:42Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2738', 'level:task', '2026-12-04T17:15:52Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2739', 'level:task', '2026-12-04T17:16:01Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2740', 'level:task', '2026-12-04T17:16:19Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2741', 'level:task', '2026-12-04T17:16:28Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2742', 'level:task', '2026-12-04T17:16:37Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T2743', 'level:task', '2026-12-04T17:16:46Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');
@@ -282647,6 +282951,9 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T563', 'needs-p
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T564', 'needs-parent', '2026-12-04T07:39:00Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T565', 'level:task', '2026-12-04T15:19:05Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T566', 'level:task', '2026-12-04T15:19:43Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T567', 'level:story', '2026-12-04T17:12:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T567', 'needs-parent', '2026-12-04T17:12:56Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T568', 'level:task', '2026-12-04T17:16:10Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T60', 'level:task', '2026-11-22T05:37:50Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T72', 'level:story', '2026-11-22T06:30:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('MAT-T73', 'level:task', '2026-11-22T05:37:51Z');
@@ -300196,6 +300503,24 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2731', 'M.ORCH-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2732', 'M.ORCH-T2726', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2733', 'M.ORCH-T2726', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2734', 'M.ORCH-T2732', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2735', 'M.ORCH-T2726', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2736', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2737', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2737', 'M.ORCH-T2736', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2738', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2739', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2739', 'M.ORCH-T2736', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2739', 'M.ORCH-T2738', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2740', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2740', 'M.ORCH-T2737', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2740', 'M.ORCH-T2738', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2741', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2741', 'M.ORCH-T2737', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2742', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2742', 'M.ORCH-T2737', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2743', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2743', 'M.ORCH-T2737', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T2743', 'M.ORCH-T2739', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T43', 'M.ORCH-T44', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T45', 'M.ORCH-T9', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T475', 'M.SCHD-T5', 'requires', NULL);
@@ -302692,6 +303017,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T564', 'MAT-T504', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T565', 'M.ORCH-T2724', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T566', 'M.ORCH-T2724', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T566', 'MAT-T565', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T567', 'MAT-T504', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T568', 'M.ORCH-T2735', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T568', 'M.ORCH-T2739', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T60', 'M.ORCH-T879', 'related', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T68', 'MAT-T67', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T69', 'MAT-T68', 'requires', NULL);
@@ -316176,8 +316504,8 @@ INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, ta
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 1, 'build', 'AssetForge.slnx builds clean on main', 'AssetForge', NULL, 'pass', '2026-12-03T18:26:59Z', 'AssetForge on main at 014ca9e builds (its main-line suite passed there)');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 2, 'exists', 'assetforge installed at R:\MindAttic\Apps\AssetForge\Release', 'AssetForge', 'R:\MindAttic\Apps\AssetForge\Release', 'fail', '2026-12-03T16:18:41Z', 'R:\MindAttic\Apps\AssetForge\Release doesn''t exist');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-164', 3, 'signoff', 'Owner runs clean, crop and mesh normalize on real art and accepts the output', 'AssetForge', NULL, 'unknown', NULL, NULL);
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-04T15:37:14Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 03493dc');
-INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-04T15:37:16Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 03493dc');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 1, 'exists', 'The wiki page MindAttic.Docs exists', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/index.php?title=MindAttic.Docs', 'fail', '2026-12-04T17:15:23Z', 'https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8935278');
+INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 2, 'exists', 'The hub front page links ECOSYSTEM and the waterfall', 'MindAttic.Docs', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-04T17:15:25Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8935278');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-165', 3, 'signoff', 'Owner opens the hub, follows the vision and waterfall links and finds a repo by search', 'MindAttic.Docs', NULL, 'unknown', NULL, NULL);
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 1, 'exists', 'The wiki answers with every repo page tree', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/', 'fail', '2026-12-03T09:23:51Z', 'https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs.Wiki on main at d83ce78');
 INSERT INTO milestone_checks (milestone_id, number, kind, description, repos, target, result, checked, evidence) VALUES ('MS-166', 2, 'exists', 'llms.txt lists every repo page with its raw-text URL', 'MindAttic.Docs.Wiki', 'https://mindattic.com/wiki/docs/llms.txt', 'fail', '2026-12-03T09:23:54Z', 'https:/mindattic.com/wiki/docs/llms.txt isn''t in MindAttic.Docs.Wiki on main at d83ce78');
@@ -320109,6 +320437,8 @@ INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (36
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3652, 'MS-49', '2026-12-04T17:06:40Z', 'check-result', '#1 pass', '#1 pass (Unity.Rea.Ricochet on main at df0dd3a builds)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3653, 'MS-58', '2026-12-04T17:06:47Z', 'check-result', '#1 pass', '#1 pass (Unity.Rea.Chain on main at 6c62d30 has no solution at its root; nothing to build)');
 INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3654, 'MS-61', '2026-12-04T17:07:18Z', 'check-result', '#1 pass', '#1 pass (MindAttic.Scheduler on main at a05a8d3 builds)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3655, 'MS-165', '2026-12-04T17:15:23Z', 'check-result', '#1 fail', '#1 fail (https:/mindattic.com/wiki/docs/index.php?title=MindAttic.Docs isn''t in MindAttic.Docs on main at 8935278)');
+INSERT INTO milestone_events (seq, milestone_id, at, field, old, new) VALUES (3656, 'MS-165', '2026-12-04T17:15:25Z', 'check-result', '#2 fail', '#2 fail (https:/mindattic.com/wiki/docs isn''t in MindAttic.Docs on main at 8935278)');
 
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
