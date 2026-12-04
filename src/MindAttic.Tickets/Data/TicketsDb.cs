@@ -938,9 +938,11 @@ public sealed partial class TicketsDb : IDisposable
                         continue;
                     }
                     var parts = PartsOf(parent.Id);
+                    var joined = parts.Where(p => Membranes.IsPart(p.Status, p.Title)).ToList();
                     // An epic with a single part is exactly what `tickets plan check` flags as single-feature-epic
-                    // (M.TIX-T668): fold it into its feature, or plan the rest, before it closes past that choice.
-                    if (level == LevelEpic && parts.Count == 1)
+                    // (M.TIX-T668): fold it into its feature, or plan the rest, before it closes past that choice. Its
+                    // "Polish and release" feature isn't a part, so it's counted the way the membrane check below counts.
+                    if (level == LevelEpic && parts.Count > 0 && joined.Count <= 1)
                     {
                         var reason = "single part: fold it into its feature, or plan the rest (tickets plan check)";
                         Event(parent.Id, PlanFlaggedEvent, null, reason);
@@ -953,7 +955,6 @@ public sealed partial class TicketsDb : IDisposable
                     // Its parts are the ones Membranes.Missing counts (M.TIX-T797), and the missing membrane is filed here
                     // and now, requiring them, so the container waits on it like any other open part and rolls up when it
                     // closes. Never a second one: a wont-do membrane already under it is left for the owner.
-                    var joined = parts.Where(p => Membranes.IsPart(p.Status, p.Title)).ToList();
                     if (Membranes.Lacks([.. joined.Select(p => p.Labels)]))
                     {
                         var reason = $"{joined.Count} parts closed, no membrane among them";
@@ -961,7 +962,20 @@ public sealed partial class TicketsDb : IDisposable
                         {
                             var container = new PlanTicket(Ticket(parent.Id)!.Value.Repo, parent.Id, Name(parent.Id), parent.Status, parent.Summary, parent.Ref, labels, level, null);
                             var m = new MissingMembrane(container, []);
-                            reason += $"; filed membrane {FileMembrane(container.Repo, parent.Id, m.Summary, m.Name, joined.Select(p => p.Id)).Id}";
+                            // A failed auto-file must not fail the user's own close: it's rolled back to this savepoint
+                            // and only noted in the reason.
+                            const string savepoint = "file_membrane";
+                            ambient!.Save(savepoint);
+                            try
+                            {
+                                reason += $"; filed membrane {FileMembrane(container.Repo, parent.Id, m.Summary, m.Name, joined.Select(p => p.Id)).Id}";
+                                ambient.Release(savepoint);
+                            }
+                            catch (Exception e)
+                            {
+                                ambient.Rollback(savepoint);
+                                reason += $"; filing its membrane failed: {e.Message}";
+                            }
                         }
                         Event(parent.Id, MembraneMissingEvent, null, reason);
                         withheld.Add(new WithheldRollUp(parent.Id, reason));

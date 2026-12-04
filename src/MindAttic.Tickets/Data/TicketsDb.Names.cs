@@ -123,7 +123,16 @@ public sealed partial class TicketsDb
         if (words.Count == 0) return "";
         var name = string.Join(' ', words);
         name = char.ToUpperInvariant(name[0]) + name[1..];
-        return name.Length <= MaxNameLength ? name : name[..MaxNameLength].TrimEnd();
+        return FitName(name);
+    }
+
+    /// <summary><paramref name="head"/> then <paramref name="suffix"/>, single-spaced, with the head cut short so the whole
+    /// stays within <see cref="MaxNameLength"/> and <see cref="NormalizeName"/> never refuses it.</summary>
+    public static string FitName(string head, string suffix = "")
+    {
+        head = Whitespace().Replace(head, " ").Trim();
+        var room = MaxNameLength - suffix.Length;
+        return (head.Length <= room ? head : head[..room].TrimEnd()) + suffix;
     }
 
     private static readonly HashSet<string> Joining = new(StringComparer.OrdinalIgnoreCase)

@@ -13,7 +13,7 @@ public sealed record MissingMembrane(PlanTicket Container, IReadOnlyList<PlanTic
     /// <summary>What the membrane joins: features under an epic, stories under a feature.</summary>
     public string Joins => Container.Level == TicketsDb.LevelEpic ? "features" : "stories";
 
-    public string Name => $"{Container.Title} works as one";
+    public string Name => TicketsDb.FitName(Container.Title, " works as one");
 
     /// <summary>Leads with the container's own SPEC number ("Membrane of E5: ...") when the SPEC names it, matching the
     /// scheme its siblings already carry there, instead of a label unrelated to the SPEC (M.TIX-T682).</summary>
