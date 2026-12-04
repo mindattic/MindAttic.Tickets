@@ -932,3 +932,10 @@ updated: 2026-10-12
 | M.TIX-T800 | 2026-12-04 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T801 | 2026-12-04 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T802 | 2026-12-04 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T803 | 2026-12-04 | fix | closed | A close that auto-files a membrane (M.TIX-T797) ran AddLink's whole-graph cycle check once per part inside the write transaction, holding the shared DB for minutes and timing out every other writer | 0eac99b |
+| M.TIX-T804 | 2026-12-04 | feature | closed | MeshFence.SameInstance normalises hosts (name vs tailnet IP vs FQDN, port, tcp: prefix) and warns loudly when a mesh config exists but the instances differ | 9445b70 |
+| M.TIX-T805 | 2026-12-04 | fix | closed | Tickets reads the node's SQL password from the DPAPI-sealed sql-login.json when database.json holds none, so the password can be stripped from database.json (pairs with M.ORCH-T2711) | 59ec2be |
+| M.TIX-T806 | 2026-12-04 | chore | open | Wave 1 full test run for MindAttic.Tickets (owner granted tests for the overnight goal; the daemon gate:tests pass runs the suite on origin/main once the marker task closes) | — |
+| M.TIX-T807 | 2026-12-04 | chore | closed | Wave 1 landed in MindAttic.Tickets - close this to start the gate:tests run | — |
+| M.TIX-T808 | 2026-12-04 | fix | open | Fails the feature gate: MindAttic.Tickets.Tests.OfflineReadsTests.A_server_on_this_machine_is_never_read_from_the_copy — Assert.That(new TicketsServer(TicketsServer.DefaultConnection(@".\SQLEXPRESS")).IsLocal(), Is.True) Expected: True But was: False (holds back M.TIX-T806) | main@feadfe3 |
+| M.TIX-T809 | 2026-12-04 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
