@@ -75,7 +75,9 @@ public static class OrchestratorCosts
             : Path.Combine(workspaceRoot ?? Workspace.DefaultRoot, "MindAttic.Orchestrator", "data", "orchestrator.db");
 
     /// <summary>The connection string of the Orchestrator's SQL Server database, or null when its data is in its file. A
-    /// database file named by <see cref="DbEnvVar"/> (a test's) is never on the server, as with the Orchestrator.</summary>
+    /// database file named by <see cref="DbEnvVar"/> (a test's) is never on the server, as with the Orchestrator. A
+    /// connection with a User ID and no Password gets the mesh login's sealed password (<see cref="MeshSqlLogin.Fill"/>,
+    /// M.TIX-T816).</summary>
     public static string? ServerConnection()
     {
         if (Environment.GetEnvironmentVariable(ServerEnvVar) is { Length: > 0 } env)
@@ -85,7 +87,8 @@ public static class OrchestratorCosts
         {
             if (!File.Exists(ConfigFile)) return null;
             using var doc = JsonDocument.Parse(File.ReadAllText(ConfigFile));
-            return doc.RootElement.TryGetProperty("SqlServer", out var s) && s.ValueKind == JsonValueKind.String && s.GetString() is { Length: > 0 } c ? c : null;
+            return doc.RootElement.TryGetProperty("SqlServer", out var s) && s.ValueKind == JsonValueKind.String && s.GetString() is { Length: > 0 } c
+                ? MeshSqlLogin.Fill(c) : null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { return null; }
     }
