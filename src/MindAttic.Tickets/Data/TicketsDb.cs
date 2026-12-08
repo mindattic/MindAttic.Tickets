@@ -1437,7 +1437,7 @@ public sealed partial class TicketsDb : IDisposable
         var glyph = StoryDocument.GlyphOf(status);
         var (name, code) = RepoRow(repo);
         var e = Rows("SELECT key FROM epics WHERE repo = $r AND key = $k COLLATE NOCASE", r => r.GetString(0), ("$r", name), ("$k", epic)).FirstOrDefault()
-            ?? throw new KeyNotFoundException($"{name} has no epic {epic}; add it with 'tickets epic new'.");
+            ?? throw new KeyNotFoundException($"{name} has no epic {epic}; legacy epics can no longer be added (M.TIX-T404).");
         var prefix = $"{code}-US-{e}";
 
         // The next free ID is read inside the write transaction, as Add does for tickets: read before it, two agents adding
