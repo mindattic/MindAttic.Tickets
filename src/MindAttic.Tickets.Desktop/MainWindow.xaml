@@ -733,7 +733,9 @@
                                         Command="{Binding DataContext.ToggleTreeNodeCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
                                         Content="{Binding ChevronGlyph}" AutomationProperties.Name="{Binding ToggleName}"
                                         ToolTip="Expand or collapse this node" />
-                                <TextBlock Text="{Binding Id}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource LinkBtn}" Content="{Binding Id}" FontWeight="SemiBold" Margin="0,0,8,0" VerticalAlignment="Center"
+                                        Command="{Binding DataContext.OpenTreeNodeCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding OpenName}" ToolTip="Open it: a milestone on the Milestones tab, a ticket in Repos with its details" />
                                 <Border Style="{StaticResource Chip}" Margin="0,0,8,0">
                                     <TextBlock Text="{Binding LevelText}" FontSize="11" />
                                 </Border>

@@ -6,7 +6,7 @@ namespace MindAttic.Tickets.Desktop.ViewModels;
 /// <summary>
 /// One node of the Tree view (M.TIX-T405): a milestone, or a ticket at whatever level its <c>level:</c> label names (epic,
 /// feature, story or task; blank for a ticket with none). Built from <c>part-of</c> links, nested under the ticket or
-/// milestone it's part of. Kept and updated in place across refreshes (keyed by <see cref="Id"/>, like
+/// milestone it's part of. Kept and updated in place across refreshes (keyed by <see cref="Key"/>, like
 /// <c>EpicGroupViewModel</c>), so <see cref="IsExpanded"/> survives a reload.
 /// </summary>
 public sealed class TreeNodeViewModel : ObservableObject
@@ -14,19 +14,27 @@ public sealed class TreeNodeViewModel : ObservableObject
     /// <summary>The root level, for a milestone node: milestones aren't tickets, so they carry no <c>level:</c> label.</summary>
     public const string MilestoneLevel = "milestone";
 
+    /// <summary>The ID of the last root, holding the epics that are part of nothing: not a milestone, so nothing to open.</summary>
+    public const string NoMilestoneId = "(no milestone)";
+
     private string title;
     private string status;
     private bool isExpanded;
     private int depth;
     private int doneCount, totalCount;
 
-    public TreeNodeViewModel(string id, string level, string title, string status)
+    public TreeNodeViewModel(string key, string id, string level, string title, string status)
     {
+        Key = key;
         Id = id;
         Level = level;
         this.title = title;
         this.status = status;
     }
+
+    /// <summary>Its path from its root, IDs joined by '/': unique per row, where <see cref="Id"/> isn't (a ticket part of
+    /// two parents shows under each).</summary>
+    public string Key { get; }
 
     public string Id { get; }
 
@@ -46,6 +54,11 @@ public sealed class TreeNodeViewModel : ObservableObject
     };
 
     public string Heading => $"{Id} · {Title}";
+
+    /// <summary>A milestone or a ticket opens elsewhere (<c>OpenTreeNodeCommand</c>); the no-milestone root doesn't.</summary>
+    public bool IsOpenable => Id != NoMilestoneId;
+
+    public string OpenName => $"Open {Heading}";
 
     public ObservableCollection<TreeNodeViewModel> Children { get; } = [];
     public bool HasChildren => Children.Count > 0;
