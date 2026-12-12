@@ -2,6 +2,7 @@
 -- milestone_pending
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'ET-T36', '2026-11-27T10:49:42Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-1', 'MPU-T15', '2026-11-27T10:49:43Z', 'milestone steward');
+INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-10', 'M.COMP-T665', '2026-12-10T18:00:34Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-11', 'TUT-T186', '2026-11-27T10:49:45Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-12', 'UNR-T149', '2026-11-27T10:49:46Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-13', 'RB-T327', '2026-11-27T10:49:47Z', 'milestone steward');
@@ -20,6 +21,7 @@ INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-22', 'PRS-T1288', '2026-11-27T10:49:55Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-22', 'PRS-T1536', '2026-12-04T15:39:53Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-23', 'M.ORCH-T2378', '2026-11-27T10:49:56Z', 'milestone steward');
+INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-23', 'M.ORCH-T4298', '2026-12-08T17:32:11Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-24', 'OC-T100', '2026-12-04T15:40:02Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-25', 'IP-T670', '2026-11-27T10:49:57Z', 'milestone steward');
 INSERT INTO milestone_pending (milestone_id, item, at, proposed_by) VALUES ('MS-25', 'IP-T671', '2026-11-27T10:49:58Z', 'milestone steward');

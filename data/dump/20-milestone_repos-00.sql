@@ -81,6 +81,7 @@ INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-165', 'MindAttic.Do
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-166', 'MindAttic.Docs.Wiki');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-167', 'MindAttic.Legion');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-168', 'MindAttic.Log');
+INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-169', 'KnowYourMech');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-17', 'Unreal.Shared');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-18', 'MindAttic.Legion');
 INSERT INTO milestone_repos (milestone_id, repo) VALUES ('MS-19', 'ThinkTank');

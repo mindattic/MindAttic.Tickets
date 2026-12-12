@@ -90,12 +90,24 @@ code: CUR
 layer: stories
 status: living
 updated: 2026-10-03', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Dissertation.BrevityOverVerbosity', 'DBOV', 'Dissertation.BrevityOverVerbosity', 'Dissertation.BrevityOverVerbosity — User Stories', '2026-12-11', 'codex: 1
+project: Dissertation.BrevityOverVerbosity
+code: DBOV
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Dissertation.ElenchusAtScale', 'DEAS', 'Dissertation.ElenchusAtScale', 'Dissertation.ElenchusAtScale — User Stories', '2026-11-22', 'codex: 1
 project: Dissertation.ElenchusAtScale
 code: DEAS
 layer: stories
 status: living
 updated: 2026-11-22', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Dissertation.LeaseFencedAgentMesh', 'DIS', 'Dissertation.LeaseFencedAgentMesh', 'Dissertation.LeaseFencedAgentMesh — User Stories', '2026-12-11', 'codex: 1
+project: Dissertation.LeaseFencedAgentMesh
+code: DIS
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Dissertation.NestedHierarchyAbstraction', 'DNHA', 'Dissertation.NestedHierarchyAbstraction', 'Dissertation.NestedHierarchyAbstraction — User Stories', '2026-11-30', 'codex: 1
 project: Dissertation.NestedHierarchyAbstraction
 code: DNHA
@@ -204,6 +216,12 @@ code: MAT
 layer: stories
 status: living
 updated: 2026-10-18', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('MindAttic.Assets', 'ASS', 'MindAttic.Assets', 'MindAttic.Assets — User Stories', '2026-12-11', 'codex: 1
+project: MindAttic.Assets
+code: ASS
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('MindAttic.Authentication', 'M.AUTH', 'MindAttic.Authentication', 'MindAttic.Authentication — User Stories', '2026-10-03', 'codex: 1
 project: MindAttic.Authentication
 code: M.AUTH
@@ -396,6 +414,60 @@ code: MP
 layer: stories
 status: living
 updated: 2026-11-19', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.BattleLog', 'MOD2', 'Mods.BattletechUCU.BattleLog', 'Mods.BattletechUCU.BattleLog — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.BattleLog
+code: MOD2
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.BattleMechs', 'MOD3', 'Mods.BattletechUCU.BattleMechs', 'Mods.BattletechUCU.BattleMechs — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.BattleMechs
+code: MOD3
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.CampaignCoop', 'MOD4', 'Mods.BattletechUCU.CampaignCoop', 'Mods.BattletechUCU.CampaignCoop — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.CampaignCoop
+code: MOD4
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.CareerCoop', 'MOD5', 'Mods.BattletechUCU.CareerCoop', 'Mods.BattletechUCU.CareerCoop — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.CareerCoop
+code: MOD5
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.Mechs', 'MBUM', 'Mods.BattletechUCU.Mechs', 'Mods.BattletechUCU.Mechs — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.Mechs
+code: MBUM
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.SeamlessCoop', 'MOD7', 'Mods.BattletechUCU.SeamlessCoop', 'Mods.BattletechUCU.SeamlessCoop — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.SeamlessCoop
+code: MOD7
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.Shared', 'MBUS', 'Mods.BattletechUCU.Shared', 'Mods.BattletechUCU.Shared — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.Shared
+code: MBUS
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.SkirmishCoop', 'MOD6', 'Mods.BattletechUCU.SkirmishCoop', 'Mods.BattletechUCU.SkirmishCoop — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.SkirmishCoop
+code: MOD6
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.BattletechUCU.Weapons', 'MBUW', 'Mods.BattletechUCU.Weapons', 'Mods.BattletechUCU.Weapons — User Stories', '2026-12-11', 'codex: 1
+project: Mods.BattletechUCU.Weapons
+code: MBUW
+layer: stories
+status: living
+updated: 2026-12-11', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Mods.Cyberpunk2077.ShootDodge', 'C2SD', 'Mods.Cyberpunk2077.ShootDodge', 'Mods.Cyberpunk2077.ShootDodge — User Stories', '2026-11-01', 'codex: 1
 project: Mods.Cyberpunk2077.ShootDodge
 code: C2SD

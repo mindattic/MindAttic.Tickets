@@ -910,6 +910,28 @@ INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Cursory', 47, 'tick
 
 | ID | Date | Type | Status | Summary | Ref |
 |---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Dissertation.BrevityOverVerbosity', 0, 'raw', NULL, '---
+codex: 1
+project: Dissertation.BrevityOverVerbosity
+code: DBOV
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Dissertation.BrevityOverVerbosity — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Dissertation.BrevityOverVerbosity', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Dissertation.ElenchusAtScale', 0, 'raw', NULL, '---
 codex: 1
 project: Dissertation.ElenchusAtScale
@@ -926,6 +948,28 @@ updated: 2026-11-22
 _Nothing recorded yet._
 ');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Dissertation.ElenchusAtScale', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Dissertation.LeaseFencedAgentMesh', 0, 'raw', NULL, '---
+codex: 1
+project: Dissertation.LeaseFencedAgentMesh
+code: DIS
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Dissertation.LeaseFencedAgentMesh — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Dissertation.LeaseFencedAgentMesh', 1, 'tickets', NULL, '## Tickets
 > Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
 > delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
 > a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
@@ -2373,6 +2417,28 @@ updated: 2026-10-18
 _Nothing recorded yet._
 ');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('MindAttic.Agency', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('MindAttic.Assets', 0, 'raw', NULL, '---
+codex: 1
+project: MindAttic.Assets
+code: ASS
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# MindAttic.Assets — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('MindAttic.Assets', 1, 'tickets', NULL, '## Tickets
 > Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
 > delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
 > a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
@@ -3995,6 +4061,204 @@ updated: 2026-11-19
 _Nothing recorded yet._
 ');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('MindPuck.Web', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.BattleLog', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.BattleLog
+code: MOD2
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.BattleLog — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.BattleLog', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.BattleMechs', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.BattleMechs
+code: MOD3
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.BattleMechs — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.BattleMechs', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.CampaignCoop', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.CampaignCoop
+code: MOD4
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.CampaignCoop — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.CampaignCoop', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.CareerCoop', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.CareerCoop
+code: MOD5
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.CareerCoop — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.CareerCoop', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.Mechs', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.Mechs
+code: MBUM
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.Mechs — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.Mechs', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.SeamlessCoop', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.SeamlessCoop
+code: MOD7
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.SeamlessCoop — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.SeamlessCoop', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.Shared', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.Shared
+code: MBUS
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.Shared — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.Shared', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.SkirmishCoop', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.SkirmishCoop
+code: MOD6
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.SkirmishCoop — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.SkirmishCoop', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.Weapons', 0, 'raw', NULL, '---
+codex: 1
+project: Mods.BattletechUCU.Weapons
+code: MBUW
+layer: stories
+status: living
+updated: 2026-12-11
+---
+
+# Mods.BattletechUCU.Weapons — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Mods.BattletechUCU.Weapons', 1, 'tickets', NULL, '## Tickets
 > Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
 > delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
 > a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
