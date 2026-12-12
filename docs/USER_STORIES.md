@@ -534,7 +534,7 @@ updated: 2026-10-12
 | M.TIX-T402 | 2026-11-27 | chore | closed | story new/edit/status, epic new and backlog add refuse with a message pointing at tickets ticket new --level; Tickets Desktop's Stories view drops its New story/New epic buttons; builds | 290643c6804c79a5107cde0425f459cfea98a10c |
 | M.TIX-T403 | 2026-11-27 | chore | closed | Export every repo's stories, epics, backlog items, blocks and their links to data/legacy-planning.sql (and a JSON copy), with a verify step comparing row counts to the live tables; builds | 1368149 |
 | M.TIX-T404 | 2026-11-27 | chore | open | Schema migration drops stories/epics/backlog_items/blocks after the archive exists; USER_STORIES.md renders from tickets only; the story/epic/backlog commands and Desktop Stories data path are removed; db check/verify pass | — |
-| M.TIX-T405 | 2026-11-27 | feature | open | Replace Tickets Desktop's Stories view with a tree of milestone > epic > feature > story > task built from part-of links and level labels, each node showing done/total; builds and renders | — |
+| M.TIX-T405 | 2026-11-27 | feature | closed | Replace Tickets Desktop's Stories view with a tree of milestone > epic > feature > story > task built from part-of links and level labels, each node showing done/total; builds and renders | 46a77cc |
 | M.TIX-T406 | 2026-11-27 | docs | closed | docs/BIBLE.md and README describe the real store (local SQL Server plus the data/Tickets.db copy), milestones and the level tree, and drop the legacy story/epic/backlog sections | a99260f |
 | M.TIX-T407 | 2026-11-27 | chore | closed | Bump MindAttic.Tickets and the CLI to 7.0.0, run.ps1 Redeploy Debug+Release to R:\MindAttic\Apps\MindAttic.Tickets, reinstall the tickets CLI, confirm both exes start | 4231e75 |
 | M.TIX-T408 | 2026-11-27 | chore | closed | Pack and reinstall the global tickets dotnet tool so --cascade, --approved, --source and orphans are live, after the portfolio-reset triage stops using tickets.exe (MAT-T321) | MindAttic.Tickets.Cli 6.0.1 repacked to C:\LocalNuGet and reinstalled (pack + install steps only) |
@@ -946,3 +946,179 @@ updated: 2026-10-12
 | M.TIX-T814 | 2026-12-05 | fix | open | MeshFence.Refusal (src/MindAttic.Tickets/Data/MeshFence.cs ~181-191) refuses a close whenever the mesh_claims row's cli differs from the caller, even when that CLI process is long dead or the claim has expired: CLI 30868 died ~11h ago and M.ORCH-T2858's close is still refused. Return null when the claim's cli isn't a live claude.exe (as Orchestrator's MeshClaims.MayClose/IsCliAlive already does) or its expires has passed (CheckSql must select expires). Found from M.ORCH-T3162 | — |
 | M.TIX-T815 | 2026-12-05 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
 | M.TIX-T816 | 2026-12-05 | fix | closed | OrchestratorCosts.ServerConnection (Data/EstimateSeed.cs) reads the Orchestrator's database.json without MeshSqlLogin.Fill, so once 'orchestrator db migrate --mesh' (M.ORCH-T3221) saves the string without its password, EstimateSeed can't open it; pass the read string through MeshSqlLogin.Fill as TicketsServer does | 61dedd71ef088c81333a8ec18b3b7c27f87df7f1 |
+| M.TIX-T817 | 2026-12-06 | fix | open | MeshFence.Refusal (src/MindAttic.Tickets/Data/MeshFence.cs, called by TicketsDb.CloseTree/CheckMeshClaims) refuses a cascading close whenever the claim names another CLI on this machine, without checking the CLI is still running or that the claim is the caller's own session: PRS-T1476 blocked by dead CLI 58412, M.ORCH-T2875 by dead CLI 17256 in the closer's own session. Allow when the claim's session is the caller's (CLAUDE_CODE_SESSION_ID/CODEX_SESSION_ID) or its CLI has exited; release dead CLIs' claims in CheckMeshClaims like MeshClaims.Release (keep the generation); MeshFenceTests for both. Moved from M.ORCH-T3337 (design in its note 33878). | — |
+| M.TIX-T818 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T819 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T820 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T821 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T822 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T823 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T824 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T825 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T826 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T827 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T828 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T829 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T830 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T831 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T832 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T833 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T834 | 2026-12-06 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T835 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T836 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T837 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T838 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T839 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T840 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T841 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T842 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T843 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T844 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T845 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T846 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T847 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T848 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T849 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T850 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T851 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T852 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T853 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T854 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T855 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T856 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T857 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T858 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T859 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T860 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T861 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T862 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T863 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T864 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T865 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T866 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T867 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T868 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T869 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T870 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T871 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T872 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T873 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T874 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T875 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T876 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T877 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T878 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T879 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T880 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T881 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T882 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T883 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T884 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T885 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T886 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T887 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T888 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T889 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T890 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T891 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T892 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T893 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T894 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T895 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T896 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T897 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T898 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T899 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T900 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T901 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T902 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T903 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T904 | 2026-12-07 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T905 | 2026-12-07 | feature | open | MindAttic.Tickets gets MindAttic.Tickets.Electron.exe, an Electron + React desktop app over a headless MindAttic.Tickets.UiHost, at parity or better with Tickets.Desktop (WPF), which stays installed beside it | — |
+| M.TIX-T906 | 2026-12-07 | feature | open | Tickets.Desktop's data, bus and view-model logic run without WPF in a new MindAttic.Tickets.Desktop.Core, hosted by MindAttic.Tickets.UiHost over the kit's Electron.Host with a documented method and state contract | — |
+| M.TIX-T907 | 2026-12-07 | feature | open | Every view model and data service of Tickets.Desktop lives in a net10.0 library with no WPF reference; the WPF app keeps working on top of it | — |
+| M.TIX-T908 | 2026-12-07 | feature | open | Create MindAttic.Tickets.Desktop.Core and move Data, Bus, handoff and log code into it | — |
+| M.TIX-T909 | 2026-12-07 | feature | open | Add dialog, clipboard and dispatcher seams to Desktop.Core and move the row, tree, story, milestone, detail, roadmap and palette view models into it | — |
+| M.TIX-T910 | 2026-12-07 | feature | open | Move MainViewModel and its query, board, work, bulk, undo, activity and stats partials into Desktop.Core | — |
+| M.TIX-T911 | 2026-12-07 | feature | open | Move the remaining MainViewModel partials (graph, hygiene, labels, milestones, stories, tree, export, palette, orchestrator, roadmap, settings, zoom) into Desktop.Core | — |
+| M.TIX-T912 | 2026-12-07 | feature | open | MindAttic.Tickets.UiHost hosts Desktop.Core headless on the kit's Electron.Host and serves its state and commands over the local socket | — |
+| M.TIX-T913 | 2026-12-07 | feature | open | Create MindAttic.Tickets.UiHost on MindAttic.Components.Electron.Host and publish the model as state | — |
+| M.TIX-T914 | 2026-12-07 | feature | open | Register every Desktop command as a UiHost method and document the contract | — |
+| M.TIX-T915 | 2026-12-07 | feature | open | docs/SPEC.md names the Electron app's features and stories before code lands | — |
+| M.TIX-T916 | 2026-12-07 | docs | open | Add the Electron app section to docs/SPEC.md | — |
+| M.TIX-T917 | 2026-12-07 | feature | open | src/MindAttic.Tickets.Electron exists on the kit, opens the standard shell with a page per view, and starts or reuses the UiHost | — |
+| M.TIX-T918 | 2026-12-07 | feature | open | MindAttic.Tickets.Electron opens the kit shell and connects to MindAttic.Tickets.UiHost | — |
+| M.TIX-T919 | 2026-12-07 | feature | open | Scaffold src/MindAttic.Tickets.Electron with the kit | — |
+| M.TIX-T920 | 2026-12-07 | feature | open | Electron main starts or reuses MindAttic.Tickets.UiHost and the renderer reads its state | — |
+| M.TIX-T921 | 2026-12-07 | feature | open | Electron main starts or reuses MindAttic.Tickets.UiHost and the renderer reads its state | — |
+| M.TIX-T922 | 2026-12-07 | feature | open | The header, filters, Queue and Tickets views, multi-select actions and undo work in Electron at parity or better | — |
+| M.TIX-T923 | 2026-12-07 | feature | open | The header, search box and filter bar in Electron at parity | — |
+| M.TIX-T924 | 2026-12-07 | feature | open | Build the header, view switcher, search and filter bar in the Electron renderer | — |
+| M.TIX-T925 | 2026-12-07 | feature | open | The Queue view in Electron at parity | — |
+| M.TIX-T926 | 2026-12-07 | feature | open | Build the Queue page | — |
+| M.TIX-T927 | 2026-12-07 | feature | open | The Tickets view grouped by repo in Electron at parity | — |
+| M.TIX-T928 | 2026-12-07 | feature | open | The Tickets view grouped by repo in Electron at parity | — |
+| M.TIX-T929 | 2026-12-07 | feature | open | The Tickets view grouped by repo in Electron at parity | — |
+| M.TIX-T930 | 2026-12-07 | feature | open | The Tickets view grouped by repo in Electron at parity | — |
+| M.TIX-T931 | 2026-12-07 | feature | open | The Tickets view grouped by repo in Electron at parity | — |
+| M.TIX-T932 | 2026-12-07 | feature | open | Build the Tickets page grouped by repo | — |
+| M.TIX-T933 | 2026-12-07 | feature | open | Multi-select action bar and undo toast in Electron at parity | — |
+| M.TIX-T934 | 2026-12-07 | feature | open | Build the multi-select action bar and the undo toast | — |
+| M.TIX-T935 | 2026-12-07 | feature | open | The ticket detail pane, new-ticket and prompt dialogs work in Electron at parity or better | — |
+| M.TIX-T936 | 2026-12-07 | feature | open | The detail pane in Electron at parity | — |
+| M.TIX-T937 | 2026-12-07 | feature | open | Build the detail pane's name, summary, description, versions, work, claim, labels and links | — |
+| M.TIX-T938 | 2026-12-07 | feature | open | Add the dependency graph, execution order and commits sections to the detail pane | — |
+| M.TIX-T939 | 2026-12-07 | feature | open | New ticket and prompt dialogs in Electron at parity | — |
+| M.TIX-T940 | 2026-12-07 | feature | open | Build the new-ticket and prompt dialogs and wire the host's IDialogs to them | — |
+| M.TIX-T941 | 2026-12-07 | feature | open | The Board, Activity and Audit views work in Electron at parity or better | — |
+| M.TIX-T942 | 2026-12-07 | feature | open | The Board in Electron at parity | — |
+| M.TIX-T943 | 2026-12-07 | feature | open | Build the Board page | — |
+| M.TIX-T944 | 2026-12-07 | feature | open | The Activity view and agent-closed toasts in Electron at parity | — |
+| M.TIX-T945 | 2026-12-07 | feature | open | Build the Activity page and the agentClosed toasts | — |
+| M.TIX-T946 | 2026-12-07 | feature | open | The Audit view with ticket hygiene in Electron at parity | — |
+| M.TIX-T947 | 2026-12-07 | feature | open | Build the Audit page | — |
+| M.TIX-T948 | 2026-12-07 | feature | open | The Stories tree and story editor, Milestones, Graph and Roadmap work in Electron at parity or better | — |
+| M.TIX-T949 | 2026-12-07 | feature | open | The milestone > epic > feature > story > task tree and the story editor in Electron at parity | — |
+| M.TIX-T950 | 2026-12-07 | feature | open | Build the Stories page tree | — |
+| M.TIX-T951 | 2026-12-07 | feature | open | Build the story editor that replaces the detail pane on Stories | — |
+| M.TIX-T952 | 2026-12-07 | feature | open | Milestones list and milestone detail in Electron at parity | — |
+| M.TIX-T953 | 2026-12-07 | feature | open | Build the Milestones page and its detail panel | — |
+| M.TIX-T954 | 2026-12-07 | feature | open | The node graph around a focused ticket in Electron at parity | — |
+| M.TIX-T955 | 2026-12-07 | feature | open | Build the Graph page | — |
+| M.TIX-T956 | 2026-12-07 | feature | open | The Roadmap in Electron at parity | — |
+| M.TIX-T957 | 2026-12-07 | feature | open | Build the Roadmap as its own Electron window | — |
+| M.TIX-T958 | 2026-12-07 | feature | open | Stats tables, export and the command palette work in Electron at parity or better | — |
+| M.TIX-T959 | 2026-12-07 | feature | open | Ticket metrics as tables in Electron at parity | — |
+| M.TIX-T960 | 2026-12-07 | feature | open | Build the Stats page | — |
+| M.TIX-T961 | 2026-12-07 | feature | open | The command palette in Electron at parity | — |
+| M.TIX-T962 | 2026-12-07 | feature | open | Wire the shell command palette to the Tickets commands | — |
+| M.TIX-T963 | 2026-12-07 | feature | open | Export (Ctrl+E) in Electron at parity | — |
+| M.TIX-T964 | 2026-12-07 | feature | open | Wire export to a save dialog through main | — |
+| M.TIX-T965 | 2026-12-07 | feature | open | One window per user with ticket and roadmap hand-off, the WPF keyboard map, zoom, and the Orchestrator app-bus link work in the Electron app | — |
+| M.TIX-T966 | 2026-12-07 | feature | open | A second start hands --ticket ID or --roadmap to the open window | — |
+| M.TIX-T967 | 2026-12-07 | feature | open | Single instance with --ticket and --roadmap hand-off | — |
+| M.TIX-T968 | 2026-12-07 | feature | open | Every Tickets.Desktop shortcut and zoom work in Electron | — |
+| M.TIX-T969 | 2026-12-07 | feature | open | Register the full keyboard map and zoom | — |
+| M.TIX-T970 | 2026-12-07 | feature | open | The app-bus link to the Orchestrator works from the Electron app | — |
+| M.TIX-T971 | 2026-12-07 | feature | open | Run the app-bus client in UiHost and route its messages to the renderer | — |
+| M.TIX-T972 | 2026-12-07 | feature | open | run.ps1 builds the UiHost and the Electron app in Release and /release copies them to R:\Apps\MindAttic.Tickets\ beside MindAttic.Tickets.Desktop.exe | — |
+| M.TIX-T973 | 2026-12-07 | feature | open | The Release build and deploy include MindAttic.Tickets.Electron.exe and the UiHost | — |
+| M.TIX-T974 | 2026-12-07 | chore | open | Build and deploy the Electron app and UiHost from run.ps1 | — |
+| M.TIX-T975 | 2026-12-07 | feature | open | A recorded parity check passes and the Electron app becomes the default Tickets UI; Tickets.Desktop (WPF) stays installed | — |
+| M.TIX-T976 | 2026-12-07 | feature | open | A parity check of every view, dialog and shortcut is recorded | — |
+| M.TIX-T977 | 2026-12-07 | docs | open | Write the parity checklist and record the results | — |
+| M.TIX-T978 | 2026-12-07 | feature | open | After the parity record, the Electron app is the default Tickets UI and the WPF app stays | — |
+| M.TIX-T979 | 2026-12-07 | chore | open | Make the Electron app the default entry and keep WPF | — |
+| M.TIX-T980 | 2026-12-07 | fix | open | Tickets Desktop shows no data against the full workspace database: after 5+ min (1500 CPU-s, 3 GB) the Milestones and Stories tabs still read 'No milestones yet' and the status line is blank; the released R:\Apps build exited by itself after its load. Find out whether the first load fails or never finishes | — |
+| M.TIX-T981 | 2026-12-07 | chore | open | db render/export build each repo's USER_STORIES.md from front-matter, tickets, levels and links alone, never reading blocks, epics, stories or backlog_items/backlog_refs; db check's hand-edit detection and the render tests follow; builds | — |
+| M.TIX-T982 | 2026-12-07 | chore | open | Drop TicketStore's story/epic reads, MainViewModel.Stories, StoryViewModels and TicketsDb.StoryEdits/Stories/Story/SetStoryStatus/AddStory/AddEpic/AddBacklogItem and their remaining callers (ReasonCommands/Plan*, GitHubIntake, palette/detail views), so nothing outside the archive reads the legacy tables; builds | — |
+| M.TIX-T983 | 2026-12-07 | chore | open | A schema migration drops stories, epics, backlog_items, backlog_refs and blocks once data/legacy-planning.sql exists (SQLite and SQL Server schemas, dump/sync/reconcile table lists, RenameRepo, RecodeRepo and ID lookups updated); db check and ticket verify pass on the live database; builds | — |
+| M.TIX-T984 | 2026-12-07 | chore | open | db render/export build each repo's USER_STORIES.md from front-matter, tickets, levels and links alone, never reading blocks, epics, stories or backlog_items/backlog_refs; db check's hand-edit detection and the render tests follow; builds | — |
+| M.TIX-T985 | 2026-12-07 | chore | open | Drop TicketStore's story/epic reads, MainViewModel.Stories, StoryViewModels and TicketsDb.StoryEdits/Stories/Story/SetStoryStatus/AddStory/AddEpic/AddBacklogItem and their remaining callers (ReasonCommands/Plan*, GitHubIntake, palette/detail views), so nothing outside the archive reads the legacy tables; builds | — |
+| M.TIX-T986 | 2026-12-07 | chore | open | A schema migration drops stories, epics, backlog_items, backlog_refs and blocks once data/legacy-planning.sql exists (SQLite and SQL Server schemas, dump/sync/reconcile table lists, RenameRepo, RecodeRepo and ID lookups updated); db check and ticket verify pass on the live database; builds | — |
+| M.TIX-T987 | 2026-12-07 | chore | closed | The frozen story, epic and backlog CLI commands are removed (branches and command classes), and the CLI test asserts they're unknown commands; builds | 22fcf48 |
+| M.TIX-T988 | 2026-12-08 | fix | wont-do | Fails on main: MindAttic.Tickets.Desktop.Tests.StoriesViewTests.Lists_every_repos_stories_in_epic_order_with_their_epic_and_implementers — Assert.That(model.StatusMessage, Does.StartWith("Stories: 4 of 4")) Expected: String starting with "Stories: 4 of 4" But was: "Stories: 0 roots, 0 rows shown." (landed on main since the last green run: tickets M.TIX-T987, M.TIX-T405 in 22fcf48 Remove the frozen story, epic and backlog CLI commands (M.TIX-T987); 46a77cc Stories tab is a milestone > epic > feature > story > task tree: nodes keyed by path, epics on no milestone under their own root, IDs open their milestone or ticket, built only while shown (M.TIX-T405)) | superseded by M.TIX-T989: bisected to 46a77cc |
+| M.TIX-T989 | 2026-12-08 | fix | open | Fails on main: MindAttic.Tickets.Desktop.Tests.StoriesViewTests.Lists_every_repos_stories_in_epic_order_with_their_epic_and_implementers — Assert.That(model.StatusMessage, Does.StartWith("Stories: 4 of 4")) Expected: String starting with "Stories: 4 of 4" But was: "Stories: 0 roots, 0 rows shown." (bisected to 46a77cc "Stories tab is a milestone > epic > feature > story > task tree: nodes keyed by path, epics on no milestone under their own root, IDs open their milestone or..." on main, reopening M.TIX-T405's work: fix what that commit changed so this passes again; bisected from the last green ba268e8 in 2 steps) | main@22fcf48 |
+| M.TIX-T990 | 2026-12-11 | fix | open | TicketsDb.ReadChecks (MilestoneChecksAll, behind RoadmapSource.Milestones) runs one SELECT on repos per distinct repo named in the checks via FindRepoRow; read Repos() once and look up only names it lacks (renames), since the Orchestrator's UiHost rereads the Roadmap on every ticket-database change (2.3% of its thread time, dotnet-trace 2026-12-11) | — |
+| M.TIX-T991 | 2026-12-11 | fix | closed | Adding a brand-new repo (repos rollout / AddRepo) needs no schema rights: it has nothing to delete or replace, so it no longer drops the guard triggers, and a mesh node's data-only login can add it | staged |
+| M.TIX-T992 | 2026-12-11 | fix | closed | ticket close --ref staged leaves USER_STORIES.md dirty after the commit: the staged file shows the old ref while the database holds 'staged', so the next render shows a change; the staged view and the post-commit view must match | staged |

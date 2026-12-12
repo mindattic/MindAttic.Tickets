@@ -403,27 +403,34 @@ public sealed partial class TicketsDb : IDisposable
             .Where(x => x.Doc.Code is not null)
             .ToList();
 
-        RequireSchemaRights("An import");
+        // A repo the database has never seen, with no tickets yet, replaces nothing: it needs no lifted guards, so a mesh
+        // node's data-only login can add it (M.TIX-T991).
+        var fresh = docs.All(d => d.Doc.Tickets.Count == 0
+            && Scalar("SELECT 1 FROM repos WHERE name = $r", null, ("$r", d.Repo.Name)) is null);
+        if (!fresh) RequireSchemaRights("An import");
         using (var tx = Begin())
         {
-            Exec("DROP TRIGGER IF EXISTS tickets_no_delete; DROP TRIGGER IF EXISTS tickets_append_only; DROP TRIGGER IF EXISTS tickets_history;", tx);
-            foreach (var (repo, _, _) in docs)
-                foreach (var sql in new[]
-                {
-                    "DELETE FROM backlog_refs WHERE item_uid IN (SELECT uid FROM backlog_items WHERE repo = $r)",
-                    "DELETE FROM backlog_items WHERE repo = $r", "DELETE FROM stories WHERE repo = $r", "DELETE FROM epics WHERE repo = $r",
-                    "DELETE FROM blocks WHERE repo = $r",
-                    "DELETE FROM ticket_events WHERE ticket_id IN (SELECT id FROM tickets WHERE repo = $r)",
-                    "DELETE FROM tickets WHERE repo = $r", "DELETE FROM repos WHERE name = $r",
-                })
-                    Exec(sql, tx, ("$r", repo.Name));
+            if (!fresh)
+            {
+                Exec("DROP TRIGGER IF EXISTS tickets_no_delete; DROP TRIGGER IF EXISTS tickets_append_only; DROP TRIGGER IF EXISTS tickets_history;", tx);
+                foreach (var (repo, _, _) in docs)
+                    foreach (var sql in new[]
+                    {
+                        "DELETE FROM backlog_refs WHERE item_uid IN (SELECT uid FROM backlog_items WHERE repo = $r)",
+                        "DELETE FROM backlog_items WHERE repo = $r", "DELETE FROM stories WHERE repo = $r", "DELETE FROM epics WHERE repo = $r",
+                        "DELETE FROM blocks WHERE repo = $r",
+                        "DELETE FROM ticket_events WHERE ticket_id IN (SELECT id FROM tickets WHERE repo = $r)",
+                        "DELETE FROM tickets WHERE repo = $r", "DELETE FROM repos WHERE name = $r",
+                    })
+                        Exec(sql, tx, ("$r", repo.Name));
+            }
             foreach (var (repo, _, doc) in docs) ImportOne(repo, doc, tx);
-            EnsureSchema(tx); // put the triggers back before commit, so no other connection ever sees them missing
+            if (!fresh) EnsureSchema(tx); // put the triggers back before commit, so no other connection ever sees them missing
             tx.Commit();
         }
 
         var linkCounts = ImportLinks(docs.Select(d => (d.Repo, d.Doc)).ToList(), extraRequires);
-        SetMeta("migrated_at", DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture));
+        if (!fresh) SetMeta("migrated_at", DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture));
 
         return [.. docs.Select(d => new ImportReport(d.Repo.Name, d.Doc.Code!,
             d.Doc.Blocks.Count(b => b.Kind == BlockKind.Epic), d.Doc.Stories.Count,
