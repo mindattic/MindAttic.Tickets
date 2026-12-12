@@ -248,10 +248,13 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
                 var repoPath = repoName is not null ? settings.Workspace.Find(repoName)?.Path : null;
                 var foldMode = settings.Ref is { Length: > 0 } r && (r.Equals("staged", StringComparison.OrdinalIgnoreCase) || r.Equals("HEAD", StringComparison.OrdinalIgnoreCase)) ? r : null;
                 var foldRequested = foldMode is not null && repoPath is not null;
-                // "staged"/"HEAD" is never the Ref itself: the real value (a resolved commit hash, or "staged") is set
-                // further down, once any fold is done - amending HEAD changes its hash, so resolving it any earlier
-                // would record a hash the amend immediately orphans.
-                var (closed, withheld) = db.CloseTree(settings.Id, status, foldRequested ? null : settings.Ref, settings.WithChildren, MeshFence.Load());
+                // "staged" is the Ref itself and goes in before the render, so the view staged for the caller's commit
+                // already shows it and the next render has nothing to change (M.TIX-T992). "HEAD" is resolved further
+                // down, once the fold is done: amending HEAD changes its hash, so resolving it any earlier would record a
+                // hash the amend immediately orphans.
+                var staged = foldRequested && foldMode!.Equals("staged", StringComparison.OrdinalIgnoreCase);
+                var closeRef = !foldRequested ? settings.Ref : staged ? "staged" : null;
+                var (closed, withheld) = db.CloseTree(settings.Id, status, closeRef, settings.WithChildren, MeshFence.Load());
                 if (settings.Handoff is { Length: > 0 } handoff)
                     db.AddNote(settings.Id, TicketNoteCommand.DefaultAuthor(), "Handoff: " + handoff);
                 // db.Render directly, not the void-returning Db.Rerender helper: M.TIX-T635 needs to know which repos
@@ -268,7 +271,7 @@ public sealed class TicketCloseCommand : Command<TicketCloseCommand.Settings>
                         ? CloseCommitFold.Apply(repoPath!, foldMode!, ["docs/USER_STORIES.md"])
                         : new CloseCommitFold(CloseCommitOutcome.Unchanged);
                     var finalRef = CloseCommitFold.ResolveReference(repoPath!, foldMode!);
-                    db.SetRef(settings.Id, finalRef);
+                    if (!staged) db.SetRef(settings.Id, finalRef);
                     switch (fold.Outcome)
                     {
                         case CloseCommitOutcome.Staged: Console.WriteLine($"{repoName}'s regenerated docs/USER_STORIES.md is staged for your next commit."); break;
