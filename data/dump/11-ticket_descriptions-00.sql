@@ -42435,6 +42435,14 @@ The default entry starts Electron; WPF still starts.
 
 ## Verify
 Build only: `npm run build` in src/MindAttic.Scheduler.Electron. Never run tests for this task: verification is build-only (golden rule); tests run once, last, when the owner asks.', '2026-12-08T01:42:38Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T303', 'The owner''s standing order (2026-12-13) for TrekUI is to check https://github.com/mindattic/TrekUI/issues every night, triage each new or changed issue, then fix and release the valid ones.
+
+The job TrekUI.NightlyIssues runs TrekUI''s scripts/maintenance/nightly-issues.ps1 nightly at 02:00 on snowcrash, with a 2-hour limit. The script:
+
+- makes one gh call and exits when nothing changed;
+- otherwise starts one Claude CLI on TrekUI to triage the issues.
+
+Its state and log are in %LOCALAPPDATA%\TrekUI. A dry run on snowcrash printed "no new or updated issues".', '2026-12-13T21:52:06Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T31', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:06:24Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.SCHD-T38', '## Story
 
@@ -45263,6 +45271,18 @@ Given a full rebuild (workflow_dispatch `full`), when it finishes and the wiki s
 
 Each feature can pass in its own run while the hub as a whole hides a repo, loses its own docs, or links pages never staged; MS-165 promises one hub.', '2026-12-01T12:25:03Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T31', 'Launcher/index.md, Orchestrator/docs/RELEASE.md, Orchestrator/docs/REMOTE_HOST.md (grant the service account read/execute on the install folder), Orchestrator/docs/spikes and Scheduler/docs/SCHEDULED_TASK_AUDIT.md name C:\Apps\MindAttic.Orchestrator or R:\MindAttic\Apps\MindAttic.Orchestrator\{Debug,Release}. Real location is <AppsRoot>\MindAttic.Orchestrator = R:\Apps\MindAttic.Orchestrator (M.ORCH-T2669). Re-mirror after the source repos are fixed. Found by M.ORCH-T2250.', '2026-12-04T23:56:09Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAD-T32', 'The owner asked for the general Google Play release guide to be in the hub ("this guide should also make it into MindAttic.Docs since that exactly what it is").
+
+The guide:
+
+- covers any Android app''s release on Google Play: irreversible decisions, signing, pricing, testing tracks and the 12-testers/14-days rule, text and graphics specs including foldables, App content forms, large screens, review, automation and checklists;
+- was written while releasing TrekUI (mindattic/TrekUI docs/PLAY_STORE_RELEASE_GUIDE.md).
+
+**Acceptance**
+
+- docs/guides/PLAY_STORE_RELEASE_GUIDE.md exists, and its links into TrekUI are absolute.
+- The hub front page and docs/overview.md link to it.
+- It publishes as MindAttic.Docs/docs/guides/PLAY_STORE_RELEASE_GUIDE.md on the next build.', '2026-12-13T21:50:56Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T100', 'Child of MAT-T93/MAT-T98. MAT-T94 confirmed PreToolUse/PostToolUse/Stop/SessionStart/UserPromptSubmit fire correctly for Codex with Claude-shaped payloads, using an isolated CODEX_HOME scratch directory technique (don''t touch the real concurrently-running codex.exe config). SubagentStart/SubagentStop/Notification were left UNVERIFIED -- Codex may not even have a literal subagent concept (its ''agents''/''app-server'' subsystem may differ from Claude''s Task-tool subagents), so first determine whether these event names even apply to Codex at all before trying to fire them; if they don''t map onto any real Codex mechanism, document that honestly as NOT-APPLICABLE rather than forcing a test. Update docs/hook-contract-matrix.md''s Codex section (merge, don''t overwrite). Commit with MAT-T100.', '2026-11-06T16:55:33Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MAT-T101', 'Child of MAT-T93/MAT-T98. Today, after MAT-T94/95/96, a future change to shared/abilities/*.md or shared/hooks/*.py only reaches Codex/Kimi/agy/Claude if someone remembers to manually rerun render-abilities.ps1 and install-hooks.ps1 (mindattic-agent-standard/). That is the one piece still missing from the user''s explicit ask: ''going forward any enhancement to any CLI''s abilities are shared amongst all compatible CLIs'' -- automatically, not by hand.
 
@@ -52354,6 +52374,29 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TU-T5', '**S
 **Check.** Pixel Fold emulator, all five interfaces, folded and unfolded. Build, ktlint and detekt are clean.
 
 Legacy id TUK-T47; commit 6d60db5.', '2026-12-13T20:22:17Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TU-T6', '**Symptom.** In release 50 (run 49159573688), the tablet-api36 emulator went offline after 16 of 30 instrumented tests. The job still passed, and the fresh-emulator retry never ran.
+
+**Cause.** AGP 9''s test engine ends `connectedDevelopDebugAndroidTest` with BUILD SUCCESSFUL even when the device disappears mid-run. Its JUnit XML does say "Test run failed to complete. Expected 30 tests, received 16". Because Gradle exited 0, `emulator-run.sh` exited 0, so neither its own retry nor the workflow''s second attempt ran.
+
+**Fix.** `emulator-run.sh` treats an incomplete run as a failure. That covers the "failed to complete" result in the XML, or meta.json reporting failed. The in-script retry and the workflow''s second attempt then apply.
+
+**Test.** Dispatch the full emulator matrix; every device must report its full test count.', '2026-12-13T21:49:43Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TU-T8', 'Claude in Chrome found this mismatch while filling in the content rating. The launcher''s Play description says "Nothing is sent to the developer. The app only goes online for features you turn on". The launcher does make one automatic request on its own: SoundUpdateCheck, at most daily from the home screen and on every visit to settings, fetches the sound manifest from mindattic.com/gungreeneyes/trekui/sfx/. The privacy policy already describes that request; the description does not.
+
+**Fix.** Reword the launcher description to name the daily sound-update check (no identifier or account sent). Then regenerate STORE_LISTINGS.md and PLAY_CONSOLE_PROMPT.md.', '2026-12-13T22:11:27Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TU-T9', 'The owner moved the hosted files from mindattic.com/gungreeneyes/trekui/ to:
+
+- graphics: https://mindattic.com/trekui/gfx/
+- sounds: https://mindattic.com/trekui/sfx/
+
+The old sound address now returns 404, so release 50''s sound-update check fails silently and falls back to the built-in sounds. The hosted sfx/manifest.json still lists 76 file URLs under the old path.
+
+**Fix.**
+
+- CoreConfig.SFX_BASE_URL, publish-sfx.py''s upload folder, and the tests'' channel constants move to the new path.
+- The site''s default SITE_GFX_URL moves too, along with PRIVACY.md, README and SOUNDS.md.
+- Republish the sound manifest so its file URLs use the new path.
+- Ship v51.', '2026-12-13T22:13:57Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TUT-T111', 'StopReadingTimer adds wall-clock elapsed seconds on top of the per-second ticks already counted by OnReadingTimerElapsed (about 2x), and runs again when the timer is already stopped or never started (restored lesson: sectionStartTime is default), so sections get marked read too early.', '2026-11-26T18:16:47Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TUT-T112', 'AskAboutTerm and SendFromJs have no isSending guard; a second send replaces cts and the first send''s finally disposes it and clears isSending while the second is still running.', '2026-11-26T18:16:47Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TUT-T132', 'symptom: Denied authoring actions (toggle resource in course, rebuild, merge, regenerate, delete) and other statusMessage notices set from the Library tab are never shown; the status block lives inside the Add tab.

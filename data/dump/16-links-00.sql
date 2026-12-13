@@ -17511,6 +17511,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T300', 'M.SCHD-T2
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T300', 'M.SCHD-T299', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T301', 'M.SCHD-T149', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T302', 'M.SCHD-T149', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T303', 'M.SCHD-T149', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T4', 'M.SCHD-T2', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T42', 'M.SCHD-T108', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.SCHD-T45', 'M.SCHD-T83', 'part-of', NULL);
@@ -19244,6 +19245,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T28', 'MAD-T30', 'pa
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T3', 'MAD-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T30', 'MAD-T29', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T31', 'MAD-T30', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T32', 'MAD-T30', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T4', 'MAD-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T5', 'MAD-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAD-T6', 'MAD-T2', 'part-of', NULL);
@@ -22932,6 +22934,12 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-US-F2', 'TT-EPIC-F', 
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T2', 'TU-T4', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T4', 'TU-T3', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T5', 'TU-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T6', 'TU-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T7', 'TU-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T7', 'TU-T5', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T7', 'TU-T6', 'requires', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T8', 'TU-T2', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T9', 'TU-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T116', 'TUT-T18', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T117', 'TUT-T18', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T118', 'TUT-T18', 'part-of', NULL);

@@ -8420,6 +8420,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T299', 'Elec
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T300', 'Switch the default', '2026-12-08T01:42:38Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T301', 'Scheduler DB on mindattic-01', '2026-12-08T02:44:23Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T302', 'KnowYourMech hotlink job', '2026-12-10T23:12:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T303', 'TrekUI nightly issues job', '2026-12-13T21:52:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T33', 'GridGame nightly job', '2026-11-17T05:50:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T36', 'Azure backup jobs', '2026-11-18T06:37:38Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T37', 'Retire Azure.NightlySync', '2026-11-18T09:00:22Z');
@@ -9244,6 +9245,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T29', 'Intake',
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T3', 'Aggregation', '2026-11-30T19:04:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T30', 'Intake', '2026-12-03T16:38:27Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T31', 'Docs mirror old path', '2026-12-04T23:56:09Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T32', 'Play Store release guide', '2026-12-13T21:50:56Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T4', 'One front page per repo', '2026-11-30T19:04:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T5', 'Docs copied with links and images', '2026-11-30T19:04:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAD-T6', 'Nothing secret, nothing private', '2026-11-30T19:04:43Z');
@@ -11230,6 +11232,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T2', 'Play relea
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T3', 'Intake', '2026-12-13T20:21:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T4', 'Intake', '2026-12-13T20:21:34Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T5', 'Foldable header fit', '2026-12-13T20:22:17Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T6', 'Incomplete emulator runs pass', '2026-12-13T21:49:43Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T7', 'Play release under MindAttic works as one', '2026-12-13T22:08:16Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T8', 'Launcher description network claim', '2026-12-13T22:11:27Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T9', 'Hosted gfx and sfx move', '2026-12-13T22:13:57Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TUT-T116', 'Course key newline', '2026-11-26T20:09:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TUT-T117', 'Atomic chunk store write', '2026-11-26T20:09:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TUT-T121', 'Queue retry wait holds slot', '2026-11-26T20:21:49Z');
