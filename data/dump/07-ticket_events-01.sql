@@ -113051,3 +113051,4 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382744, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382745, 'TU-T9', '2026-12-13T22:37:34Z', 'ref', '—', '17a7661, v51; release 49171505531 green, 11 devices 30/30; sfx manifest + 38 files and gfx index 200 at mindattic.com/trekui/');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382746, 'TU-T9', '2026-12-13T22:37:34Z', 'closedBy', NULL, 'owner');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382747, 'M.TIX-T1037', '2026-12-13T22:51:58Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382748, 'M.TIX-T1038', '2026-12-13T23:02:12Z', 'created', NULL, 'closed');
