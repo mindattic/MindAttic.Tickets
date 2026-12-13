@@ -111148,3 +111148,4 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (380841, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (380842, 'M.TIX-T1013', '2026-12-13T12:50:00Z', 'created', NULL, 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (380843, 'M.TIX-T1014', '2026-12-13T13:00:07Z', 'created', NULL, 'closed');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (380844, 'M.TIX-T1015', '2026-12-13T13:10:10Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (380845, 'M.TIX-T1016', '2026-12-13T13:20:20Z', 'created', NULL, 'closed');
