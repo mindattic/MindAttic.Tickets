@@ -16739,6 +16739,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4815', 'M.ORCH-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4816', 'M.ORCH-T2534', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4817', 'M.ORCH-T2534', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4818', 'M.ORCH-T2534', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4818', 'M.ORCH-T4909', 'requires', 'blocked by hand');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4819', 'M.ORCH-T2534', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4820', 'M.ORCH-T2534', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4822', 'M.ORCH-T2534', 'part-of', NULL);

@@ -10773,6 +10773,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4815', 'nee
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4816', 'needs-parent', '2026-12-11T09:10:24Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4817', 'needs-parent', '2026-12-11T09:25:39Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4818', 'needs-parent', '2026-12-11T09:34:34Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4818', 'paused-platform', '2026-12-13T05:05:22Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4818', 'waiting-on-owner', '2026-12-11T15:47:38Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4819', 'needs-parent', '2026-12-11T09:36:03Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4820', 'needs-parent', '2026-12-11T09:37:29Z');
