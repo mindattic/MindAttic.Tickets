@@ -113047,3 +113047,6 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382740, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382741, 'TU-T2', '2026-12-13T22:14:01Z', 'link', NULL, 'TU-T9 part-of');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382742, 'TU-T9', '2026-12-13T22:14:03Z', 'approval', 'proposed', 'approved');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382743, 'M.TIX-T1036', '2026-12-13T22:31:39Z', 'created', NULL, 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382744, 'TU-T9', '2026-12-13T22:37:34Z', 'status', 'open', 'closed');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382745, 'TU-T9', '2026-12-13T22:37:34Z', 'ref', '—', '17a7661, v51; release 49171505531 green, 11 devices 30/30; sfx manifest + 38 files and gfx index 200 at mindattic.com/trekui/');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382746, 'TU-T9', '2026-12-13T22:37:34Z', 'closedBy', NULL, 'owner');
