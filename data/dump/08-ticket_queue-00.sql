@@ -147,6 +147,7 @@ INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALU
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T7', 'approved', 900, '2026-11-27T10:42:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T71', 'approved', 0, '2026-12-13T00:26:50Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T72', 'approved', 0, '2026-12-13T00:41:05Z', NULL);
+INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T73', 'approved', 0, '2026-12-13T04:34:58Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T8', 'approved', 800, '2026-11-27T10:42:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUTO-T9', 'approved', 990, '2026-11-27T10:42:06Z', NULL);
 INSERT INTO ticket_queue (ticket_id, approval, priority, updated, estimate) VALUES ('AUT-T102', 'approved', 1000, '2026-12-08T00:55:27Z', NULL);

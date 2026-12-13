@@ -281,6 +281,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T71', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T71', 'needs-parent', '2026-12-13T00:26:49Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T72', 'level:task', '2026-12-13T00:40:56Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T72', 'needs-parent', '2026-12-13T00:41:03Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T73', 'level:task', '2026-12-13T04:34:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T73', 'needs-parent', '2026-12-13T04:34:55Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T8', 'epic', '2026-11-27T10:40:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T8', 'level:epic', '2026-11-27T10:40:06Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('AUTO-T9', 'level:feature', '2026-11-27T10:40:10Z');
@@ -10850,6 +10852,8 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4913', 'lev
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4914', 'level:task', '2026-12-13T03:18:19Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4915', 'level:task', '2026-12-13T03:35:11Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4916', 'level:task', '2026-12-13T04:09:27Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4917', 'level:task', '2026-12-13T04:26:06Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T4918', 'level:task', '2026-12-13T04:46:53Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T534', 'level:story', '2026-11-22T06:14:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T559', 'level:story', '2026-11-30T06:51:04Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.ORCH-T572', 'level:story', '2026-11-30T06:51:31Z');

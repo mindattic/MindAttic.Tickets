@@ -373,6 +373,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T7', 'MS-89', 'part
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T70', 'AUTO-T57', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T71', 'AUTO-T70', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T72', 'AUTO-T70', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T73', 'AUTO-T70', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T8', 'MS-89', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AUTO-T9', 'AUTO-T7', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('AWN-T12', 'AWN2-T10', 'duplicates', NULL);
@@ -16854,6 +16855,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4913', 'M.ORCH-T
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4914', 'M.ORCH-T4910', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4915', 'M.ORCH-T4910', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4916', 'M.ORCH-T4910', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4917', 'M.ORCH-T4910', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T4918', 'M.ORCH-T4910', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T492', 'M.ORCH-T490', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T493', 'M.ORCH-T492', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.ORCH-T494', 'M.ORCH-T490', 'requires', NULL);
