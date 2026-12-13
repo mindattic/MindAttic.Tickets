@@ -113046,3 +113046,4 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382739, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382740, 'TU-T9', '2026-12-13T22:14:00Z', 'link', NULL, 'part-of TU-T2');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382741, 'TU-T2', '2026-12-13T22:14:01Z', 'link', NULL, 'TU-T9 part-of');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382742, 'TU-T9', '2026-12-13T22:14:03Z', 'approval', 'proposed', 'approved');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (382743, 'M.TIX-T1036', '2026-12-13T22:31:39Z', 'created', NULL, 'closed');
