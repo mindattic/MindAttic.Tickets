@@ -5276,6 +5276,28 @@ INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('Prose.Wiki.GLMZ', 1
 
 | ID | Date | Type | Status | Summary | Ref |
 |---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('QuickRead', 0, 'raw', NULL, '---
+codex: 1
+project: QuickRead
+code: QR
+layer: stories
+status: living
+updated: 2026-12-13
+---
+
+# QuickRead — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('QuickRead', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('REA.Bloodlines', 0, 'raw', NULL, '---
 codex: 1
 project: REA.Bloodlines
@@ -5298,6 +5320,28 @@ INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('REA.Bloodlines', 1,
 
 | ID | Date | Type | Status | Summary | Ref |
 |---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('RapidRead', 0, 'raw', NULL, '---
+codex: 1
+project: RapidRead
+code: RR
+layer: stories
+status: living
+updated: 2026-12-13
+---
+
+# RapidRead — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('RapidRead', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('RusNet', 0, 'raw', NULL, '---
 codex: 1
 project: RusNet
@@ -5314,6 +5358,28 @@ updated: 2026-10-25
 _Nothing recorded yet._
 ');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('RusNet', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('RusNet.Flow', 0, 'raw', NULL, '---
+codex: 1
+project: RusNet.Flow
+code: RNF
+layer: stories
+status: living
+updated: 2026-12-13
+---
+
+# RusNet.Flow — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('RusNet.Flow', 1, 'tickets', NULL, '## Tickets
 > Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
 > delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
 > a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
@@ -5653,6 +5719,28 @@ updated: 2026-10-12
 _Nothing recorded yet._
 ');
 INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('TownWalker', 1, 'tickets', NULL, '## Tickets
+> Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
+> delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
+> a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.
+
+| ID | Date | Type | Status | Summary | Ref |
+|---|---|---|---|---|---|');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('TrekUI', 0, 'raw', NULL, '---
+codex: 1
+project: TrekUI
+code: TU
+layer: stories
+status: living
+updated: 2026-12-13
+---
+
+# TrekUI — User Stories
+> ✅ done (shipped & tested) · 🟡 partial · ⬜ planned. Every ✅ cites the test.
+
+## Priority backlog
+_Nothing recorded yet._
+');
+INSERT INTO blocks (repo, ordinal, kind, ref, text) VALUES ('TrekUI', 1, 'tickets', NULL, '## Tickets
 > Permanent log of every change and fix — this repo''s ticket system. Rows are append-only: never
 > delete or reword one; only move its Status (open → closed / wont-do) and fill in Ref. Status is
 > a word, not a glyph, so tickets don''t count toward the story index. Keep this section last.

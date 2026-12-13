@@ -594,18 +594,36 @@ code: GW
 layer: stories
 status: living
 updated: 2026-11-19', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('QuickRead', 'QR', 'QuickRead', 'QuickRead — User Stories', '2026-12-13', 'codex: 1
+project: QuickRead
+code: QR
+layer: stories
+status: living
+updated: 2026-12-13', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('REA.Bloodlines', 'RB', 'REA.Bloodlines', 'REA.Bloodlines — User Stories', '2026-10-21', 'codex: 1
 project: REA.Bloodlines
 code: RB
 layer: stories
 status: living
 updated: 2026-10-21', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('RapidRead', 'RR', 'RapidRead', 'RapidRead — User Stories', '2026-12-13', 'codex: 1
+project: RapidRead
+code: RR
+layer: stories
+status: living
+updated: 2026-12-13', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('RusNet', 'RN', 'RusNet', 'RusNet — User Stories', '2026-10-25', 'codex: 1
 project: RusNet
 code: RN
 layer: stories
 status: living
 updated: 2026-10-25', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('RusNet.Flow', 'RNF', 'RusNet.Flow', 'RusNet.Flow — User Stories', '2026-12-13', 'codex: 1
+project: RusNet.Flow
+code: RNF
+layer: stories
+status: living
+updated: 2026-12-13', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('SendToYouTube', 'STYT', 'SendToYouTube', 'SendToYouTube — User Stories', '2026-11-30', 'codex: 1
 project: SendToYouTube
 code: STYT
@@ -660,6 +678,12 @@ code: GGC
 layer: stories
 status: living
 updated: 2026-10-12', 0, 0, 1);
+INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('TrekUI', 'TU', 'TrekUI', 'TrekUI — User Stories', '2026-12-13', 'codex: 1
+project: TrekUI
+code: TU
+layer: stories
+status: living
+updated: 2026-12-13', 0, 0, 1);
 INSERT INTO repos (name, code, project, title, updated, front_matter, bom, crlf, trailing_newline) VALUES ('Tutor', 'TUT', 'Tutor', 'Tutor — User Stories', '2026-10-03', 'codex: 1
 project: Tutor
 code: TUT
