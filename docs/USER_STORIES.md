@@ -1123,3 +1123,4 @@ updated: 2026-10-12
 | M.TIX-T991 | 2026-12-11 | fix | closed | Adding a brand-new repo (repos rollout / AddRepo) needs no schema rights: it has nothing to delete or replace, so it no longer drops the guard triggers, and a mesh node's data-only login can add it | staged |
 | M.TIX-T992 | 2026-12-11 | fix | closed | ticket close --ref staged leaves USER_STORIES.md dirty after the commit: the staged file shows the old ref while the database holds 'staged', so the next render shows a change; the staged view and the post-commit view must match | staged |
 | M.TIX-T993 | 2026-12-13 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
+| M.TIX-T994 | 2026-12-13 | chore | closed | Sync the ticket database for changes that touched no ticket (story, epic or backlog edits) | — |
