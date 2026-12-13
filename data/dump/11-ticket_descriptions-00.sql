@@ -52327,6 +52327,33 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TT-T99', 'As
 
 
 Evidence: TT-US-A5, verified by round loop is UI logic in `Chat.razor`; covered only by Cypress `chat.cy.js`, not the unit run — see backlog.', '2026-11-30T12:45:33Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TU-T2', 'Finish moving TrekUI to MindAttic (github.com/mindattic/TrekUI, com.mindattic.trekui.* app IDs, GunGreenEyes credited as creator) and make all four apps (Launcher, Messages, Keyboard, Lock Screen) ready to publish on Google Play:
+
+- signed release from CI with the full test battery (unit tests, Robolectric, 11-configuration emulator matrix);
+- dist/<version>/ bundles;
+- store text and PNG graphics for phone, 7-inch, 10-inch and foldable (docs/STORE_LISTINGS.md);
+- the Claude in Chrome Play Console prompt, including Testers Community and the $0 sale (docs/PLAY_CONSOLE_PROMPT.md);
+- the general Play Store release guide.
+
+History before this database: docs/TICKET_HISTORY.md (TUK-T1 to TUK-T47; TUK-T45 is this work, TUK-T46 the CI 429 fix).', '2026-12-13T20:21:25Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TU-T5', '**Symptom.** On a Pixel Fold''s unfolded inner screen in landscape (a narrow two-pane header):
+
+- The header title broke mid-word (TACTIC/AL, NODE C/LUSTER 01, CONS/OLE).
+- PM stacked as P over M.
+- Classic Console''s clock ran over its lamp banks.
+- Imperial, Collective and console tile captions were cut (NAVIGATI...).
+
+**Fix.**
+
+- ConsoleFrame.fitTitle shrinks the one-line title to the room left of the bar, down to 35%.
+- PM is single-line.
+- fitClock leaves the lamp banks clear (EraDraw.LAMP_BANK_SHARE).
+- The ship and info lines use Ui.fitText with a 35% floor.
+- Non-Command tile captions get fitText like Command''s.
+
+**Check.** Pixel Fold emulator, all five interfaces, folded and unfolded. Build, ktlint and detekt are clean.
+
+Legacy id TUK-T47; commit 6d60db5.', '2026-12-13T20:22:17Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TUT-T111', 'StopReadingTimer adds wall-clock elapsed seconds on top of the per-second ticks already counted by OnReadingTimerElapsed (about 2x), and runs again when the timer is already stopped or never started (restored lesson: sectionStartTime is default), so sections get marked read too early.', '2026-11-26T18:16:47Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TUT-T112', 'AskAboutTerm and SendFromJs have no isSending guard; a second send replaces cts and the first send''s finally disposes it and clears isSending while the second is still running.', '2026-11-26T18:16:47Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('TUT-T132', 'symptom: Denied authoring actions (toggle resource in course, rebuild, merge, regenerate, delete) and other statusMessage notices set from the Library tab are never shown; the status block lives inside the Add tab.

@@ -22929,6 +22929,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-US-E2', 'TT-EPIC-E', 
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-US-E3', 'TT-EPIC-E', 'part-of', 'migrated: story under its epic');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-US-F1', 'TT-EPIC-F', 'part-of', 'migrated: story under its epic');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TT-US-F2', 'TT-EPIC-F', 'part-of', 'migrated: story under its epic');
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T2', 'TU-T4', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T4', 'TU-T3', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('TU-T5', 'TU-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T116', 'TUT-T18', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T117', 'TUT-T18', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('TUT-T118', 'TUT-T18', 'part-of', NULL);

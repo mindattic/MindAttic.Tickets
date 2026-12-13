@@ -11226,6 +11226,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TT-T96', 'Clean tra
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TT-T97', 'Bounded context window', '2026-11-30T12:45:30Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TT-T98', 'Redacted call diagnostics', '2026-11-30T12:45:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TT-T99', 'Round-by-round debate loop', '2026-11-30T12:45:33Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T2', 'Play release under MindAttic', '2026-12-13T20:21:25Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T3', 'Intake', '2026-12-13T20:21:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T4', 'Intake', '2026-12-13T20:21:34Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TU-T5', 'Foldable header fit', '2026-12-13T20:22:17Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TUT-T116', 'Course key newline', '2026-11-26T20:09:28Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TUT-T117', 'Atomic chunk store write', '2026-11-26T20:09:32Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('TUT-T121', 'Queue retry wait holds slot', '2026-11-26T20:21:49Z');
