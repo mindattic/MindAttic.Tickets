@@ -3205,6 +3205,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3009', 'Glossar
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3010', 'Bosses and animals lack attack types', '2026-12-14T12:08:13Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3011', 'Two Bring quests unreachable', '2026-12-14T12:12:15Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3012', 'Two Defeat quests short of foes', '2026-12-14T12:14:48Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3013', 'Mid-game difficulty slump', '2026-12-14T12:22:11Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3014', 'Shop tiers open in the wrong order', '2026-12-14T12:28:27Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3015', 'Materials sold before they drop', '2026-12-14T12:32:37Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T3016', 'Armor sets open regions late', '2026-12-14T12:35:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T318', 'Speed sets re-entry', '2026-11-07T04:31:39Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T319', 'Recovery tray UI', '2026-11-07T04:31:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('GG-T320', 'Bot and recover content', '2026-11-07T04:31:42Z');
@@ -5842,6 +5846,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T259', 'Logi
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T260', 'CLIs start through engine', '2026-12-14T09:28:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T261', 'Billing and restart via engine', '2026-12-14T10:03:17Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T262', 'Roster from the engine', '2026-12-14T10:03:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T263', 'Open in UI or raw CLI', '2026-12-14T15:26:27Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T100', 'Electron app section in SPEC', '2026-12-08T01:31:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T101', 'Electron app scaffold', '2026-12-08T01:33:31Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T102', 'The Electron app starts and connects', '2026-12-08T01:34:11Z');

@@ -4310,6 +4310,14 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3011', 'level:t
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3011', 'needs-parent', '2026-12-14T12:12:29Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3012', 'level:task', '2026-12-14T12:14:51Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3012', 'needs-parent', '2026-12-14T12:15:07Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3013', 'level:task', '2026-12-14T12:22:13Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3013', 'needs-parent', '2026-12-14T12:22:21Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3014', 'level:task', '2026-12-14T12:28:32Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3014', 'needs-parent', '2026-12-14T12:28:37Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3015', 'level:task', '2026-12-14T12:32:39Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3015', 'needs-parent', '2026-12-14T12:32:46Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3016', 'level:task', '2026-12-14T12:35:30Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T3016', 'needs-parent', '2026-12-14T12:35:35Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T341', 'level:story', '2026-11-22T05:57:08Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T383', 'level:task', '2026-11-22T05:36:17Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('GG-T384', 'level:story', '2026-11-22T05:58:08Z');
@@ -7576,6 +7584,7 @@ INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T261', 'leve
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T261', 'source:auto', '2026-12-14T10:03:23Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T262', 'level:task', '2026-12-14T10:03:47Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T262', 'source:auto', '2026-12-14T10:03:50Z');
+INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T263', 'needs-parent', '2026-12-14T15:26:31Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T44', 'level:story', '2026-11-30T08:09:14Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T70', 'level:task', '2026-11-22T05:42:59Z');
 INSERT INTO ticket_labels (ticket_id, label, added) VALUES ('M.LNCH-T74', 'level:story', '2026-11-30T08:08:50Z');
