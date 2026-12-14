@@ -177,14 +177,16 @@ public sealed record MeshFence(string Server, string Database, string Machine)
 
     /// <summary>Why this caller may not close <paramref name="ticket"/> held as (<paramref name="holder"/>,
     /// <paramref name="cli"/>, <paramref name="session"/>), or null when it may. <paramref name="callerCli"/> is asked only when
-    /// the claim is this machine's and names a CLI.</summary>
-    public string? Refusal(string ticket, string? holder, int? cli, string? session, Func<int?> callerCli)
+    /// the claim is this machine's and names a CLI. A claim here whose CLI is gone (a crash, a kill) is orphaned and refuses
+    /// nothing, as the Orchestrator's MeshClaims.CloseRefusal does (M.ORCH-T2904, M.TIX-T812): otherwise the tickets a dead CLI
+    /// claimed could never be closed. <paramref name="isCliAlive"/> decides that, <see cref="IsCliAlive"/> by default.</summary>
+    public string? Refusal(string ticket, string? holder, int? cli, string? session, Func<int?> callerCli, Func<int, bool>? isCliAlive = null)
     {
         if (holder is null) return null;
         var who = cli is { } c ? $" (CLI {c})" : "";
         if (!string.Equals(holder, Machine, StringComparison.OrdinalIgnoreCase))
             return $"{ticket} is claimed on {holder}{who} in the mesh; only the machine holding the claim closes it (M.ORCH-T2584).";
-        if (cli is { } held && callerCli() is { } mine && mine != held)
+        if (cli is { } held && callerCli() is { } mine && mine != held && (isCliAlive ?? IsCliAlive)(held))
             return $"{ticket} is claimed by another CLI on this machine{who}" + (session is { Length: > 0 } ? $", session {session}" : "") +
                    "; only that CLI closes it (M.ORCH-T2584).";
         return null;
@@ -204,6 +206,19 @@ public sealed record MeshFence(string Server, string Database, string Machine)
             if (processes.TryGetValue(pid, out var up) && up.Exe.StartsWith("claude.exe", StringComparison.OrdinalIgnoreCase)) return pid;
         }
         return null;
+    }
+
+    /// <summary>The process names the CLIs go by, as the Orchestrator's ContextCycler.IsCliName lists them (Gemini's runs as node).</summary>
+    private static readonly HashSet<string> CliNames =
+        new(["claude", "codex", "kimi", "gemini", "node", "agy", "antigravity"], StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Whether <paramref name="pid"/> still runs as a CLI on this machine: running, and under a CLI's process name, so a
+    /// pid a dead CLI left and a system process (svchost) reused counts as gone. Off Windows nothing can be told, so it's alive.</summary>
+    public static bool IsCliAlive(int pid)
+    {
+        if (pid <= 0) return false;
+        if (!OperatingSystem.IsWindows()) return true;
+        return Processes().TryGetValue(pid, out var p) && CliNames.Contains(Path.GetFileNameWithoutExtension(p.Exe));
     }
 
     private static Dictionary<int, (int Parent, string Exe)> Processes()
