@@ -7,17 +7,22 @@
 MindAttic.Tickets is the workspace's ticket engine and repo job runner: a .NET library plus a
 `tickets` CLI that keeps every repo's milestones and permanent ticket log — each ticket placed in
 a tree by level (`epic` → `feature` → `story` → `task`) and `part-of` links — in one database: a
-local SQL Server instance when configured (`tickets db server migrate`, M.TIX-T131), with
-`data/Tickets.db` kept a complete, git-committed copy; SQLite alone (`data/Tickets.db` is then the
-store) otherwise. It also runs workspace-wide jobs (status, prune, rollout) safely across every
+SQL Server database, `MindAttic.Tickets` on mindattic-01, the store of record (`tickets db server
+migrate`, M.TIX-T131), with `data/Tickets.db` kept a complete local SQLite mirror that is never
+committed (M.TIX-T1044); SQLite alone (`data/Tickets.db` is then the store) on a machine with no
+server configured. It also runs workspace-wide jobs (status, prune, rollout) safely across every
 repo under `D:\Projects\MindAttic`.
 
 ## What it is NOT (#M.TIX-§3)
-- NOT a hosted tracker. The store of record is either `data/Tickets.db` (SQLite, the default) or a
-  local SQL Server database beside it (`tickets db server migrate`, M.TIX-T131); either way
-  `data/Tickets.db` is committed to this repo with a readable dump (`data/dump/*.sql`, one or more files per table, each under 40 MB: M.TIX-T1041), and on SQL
-  Server it's kept a complete copy, brought up to date after every write, so there's never a copy
-  that needs reconciling by hand.
+- NOT a hosted tracker. The store of record is the SQL Server database `MindAttic.Tickets` on
+  mindattic-01 (the workspace's own server, `%APPDATA%\MindAttic\MindAttic.Tickets\database.json`;
+  `tickets db server migrate`, M.TIX-T131), or `data/Tickets.db` (SQLite) alone on a machine with no
+  server configured. On SQL Server, `data/Tickets.db` is kept a complete local mirror, brought up to
+  date after every write, so there's never a copy that needs reconciling by hand.
+- NOT a database in git. The repo holds no copy of the data (M.TIX-T1044): `data/Tickets.db` and the
+  retired dump (`data/dump/`, `data/Tickets.sql`) are ignored, and `tickets db sync` commits nothing.
+  Backups are MindAttic.Scheduler's: the server is backed up to `R:\Backups\Databases\` and
+  restored from a `.bak` (see LAW-1).
 - NOT an agent and NOT an LLM client. No code path calls an LLM SDK or API.
 - NOT the Launcher. MindAttic.Launcher launches agent tabs and orchestrates; it calls this library
   as one front door ([HOUSE-LAW-6](../../MindAttic.HouseRules.md#HOUSE-LAW-6)). This repo owns
@@ -44,6 +49,13 @@ markdown was the store before). The database is `data/Tickets.db` (SQLite) by de
 SQL Server database once migrated (`tickets db server migrate`; amended 2026-10-22 by M.TIX-T131),
 with `data/Tickets.db` then kept a complete copy, brought up to date after every write. A
 repo's `docs/USER_STORIES.md` is a generated, read-only view (`tickets db render`); `db check` flags a hand edit.
+Amended 2026-12-14 by M.TIX-T1044: the store of record is the SQL Server on mindattic-01, the repo
+holds no copy (`data/Tickets.db` is a local, git-ignored mirror; the dump is retired), and the server
+is backed up by MindAttic.Scheduler to `R:\Backups\Databases\`. To restore: put the latest
+`MindAttic.Tickets` `.bak` back on the server (`RESTORE DATABASE [MindAttic.Tickets] FROM DISK = '<file>.bak'
+WITH REPLACE`, as the server's owner), then run `tickets db reconcile` on each machine to rebuild its
+mirror and check it against the server. With no usable `.bak`, a machine's mirror is a complete copy:
+`tickets db server migrate --replace` copies it back into the server.
 
 ### {#M.TIX-LAW-2} Ticket rows are append-only.
 A row is never deleted or reworded. The database enforces it with triggers: a ticket can't be deleted, and only
