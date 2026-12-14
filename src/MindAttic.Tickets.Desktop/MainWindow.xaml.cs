@@ -109,13 +109,23 @@ public partial class MainWindow : Window
         Closed += (_, _) => watch?.Dispose();
     }
 
-    /// <summary>Stopgap for <see cref="Dialogs.Ask"/>'s choice/text-field path (M.TIX-T178, M.TIX-T730): until the
-    /// MaModal-hosted PromptModal this method's name promises is built, PromptWindow still owns the dialog; its own
-    /// ShowDialog pump already keeps the call synchronous, so this only has to forward to it.</summary>
+    private PromptModal? promptModal;
+
+    /// <summary><see cref="Dialogs.Ask"/>'s choice/text-field path (M.TIX-T178): a <see cref="PromptModal"/>, an MaModal
+    /// laid last over the root Grid's every row and column (made the first time it's needed), and answered before this
+    /// returns: its own nested dispatcher frame keeps the call synchronous, as <see cref="Window.ShowDialog"/> did.</summary>
     public PromptAnswer? AskPrompt(Prompt prompt)
     {
-        var w = new PromptWindow(prompt) { Owner = this };
-        return w.ShowDialog() == true ? w.Result : null;
+        if (promptModal is null)
+        {
+            var root = (Grid)Content;
+            promptModal = new PromptModal();
+            Grid.SetRowSpan(promptModal, Math.Max(1, root.RowDefinitions.Count));
+            Grid.SetColumnSpan(promptModal, Math.Max(1, root.ColumnDefinitions.Count));
+            Panel.SetZIndex(promptModal, int.MaxValue);
+            root.Children.Add(promptModal);
+        }
+        return promptModal.Ask(prompt);
     }
 
     /// <summary>

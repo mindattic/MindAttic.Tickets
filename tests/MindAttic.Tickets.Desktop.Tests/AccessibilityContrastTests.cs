@@ -14,7 +14,7 @@ namespace MindAttic.Tickets.Desktop.Tests;
 /// </summary>
 public sealed class AccessibilityContrastTests
 {
-    // The text a view ever lays over a ground (MainWindow.xaml, NewTicketWindow.xaml, PromptWindow.xaml,
+    // The text a view ever lays over a ground (MainWindow.xaml, NewTicketWindow.xaml, PromptModal.xaml,
     // Theme/Styles.xaml): needs 4.5:1 (1.4.3).
     private static readonly string[] TextTokens =
         ["MaText", "MaMuted", "MaRec", "StateApproved", "StateProposed", "StateRejected", "StateOpen", "StateClosed", "StateWontDo"];

@@ -10,14 +10,14 @@ public sealed class Dialogs(Window owner) : IDialogs
     public PromptAnswer? Ask(Prompt prompt)
     {
         // A prompt with no text field and no choice is a plain confirm/alert: MaMessageBox.Show
-        // (3.3.1) stands in for the ad-hoc PromptWindow, which otherwise only has those to offer.
+        // (3.3.1) covers it; PromptModal is only for a question with something to answer.
         if (prompt.TextLabel is null && prompt.Choices is not { Count: > 0 })
         {
             var result = MaMessageBox.Show(owner, prompt.Message, prompt.Title, MessageBoxButton.OKCancel);
             return result == MessageBoxResult.OK ? new PromptAnswer(null, "") : null;
         }
         // A choice or a text field (M.TIX-T178): the main window owns PromptModal, an MaModal hosted in its own root
-        // Grid, and AskPrompt pumps a nested dispatcher frame to keep this call synchronous, as every caller expects.
+        // Grid, and its Ask pumps a nested dispatcher frame to keep this call synchronous, as every caller expects.
         return ((MainWindow)owner).AskPrompt(prompt);
     }
 
