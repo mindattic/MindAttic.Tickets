@@ -691,7 +691,7 @@ public sealed class TicketStore(string root)
         return filed;
     }
 
-    /// <summary>Runs <c>tickets db sync</c> (render, dump, commit and push the database); returns its exit code and output.</summary>
+    /// <summary>Runs <c>tickets db sync</c> (re-render the views and refresh the local mirror from the server; it commits nothing, M.TIX-T1044); returns its exit code and output.</summary>
     public Task<(int Code, string Output)> SyncAsync() => Sync(this);
 
     /// <summary>What <see cref="SyncAsync"/> runs: the <c>tickets</c> CLI; tests replace it.</summary>

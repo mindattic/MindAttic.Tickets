@@ -612,7 +612,7 @@ public sealed class TicketCliTests
     }
 
     [Test]
-    public void Sync_commits_only_the_database_files_and_a_second_run_is_a_no_op()
+    public void Sync_refreshes_the_views_and_commits_nothing()
     {
         MakeRepo("A", "AA", "| AA-T1 | 2026-10-01 | fix | open | one | — |\n");
         var mw = Path.Combine(root, "MindAttic.Tickets");
@@ -625,105 +625,19 @@ public sealed class TicketCliTests
         Git(mw, "commit", "-qm", "init");
 
         Run("db", "migrate", "--cutover");
-        File.WriteAllText(Path.Combine(mw, "scratch.txt"), "untracked work");
+        var storiesPath = Path.Combine(root, "A", "docs", "USER_STORIES.md");
+        File.Delete(storiesPath);
 
-        var sync = Run("db", "sync", "--no-push");
+        // The store of record is the server and the repo holds no copy (M.TIX-T1044): a sync renders and mirrors, never commits.
+        var sync = Run("db", "sync", "--no-push", "--ticket", "AA-T1");
         Assert.That(sync.Code, Is.Zero, sync.Out);
-        Assert.That(sync.Out, Does.Contain("Committed the ticket database: Sync the ticket database (AA-T1)"));
-        Assert.That(Tickets.Git.Run(mw, "log", "-1", "--pretty=%s").Output.Trim(), Is.EqualTo("Sync the ticket database (AA-T1)"), "the subject names the ticket the commit carries");
-        Assert.That(Directory.GetFiles(Path.Combine(mw, "data", "dump"), "*.sql"), Is.Not.Empty, "the dump is written as files under data/dump (M.TIX-T1041)");
-        Assert.That(File.Exists(Path.Combine(mw, "data", "Tickets.sql")), Is.False, "the retired single-file dump is never written");
+        Assert.That(sync.Out, Does.Contain("nothing to commit"));
+        Assert.That(File.Exists(storiesPath), "the view is rendered");
+        Assert.That(Tickets.Git.Run(mw, "log", "-1", "--pretty=%s").Output.Trim(), Is.EqualTo("init"), "no commit is made");
+        Assert.That(Tickets.Git.Run(mw, "diff", "--cached", "--quiet").Ok, "nothing is staged");
+        Assert.That(Directory.Exists(Path.Combine(mw, "data", "dump")) || File.Exists(Path.Combine(mw, "data", "Tickets.sql")), Is.False, "no dump is written");
 
-        var log = Tickets.Git.Run(mw, "log", "-1", "--name-only", "--pretty=format:").Output;
-        Assert.That(log, Does.Contain("data/Tickets.db").And.Contain("data/dump/").And.Not.Contain("scratch.txt"));
-
-        Assert.That(Run("db", "sync", "--no-push").Out, Does.Contain("No changes to the ticket database since the last sync."));
-    }
-
-    [Test]
-    public void Sync_fails_instead_of_reporting_no_changes_when_git_add_cant_stage()
-    {
-        MakeRepo("A", "AA", "| AA-T1 | 2026-10-01 | fix | open | one | — |\n");
-        var mw = MakeRepo("MindAttic.Tickets", "MW");
-        Git(mw, "config", "user.email", "t@t");
-        Git(mw, "config", "user.name", "t");
-        Run("db", "migrate", "--cutover");
-
-        // Another git (the daemon's sync, an agent's commit) holding the index lock makes 'git add' fail.
-        File.WriteAllText(Path.Combine(mw, ".git", "index.lock"), "");
-        var sync = Run("db", "sync", "--no-push");
-        Assert.That(sync.Code, Is.Not.Zero, sync.Out);
-        Assert.That(sync.Out, Does.Contain("git add failed").And.Not.Contain("No changes"));
-    }
-
-    [Test]
-    public void Sync_with_no_ticketed_change_opens_a_closed_chore_ticket_in_MindAttic_Tickets_to_carry_it()
-    {
-        MakeRepo("A", "AA", "| AA-T1 | 2026-10-01 | fix | open | one | — |\n");
-        var mw = MakeRepo("MindAttic.Tickets", "MW");
-        Git(mw, "config", "user.email", "t@t");
-        Git(mw, "config", "user.name", "t");
-
-        Run("db", "migrate", "--cutover");
-        Assert.That(Run("db", "sync", "--no-push").Out, Does.Contain("Sync the ticket database (AA-T1)"), "the baseline sync carries the only ticket so far");
-
-        // A saved filter alone touches no ticket row or history, so a plain sync has nothing to name itself after.
-        Assert.That(Run("filter", "save", "mine", "status:open").Code, Is.Zero);
-
-        var sync = Run("db", "sync", "--no-push");
-        Assert.That(sync.Code, Is.Zero, sync.Out);
-        Assert.That(sync.Out, Does.Contain("Committed the ticket database: Sync the ticket database (MW-T1)"));
-        Assert.That(Tickets.Git.Run(mw, "log", "-1", "--pretty=%s").Output.Trim(), Is.EqualTo("Sync the ticket database (MW-T1)"));
-
-        var show = Run("ticket", "show", "MW-T1");
-        Assert.That(show.Out, Does.Contain("chore").And.Contain("closed"), "the new ticket is already closed, not left open");
-
-        var log = Tickets.Git.Run(mw, "log", "-1", "--name-only", "--pretty=format:").Output;
-        Assert.That(log, Does.Contain("data/Tickets.db").And.Contain("data/dump/").And.Contain("docs/USER_STORIES.md"),
-            "MindAttic.Tickets's own re-rendered view rides along with the ticket that now appears in it");
-        Assert.That(File.ReadAllText(Path.Combine(mw, "docs", "USER_STORIES.md")), Does.Contain("MW-T1"));
-    }
-
-    [Test]
-    public void A_failed_commit_never_leaves_the_database_staged_for_the_next_commit_to_sweep_in()
-    {
-        MakeRepo("A", "AA", "| AA-T1 | 2026-10-01 | fix | open | one | — |\n");
-        var mw = Path.Combine(root, "MindAttic.Tickets");
-        Directory.CreateDirectory(mw);
-        Git(mw, "init", "-q", "-b", "main");
-        Git(mw, "config", "user.email", "t@t");
-        Git(mw, "config", "user.name", "t");
-        File.WriteAllText(Path.Combine(mw, "README.md"), "placeholder");
-        Git(mw, "add", "-A");
-        Git(mw, "commit", "-qm", "init");
-
-        Run("db", "migrate", "--cutover");
-        Assert.That(Run("db", "sync", "--no-push").Code, Is.Zero, "the database is tracked and committed before the failing hook is installed");
-
-        // Another agent's own ticket work dirties the shared database again. AA-T2 is seated under A's
-        // Intake (M.TIX-T539, since this call names no --parent), which prints a seating notice as a
-        // second output line.
-        Assert.That(Run("ticket", "new", "--repo", "A", "--type", "chore", "--summary", "two").Out.Split('\n')[0].Trim(), Is.EqualTo("AA-T2"));
-
-        var hooks = Path.Combine(mw, ".git", "hooks");
-        Directory.CreateDirectory(hooks);
-        File.WriteAllText(Path.Combine(hooks, "commit-msg"), "#!/bin/sh\nexit 1\n");
-
-        var failed = Run("db", "sync", "--ticket", "AA-T2", "--no-push");
-        Assert.That(failed.Code, Is.Not.Zero, failed.Out);
-
-        // The failed commit must not leave data/Tickets.db or data/dump staged: nothing in the
-        // index may differ from HEAD for them, so an unrelated commit made next in this repo can never
-        // sweep in the database's current (partly someone else's pending) content.
-        Assert.That(Tickets.Git.Run(mw, "diff", "--cached", "--quiet", "--", "data/Tickets.db", "data/dump").Ok,
-            "the index must be clean for the database files after a failed sync");
-
-        File.Delete(Path.Combine(hooks, "commit-msg"));
-        File.WriteAllText(Path.Combine(mw, "code.txt"), "unrelated ticket's own file");
-        Git(mw, "add", "--", "code.txt");
-        Git(mw, "commit", "-qm", "unrelated work (AA-T2)");
-        var carried = Tickets.Git.Run(mw, "log", "-1", "--name-only", "--pretty=format:").Output;
-        Assert.That(carried, Does.Contain("code.txt").And.Not.Contain("data/Tickets.db").And.Not.Contain("data/dump/"));
+        Assert.That(Run("db", "sync", "--ticket", "AA-T9").Code, Is.Not.Zero, "a ticket that doesn't exist is still refused");
     }
 
     [Test]

@@ -101,7 +101,7 @@ app.Configure(config =>
         d.AddCommand<DbExportCommand>("export").WithDescription("A repo's USER_STORIES.md, rebuilt from the database.");
         d.AddCommand<DbCheckCommand>("check").WithDescription("Bad IDs, types, dates, dangling links and prerequisite cycles.");
         d.AddCommand<DbRenderCommand>("render").WithDescription("Rewrite each repo's generated USER_STORIES.md view from the database.");
-        d.AddCommand<DbSyncCommand>("sync").WithDescription("Write the readable dump and commit (and push) the database.");
+        d.AddCommand<DbSyncCommand>("sync").WithDescription("Re-render every USER_STORIES.md view and refresh the local mirror from the server; commits nothing (M.TIX-T1044).");
         d.AddCommand<DbReconcileCommand>("reconcile").WithDescription("Rebuild the SQLite copy whole, check it against the server by row counts and checksums, then rebuild or reorganize fragmented indexes and update statistics (--dry-run reports only).");
         d.AddCommand<DbExportLegacyCommand>("export-legacy").WithDescription("Every repo's frozen stories, epics, backlog items, blocks and backlog links to data/legacy-planning.sql and a JSON copy, checked against the live tables' row counts.");
         d.AddCommand<DbSchemaCommand>("schema").IsHidden().WithDescription("setup-node.ps1's owner step (M.TIX-T739): --print writes the SQL Server schema's idempotent T-SQL; --check exits 2 when the schema is behind or this machine's login is db_owner, 3 when the database can't be reached.");

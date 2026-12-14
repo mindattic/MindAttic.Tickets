@@ -10,6 +10,8 @@ namespace MindAttic.Tickets.Data;
 /// CLI, session or login, the same lease, grace and generation rule), and releases it at that generation once the commit
 /// landed or failed. Every machine regenerates the files from the same shared SQL, so only the holder's commit is needed and
 /// peers never stage them: git never merges the binary.
+/// <para>Unused by <c>tickets db sync</c> since M.TIX-T1044 (the database is no longer committed); its connect timeout
+/// (<see cref="ConnectTimeoutSeconds"/>) is still the one every shared-server connect waits.</para>
 /// </summary>
 public sealed class MeshDumpLease(string connection, string machine, int leaseMinutes, int graceMinutes, int connectTimeoutSeconds)
 {

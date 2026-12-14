@@ -138,111 +138,32 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
     public sealed class Settings : WorkspaceSettings
     {
         [CommandOption("--no-push")]
+        [Description("Accepted for older callers and ignored: a sync no longer commits or pushes anything (M.TIX-T1044).")]
         public bool NoPush { get; init; }
 
         [CommandOption("--ticket <ID>")]
-        [Description("The ticket this sync commits for. Default: the tickets whose rows or history changed since the committed dump.")]
+        [Description("Accepted for older callers: checked to exist, otherwise ignored, since a sync no longer makes a commit to name it in (M.TIX-T1044).")]
         public string? Ticket { get; init; }
     }
 
     /// <summary>
-    /// Writes the readable dump (data/dump/*.sql, each file under 40 MB: M.TIX-T1041) and commits it with the database in the MindAttic.Tickets repo when anything changed.
-    /// Every other repo's agents share this one database file, so it's never staged speculatively: whether
-    /// there's anything to commit is decided from the dump text alone, before <c>git add</c> touches the
-    /// index, and anything that stops the commit from landing (the hook rejects it, git errors, an
-    /// exception) always resets the index back to clean. Otherwise a failed or partial sync would leave
-    /// data/Tickets.db and data/Tickets.sql staged — including whatever other tickets changed them since
-    /// the last sync — for the next, unrelated commit in this repo to sweep in.
+    /// Brings this machine up to date with the ticket database: re-renders every repo's generated USER_STORIES.md view and,
+    /// on SQL Server, rewrites the local SQLite mirror (data/Tickets.db) whole from the server, so the hooks and offline
+    /// reads see what the server holds. It no longer writes a dump or commits anything (M.TIX-T1044): the store of record
+    /// is the SQL Server on mindattic-01, backed up by MindAttic.Scheduler to R:\Backups\Databases\, and data/Tickets.db and
+    /// data/dump/ are ignored by git. The commit and its 100 MB file-limit trouble (M.TIX-T1041) are gone with it.
     /// </summary>
     public override int Execute(CommandContext context, Settings settings)
     {
-        var self = settings.Workspace.Find(TicketsDb.HomeFolder(settings.Workspace.Root)) ?? throw new InvalidOperationException("No MindAttic.Tickets repo in the workspace.");
-        IReadOnlyList<DumpPart> parts;
-        using (var db = Db.Open(settings))
-        {
-            // Changes made outside the CLI (the orchestrator's GitHub intake) reach the views here; each repo commits its own.
-            if (db.Render(settings.Workspace) is { Count: > 0 } views)
-                AnsiConsole.MarkupLine($"[grey]Refreshed the USER_STORIES.md view in {Output.Esc(string.Join(", ", views))}.[/]");
-            // On SQL Server (M.TIX-T131) the file committed is the copy: rewritten whole first, so a copy a write couldn't
-            // make then is made now, and the commit holds what the server does.
-            db.CopyAll();
-            parts = db.DumpParts();
-            if (settings.Ticket is { } t && db.Ticket(t) is null) throw new InvalidOperationException($"No ticket {t} in the ticket database.");
-        }
-
-        // Decide whether this sync has anything to commit before the database or its dump ever touch the
-        // index: comparing the two dump texts needs no git state at all.
-        // The dump is split into files under 40 MB each (M.TIX-T1041); compared whole, as before.
-        var dump = string.Concat(parts.Select(p => p.Text));
-        var before = TicketsDb.CommittedDump(self.Path);
-        if (before == dump && Git.Run(self.Path, "ls-files", "--", TicketsDb.DumpRelativePath).Lines.Count == 0)
-        {
-            AnsiConsole.MarkupLine("[grey]No changes to the ticket database since the last sync.[/]");
-            return 0;
-        }
-
-        // In a mesh only the dump_commit lease holder commits these files (M.ORCH-T2587); a peer regenerates them and stops.
-        var lease = MeshDumpLease.For(MeshFence.Load());
-        long? generation = null;
-        if (lease is not null)
-        {
-            generation = lease.Take(out var refused);
-            if (generation is null)
-            {
-                TicketsDb.WriteDumpFiles(self.Path, parts);
-                AnsiConsole.MarkupLine($"[grey]Regenerated the ticket database here, not staged: {Output.Esc(refused ?? "")}.[/]");
-                return 0;
-            }
-        }
-        try { return Commit(settings, self, before, parts); }
-        finally { if (lease is not null && generation is { } g) lease.Release(g); }
-    }
-
-    private static int Commit(Settings settings, Repo self, string? before, IReadOnlyList<DumpPart> parts)
-    {
-        var files = new List<string> { TicketsDb.RelativePath };
-        var subject = SyncCommit.Subject(SyncCommit.ChangedTickets(before, string.Concat(parts.Select(p => p.Text))), settings.Ticket);
-        try
-        {
-            if (subject is null)
-            {
-                // Nothing names this sync (no --ticket, and no ticket row or history changed, e.g. a story/epic/backlog
-                // edit alone): open a closed chore ticket here to carry it instead of leaving the database staged
-                // indefinitely for some later ticketed sync.
-                Ticket ticket;
-                using (var db = Db.Open(settings))
-                {
-                    ticket = db.Add(self.Name, "chore", TicketRules.Closed, "Sync the ticket database for changes that touched no ticket (story, epic or backlog edits)", "");
-                    if (db.Render(settings.Workspace, [self.Name]).Count > 0) files.Add(StoryFile.RelativePath);
-                    parts = db.DumpParts();
-                }
-                subject = SyncCommit.Subject([], ticket.Id)!; // ticket.Id is given explicitly, so Subject never returns null here
-            }
-            files.AddRange(TicketsDb.WriteDumpFiles(self.Path, parts));
-            // A failed add (another git holding index.lock) stages nothing, and the diff below would then read as
-            // "no changes" and exit 0 with the database left uncommitted.
-            var add = Git.Run(self.Path, ["add", "--", .. files]);
-            if (!add.Ok) throw new InvalidOperationException("git add failed: " + (add.Output + add.Error).Trim());
-            if (Git.Run(self.Path, ["diff", "--cached", "--quiet", "--", .. files]).Ok)
-            {
-                AnsiConsole.MarkupLine("[grey]No changes to the ticket database since the last sync.[/]");
-                return 0;
-            }
-            var commit = Git.Run(self.Path, ["commit", "-q", "-m", subject, "--", .. files]);
-            if (!commit.Ok) throw new InvalidOperationException("git commit failed: " + (commit.Output + commit.Error).Trim());
-        }
-        catch
-        {
-            // Never leave these files staged for whatever commit happens next in this repo: only a sync
-            // that actually commits may touch the index for them.
-            Git.Run(self.Path, ["reset", "-q", "--", .. files]);
-            throw;
-        }
-        AnsiConsole.MarkupLine($"[green]Committed the ticket database:[/] {Output.Esc(subject)}");
-        if (settings.NoPush) return 0;
-        var push = Git.Run(self.Path, "push", "-q");
-        AnsiConsole.MarkupLine(push.Ok ? "[green]Pushed.[/]" : $"[yellow]Push failed (pull and sync again):[/] {Output.Esc((push.Output + push.Error).Trim())}");
-        return push.Ok ? 0 : 1;
+        using var db = Db.Open(settings);
+        if (settings.Ticket is { } t && db.Ticket(t) is null) throw new InvalidOperationException($"No ticket {t} in the ticket database.");
+        // Changes made outside the CLI (the orchestrator's GitHub intake) reach the views here; each repo commits its own.
+        if (db.Render(settings.Workspace) is { Count: > 0 } views)
+            AnsiConsole.MarkupLine($"[grey]Refreshed the USER_STORIES.md view in {Output.Esc(string.Join(", ", views))}.[/]");
+        // On SQL Server (M.TIX-T131) the local file is a mirror: rewritten whole, so a copy a write couldn't make then is made now.
+        db.CopyAll();
+        AnsiConsole.MarkupLine("[grey]The ticket database is on the server; nothing to commit (the repo holds no copy, M.TIX-T1044).[/]");
+        return 0;
     }
 }
 
