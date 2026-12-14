@@ -20083,6 +20083,10 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T658', 'MAT-T504', '
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T659', 'MAT-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T660', 'MAT-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T660', 'MAT-T659', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T661', 'MAT-T504', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T662', 'MAT-T504', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T663', 'MAT-T504', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T664', 'MAT-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T68', 'MAT-T67', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T69', 'MAT-T68', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('MAT-T90', 'M.ORCH-T1449', 'requires', NULL);
@@ -22378,6 +22382,8 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T22', 'RR-T15', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T22', 'RR-T16', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T22', 'RR-T17', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T22', 'RR-T4', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T23', 'RR-T25', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T25', 'RR-T24', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T3', 'RR-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T4', 'RR-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T5', 'RR-T2', 'part-of', NULL);

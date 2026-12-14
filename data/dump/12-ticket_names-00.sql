@@ -9777,6 +9777,10 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T657', 'Create 
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T658', 'clone-repo.ps1 Kind heuristic misses Python/Gradle apps', '2026-12-13T18:38:13Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T659', 'Agency scripts call helm', '2026-12-14T01:50:12Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T660', 'Statusline uses Helm''s status pipe', '2026-12-14T08:12:40Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T661', 'Mirror /viewer command', '2026-12-14T16:14:51Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T662', 'C:/Program Files/Git/bughunt repo patterns', '2026-12-14T16:15:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T663', 'Pacing/Ultra mirror drift', '2026-12-14T16:15:13Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAT-T664', 'Mirror DB-INVENTORY update', '2026-12-14T16:15:24Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T18', 'Shared headless mode', '2026-11-07T04:32:50Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T20', 'Rename code', '2026-11-22T06:45:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('MAU-T21', 'Rename repo and folder', '2026-11-22T06:45:45Z');
@@ -11034,6 +11038,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T2', 'RapidRead:
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T20', 'Reader styles and accessibility', '2026-12-14T08:20:41Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T21', 'Play release preparation', '2026-12-14T08:21:05Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T22', 'File import: TXT, PDF, EPUB, DOCX works as one', '2026-12-14T08:48:36Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T24', 'Intake', '2026-12-14T16:18:31Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T25', 'Intake', '2026-12-14T16:18:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T3', 'Core RSVP reading engine', '2026-12-13T18:39:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T4', 'File import: TXT, PDF, EPUB, DOCX', '2026-12-13T18:40:03Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T5', 'Adaptive layout & device-matrix testing', '2026-12-13T18:40:19Z');
