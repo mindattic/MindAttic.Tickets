@@ -60,6 +60,11 @@ public sealed class TreeNodeViewModel : ObservableObject
 
     public string OpenName => $"Open {Heading}";
 
+    /// <summary>An epic's node offers a Filter button that narrows the Queue and Board to it (M.TIX-T188).</summary>
+    public bool IsEpic => Level == MindAttic.Tickets.Data.TicketsDb.LevelEpic;
+
+    public string FilterName => $"Show only epic {Id} and its tickets in the Queue and Board";
+
     public ObservableCollection<TreeNodeViewModel> Children { get; } = [];
     public bool HasChildren => Children.Count > 0;
 
@@ -91,6 +96,7 @@ public sealed class TreeNodeViewModel : ObservableObject
         Level = level;
         Raise(nameof(Level));
         Raise(nameof(LevelText));
+        Raise(nameof(IsEpic));
         Title = newTitle;
         Status = newStatus;
     }

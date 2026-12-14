@@ -390,6 +390,18 @@
 
             <!-- Queue and Repos take a multi-selection (M.TIX-T79): with several selected, this bar acts on every one of them. -->
             <DockPanel>
+            <!-- The epic filter (M.TIX-T188): while an epic narrows the Queue and Board, say so and offer to stop. -->
+            <Border DockPanel.Dock="Top" Margin="20,0,12,8" Padding="10,6,10,2" CornerRadius="6" Background="{DynamicResource MaSurface}"
+                    BorderBrush="{DynamicResource MaAccent}" BorderThickness="1"
+                    Visibility="{Binding ShowsEpicFilter, Converter={StaticResource Visible}}"
+                    AutomationProperties.Name="Epic filter">
+                <WrapPanel>
+                    <TextBlock Text="{Binding EpicFilterText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,4"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <Button Style="{StaticResource MaButton}" Content="Show all" Command="{Binding ClearEpicFilterCommand}" Margin="0,0,0,4"
+                            AutomationProperties.Name="{Binding ClearEpicFilterName}" ToolTip="Stop narrowing the Queue and Board to this epic" />
+                </WrapPanel>
+            </Border>
             <Border DockPanel.Dock="Top" Margin="20,0,12,8" Padding="10,6,10,2" CornerRadius="6" Background="{DynamicResource MaSurface}"
                     BorderBrush="{DynamicResource MaAccent}" BorderThickness="1"
                     Visibility="{Binding IsMultiSelect, Converter={StaticResource Visible}}"
@@ -742,6 +754,11 @@
                                 <TextBlock Text="{Binding Title}" MaxWidth="420" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" Margin="0,0,10,0" />
                                 <TextBlock Text="{Binding StatusText}" FontSize="12" Margin="0,0,10,0" />
                                 <TextBlock Text="{Binding RollupText}" Style="{StaticResource Muted}" FontSize="12" />
+                                <!-- M.TIX-T188: an epic narrows the Queue and Board to itself and every ticket part of it. -->
+                                <Button Style="{StaticResource MaButton}" Content="Filter" Margin="10,0,0,0" VerticalAlignment="Center"
+                                        Visibility="{Binding IsEpic, Converter={StaticResource Visible}}"
+                                        Command="{Binding DataContext.FilterToEpicCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding FilterName}" ToolTip="Show only this epic and its tickets in the Queue and Board" />
                             </WrapPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>

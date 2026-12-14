@@ -80,6 +80,9 @@ public sealed partial class MainViewModel
             yield return Cmd($"Link {d.Id} to another ticket or story", AddLinkAsync);
             yield return Cmd($"Add a note to {d.Id}", AddNoteAsync);
             yield return Cmd($"Reserve tokens for {d.Id}", ReserveAsync);
+            if (snapshot?.Tickets.FirstOrDefault(t => t.Ticket.Id.Equals(d.Id, StringComparison.OrdinalIgnoreCase)) is { } shown
+                && TicketsDb.LevelOf(shown.Labels) == TicketsDb.LevelEpic && !d.Id.Equals(EpicFilterId, StringComparison.OrdinalIgnoreCase))
+                yield return Cmd($"Show only epic {d.Id} in the Queue and Board", () => { FilterToEpic(d.Id); return Task.CompletedTask; });
             if (d.CanGoOlder) yield return Cmd($"Older version of {d.Id}", () => { StepVersion(-1); return Task.CompletedTask; }, "Left");
             if (d.CanGoNewer) yield return Cmd($"Newer version of {d.Id}", () => { StepVersion(+1); return Task.CompletedTask; }, "Right");
             yield return Cmd("Close the detail pane", Exec(CloseDetailCommand), "Esc");
@@ -95,7 +98,10 @@ public sealed partial class MainViewModel
         yield return Cmd(GroupByRepo ? "Stop grouping by repo" : "Group by repo", () => { GroupByRepo = !GroupByRepo; return Task.CompletedTask; });
         yield return Cmd(ShowArchived ? "Hide closed tickets" : "Show closed tickets", () => { ShowArchived = !ShowArchived; return Task.CompletedTask; });
         if (IsFiltered || StatusFilter != AnyStatus)
+        {
+            if (HasEpicFilter) yield return Cmd($"Stop showing only epic {EpicFilterId}", Exec(ClearEpicFilterCommand));
             yield return Cmd("Clear search and filters", () => { ClearFilters(); ApplyFilters(); StatusMessage = Announcement = "Search and filters cleared."; return Task.CompletedTask; });
+        }
         foreach (var column in SortChoices)
             if (column != SortBy) yield return Cmd($"Sort by {column}", () => { ToggleSort(column); return Task.CompletedTask; });
         yield return Cmd(SortDescending ? "Sort ascending" : "Sort descending", () => { ToggleSort(SortBy); return Task.CompletedTask; });

@@ -47,6 +47,7 @@ public sealed partial class MainViewModel : ObservableObject
         InitStories();
         InitMilestones();
         InitTree();
+        InitEpicFilter();
         zoom = Math.Clamp(settings.Zoom, MinZoom, MaxZoom);
         groupByRepo = settings.GroupByRepo;
 
@@ -94,6 +95,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (!Set(ref selectedView, value)) return;
             Raise(nameof(IsQueueView));
+            Raise(nameof(ShowsEpicFilter));
             Raise(nameof(IsTicketsView));
             Raise(nameof(IsAuditView));
             Raise(nameof(IsBoardView));
@@ -161,7 +163,7 @@ public sealed partial class MainViewModel : ObservableObject
     public string SortBy { get => sortBy; set { if (Set(ref sortBy, value ?? "ID")) ApplyFilters(); } }
     public bool SortDescending { get => sortDescending; set { if (Set(ref sortDescending, value)) ApplyFilters(); } }
 
-    public bool IsFiltered => Search.Length > 0 || !parsedQuery.IsEmpty || RepoFilter != AllRepos || TypeFilter != AnyType || ApprovalFilter != AnyApproval || WorkFilter != AnyWork || LabelFilter != AnyLabel;
+    public bool IsFiltered => Search.Length > 0 || !parsedQuery.IsEmpty || RepoFilter != AllRepos || TypeFilter != AnyType || ApprovalFilter != AnyApproval || WorkFilter != AnyWork || LabelFilter != AnyLabel || HasEpicFilter;
 
     public TicketRowViewModel? SelectedQueueRow
     {
@@ -320,7 +322,9 @@ public sealed partial class MainViewModel : ObservableObject
              t.Repo.Contains(Search, StringComparison.OrdinalIgnoreCase) || t.Labels.Any(l => l.Contains(Search, StringComparison.OrdinalIgnoreCase)));
 
         ApplyRepoHeaders(s);
-        QueueRows.SyncBy(s.Queue.Where(Match), t => t.Ticket.Id, r => r.Id, NewRow, UpdateRow);
+        // The epic filter (M.TIX-T188) narrows the Queue and Board only; Repos and the Graph keep their own filters.
+        bool EpicScoped(TicketInfo t) => Match(t) && EpicMatch(s, t);
+        QueueRows.SyncBy(s.Queue.Where(EpicScoped), t => t.Ticket.Id, r => r.Id, NewRow, UpdateRow);
         for (var i = 0; i < QueueRows.Count; i++) QueueRows[i].Rank = i + 1;
 
         // A query naming a status picks it, as the Status box does: archived tickets aren't hidden from it.
@@ -328,7 +332,7 @@ public sealed partial class MainViewModel : ObservableObject
         var tickets = s.Tickets.Where(Match)
             .Where(t => StatusFilter != AnyStatus ? t.Ticket.Status == StatusFilter : ShowArchived || queryPicksStatus || t.Ticket.Status == TicketRules.Open);
         TicketRows.SyncBy(Sort(tickets), t => t.Ticket.Id, r => r.Id, NewRow, UpdateRow);
-        ApplyBoard(s, Match);
+        ApplyBoard(s, EpicScoped);
         ApplyStories(s);
         ApplyAudit();
         ApplyHygiene(s);
@@ -474,6 +478,7 @@ public sealed partial class MainViewModel : ObservableObject
         query = ""; queryError = ""; parsedQuery = TicketQuery.All; selectedSavedFilter = NoSavedFilter;
         foreach (var p in new[] { nameof(Search), nameof(RepoFilter), nameof(TypeFilter), nameof(ApprovalFilter), nameof(WorkFilter), nameof(LabelFilter), nameof(StatusFilter), nameof(ShowArchived),
                      nameof(Query), nameof(QueryError), nameof(SelectedSavedFilter) }) Raise(p);
+        ClearEpicFilter();
     }
 
     /// <summary>
