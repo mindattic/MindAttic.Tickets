@@ -11490,6 +11490,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T260', 'M.ORCH-T4
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T261', 'M.ORCH-T4961', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T262', 'M.ORCH-T4961', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T263', 'M.LNCH-T234', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T264', 'M.LNCH-T234', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T3', 'M.LNCH-US-E4', 'implements', 'migrated: story named in ticket');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T3', 'M.LNCH-US-E5', 'implements', 'migrated: story named in ticket');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.LNCH-T42', 'M.SCHD-T6', 'requires', NULL);
@@ -17848,6 +17849,7 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1043', 'M.TIX-T41
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1043', 'M.TIX-T419', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1043', 'M.TIX-T421', 'requires', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1043', 'M.TIX-T502', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T1044', 'M.TIX-T737', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T11', 'M.TIX-T10', 'related', 'migrated: named in ref');
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T114', 'M.TIX-T504', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('M.TIX-T117', 'M.ORCH-T500', 'follow-up-of', NULL);
@@ -22384,6 +22386,9 @@ INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T22', 'RR-T17', 'requ
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T22', 'RR-T4', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T23', 'RR-T25', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T25', 'RR-T24', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T26', 'RR-T25', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T27', 'RR-T25', 'part-of', NULL);
+INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T28', 'RR-T25', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T3', 'RR-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T4', 'RR-T2', 'part-of', NULL);
 INSERT INTO links (from_id, to_id, kind, note) VALUES ('RR-T5', 'RR-T2', 'part-of', NULL);

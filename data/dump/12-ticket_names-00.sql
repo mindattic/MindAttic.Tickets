@@ -5847,6 +5847,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T260', 'CLIs
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T261', 'Billing and restart via engine', '2026-12-14T10:03:17Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T262', 'Roster from the engine', '2026-12-14T10:03:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T263', 'Open in UI or raw CLI', '2026-12-14T15:26:27Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LNCH-T264', 'Launcher writes retired dump', '2026-12-14T16:25:49Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T100', 'Electron app section in SPEC', '2026-12-08T01:31:40Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T101', 'Electron app scaffold', '2026-12-08T01:33:31Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.LOGS-T102', 'The Electron app starts and connects', '2026-12-08T01:34:11Z');
@@ -8618,6 +8619,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T1040', 'Tick
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T1041', 'Tickets.sql over GitHub limit', '2026-12-14T08:41:13Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T1042', 'Desktop reads logins and CLIs', '2026-12-14T09:29:44Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T1043', 'Reported defects closed works as one', '2026-12-14T10:04:02Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T1044', 'Tickets.db near GitHub limit', '2026-12-14T16:25:41Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T335', 'Milestones in the ticket store', '2026-11-17T04:57:04Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T336', 'Milestones view in Tickets Desktop', '2026-11-17T04:57:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.TIX-T345', 'Install gate: one test fails', '2026-11-17T21:19:05Z');
