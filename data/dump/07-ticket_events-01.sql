@@ -127701,3 +127701,6 @@ INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397303, 
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397304, 'M.LNCH-T263', '2026-12-14T15:29:16Z', 'working', 'a308aed2-efe8-4311-ae01-478c705c6d69', NULL);
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397305, 'M.TIX-T178', '2026-12-14T15:30:51Z', 'working', 'shampoo1232@mindattic.com', 'shampoo1232@mindattic.com (1c8bcf00-63df-43bb-9e5f-1ac36d15034f)');
 INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397306, 'M.ORCH-T4793', '2026-12-14T15:31:13Z', 'working', NULL, '055c5c48-b68f-4ea4-b363-db0ba0cd4660');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397307, 'M.TIX-T188', '2026-12-14T15:40:22Z', 'working', 'ryandebraal@mindattic.com', NULL);
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397308, 'M.TIX-T188', '2026-12-14T15:43:44Z', 'working', NULL, 'ryandebraal@mindattic.com');
+INSERT INTO ticket_events (seq, ticket_id, at, field, old, new) VALUES (397309, 'M.TIX-T188', '2026-12-14T15:44:14Z', 'working', 'ryandebraal@mindattic.com', 'ryandebraal@mindattic.com (0b248856-09a9-449e-867b-173d12ecd749)');
