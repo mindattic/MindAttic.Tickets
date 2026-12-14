@@ -33,7 +33,7 @@ repo under `D:\Projects\MindAttic`.
 ## 3. What it is NOT {#M.TIX-§3}
 - NOT a hosted tracker. The store of record is either `data/Tickets.db` (SQLite, the default) or a
   local SQL Server database beside it (`tickets db server migrate`, M.TIX-T131); either way
-  `data/Tickets.db` is committed to this repo with a readable dump (`data/Tickets.sql`), and on SQL
+  `data/Tickets.db` is committed to this repo with a readable dump (`data/dump/*.sql`, one or more files per table, each under 40 MB: M.TIX-T1041), and on SQL
   Server it's kept a complete copy, brought up to date after every write, so there's never a copy
   that needs reconciling by hand.
 - NOT an agent and NOT an LLM client. No code path calls an LLM SDK or API.
@@ -57,7 +57,7 @@ repo under `D:\Projects\MindAttic`.
                  Log/ Ticket, levels, milestones     DependencyScan, PrunePlanner
                                    |                       |
    SQL Server database (store of record, when configured),  git -C <repo>, api.github.com
-   data/Tickets.db (its copy, or the store itself), data/Tickets.sql,
+   data/Tickets.db (its copy, or the store itself), data/dump/*.sql,
    <repo>/docs/USER_STORIES.md (generated view, `tickets db render`)
 ```
 ### 4.1 Projects
@@ -108,7 +108,7 @@ repo under `D:\Projects\MindAttic`.
 - `TicketsDb.Render` / `StaleViews` / `Export` — rewrite a repo's generated `docs/USER_STORIES.md`
   view from the database, or report which views have fallen out of date.
 - `TicketsDb.Import` / `Check` / `Dump` — migrate a repo's file in (only used once per repo, by
-  `db migrate`), validate the whole database, and write the readable `data/Tickets.sql` dump.
+  `db migrate`), validate the whole database, and write the readable `data/dump/*.sql` dump.
 - `TicketRules.Validate` / `CheckAppendOnly` — the same rules, still used by the markdown fallback
   and by `Check` on the database.
 - `WorkspaceTickets.All` / `Check` / `DeriveCode` — cross-repo listing, checks, project codes

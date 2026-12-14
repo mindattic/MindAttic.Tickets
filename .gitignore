@@ -13,7 +13,9 @@ TestResults/
 .agent/agent-session.json
 .agent/agent-session.json.*
 .prose/archive/
-# The ticket database (data/Tickets.db) and its dump are committed; only SQLite's scratch files aren't.
+# The ticket database (data/Tickets.db) and its dump (data/dump/*.sql) are committed; only SQLite's scratch files aren't.
+# The single-file dump is retired (M.TIX-T1041: it passed GitHub's 100 MB file limit); ignored so an old tool can't commit it.
+data/Tickets.sql
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm

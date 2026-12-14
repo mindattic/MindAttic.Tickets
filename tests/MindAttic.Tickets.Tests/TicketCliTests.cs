@@ -631,10 +631,11 @@ public sealed class TicketCliTests
         Assert.That(sync.Code, Is.Zero, sync.Out);
         Assert.That(sync.Out, Does.Contain("Committed the ticket database: Sync the ticket database (AA-T1)"));
         Assert.That(Tickets.Git.Run(mw, "log", "-1", "--pretty=%s").Output.Trim(), Is.EqualTo("Sync the ticket database (AA-T1)"), "the subject names the ticket the commit carries");
-        Assert.That(File.Exists(Path.Combine(mw, "data", "Tickets.sql")));
+        Assert.That(Directory.GetFiles(Path.Combine(mw, "data", "dump"), "*.sql"), Is.Not.Empty, "the dump is written as files under data/dump (M.TIX-T1041)");
+        Assert.That(File.Exists(Path.Combine(mw, "data", "Tickets.sql")), Is.False, "the retired single-file dump is never written");
 
         var log = Tickets.Git.Run(mw, "log", "-1", "--name-only", "--pretty=format:").Output;
-        Assert.That(log, Does.Contain("data/Tickets.db").And.Contain("data/Tickets.sql").And.Not.Contain("scratch.txt"));
+        Assert.That(log, Does.Contain("data/Tickets.db").And.Contain("data/dump/").And.Not.Contain("scratch.txt"));
 
         Assert.That(Run("db", "sync", "--no-push").Out, Does.Contain("No changes to the ticket database since the last sync."));
     }
@@ -678,7 +679,7 @@ public sealed class TicketCliTests
         Assert.That(show.Out, Does.Contain("chore").And.Contain("closed"), "the new ticket is already closed, not left open");
 
         var log = Tickets.Git.Run(mw, "log", "-1", "--name-only", "--pretty=format:").Output;
-        Assert.That(log, Does.Contain("data/Tickets.db").And.Contain("data/Tickets.sql").And.Contain("docs/USER_STORIES.md"),
+        Assert.That(log, Does.Contain("data/Tickets.db").And.Contain("data/dump/").And.Contain("docs/USER_STORIES.md"),
             "MindAttic.Tickets's own re-rendered view rides along with the ticket that now appears in it");
         Assert.That(File.ReadAllText(Path.Combine(mw, "docs", "USER_STORIES.md")), Does.Contain("MW-T1"));
     }
@@ -711,10 +712,10 @@ public sealed class TicketCliTests
         var failed = Run("db", "sync", "--ticket", "AA-T2", "--no-push");
         Assert.That(failed.Code, Is.Not.Zero, failed.Out);
 
-        // The failed commit must not leave data/Tickets.db or data/Tickets.sql staged: nothing in the
+        // The failed commit must not leave data/Tickets.db or data/dump staged: nothing in the
         // index may differ from HEAD for them, so an unrelated commit made next in this repo can never
         // sweep in the database's current (partly someone else's pending) content.
-        Assert.That(Tickets.Git.Run(mw, "diff", "--cached", "--quiet", "--", "data/Tickets.db", "data/Tickets.sql").Ok,
+        Assert.That(Tickets.Git.Run(mw, "diff", "--cached", "--quiet", "--", "data/Tickets.db", "data/dump").Ok,
             "the index must be clean for the database files after a failed sync");
 
         File.Delete(Path.Combine(hooks, "commit-msg"));
@@ -722,7 +723,7 @@ public sealed class TicketCliTests
         Git(mw, "add", "--", "code.txt");
         Git(mw, "commit", "-qm", "unrelated work (AA-T2)");
         var carried = Tickets.Git.Run(mw, "log", "-1", "--name-only", "--pretty=format:").Output;
-        Assert.That(carried, Does.Contain("code.txt").And.Not.Contain("data/Tickets.db").And.Not.Contain("data/Tickets.sql"));
+        Assert.That(carried, Does.Contain("code.txt").And.Not.Contain("data/Tickets.db").And.Not.Contain("data/dump/"));
     }
 
     [Test]

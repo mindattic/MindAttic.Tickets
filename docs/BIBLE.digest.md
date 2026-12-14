@@ -15,7 +15,7 @@ repo under `D:\Projects\MindAttic`.
 ## What it is NOT (#M.TIX-§3)
 - NOT a hosted tracker. The store of record is either `data/Tickets.db` (SQLite, the default) or a
   local SQL Server database beside it (`tickets db server migrate`, M.TIX-T131); either way
-  `data/Tickets.db` is committed to this repo with a readable dump (`data/Tickets.sql`), and on SQL
+  `data/Tickets.db` is committed to this repo with a readable dump (`data/dump/*.sql`, one or more files per table, each under 40 MB: M.TIX-T1041), and on SQL
   Server it's kept a complete copy, brought up to date after every write, so there's never a copy
   that needs reconciling by hand.
 - NOT an agent and NOT an LLM client. No code path calls an LLM SDK or API.

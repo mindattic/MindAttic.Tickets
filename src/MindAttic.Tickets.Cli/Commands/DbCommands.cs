@@ -146,7 +146,7 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
     }
 
     /// <summary>
-    /// Writes the readable dump and commits both files in the MindAttic.Tickets repo when anything changed.
+    /// Writes the readable dump (data/dump/*.sql, each file under 40 MB: M.TIX-T1041) and commits it with the database in the MindAttic.Tickets repo when anything changed.
     /// Every other repo's agents share this one database file, so it's never staged speculatively: whether
     /// there's anything to commit is decided from the dump text alone, before <c>git add</c> touches the
     /// index, and anything that stops the commit from landing (the hook rejects it, git errors, an
@@ -157,7 +157,7 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
     public override int Execute(CommandContext context, Settings settings)
     {
         var self = settings.Workspace.Find(TicketsDb.HomeFolder(settings.Workspace.Root)) ?? throw new InvalidOperationException("No MindAttic.Tickets repo in the workspace.");
-        string dump;
+        IReadOnlyList<DumpPart> parts;
         using (var db = Db.Open(settings))
         {
             // Changes made outside the CLI (the orchestrator's GitHub intake) reach the views here; each repo commits its own.
@@ -166,15 +166,16 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
             // On SQL Server (M.TIX-T131) the file committed is the copy: rewritten whole first, so a copy a write couldn't
             // make then is made now, and the commit holds what the server does.
             db.CopyAll();
-            dump = db.Dump();
+            parts = db.DumpParts();
             if (settings.Ticket is { } t && db.Ticket(t) is null) throw new InvalidOperationException($"No ticket {t} in the ticket database.");
         }
 
         // Decide whether this sync has anything to commit before the database or its dump ever touch the
         // index: comparing the two dump texts needs no git state at all.
-        var committed = Git.Run(self.Path, "show", "HEAD:" + TicketsDb.DumpRelativePath);
-        var before = committed.Ok ? committed.Output : null;
-        if (before == dump)
+        // The dump is split into files under 40 MB each (M.TIX-T1041); compared whole, as before.
+        var dump = string.Concat(parts.Select(p => p.Text));
+        var before = TicketsDb.CommittedDump(self.Path);
+        if (before == dump && Git.Run(self.Path, "ls-files", "--", TicketsDb.DumpRelativePath).Lines.Count == 0)
         {
             AnsiConsole.MarkupLine("[grey]No changes to the ticket database since the last sync.[/]");
             return 0;
@@ -188,19 +189,19 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
             generation = lease.Take(out var refused);
             if (generation is null)
             {
-                File.WriteAllText(Path.Combine(self.Path, TicketsDb.DumpRelativePath.Replace('/', Path.DirectorySeparatorChar)), dump, new UTF8Encoding(false));
+                TicketsDb.WriteDumpFiles(self.Path, parts);
                 AnsiConsole.MarkupLine($"[grey]Regenerated the ticket database here, not staged: {Output.Esc(refused ?? "")}.[/]");
                 return 0;
             }
         }
-        try { return Commit(settings, self, before, dump); }
+        try { return Commit(settings, self, before, parts); }
         finally { if (lease is not null && generation is { } g) lease.Release(g); }
     }
 
-    private static int Commit(Settings settings, Repo self, string? before, string dump)
+    private static int Commit(Settings settings, Repo self, string? before, IReadOnlyList<DumpPart> parts)
     {
-        var files = new List<string> { TicketsDb.RelativePath, TicketsDb.DumpRelativePath };
-        var subject = SyncCommit.Subject(SyncCommit.ChangedTickets(before, dump), settings.Ticket);
+        var files = new List<string> { TicketsDb.RelativePath };
+        var subject = SyncCommit.Subject(SyncCommit.ChangedTickets(before, string.Concat(parts.Select(p => p.Text))), settings.Ticket);
         try
         {
             if (subject is null)
@@ -213,11 +214,11 @@ public sealed class DbSyncCommand : Command<DbSyncCommand.Settings>
                 {
                     ticket = db.Add(self.Name, "chore", TicketRules.Closed, "Sync the ticket database for changes that touched no ticket (story, epic or backlog edits)", "");
                     if (db.Render(settings.Workspace, [self.Name]).Count > 0) files.Add(StoryFile.RelativePath);
-                    dump = db.Dump();
+                    parts = db.DumpParts();
                 }
                 subject = SyncCommit.Subject([], ticket.Id)!; // ticket.Id is given explicitly, so Subject never returns null here
             }
-            File.WriteAllText(Path.Combine(self.Path, TicketsDb.DumpRelativePath.Replace('/', Path.DirectorySeparatorChar)), dump, new UTF8Encoding(false));
+            files.AddRange(TicketsDb.WriteDumpFiles(self.Path, parts));
             // A failed add (another git holding index.lock) stages nothing, and the diff below would then read as
             // "no changes" and exit 0 with the database left uncommitted.
             var add = Git.Run(self.Path, ["add", "--", .. files]);
