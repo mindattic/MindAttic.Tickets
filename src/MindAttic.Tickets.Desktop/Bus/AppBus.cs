@@ -17,6 +17,12 @@ public static class AppBus
     public const string ShowWorker = "show-worker";
     public const string Presence = "app-present";
 
+    /// <summary>Every login on the engine's machine, the whole list each time (M.ORCH-T4978, M.TIX-T1042).</summary>
+    public const string Logins = "logins";
+
+    /// <summary>Every CLI running on the engine's machine, the whole list each time (M.ORCH-T4979, M.TIX-T1042).</summary>
+    public const string Clis = "clis";
+
     /// <summary>The version of each kind's payload this build reads and writes; a later version is skipped.</summary>
     public const int Version = 1;
 
@@ -113,4 +119,52 @@ public sealed record AppPresence
     [JsonPropertyName("pid")] public int Pid { get; init; }
     [JsonPropertyName("handles")] public IReadOnlyList<string> Handles { get; init; } = [];
     [JsonPropertyName("atUtc")] public DateTime AtUtc { get; init; }
+}
+
+/// <summary>The <see cref="AppBus.Logins"/> payload (M.ORCH-T4978): every login on the machine, in the dashboard's order. The
+/// latest replaces the last.</summary>
+public sealed record LoginsPayload
+{
+    [JsonPropertyName("atUtc")] public DateTime AtUtc { get; init; }
+    [JsonPropertyName("logins")] public IReadOnlyList<BusLogin> Logins { get; init; } = [];
+}
+
+/// <summary>One login of a <see cref="LoginsPayload"/> (the fields Tickets.Desktop uses; the rest are skipped).</summary>
+public sealed record BusLogin
+{
+    [JsonPropertyName("email")] public string Email { get; init; } = "";
+    [JsonPropertyName("displayName")] public string? DisplayName { get; init; }
+    [JsonPropertyName("color")] public string? Color { get; init; }
+    [JsonPropertyName("signedIn")] public bool SignedIn { get; init; }
+    [JsonPropertyName("locked")] public bool Locked { get; init; }
+    [JsonPropertyName("apiKey")] public bool ApiKey { get; init; }
+    [JsonPropertyName("org")] public string? Org { get; init; }
+    [JsonPropertyName("plan")] public string? Plan { get; init; }
+    [JsonPropertyName("fiveHourPercent")] public double? FiveHourPercent { get; init; }
+    [JsonPropertyName("weeklyPercent")] public double? WeeklyPercent { get; init; }
+}
+
+/// <summary>The <see cref="AppBus.Clis"/> payload (M.ORCH-T4979): every CLI running on <see cref="Machine"/>. The latest
+/// replaces the last; a CLI missing from a newer list has ended.</summary>
+public sealed record CliList
+{
+    [JsonPropertyName("machine")] public string? Machine { get; init; }
+    [JsonPropertyName("atUtc")] public DateTime AtUtc { get; init; }
+    [JsonPropertyName("clis")] public IReadOnlyList<BusCli> Clis { get; init; } = [];
+}
+
+/// <summary>One CLI of a <see cref="CliList"/>: its TermHost session, login (null for the global login), repo and program, whether
+/// its own window is shown, and its badge state (<c>busy</c>, <c>idle</c>, <c>asking</c>, or null while unknown).</summary>
+public sealed record BusCli
+{
+    [JsonPropertyName("session")] public string Session { get; init; } = "";
+    [JsonPropertyName("login")] public string? Login { get; init; }
+    [JsonPropertyName("repo")] public string? Repo { get; init; }
+    [JsonPropertyName("kind")] public string? Kind { get; init; }
+    [JsonPropertyName("pid")] public int? Pid { get; init; }
+    [JsonPropertyName("hostPid")] public int? HostPid { get; init; }
+    [JsonPropertyName("window")] public bool Window { get; init; }
+    [JsonPropertyName("windowPid")] public int? WindowPid { get; init; }
+    [JsonPropertyName("state")] public string? State { get; init; }
+    [JsonPropertyName("startedUtc")] public DateTime? StartedUtc { get; init; }
 }

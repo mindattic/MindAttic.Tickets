@@ -41,6 +41,12 @@ public sealed partial class AppBusClient : IDisposable
     /// <summary>The dashboard asks to show a ticket (an <c>open-ticket</c> line meant for Tickets.Desktop), by its upper-cased id.</summary>
     public event Action<string>? OpenTicketRequested;
 
+    /// <summary>The engine's login list (a <c>logins</c> line, M.TIX-T1042).</summary>
+    public event Action<LoginsPayload>? LoginsChanged;
+
+    /// <summary>The engine's CLI list (a <c>clis</c> line, M.TIX-T1042).</summary>
+    public event Action<CliList>? ClisChanged;
+
     public bool IsConnected
     {
         get { lock (gate) return connected; }
@@ -127,6 +133,12 @@ public sealed partial class AppBusClient : IDisposable
             case AppBus.OpenTicket when AppBus.PayloadAs<OpenTicketRequest>(e) is { } r && IsForUs(r.To) && IsTicketId(r.Id):
                 var id = r.Id.Trim().ToUpperInvariant();
                 Raise(() => OpenTicketRequested?.Invoke(id));
+                break;
+            case AppBus.Logins when AppBus.PayloadAs<LoginsPayload>(e) is { } logins:
+                Raise(() => LoginsChanged?.Invoke(logins));
+                break;
+            case AppBus.Clis when AppBus.PayloadAs<CliList>(e) is { } clis:
+                Raise(() => ClisChanged?.Invoke(clis));
                 break;
         }
     }
@@ -217,6 +229,8 @@ public sealed partial class AppBusClient : IDisposable
         ConnectionChanged = null;
         TicketChanged = null;
         OpenTicketRequested = null;
+        LoginsChanged = null;
+        ClisChanged = null;
     }
 
     [DllImport("user32.dll")]

@@ -155,6 +155,7 @@ public partial class MainWindow : Window
         {
             busConnected = up;
             watch?.SetBusConnected(up);
+            if (!up) model.ForgetEngineClis(); // the engine's lists are stale once its stream drops; the next connect resends them
             if (up) { busRefresh.Stop(); busRefresh.Start(); } // catch up on what changed while it was down
         });
         bus.OpenTicketRequested += id => Dispatcher.BeginInvoke(async () =>
@@ -163,6 +164,9 @@ public partial class MainWindow : Window
             try { await OpenTicketAsync(id); }
             catch (Exception ex) { TicketsLog.For("Bus").Error(ex, "Opening {Ticket} for the Orchestrator failed", id); }
         });
+        // The engine's logins and CLIs (M.TIX-T1042): the Activity view names the CLI working each ticket from them.
+        bus.LoginsChanged += l => Dispatcher.BeginInvoke(DispatcherPriority.Background, () => model.ApplyEngineLogins(l));
+        bus.ClisChanged += c => Dispatcher.BeginInvoke(DispatcherPriority.Background, () => model.ApplyEngineClis(c));
         model.ShowWorkerOnBus = bus.TryShowWorker;
         Closed += (_, _) => { busRefresh.Stop(); bus.Dispose(); };
         bus.Start();
