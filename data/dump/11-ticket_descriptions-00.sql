@@ -8182,6 +8182,7 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2610', '
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
 
 App/Screens/PostBattleScreen.cs (RouteFrom), LevelUpScreen route: Continue returns to the region list scrolled to the entry after the one just fought; Next entry plays the next stage or beat directly; Retry replays; a retreat returns to the list at the same entry, and a defeat too until GG-T2677 routes a wipe to the last camp; no route back to WorldMapScreen remains from results. Outcome: build green; scenario screenshot after a win landing on the list', '2026-12-10T01:51:16Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2613', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/sky.json Road.Themes + docs/ART_GAPS.md: a Road.Themes entry for each of the 8 regions of docs/REGIONS.md (greenvalley, bloom, lanternroad, swamp, desert, morrowsshadow, cave, cityruins), each marked Placeholder with code-painted stand-in plates tinted per region until art exists (or the region''s Backgrounds set where usable), and an art-gap row per region listing the <region>-far/mid/near-00 plates the owner must supply (4096x2048, tiling); the last stretch of each region blends into the next (REGIONS.md rule 2). Outcome: build green; a screenshot of three different region lists each showing its own backdrop', '2026-12-14T08:58:41Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2614', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
 
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
@@ -8220,9 +8221,7 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2619', '
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
 
 Meta/CampRoutine.cs, Meta/TestLoop.cs, Core/Bot: Test Mode and the camp bot play the region lists, place a camp only when they hold the resource and the party needs it, rest at a placed camp knowing it re-locks the entries past it, recover from a wipe at the last camp and play on through the re-locked entries, meet vendors at their join entries, and replay a cleared stage to earn a camp when stuck, so the bot campaign still runs end to end (settlements, the Inn, restocks and true wounds are GG-T2688''s). Outcome: build green (no soak run; the harness campaign check belongs to the membrane task)', '2026-12-10T01:51:09Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2623', '## Why
-
-Dispatcher decision (delegated): wait for the biome region rebuild GG-T2728 - the Tithe Moors / Lantern Road entry lists will be reshaped, so request heroes placed now would be redone; place them in the rebuilt regions instead.', '2026-12-10T11:42:08Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2623', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content (requests.json, dialogues.json, droptables.json): two request heroes, one in the Tithe Moors and one in the Reddenwood or the Lantern Road (docs/REGIONS.md order), each met early in the region''s list and wanting a material that drops only 5+ entries further down, with their asking and thanking lines in the copy style. Outcome: build green; ContentLoader.Validate passes', '2026-12-14T08:58:45Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2631', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
 
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
@@ -8233,69 +8232,15 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2632', '
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
 
 App/Screens/QuestScreen.cs, App/UI/ObjectiveLine.cs, DialogueRunner.QuestOffer, RegionScreen: Show on map becomes Go to, opening the region list scrolled to the quest''s entry or, for an offer or a ready hand-in, its giver''s settlement entry; the region list badges entries a taken quest targets and settlement entries holding an offer or a ready hand-in; the objective line opens the region list; no WorldMapScreen reference left in these files. Outcome: build green; scenario screenshot of a quest''s Go to landing on its entry', '2026-12-10T01:51:13Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2636', '## Why
-
-Owner (2026-12-09, repeated): the Tithing and the Somnolith are part of the world, not the whole world. The world has its own cultures, traditions, families, rulers, politics, geography, history and archaeology (canon draft Data/Prose/canon/08-world.md, Prose key GG-WORLD; AMENDMENTS 2026-12-09 GG-T2590). Regions, settlements, their NPCs, vendors, inns, foods and quests must be places and people of that wider world, each with its own culture; the Somnolith touches them about as much as our Moon touches us. Don''t center content on Tithe or the Somnolith.
-Owner (2026-12-09): mix it up and make sure life goes on. The world''s history and people are not all looking at the sky wondering when the Somnolith will fall: trade, harvests, feuds, weddings, festivals, rivalries, local politics, crime, craft and everyday worries fill most of their lives and most quests.
-Owner (2026-12-09): every battle is hand-crafted (every stage''s 5 waves authored by hand: chosen enemies, placement, escalation), except the Crucible, whose waves are generated per stage to get steadily harder until the party inevitably dies. Tools may validate, report and suggest, but region stage content is never generated.
-Prose rule (owner, 2026-12-09, standing; docs/PROSE.md, GG-T355): every word a player reads as story (dialogue, crawls, descriptions, rumours, settlement and NPC text, tooltips/glossary, names lists, meal and item flavour) is authored in the Prose engine (universe gridgame) and pulled in through the conduit (prose_map / kit push, author approves, kit pull / prose_apply into Content/Text). Agents only draft into Prose; never hard-code story text in gameplay JSON or C#. Gameplay data carries keys, not words.
-Owner (2026-12-09): this game is being finished and released; polish comes first. Deep lore is not a blocker: it can stay light, surface through NPC talk in settlements, or wait for the main game (docs/SEQUEL_FEATURES.md). Region content needs only a short lore note per region (a paragraph: who lives there, what happened, what locals say) written as part of its own task, through Prose.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:06Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2640', '## Why
-
-GG-T2640 has no why.
-Owner (2026-12-09): every battle is hand-crafted (every stage''s 5 waves authored by hand: chosen enemies, placement, escalation), except the Crucible, whose waves are generated per stage to get steadily harder until the party inevitably dies. Tools may validate, report and suggest, but region stage content is never generated.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:10Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2641', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: The Tithe Moors (greenvalley) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (greenvalley-01..03, plus the prologue and tutorial entries first) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2690 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for greenvalley
-
-## Why
-
-GG-T2641 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:13Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2642', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: The Lantern Road (lanternroad) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (lanternroad-01..03) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2691 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for lanternroad
-
-## Why
-
-GG-T2642 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:17Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2643', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: The Shardfall (desert) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (desert-01..03) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2691 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for desert
-
-## Why
-
-GG-T2643 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:20Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2644', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: The Arkgrave (swamp) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (swamp-01..03) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2692 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for swamp
-
-## Why
-
-GG-T2644 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:24Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2645', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: The Anchor Wastes (cave) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (cave-01..03) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2692 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for cave
-
-## Why
-
-GG-T2645 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:27Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2636', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Every region holds 10 stages of 5 waves (docs/REGIONS.md rule 3), each a well-built mix of that region''s enemies with difficulty rising across the stages and from wave to wave', '2026-12-14T08:58:24Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2637', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Recommended levels and enemy strength rise steadily across a region''s 10 stages and from region to region (about +5 levels a region, ending near 40), checked at content load', '2026-12-14T08:58:31Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2638', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** The eight regions of docs/REGIONS.md, the Tithe Moors through Halcyon, each have 10 hand-crafted stages of 5 waves', '2026-12-14T08:58:16Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2640', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Core/Content/Validation and a new tools/region_waves.py: Validate requires exactly 5 waves per campaign stage and 10 stage entries per region (docs/REGIONS.md rules 3 and 7; levels already come from each stage''s LevelOverride, GG-T2915), the no-repeated-wave rule scoped as the canon section says; region_waves.py prints a region''s enemy pool by family and tier and a per-stage, per-wave budget to author against, and checks a region''s stages rise in budget. Outcome: build green; tests for the rules written, not run', '2026-12-14T08:58:35Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2641', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Tithe Moors''s 10 stages (greenvalley-01..10, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; greenvalley-03 stays the Captain; greenvalley-10 is the Guardian battle, the Holdwright of the Inner Wall (canon 07-regions; the stub fields Greymane: make the Holdwright the Guardian, Greymane may stay as a wave). Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for greenvalley', '2026-12-14T08:56:59Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2642', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Lantern Road''s 10 stages (lanternroad-01, 02, 04-08, 03, 09, 10, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; lanternroad-03 (the Oni of the Pass, oni02) is the climb''s peak at stage 8; lanternroad-10 is the descent''s Guardian battle with oni02 (the stub has no Guardian). Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for lanternroad', '2026-12-14T08:57:17Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2643', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Ember Reach''s 10 stages (desert-01, 02, 06, 07, 03, 08, 09, 04, 10, 05, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; desert-03 the Hollow Suit beside the Captain (firetrail); desert-04/05 keep the rockfall rule; desert-05 is the Guardian battle, the Crystal Brute with the Captain collecting (the stub leads with the Great Sand Maw). Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for desert', '2026-12-14T08:57:36Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2644', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Arkgrave''s 10 stages (swamp-01, 02, 06, 07, 03, 08, 09, 04, 10, 05, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; swamp-03 the Swamp Mistress mid-region; swamp-04 and swamp-05 keep rising-tide; swamp-05 is the Guardian battle, the Drowner (bloatdrowner; today it is in swamp-04 and swamp-05 fields the Arkgrave Naga). Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for swamp', '2026-12-14T08:57:28Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2645', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Hoarfrost''s 10 stages (cave-01, 02, 03, still-01, 02, 03, cave-06, 04, 07, 05, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; cave-02 icetrail, cave-03 crackingfloor with the Cyclops of the Thaw, still-03 landmines with the Chronomancer, cave-04/05 anchor-pull; cave-05 is the Guardian battle, the Chain Warden. Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for cave', '2026-12-14T08:57:55Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2646', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
 
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
@@ -8306,16 +8251,7 @@ Resources/Content/stages.json, campaign.json entries, encounters.json, droptable
 
 GG-T2646 has no why.
 Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:31Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2647', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: Halcyon (cityruins) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (cityruins-01..03) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2693 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for cityruins
-
-## Why
-
-GG-T2647 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:34Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2647', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft Halcyon''s 10 stages (cityruins-01..07, cathedral-01, 02, 03, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; cityruins-03 the Kiln Captain (drop the Demon Lord from its wave 4: he now dies at the end of the Ashfells, GG-T2807), cityruins-05 the Herd Boss, cathedral-03 the Hierarch as the last battle. Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for cityruins', '2026-12-14T08:58:08Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2648', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
 
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
@@ -8326,16 +8262,7 @@ Resources/Content/stages.json, campaign.json entries, encounters.json, droptable
 
 GG-T2648 has no why.
 Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:38Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2649', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: The Bloom (bloom) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (bloom-01..03) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2694 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for bloom
-
-## Why
-
-GG-T2649 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:50:42Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2649', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Reddenwood''s 10 stages (bloom-01, 02, 04-07, 03, 08-10, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; bloom-03 (the Rooted Templar, templar05) is the mid-region boss at stage 7; bloom-10 is the Guardian battle, the Rooted Templar''s strongest (the stub fields the Heartwood Colossus). Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for bloom', '2026-12-14T08:57:10Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2650', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
 
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
@@ -8386,16 +8313,7 @@ Resources/Content/stages.json, campaign.json entries, encounters.json, droptable
 
 GG-T2654 has no why.
 Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:51:02Z');
-INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2655', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
-
-Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
-
-Resources/Content/stages.json, campaign.json entries, encounters.json, droptables.json: Morrow''s Shadow (morrowsshadow) grows to 20 stages of exactly 5 waves using tools/region_waves.py budgets: new stages <regionId>-sNN with names in the region''s voice (some long enough to marquee), each a mix of the region''s own enemy families with difficulty rising across the 20 and wave to wave, the existing stages (morrowsshadow-01..03, the final boss) kept by id and placed so the region''s boss finale is stage 20, the region''s existing story beats and its settlements (Settlement entries for those GG-T2697 authored, at the BIBLE canon''s spacing, now and then where a battle would stand) placed between stages, every enemy''s drops reachable; the region removed from the 20-stage test''s skip list. Outcome: build green; ContentLoader.Validate passes; region_waves.py check passes for morrowsshadow
-
-## Why
-
-GG-T2655 has no why.
-Owner (2026-12-09): 20 stages per region is too many. Decided (delegated): main regions have 10 battle stages, postgame regions 5, each stage still 5 hand-crafted waves; settlements and beats still sit between stages. About 120 stages in all (the 41 existing ones kept where they fit). Camp milestones stay at every 5th stage cleared (2 per main region, 1 per postgame region) plus the free camp on entering a region; each region''s level band stays about +5 levels across its stages. Supersedes the 20-per-region numbers above and in BIBLE 34.', '2026-12-10T04:51:07Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2655', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/stages.json (+ encounters.json, droptables.json where needed): hand-craft The Ashfells''s 10 stages (morrowsshadow-01, 02, 04-10, 03, in docs/REGIONS.md list order) from the GG-T2779 stubs: exactly 5 waves each, difficulty rising across the 10 stages and from wave to wave, the region''s own enemy families (REGIONS.md), stages 1-2 still carrying the previous region and 9-10 showing the next (rule 2), no wave repeated, every enemy''s drops reachable, LevelOverride kept per rule 7; the whole region fights under Ash-Smoke (rule morrows-dark); morrowsshadow-03 is the Guardian battle, the Demon Lord (with the Ashfell Tyrant); a mid-region boss is optional (STORY_OUTLINE 2.1). Outcome: build green; ContentLoader.Validate passes; tools/region_waves.py check passes for morrowsshadow', '2026-12-14T08:57:44Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2666', '## Re-scope (owner refinement GG-T2668, 2026-12-09)
 
 Where this differs from the summary, this wins (the summary could not be reworded: `tickets ticket correct --summary` needs the database owner''s login).
@@ -8479,6 +8397,11 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T269', 'O
 - **Runtime control:** pause (`Tween.Paused`), battle speed, Reduce Motion and Clock all drive every live ParticleSystem (simulationSpeed, Pause/Play). Loops stop cleanly with their owner (status end, unit death). Effects are pooled.
 - **Captures:** harness screenshots and MindAttic.Capture include the overlay. Add a `vfxsheet` mode that plays every mapped prefab.
 - **Verification:** at every aspect, pause freezes effects; there''s a 60 fps budget check and a recorded clip; the polish E score rises with nothing else dropping.', '2026-11-05T22:28:35Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2690', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/settlements.json, dialogues.json (Talk seeds), quests.json givers, items.json: settlements for The Tithe Moors (greenvalley): Tithe, the Ashbys'' inn village, and Harrowmere, the High Seat''s lake fortress after stage 5 (docs/REGIONS.md), each with NPCs and Talk lines as Prose seeds, the region''s quests re-homed to a giver at a settlement, an Inn where the canon places one, a restock list of the region''s materials for the caravan vendors, and its own vendors each with a unique inventory; not yet placed in the lists (each region''s stages task places them). Outcome: build green; ContentLoader.Validate passes', '2026-12-14T08:58:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2691', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/settlements.json, dialogues.json (Talk seeds), quests.json givers, items.json: settlements for The Lantern Road (lanternroad): Sevenfold Gate, the pass town after stage 5; and the Ember Reach (desert): Cinderhall by the red rivers (docs/REGIONS.md), each with NPCs and Talk lines as Prose seeds, the region''s quests re-homed to a giver at a settlement, an Inn where the canon places one, a restock list of the region''s materials for the caravan vendors, and its own vendors each with a unique inventory; not yet placed in the lists (each region''s stages task places them). Outcome: build green; ContentLoader.Validate passes', '2026-12-14T08:59:10Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2692', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/settlements.json, dialogues.json (Talk seeds), quests.json givers, items.json: settlements for The Arkgrave (swamp): Keelmoot, the Fen-dark moot on a grounded Ark''s keel; and the Hoarfrost (cave): Whitefold, the clans'' winter fair camp, each after stage 5 (docs/REGIONS.md), each with NPCs and Talk lines as Prose seeds, the region''s quests re-homed to a giver at a settlement, an Inn where the canon places one, a restock list of the region''s materials for the caravan vendors, and its own vendors each with a unique inventory; not yet placed in the lists (each region''s stages task places them). Outcome: build green; ContentLoader.Validate passes', '2026-12-14T08:59:25Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2693', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/settlements.json, dialogues.json (Talk seeds), quests.json givers, items.json: settlements for The Ashfells (morrowsshadow): Glassdelve, the miners'' delve town after stage 5; and Halcyon (cityruins): the Spire Market in the Underspire (docs/REGIONS.md), each with NPCs and Talk lines as Prose seeds, the region''s quests re-homed to a giver at a settlement, an Inn where the canon places one, a restock list of the region''s materials for the caravan vendors, and its own vendors each with a unique inventory; not yet placed in the lists (each region''s stages task places them). Outcome: build green; ContentLoader.Validate passes', '2026-12-14T08:59:34Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2694', '**Re-scoped by GG-T2778 (8 regions, docs/REGIONS.md); this replaces the summary line, which this node cannot reword:** Resources/Content/settlements.json, dialogues.json (Talk seeds), quests.json givers, items.json: settlements for The Reddenwood (bloom): Blackwick, the charcoal-burners'' market town after stage 5 (docs/REGIONS.md), each with NPCs and Talk lines as Prose seeds, the region''s quests re-homed to a giver at a settlement, an Inn where the canon places one, a restock list of the region''s materials for the caravan vendors, and its own vendors each with a unique inventory; not yet placed in the lists (each region''s stages task places them). Outcome: build green; ContentLoader.Validate passes', '2026-12-14T08:59:01Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T2699', '# Owner direction (2026-12-09): the Cook
 
 The Cook is an important main-cast member of the caravan: **a big, jolly man**.
@@ -8965,6 +8888,16 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T297', 'O
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T298', 'Owner direction 2026-11-06 (BRAVE). Ability kinds Active/Passive/Reactive; gambits like FF12/13; [bracket] tooltips.', '2026-11-06T18:24:24Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T299', 'Owner direction 2026-11-06 (BRAVE). Ability kinds Active/Passive/Reactive; gambits like FF12/13; [bracket] tooltips.', '2026-11-06T18:24:25Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T300', 'Owner direction 2026-11-06 (BRAVE). Ability kinds Active/Passive/Reactive; gambits like FF12/13; [bracket] tooltips.', '2026-11-06T18:24:27Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T3000', 'Found while landing GG-T2690: ContentLoader.Validate on the real content (a throwaway console that loads Resources/Content and calls Validate; no tests run) reports 107 problems, none from settlements. Excluding the repeated-wave findings (the stage tickets GG-T2641/2642/2643/2645 fix those), these remain:
+
+- **attacktypes** (57): enemy classes with no attack type, e.g. greymane, heartwoodcolossus, arkgravenaga, greatsandmaw (the new regional Guardians among them).
+- **text dialogue:desert_recruit_support** (~30): the Prose text''s nodes don''t match the dialogue (missing nodes near, axle, pay, fair...; node joined has 0 choices in Prose but 3 in the game).
+- **stage prologue-ward**: unknown lessons ''immune'' and ''bolt''.
+- **sky**: Road plate images ''Roads/tithe-moors-{far,mid,near}-00'' fail the Roads/<words>-<two digits> rule (rule or name is wrong).
+- **region rules** choirrunes, ninjadecoy, slimeglobs, smoke: no Hooks.
+- **vfxstyle**: no style for status prone.
+- **glossary**: element-physical''s ''Physical'' and ''Physical damage'' collide with glossary physical; talk-new''s ''New to talk about'' collides with vendor-new.
+- **class cards** arkgravenaga, greatsandmaw, hoarfrostpede: unknown glossary term [coiler].', '2026-12-14T09:21:54Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T301', 'Owner direction 2026-11-06 (BRAVE). Ability kinds Active/Passive/Reactive; gambits like FF12/13; [bracket] tooltips.', '2026-11-06T18:24:28Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T302', 'Owner direction 2026-11-06 (BRAVE). Ability kinds Active/Passive/Reactive; gambits like FF12/13; [bracket] tooltips.', '2026-11-06T18:24:30Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('GG-T303', 'Owner direction 2026-11-06. A class called Monster Tamer can recruit a monster for X turns and may domesticate it into a permanent team member, like Monster Meat in FF Legend 2 transforming into a new permanent form.', '2026-11-06T18:25:42Z');
@@ -41419,6 +41352,23 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T4915
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T4916', 'Live v1490: SnowCrash''s tree lists ''Omni: CliTest'' and ''Omni: MindAttic.Tickets...'' rows under SnowCrash > Ryan and Ultra: another machine''s CLIs mirrored as tabs on this machine''s logins. Under the owner''s rule (a CLI runs on the machine whose UI started it, M.ORCH-T4891) each CLI shows only under its own machine''s panel; this machine''s logins list only its own CLIs, and another machine''s are reached from that machine''s section.', '2026-12-13T04:09:20Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T4917', 'Live v1493: on SnowCrash, orchestrator://code/cli/<chatId> for a chat running on Omni (c3f0e744..., listed in Omni''s panel) opens ''No such CLI: No open CLI has the id ...'', with or without an ''omni/'' prefix. The same link on Omni opens the chat with its permission card. A link to a peer''s CLI should open that CLI''s page (read through its own machine''s ChatHost, as the sidebar row does), so its prompts can be answered from any machine.', '2026-12-13T04:26:02Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T4918', 'Live v1494: opening Omni''s chat c3f0e744 from SnowCrash shows ''ChatHost disconnected; reconnecting...''. Omni''s gateway.log: ''attach chat ... from mesh:SNOWCRASH (interact)'' then ''detach ... ended by the viewer, 0 frames up, 0 down, 1 refused'' every 10 s. The page''s BridgeClient opens with session.hello, which the gateway''s chat stream refuses (no chat method; it already said hello to ChatHost itself), so connect() fails and retries. Answer that hello in the renderer''s peer transport; the gateway''s ACL still checks every chat frame.', '2026-12-13T04:46:51Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T4942', 'Helm still connects to the shared SQL database `MindAttic.Orchestrator` (`OrchestratorServer.DefaultDatabase`) and each host''s
+`MindAttic.Orchestrator.<machine>` store (`RemoteSqlAdmin.HostStoreDatabase`). M.ORCH-T4940 renamed the connection''s
+ApplicationName to MindAttic.Helm but kept the database names: renaming a live shared database needs its owner.
+
+Owner steps (on mindattic-01, as a sysadmin / db_owner):
+
+1. Pick a quiet window; stop every node''s Helm daemon, UiHost and Gateway (`helm machine stop` or the Scheduler jobs) so no
+   session holds the database.
+2. `ALTER DATABASE [MindAttic.Orchestrator] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;`
+   `ALTER DATABASE [MindAttic.Orchestrator] MODIFY NAME = [MindAttic.Helm];`
+   `ALTER DATABASE [MindAttic.Helm] SET MULTI_USER;` and the same for each `MindAttic.Orchestrator.<machine>` host store.
+3. Re-grant the logins'' default database (`ALTER LOGIN ... WITH DEFAULT_DATABASE = [MindAttic.Helm]`) where any pointed at the
+   old name, and check users/roles came along (they do with MODIFY NAME).
+4. Then the code change: `DefaultDatabase` and `HostStoreDatabase` to the Helm names, with a reader that falls back to the
+   old name while any node runs the older build, and the stored connection settings (Vault `Orchestrator` app) updated.
+5. Deploy to every node, start them, confirm `helm health` shows the mesh DB up on each.', '2026-12-14T08:02:19Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T4945', 'Symptom: Jordan and Amy (0% and 2% on Claude''s meter) were refused with ''the 5-hour window is at its target''. Cause: LockedPace stops the login but rl-status.json kept stop_window=5-hour and percent_used=100, so the hooks'' stop text named the 5-hour window. Fix: a locked login''s status names the lock (stop_window locked, stop_note with orchestrator org unlock), and the hooks print that.', '2026-12-14T08:18:17Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.ORCH-T833', 'Symptom: Inside the Orchestrator''s embedded Terminals panel (TerminalPanesHost), when a CLI running
 in a pane shows an interactive, arrow-key-driven menu (e.g. a selection list or permission prompt),
 the Up/Down/Left/Right keys don''t reach the CLI. It looks like the WPF app is intercepting/consuming
@@ -42646,6 +42596,7 @@ Then it writes to the correctly-named GridGameGaiden path and TelemetryReader.Fl
 ## Why
 
 T36 (renamed references) and T34 (the editor battle) each cover one half of the feature''s acceptance; nothing else proves the renamed consumer path and the live battle actually work together, so GridGame could still fail to record even with both tasks individually done.', '2026-12-01T05:55:50Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T1041', 'Local main is 86 commits ahead of origin/main (sync commits M.TIX-T993..T1038 and others). data/Tickets.sql is 115,085,829 bytes at HEAD (84.8 MB on origin/main); data/Tickets.db is 97 MB, close behind. git push origin HEAD:main fails with ''remote rejected (pre-receive hook declined)''. Every ticket landing in this checkout is blocked (first seen landing M.TIX-T178 at 137cd97). The dump needs splitting, compressing, LFS, or dropping from git, and the oversized commits need rewriting before main can push.', '2026-12-14T08:41:13Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T171', 'MainWindow.xaml had ~36 lines of double-encoded UTF-8 (e.g. Content="Rejectâ€¦" instead of "Reject…"), decoded back to the correct code points (verified the cp1252->UTF-8 round trip recovers the original characters) and rewritten in place. Confirmed via repo-wide grep that no other source file carries the same corruption, and data/Tickets.sql''s ''â€™''/''â€”'' occurrences are historical ticket text quoting an unrelated Orchestrator encoding bug (M.ORCH-T708/T695), not corruption here. Separately, Theme/Styles.xaml hardcoded FontFamily="Segoe MDL2 Assets" for the ComboBox dropdown chevron (&#xE70D;) and CheckBox checkmark (&#xE73E;), which renders as an empty box (tofu) when that font isn''t present; added "Segoe Fluent Icons, Segoe MDL2 Assets" as a fallback list since both fonts share these glyph code points.', '2026-10-27T14:35:45Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T172', 'Replaces the old Test-Stale (installed exe vs. source file mtimes) with: fetch origin, pick the newer of main/origin-main (origin-main when diverged, warning if main has unpushed build-input changes), stamp staleness by the git tree ids of the build inputs at that commit (so a ticket-db sync doesn''t trigger a republish), and dotnet publish from a temporary --detach worktree of that commit (cleaned up in a finally), so a dirty working tree or stale bin/obj never reach the install.', '2026-10-27T15:22:15Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('M.TIX-T173', '**Moved to M.RLY-T26** in MindAttic.Relay (2026-10-27): the hub-and-spoke epic was rewritten on MindAttic.Relay (NATS + JetStream; docs/design/relay.md). Work it there; this text is the pre-Relay plan, kept for reference, and where it conflicts the Relay design wins.
@@ -46187,6 +46138,7 @@ INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MOD7-T59', '
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MOD7-T60', 'Owner 2026-12-12: ''I need there to be another color for the border and the players name beneath each mech slot; lets setup an array of colors that is automatically assigned to different players, use the Logs sky blue and orange for P1 and P2, choose other colors for P3 and P4''.', '2026-12-13T02:39:55Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MOD7-T61', 'Owner 2026-12-12: ''I want you to run Player 1 and Player 2; so you can fix this stuff and restart it all night long if need be and test every variation''.', '2026-12-13T02:52:01Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MOD7-T62', 'Owner 2026-12-12: ''add a SKIP MANUAL option under the SKIP INTROS and have it set to true for now''.', '2026-12-13T02:55:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MOD7-T63', 'Owner 2026-12-13: verify invites on ship/mission and staying connected ship<->mission (''do''). Found: InviteTickPatch sets _failed on any exception in Invite.Tick and stops every sub-tick; HostBeforeRestartedContractPatch holds a launch waiting on that tick, so one throw would leave the loading screen up forever. Then a live two-copy run of ship->mission->ship with a mid-mission join and drop/rejoin.', '2026-12-13T23:59:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MODS-T10', 'The game draws parts of the UI on a slant/perspective angle, which hurts readability. Render them flat, facing the screen, with an option in the MindAttic settings to turn the slant back on. See docs/design/MODS-T10-flat-ui.md.', '2026-11-07T16:49:35Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MODS-T11', 'When a lancemate''s cockpit/head is destroyed, the pilot ejects and survives (injured) instead of being killed. The mech is still lost for the mission. See docs/design/MODS-T11-lancemate-eject.md.', '2026-11-07T22:54:09Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('MODS-T2', 'Currently only the hosting player hears the commander/narrator voice-over during a campaign mission briefing in coop. Every connected player should hear it. Needs research into how MW5 Mercs triggers briefing audio (likely a dialogue/cutscene system) and how to broadcast that trigger (or the audio stream) to clients over the existing coop netcode.', '2026-11-07T16:36:36Z');
@@ -51289,6 +51241,130 @@ Given Redeploy from the shared run menu and `C:\Apps\RusNet` deleted, when Run R
 ## Why
 
 Each cutover feature can pass alone while Scan in the deployed viewer fails on the path contract between R: layout and the removed C: copy; the epic''s acceptance needs one joined run.', '2026-12-01T11:55:36Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T51', '## Engine changed (RN-T57, Legion 8/8, 2026-12-14)
+
+The scapy wording in the summary is superseded. Live capture runs through the native **cap** (libpcap/Npcap) Node addon in the capture worker described in docs/ARCHITECTURE-CAPTURE.md (RN-T57''s architecture task), not a Python scapy side. Do: listInterfaces/startCapture/stopCapture over the addon, live frames into the frame store, aggregated every ~500 ms into live edges that render as curved animated edges on the Network page.
+
+Acceptance: starting a capture on the active adapter fills the packet list and the Nervefield shows live edges. (The summary could not be reworded from this node: summary changes need the database owner login.)', '2026-12-14T08:06:47Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T52', '## Decoders come from RN-T57 (2026-12-14)
+
+The edge preview''s DNS/HTTP/mDNS/SSDP/ARP decode (TLS SNI only) uses RN-T57''s TypeScript dissectors in the capture worker, not separate decoders. Acceptance: clicking an edge opens its preview with the decoded traffic, and Enter on a focused device opens its detail panel.', '2026-12-14T08:06:51Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T62', '## What this task decides (and writes to docs/ARCHITECTURE-CAPTURE.md)
+
+This is the prerequisite of every RN-T57 task. Many agents will then work in parallel in one checkout, so the
+layout it fixes must let each feature land in its own files. Where a later task''s summary names a path that
+differs from what this doc decides, the doc wins; say so in the doc.
+
+**Settled (Legion panel, 8/8, 2026-12-14):** capture runs in a native Node addon (`cap`, libpcap bindings over
+Npcap) and dissection is TypeScript in a worker thread, each dissector its own file, auto-discovered. Not
+scapy, not tshark, not a .NET sidecar. Reasons: RusNet''s own engine rather than a Wireshark wrapper, no
+cross-process serialization at 100k+ packets/s, and one-file dissectors suit many parallel agents. The Python
+package stays for device discovery (`rusnet scan`) and its stdlib law (RN-LAW-3) is unchanged.
+
+1. **Engine.** The `cap` addon in a capture `worker_thread` (`app/src/capture/worker.ts`): open/close on an
+   interface, BPF via pcap_compile, snaplen/promiscuous/buffer, monitor mode where Npcap allows; Electron ABI
+   rebuild and packaging through the kit''s release and run.ps1; behaviour when Npcap is missing or the app is
+   not elevated. Throughput target: sustained 100k packets/s to disk, UI never blocked.
+2. **Files.** pcap and pcapng read and write in TypeScript, multiple interfaces per file, packet and section
+   comments, gzip, ring buffers.
+3. **Frame store.** On-disk index (file offset, timestamp, length, summary columns, ignored/marked flags) that
+   scales to 10M frames with bounded memory; dissection on demand per frame (and a fast summary pass);
+   display-filter results as bitsets; SharedArrayBuffer/transferables where they help.
+4. **Messages** worker <-> main <-> renderer: summary batches, row ranges, frame detail tree, frame bytes,
+   filter apply, stats queries, analyzer events; batching cadence and backpressure. The renderer pulls rows by
+   index range for a virtualized list; it never holds all rows. Whether the renderer talks to the worker over
+   a MessagePort directly or through the bridge contract.
+5. **Dissector plug-in API.** One module per protocol in `app/src/capture/dissectors/`, found by
+   `import.meta.glob` in the worker bundle; field registration (abbrev like `tcp.flags.syn`, type, display
+   name, plain-language help and RFC reference for the glossary), dispatch tables (ethertype, ip.proto, tcp/udp
+   port, heuristics), byte offsets for every field, the TCP desegmentation hook, expert items, and masking of
+   secrets at the dissector (never surfaced raw).
+6. **Analyzer plug-in API.** `app/src/capture/analyzers/*.ts`: subscribe to frames/flows, publish fields,
+   stats tables, name providers and alerts; persistence location (user-data folder; node:sqlite or files).
+7. **Parallel-work layout (critical).** Every feature in its own folder or module; registries auto-discover:
+   - renderer: `import.meta.glob` over `app/src/renderer/features/*/index.ts(x)`, each module registering pages,
+     panes/panels, statistics views, commands (with default shortcuts), packet-list columns, settings sections,
+     context-menu items, name providers;
+   - capture worker: `app/src/capture/dissectors/*.ts`, `app/src/capture/analyzers/*.ts`, `app/src/capture/filter/`;
+   - main process: handler modules `app/src/main/handlers/*.ts` loaded by a glob/loader;
+   - contract: parts in `app/contract/*.ts` merged into the bridge contract by a loader so `contract.ts` is not
+     edited per feature (check what `@mindattic/electron-bridge` `defineContract` accepts; if parts cannot be
+     merged, one generic typed `capture.call`/`capture.events` channel instead; say which).
+   Name the files nobody edits after the scaffold task (`main.tsx`, `contract.ts`, `src/main/index.ts`,
+   `worker.ts`, the Capture page shell) and give the per-feature folder template.
+8. **Shared services** each feature uses without editing: the selection bus (packet/field/byte selection across
+   panes), settings namespaced per feature, the alert API, the name-provider chain, profiles, and how the
+   Python scan JSON (device identity) reaches the worker.
+9. **Safety canon.** Passive capture and analysis of networks you administer; nothing sends crafted traffic
+   except the existing benign probes (ping, the light TCP connect probe, an opt-in TLS handshake to your own
+   LAN services); no MITM, spoofing, injection, decryption of others'' traffic, credential extraction or evasion.
+
+Acceptance: docs/ARCHITECTURE-CAPTURE.md exists and decides each of 1-9; a spike shows `cap` loading under the
+app''s Electron version (or the doc records the fallback binding with the same shape).', '2026-12-14T08:06:32Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T63', '## Rewrite the charter for capture and analysis (owner, 2026-12-14, RN-T57)
+
+The owner: "RusNet is supposed to be a homebrew version of Wireshark; it needs to do everything Wireshark can do
+and more ... in a WCAG interface." That reverses the charter lines that ruled this out.
+
+- docs/BIBLE.md: §1 one sentence, §2 promise, §3 what it is NOT (keep: not offensive, not for networks you do not
+  administer; drop "not a monitoring service"), §4 architecture canon with the app-side capture engine (native cap/Npcap addon, TypeScript dissectors in a worker) from
+  docs/ARCHITECTURE-CAPTURE.md, §5 laws: RN-LAW-1 becomes passive capture and benign discovery only (no MITM,
+  spoofing, injection, credential extraction or cracking, evasion, decryption of others'' traffic); RN-LAW-3 keeps the Python
+  discovery core on the standard library (capture lives in the app''s native addon, not in Python); add a WCAG 2.2 AA law for the app.
+- docs/SPEC.md: §2.1/§2.2 scope (remove "new discovery methods" and "monitoring, alerts" from never; keep the
+  offensive list), add E6 RN-T57 with its features and their IDs, change log row.
+- docs/RELEASE.md: §4 epic table gains RN-T57; §5 out-of-scope updated; decision record row.
+- docs/overview.md, README.md, AGENTS.md: product description and "Scope is deliberately local and benign"
+  paragraph rewritten to capture + analysis on networks you administer.
+
+Acceptance: no doc still says "no new discovery methods" or "not a monitoring service"; the offensive
+exclusions are stated in BIBLE §3 and RN-LAW-1; `tickets spec` check for RusNet finds RN-T57''s features.', '2026-12-14T08:06:52Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T64', '## Build the scaffolding docs/ARCHITECTURE-CAPTURE.md describes
+
+- `app/src/renderer/features/` with the auto-discovering registries (pages, panes, stats views, commands,
+  columns, settings sections, context-menu items, name providers) and one sample feature.
+- A Capture page shell with the three pane slots (list, details, bytes) the panes register into, and the
+  selection bus.
+- `app/src/main/handlers/` loader and `app/contract/` parts merge (or the generic channel the doc chose).
+- `app/src/capture/` worker entry with glob registries for `dissectors/`, `analyzers/` and `filter/`
+  (stubs only; the addon arrives in the next task).
+- A short "how to add a feature" section appended to docs/ARCHITECTURE-CAPTURE.md.
+
+Acceptance: dropping a dummy module into each folder makes it appear (page, command, column, dissector,
+analyzer, main handler) with no shared file edited; `npm run typecheck` passes. After this task, feature tasks
+add files only.', '2026-12-14T08:07:11Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T68', '## WCAG 2.2 AA foundation (app/src/renderer/a11y/)
+
+- Keyboard model: F6/Shift+F6 cycle panes, roving tabindex inside list/tree/hex, documented shortcut map,
+  visible focus (2.4.7, 2.4.11 focus not obscured), skip links, no keyboard traps.
+- ARIA patterns as reusable hooks/components: `grid` for the packet list (aria-rowcount/rowindex for the
+  virtualized rows), `tree` for the details pane, a labelled grid for the hex pane, combobox for filter bars.
+- One announcer service: polite and assertive live regions, throttled so live capture never floods a screen
+  reader (packet rate summaries on demand, alerts assertive).
+- Contrast tokens: a checked token set (4.5:1 text, 3:1 UI and graphics) layered over the kit''s
+  electron-tokens; colour is never the only cue (shape/text alternatives helper).
+- `usePrefersReducedMotion`: Nervefield, Matrix, Flow, Sankey and Pulse views stop particle and physics
+  animation (or show a static frame) when it is on; a setting overrides it.
+- Target size (2.5.8), dragging alternatives (2.5.7) and accessible-authentication notes for later tasks.
+- Kit gaps (missing roles, focus handling, tokens in @mindattic/electron-*) are filed as tickets in
+  MindAttic.Components; the kit is not edited here.
+
+Acceptance: with reduced motion on, the Network views do not animate; every Capture page pane is reachable and
+operable by keyboard alone; the announcer speaks a test alert in NVDA.', '2026-12-14T08:08:00Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RN-T69', '## Accessibility check script
+
+`npm run a11y` in app/: eslint-plugin-jsx-a11y rules in the lint config, axe-core run against every page the
+registry knows in the built app (Playwright for Electron or the kit''s headless harness), and a token
+contrast check (4.5:1 text, 3:1 non-text) over both themes. Document it in docs/ARCHITECTURE-CAPTURE.md as the
+check every UI task must pass. Kit gaps it exposes become MindAttic.Components tickets, not kit edits.
+
+Acceptance: the script exits 0 on the current app and non-zero on a seeded violation (an unlabelled button).', '2026-12-14T08:08:18Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RR-T16', 'Owner request 2026-12-14: develop RapidRead into a full app ready for Google Play tomorrow - many options, styles, themes, formats, accessibility, file/recent/URL sources, speed tools, then prepare the Play release.', '2026-12-14T08:18:59Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RR-T17', 'Owner request 2026-12-14: develop RapidRead into a full app ready for Google Play tomorrow - many options, styles, themes, formats, accessibility, file/recent/URL sources, speed tools, then prepare the Play release.', '2026-12-14T08:19:27Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RR-T18', 'Owner request 2026-12-14: develop RapidRead into a full app ready for Google Play tomorrow - many options, styles, themes, formats, accessibility, file/recent/URL sources, speed tools, then prepare the Play release.', '2026-12-14T08:19:58Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RR-T19', 'Owner request 2026-12-14: develop RapidRead into a full app ready for Google Play tomorrow - many options, styles, themes, formats, accessibility, file/recent/URL sources, speed tools, then prepare the Play release.', '2026-12-14T08:20:23Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RR-T20', 'Owner request 2026-12-14: develop RapidRead into a full app ready for Google Play tomorrow - many options, styles, themes, formats, accessibility, file/recent/URL sources, speed tools, then prepare the Play release.', '2026-12-14T08:20:41Z');
+INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RR-T21', 'Owner request 2026-12-14: develop RapidRead into a full app ready for Google Play tomorrow - many options, styles, themes, formats, accessibility, file/recent/URL sources, speed tools, then prepare the Play release.', '2026-12-14T08:21:05Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RTB-T262', 'Reported via screenshot while using Brevity mod. Kingmaker.Utility.DotNetExtensions.LoadGameException -> JsonSerializationException: Failed to load blueprint by guid f09f0c2891084ad2abc5bd8113a0eb80 at Kingmaker.EntitySystem.Persistence.JsonUtility.BlueprintConverter.ReadJson. Need to determine whether this is caused by the Brevity overlay (dialogue text shortening) or is unrelated base-game/save corruption.', '2026-11-05T03:09:34Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RTB-T268', 'Repo had no GitHub Pages site. Adopted MindAttic.Agency''s shared DocFX docs-site pipeline (HOUSE-LAW-14): added .github/workflows/docs.yml, enabled Pages (build_type=workflow), set homepage. Also picks up the navbar-brand Outfit/#ff0033 fix (MAT-T127) from day one.', '2026-11-10T22:07:55Z');
 INSERT INTO ticket_descriptions (ticket_id, body, updated) VALUES ('RTB-T270', 'Extend DialogueExport/DialogueSimplify/BrevityMod to reduce dialogue in deDE, esES, frFR, jaJP, ruRU, trTR, zhCN using the same length-reduction approach already used for English (20-40% band, non-verbal cut hard, player answers ~50%), sourced from each locale''s own official Owlcat translation (no retranslation from English, no third-party community translation-swap mods touched). English (enGB) stays as-is. Update README to document it.', '2026-11-21T02:02:48Z');

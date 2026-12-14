@@ -46,8 +46,20 @@ public sealed class MeshFenceTests
         Assert.That(Here.Refusal("AL-T1", null, null, null, () => 7), Is.Null, "never claimed, or released");
         Assert.That(Here.Refusal("AL-T1", "laptop", 4, null, () => 7), Does.Contain("claimed on laptop"));
         Assert.That(Here.Refusal("AL-T1", "RIG", 7, null, () => 7), Is.Null, "the holder itself");
-        Assert.That(Here.Refusal("AL-T1", "rig", 4, "s1", () => 7), Does.Contain("another CLI on this machine"));
+        Assert.That(Here.Refusal("AL-T1", "rig", 4, "s1", () => 7, _ => true), Does.Contain("another CLI on this machine"));
         Assert.That(Here.Refusal("AL-T1", "rig", 4, null, () => null), Is.Null, "the owner closing by hand on the holding machine");
+    }
+
+    [Test]
+    public void A_claim_whose_CLI_is_gone_does_not_refuse_the_close()
+    {
+        // M.TIX-T812: after a crash, the tickets dead CLI 30868 claimed must stay closable from this machine; another machine's
+        // claim still refuses, alive or not, since its CLI can't be seen from here.
+        Func<int, bool> alive = pid => pid != 30868;
+        Assert.That(Here.Refusal("AL-T1", "rig", 30868, "s-before-crash", () => 7, alive), Is.Null, "the claim's CLI is gone");
+        Assert.That(Here.Refusal("AL-T1", "rig", 4, "s1", () => 7, alive), Does.Contain("another CLI on this machine"), "a live one still fences");
+        Assert.That(Here.Refusal("AL-T1", "laptop", 30868, null, () => 7, alive), Does.Contain("claimed on laptop"));
+        Assert.That(MeshFence.IsCliAlive(0), Is.False);
     }
 
     [Test]
