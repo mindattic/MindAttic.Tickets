@@ -8542,6 +8542,8 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T301', 'Sche
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T302', 'KnowYourMech hotlink job', '2026-12-10T23:12:29Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T303', 'TrekUI nightly issues job', '2026-12-13T21:52:06Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T304', 'Scheduler jobs point at Helm', '2026-12-14T01:49:29Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T305', 'Server backup job really runs', '2026-12-14T16:43:33Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T306', 'db CLI for every database', '2026-12-14T16:43:43Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T33', 'GridGame nightly job', '2026-11-17T05:50:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T36', 'Azure backup jobs', '2026-11-18T06:37:38Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('M.SCHD-T37', 'Retire Azure.NightlySync', '2026-11-18T09:00:22Z');
@@ -11043,6 +11045,7 @@ INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T22', 'File impo
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T24', 'Intake', '2026-12-14T16:18:31Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T25', 'Intake', '2026-12-14T16:18:37Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T3', 'Core RSVP reading engine', '2026-12-13T18:39:44Z');
+INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T30', 'Intake works as one', '2026-12-14T16:40:42Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T4', 'File import: TXT, PDF, EPUB, DOCX', '2026-12-13T18:40:03Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T5', 'Adaptive layout & device-matrix testing', '2026-12-13T18:40:19Z');
 INSERT INTO ticket_names (ticket_id, name, updated) VALUES ('RR-T6', 'Reading library & progress', '2026-12-13T18:40:37Z');
