@@ -243,18 +243,22 @@ public sealed partial class MainViewModel : ObservableObject
     // ── Loading ─────────────────────────────────────────────────────────────
 
     private int refreshRequest;
+    private int fullLoads;
 
     public async Task RefreshAsync()
     {
         // The poll, the file watcher and every action refresh independently; a snapshot read before a change must not
-        // land after (and overwrite) one read after it.
+        // land after (and overwrite) one read after it. Until the first one lands, though, any read beats an empty window:
+        // a busy bus kept superseding a slow first load, so none ever landed (M.TIX-T1052).
         var request = ++refreshRequest;
+        fullLoads++;
+        if (snapshot is null) StatusMessage = "Loading the tickets...";
         try
         {
             var orch = LoadOrchestratorAsync();
             var s = await Task.Run(store.Load);
             await orch;
-            if (request != refreshRequest) return;
+            if (request != refreshRequest && snapshot is not null) return;
             snapshot = s;
             SyncSavedFilters(s);
             foreach (var r in s.Repos.Where(r => !RepoChoices.Contains(r))) RepoChoices.Add(r);
@@ -273,16 +277,18 @@ public sealed partial class MainViewModel : ObservableObject
             StatusMessage = $"Couldn't read the ticket database: {ex.Message}";
             Announcement = StatusMessage;
         }
+        finally { fullLoads--; }
     }
 
     /// <summary>
     /// Brings the lists up to date with the app bus's ticket events (M.TIX-T235, M.TIX-T370): only the changed tickets'
     /// rows are replaced in the snapshot (<see cref="TicketStore.Apply"/>), not a full re-read of every repo's tickets,
-    /// history and hygiene. Falls back to <see cref="RefreshAsync"/> when there's no snapshot yet to apply onto.
+    /// history and hygiene. Falls back to <see cref="RefreshAsync"/> when there's no snapshot yet to apply onto and none is loading.
     /// </summary>
     public async Task ApplyChangesAsync()
     {
-        if (snapshot is not { } current) { await RefreshAsync(); return; }
+        // No snapshot yet: a full load already running will bring it; starting another would only supersede that one.
+        if (snapshot is not { } current) { if (fullLoads == 0) await RefreshAsync(); return; }
         var request = ++refreshRequest;
         try
         {
