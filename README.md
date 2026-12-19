@@ -2,7 +2,7 @@
 # MindAttic.Tickets
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mindattic-tickets/)**
+[![MindAttic.Tickets tour](https://mindattic.com/projects/mindattic-tickets/shots/mindattic-tickets-shot-00.jpg)](https://mindattic.com/projects/mindattic-tickets/)
 <!-- /mindattic:showcase -->
 
 Ticket engine and workspace job runner for multi-repository development: every repo's stories and append-only ticket log live in one SQLite database, and one CLI creates, closes, queries and verifies them across all repos, opens a read-only viewer, reports uncommitted and unpushed work, and safely prunes archived repositories.
