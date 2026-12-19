@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # MindAttic.Tickets
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mindattic-tickets/)**
+<!-- /mindattic:showcase -->
+
 Ticket engine and workspace job runner for multi-repository development: every repo's stories and append-only ticket log live in one SQLite database, and one CLI creates, closes, queries and verifies them across all repos, opens a read-only viewer, reports uncommitted and unpushed work, and safely prunes archived repositories.
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Tickets)
