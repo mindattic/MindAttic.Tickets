@@ -46,3 +46,6 @@ data/attachments/_inbox/0c21a065-51aa-414d-b6e5-fb65b1e27c3c/2026-12-01-image-2.
 data/attachments/_inbox/cd5b6369-5e13-47e2-a787-e5aaf1517a2a/2026-11-25-image-1.png
 # Transient WPF design-time project files.
 *_wpftmp.csproj
+# New ticket attachments stay local (M.TIX-T1056): this repo is public and pasted screenshots can't all be screened
+# for secrets, hostnames or personal files (MAT-T541). Attachments already in git stay tracked; force-add a vetted one.
+data/attachments/
