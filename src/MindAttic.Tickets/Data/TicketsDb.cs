@@ -1047,7 +1047,7 @@ public sealed partial class TicketsDb : IDisposable
         // M.TIX-T618: who closed it, so a close by an agent (the session or login ticket_work had it working, with its
         // role/subagent/model when known, M.TIX-T537) can be told from a close by the owner (nobody recorded working it).
         var work = Work(t.Id);
-        Event(t.Id, ClosedByEvent, null, work.Identity ?? OwnerCloser);
+        Event(t.Id, ClosedByEvent, null, closingAs ?? work.Identity ?? OwnerCloser);
         return updated;
     }
 

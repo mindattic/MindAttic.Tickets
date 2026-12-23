@@ -1,4 +1,5 @@
 using System.Globalization;
+using MindAttic.Tickets.Log;
 
 namespace MindAttic.Tickets.Data;
 
@@ -92,6 +93,65 @@ public sealed partial class TicketsDb
                 if (!r.IsDBNull(1)) held[r.GetString(0)] = $"claimed on {r.GetString(1)}{(r.IsDBNull(2) ? "" : $" by CLI {r.GetInt32(2)}")}";
         }
         return held;
+    }
+
+    /// <summary>Who a close is by, while the review makes it; null for anyone else's.</summary>
+    private string? closingAs;
+
+    /// <summary>
+    /// Does what a finding that <see cref="ReviewFinding.Applies"/> says (M.TIX-T1058), in one write transaction that looks at the
+    /// ticket again first: closed with its evidence as a note, or given its feature's priority. Answers the tickets closed (what
+    /// it rolled up last), or why it was left as it was.
+    /// </summary>
+    public (IReadOnlyList<Ticket> Closed, string? Left) ApplyReviewed(ReviewFinding finding, ReviewReport report, MeshFence? fence)
+    {
+        IReadOnlyList<Ticket> closed = [];
+        try
+        {
+            InWrite(() =>
+            {
+                if (WhyLeft(finding, report, fence) is { } why) throw new ReviewLeftException(why);
+                if (finding.Kind == TicketReview.NoPriority)
+                {
+                    if (QueueState(finding.By!).Priority != finding.Priority) throw new ReviewLeftException($"{finding.By}'s priority changed just now");
+                    SetPriorityCore(finding.TicketId, finding.Priority!.Value);
+                    Event(finding.TicketId, ReviewEvent, null, $"priority {finding.Priority} by the Foreman's review: {finding.Evidence}");
+                    return;
+                }
+                closingAs = ReviewAuthor;
+                var done = finding.Kind == TicketReview.Done;
+                closed = CloseTree(finding.TicketId, done ? TicketRules.Closed : TicketRules.WontDo,
+                    done ? finding.By![..Math.Min(9, finding.By!.Length)] : TicketReview.RefFor(finding.Kind, finding.By!), fence: fence).Closed;
+                // What it finished above it must be free as well.
+                var above = closed.Skip(1).Select(t => t.Id).ToList();
+                if (above.FirstOrDefault(id => Work(id).IsWorking) is { } worked) throw new ReviewLeftException($"it would also close {worked}, which is being worked");
+                if (above.Count > 0 && MeshHeld(above, fence, hold: true) is not { Count: 0 }) throw new ReviewLeftException("it would also close a ticket another CLI holds");
+                AddNote(finding.TicketId, ReviewAuthor, $"{ReviewCloseNote}{finding.Evidence}. Undo: tickets ticket reopen {finding.TicketId}{(above.Count > 0 ? " --with-parents" : "")}");
+            });
+        }
+        catch (ReviewLeftException left) { return ([], left.Message); }
+        finally { closingAs = null; }
+        return (closed, null);
+    }
+
+    /// <summary>Rolls a review's write back.</summary>
+    private sealed class ReviewLeftException(string why) : Exception(why);
+
+    /// <summary>Why a finding no longer holds, asked inside the write that would act on it; null when it does. A link, label, note,
+    /// claim or reopening since <paramref name="report"/> shows as more history than it had then.</summary>
+    private string? WhyLeft(ReviewFinding finding, ReviewReport report, MeshFence? fence)
+    {
+        var id = finding.TicketId;
+        if (Ticket(id)?.Ticket.Status != TicketRules.Open) return "it isn't open any more";
+        if (Work(id) is { IsWorking: true } w) return $"it is worked by {w.Identity}";
+        if (MeshHeld([id], fence, hold: true) is not { } held) return "the mesh's claims can't be read here";
+        if (held.TryGetValue(id, out var who)) return $"it is {who}";
+        long Count(string table) => (long)Scalar($"SELECT COUNT(*) FROM {table} WHERE {IdIs("ticket_id", "$id")}", null, ("$id", id))!;
+        if ((Count("ticket_events"), Count("ticket_notes")) != (report.Trails.GetValueOrDefault(id) ?? ReviewTrail.None).Marker) return "it changed just now";
+        if (OpenChildren(id).Count > 0) return "it has open parts";
+        if (finding.Kind == TicketReview.Done && OpenRequires(id) is { Count: > 0 } requires) return $"it requires {string.Join(", ", requires)}, open";
+        if (finding.Kind is TicketReview.Superseded or TicketReview.Duplicate && Ticket(finding.By!)?.Ticket.Status is null or TicketRules.WontDo) return $"{finding.By} doesn't stand in for it any more";
+        return null;
     }
 
     /// <summary>A stored time as UTC; the earliest there is when it can't be read.</summary>

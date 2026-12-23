@@ -124,7 +124,7 @@ tickets ticket reserve <CODE-Tn> <TOKENS>          # like 2M or 500k; 0 releases
 tickets ticket working <CODE-Tn> [--login <email>] [--session <id>] | --clear
 tickets ticket note <CODE-Tn> "<markdown>" [--author <name>]   # append-only comment (- reads stdin); show lists them
 tickets ticket hygiene [--repo X] [--json]
-tickets ticket review  [--repo X] [--quiet-hours N] [--stale-days N] [--working <CODE-Tn> ...] [--json]   # open tickets that look finished, replaced or out of order, by rule; writes nothing
+tickets ticket review  [--repo X] [--quiet-hours N] [--stale-days N] [--working <CODE-Tn> ...] [--apply [--max-close N]] [--json]   # open tickets that look finished, replaced or out of order, by rule; --apply closes the clear ones (ticket reopen undoes it) and fills missing priorities
 tickets ticket intake  [--repo X] [--dry-run]
 tickets ticket level   <CODE-Tn> [epic|feature|story|task]   # show, or set, replacing any other level: label
 tickets ticket split   <CODE-Tn> --task "..." [--task "..." ...] | --file PATH [--sequential] [--name-prefix X]

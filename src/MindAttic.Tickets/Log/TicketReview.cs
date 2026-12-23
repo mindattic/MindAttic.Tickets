@@ -58,6 +58,9 @@ public static partial class TicketReview
     [GeneratedRegex(@"\b(wip|partial(ly)?|part\s+(one|two|\d+|of)|first\s+(part|half|step|pass)|half\s+of|start(s|ed)?\s+on|step\s+\d+|revert(s|ed)?|undo(es)?|back\s+out|temporar(y|ily))\b", RegexOptions.IgnoreCase)]
     private static partial Regex Unfinished();
 
+    [GeneratedRegex(@"\b(diagnos\w*|investigat\w*|experiment\w*|(in|after|on)\s+the\s+next\s+run)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex OpenEnded();
+
     [GeneratedRegex(@"\b(part|partly|partial|partially|half|some of)\b", RegexOptions.IgnoreCase)]
     private static partial Regex OnlyPartly();
 
@@ -201,11 +204,17 @@ public static partial class TicketReview
         var last = own ?? commits[0];
         if (own is null) against.Add("no commit is for it alone");
         else if (commits.FirstOrDefault(c => Unfinished().IsMatch(c.Subject)) is { } part) against.Add($"{part.ShortHash} reads as unfinished or undone");
+        // One ticket is one commit, so a second means work that came in pieces, and nothing says which piece is the last.
+        if (commits.Count > 1) against.Add($"{commits.Count} commits name it");
+        // A commit on a question may only help to answer it.
+        if (OpenEnded().Match(n.Summary ?? "") is { Success: true } asks) against.Add($"it asks to find something out (\"{asks.Value}\")");
+        else if (OpenEnded().Match(last.Subject) is { Success: true } awaits) against.Add($"its commit awaits an answer (\"{awaits.Value}\")");
         if (f.Graph.Prerequisites(n.Id).Where(p => p.IsOpen).Select(p => p.Id).ToList() is { Count: > 0 } waits) against.Add($"it still requires {string.Join(", ", waits)}");
         var trail = f.TrailOf(n.Id);
-        var after = commits[0].AtUtc;
-        if (trail.Events.Any(e => e.AtUtc > after && e.Field == TicketsDb.ReopenEvent)) against.Add("it was reopened since");
-        if (trail.Notes.Any(x => TicketsDb.ReviewTime(x.At) > after && x.Author != TicketsDb.ReviewAuthor)) against.Add("it was noted since");
+        // Whatever is said after the work landed is about what's left: a note to watch it, a reopening, a new description.
+        var after = last.AtUtc;
+        if (trail.Events.Any(e => e.AtUtc >= after && e.Field == TicketsDb.ReopenEvent)) against.Add("it was reopened since");
+        if (trail.Notes.Any(x => TicketsDb.ReviewTime(x.At) >= after && x.Author != TicketsDb.ReviewAuthor)) against.Add("it was noted since");
         if (trail.Events.Any(e => e.AtUtc > after && (e.Field is "description" or "summary" || (e.Field == "working" && e.New is not null)))) against.Add("it was changed or claimed since");
         against.AddRange(KeptOpen(f, n.Id));
         var said = $"commit {last.ShortHash} of {last.AtUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}: {last.Subject}";

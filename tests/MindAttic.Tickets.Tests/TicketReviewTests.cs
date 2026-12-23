@@ -105,6 +105,25 @@ public sealed class TicketReviewTests
     }
 
     [Test]
+    public void One_left_open_on_purpose_after_its_commit_is_only_doubtful()
+    {
+        // M.ORCH-T5461: the fix landed, then a note said to watch it before closing.
+        db.AddNote("AL-T2", "ryan", "Left open: watch the memory after a redeploy, then close.");
+        db.CloseTree("AL-T3", TicketRules.Closed, "x");
+        db.Reopen("AL-T3", "came back");
+        var r = Review(Commit("The map is drawn (AL-T2)", days: -1), Commit("The door sounds (AL-T3)", days: -1));
+        Assert.That(r.Findings.Where(f => f.Applies && f.Kind == TicketReview.Done), Is.Empty);
+        Assert.That(Of(r, "AL-T2", TicketReview.NamedByCommit)!.Evidence, Does.Contain("noted since"));
+    }
+
+    [Test]
+    public void Several_commits_or_a_question_are_only_doubtful()
+    {
+        Assert.That(Of(Review(Commit("The map is drawn (AL-T2)"), Commit("The map has rivers (AL-T2)", days: 1.1)), "AL-T2", TicketReview.Done), Is.Null);
+        Assert.That(Of(Review(Commit("The map says why it failed in the next run (AL-T2)")), "AL-T2", TicketReview.Done), Is.Null);
+    }
+
+    [Test]
     public void Age_alone_is_only_doubtful() =>
         Assert.That(TicketReview.Find(db, "Alpha", [], new ReviewOptions(), Now.AddDays(400)).Findings.Where(f => f.Kind == TicketReview.Stale).Select(f => f.Grade),
             Is.Not.Empty.And.All.EqualTo(ReviewGrade.Doubtful));
@@ -118,5 +137,32 @@ public sealed class TicketReviewTests
         var r = Review();
         Assert.That(Of(r, "AL-T2", TicketReview.NoPriority)?.Priority, Is.EqualTo(300));
         Assert.That(Of(r, "AL-T3", TicketReview.OwnPriority)?.Applies, Is.False);
+    }
+
+    [Test]
+    public void Closing_a_clear_one_says_who_and_why_and_reopening_undoes_it_for_good()
+    {
+        db.AddLink("AL-T3", "AL-T2", "supersedes");
+        var report = Review();
+        var (closed, left) = db.ApplyReviewed(Of(report, "AL-T2", TicketReview.Superseded)!, report, fence: null);
+        Assert.That(left, Is.Null);
+        Assert.That(closed[0], Has.Property("Status").EqualTo(TicketRules.WontDo).And.Property("Ref").EqualTo("superseded by AL-T3"));
+        Assert.That(db.Notes("AL-T2").Single().Markdown, Does.StartWith(TicketsDb.ReviewCloseNote).And.Contain("AL-T3"));
+        Assert.That(db.History("AL-T2").Last(e => e.Field == TicketsDb.ClosedByEvent).New, Is.EqualTo(TicketsDb.ReviewAuthor));
+
+        Assert.That(db.Reopen("AL-T2")[0].Ref, Is.EqualTo("—"));
+        Assert.That(Review().Findings.Where(f => f.TicketId == "AL-T2" && f.Applies), Is.Empty);
+    }
+
+    [Test]
+    public void One_claimed_noted_or_changed_since_the_look_is_left()
+    {
+        db.AddLink("AL-T3", "AL-T2", "supersedes");
+        var report = Review();
+        db.SetWorking("AL-T2", "a@example.com", null);
+        Assert.That(db.ApplyReviewed(Of(report, "AL-T2", TicketReview.Superseded)!, report, null).Left, Does.Contain("worked"));
+        db.ClearWorking("AL-T2");
+        Assert.That(db.ApplyReviewed(Of(report, "AL-T2", TicketReview.Superseded)!, report, null).Left, Does.Contain("changed"));
+        Assert.That(db.Ticket("AL-T2")!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open));
     }
 }

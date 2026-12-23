@@ -10,7 +10,8 @@ namespace MindAttic.Tickets.Cli.Commands;
 
 /// <summary>
 /// <c>tickets ticket review</c> (M.TIX-T1057): which of a repo's open tickets are finished, replaced or out of order, by the rules in
-/// <see cref="TicketReview"/>, each with its evidence and what would be done about it. No model and nothing written.
+/// <see cref="TicketReview"/>, each with its evidence and what would be done about it. Nothing is written unless
+/// <c>--apply</c> (M.TIX-T1058), which acts only on the clear ones and the missing priorities.
 /// </summary>
 public sealed class TicketReviewCommand : Command<TicketReviewCommand.Settings>
 {
@@ -28,12 +29,21 @@ public sealed class TicketReviewCommand : Command<TicketReviewCommand.Settings>
         [Description("A ticket the caller knows is being worked, left alone like those the database says are (repeatable).")]
         public string[] Working { get; init; } = [];
 
+        [CommandOption("--apply")]
+        [Description("Close the clear ones, with the evidence as their note (tickets ticket reopen undoes it), and give a task with no priority its feature's. Everything else is only listed.")]
+        public bool Apply { get; init; }
+
+        [CommandOption("--max-close <N>")]
+        [Description("With --apply: close at most this many a run; the rest are counted. Default: 10.")]
+        public int MaxClose { get; init; } = 10;
+
         [CommandOption("--json")]
         public bool Json { get; init; }
 
         public override ValidationResult Validate() =>
             QuietHours is not (>= 0 and <= 24 * 3650) ? ValidationResult.Error("--quiet-hours is 0 or more")
             : StaleDays is not (> 0 and <= 3650) ? ValidationResult.Error("--stale-days is more than 0")
+            : MaxClose < 0 ? ValidationResult.Error("--max-close is 0 or more")
             : ValidationResult.Success();
     }
 
@@ -42,9 +52,41 @@ public sealed class TicketReviewCommand : Command<TicketReviewCommand.Settings>
         var repo = settings.ResolveRepo();
         using var db = Db.Open(settings);
         var (report, unknown) = Look(db, repo, settings);
-        if (settings.Json) Console.WriteLine(JsonSerializer.Serialize(Json(report, unknown), new JsonSerializerOptions { WriteIndented = true }));
-        else Print(report, unknown);
+        var done = settings.Apply ? Apply(db, report, unknown, settings) : null;
+        if (settings.Json) Console.WriteLine(JsonSerializer.Serialize(Json(report, unknown, done), new JsonSerializerOptions { WriteIndented = true }));
+        else Print(report, unknown, done);
         return 0;
+    }
+
+    /// <summary>What <c>--apply</c> did about each finding it acts on, by ticket, and the tickets closed above them.</summary>
+    internal sealed record Applied(IReadOnlyDictionary<string, string> Closed, IReadOnlyDictionary<string, long> Ordered,
+        IReadOnlyDictionary<string, string> Left, IReadOnlyList<string> RolledUp);
+
+    /// <summary>Closes the clear ones, at most <c>--max-close</c>, and fills the missing priorities. Nothing when it can't be told
+    /// what is being worked.</summary>
+    private static Applied Apply(TicketsDb db, ReviewReport report, string? unknown, Settings settings)
+    {
+        var (closed, ordered, left, above) = (new Dictionary<string, string>(), new Dictionary<string, long>(), new Dictionary<string, string>(), new List<string>());
+        var fence = MeshFence.Load();
+        var todo = report.Findings.Where(f => f.Applies).ToList();
+        var by = todo.Where(f => f.Grade == ReviewGrade.Clear).ToDictionary(f => f.TicketId, StringComparer.OrdinalIgnoreCase);
+        // One replaced by another that goes too is closed before it, while that one still stands in for it.
+        int Depth(ReviewFinding f) => f.By is { } next && by.TryGetValue(next, out var g) ? 1 + Depth(g) : 0;
+        foreach (var f in todo.OrderByDescending(Depth))
+        {
+            if (unknown is not null) { left[f.TicketId] = unknown; continue; }
+            if (f.Grade == ReviewGrade.Clear && closed.Count >= settings.MaxClose) { left[f.TicketId] = $"over --max-close {settings.MaxClose}; the next run takes it"; continue; }
+            var (tickets, why) = db.ApplyReviewed(f, report, fence);
+            if (why is not null) left[f.TicketId] = why;
+            else if (f.Priority is { } priority) ordered[f.TicketId] = priority;
+            else
+            {
+                closed[f.TicketId] = $"{tickets[0].Status}, ref {tickets[0].Ref}";
+                above.AddRange(tickets.Skip(1).Select(t => t.Id));
+            }
+        }
+        if (closed.Count + ordered.Count > 0) Db.Rerender(db, settings);
+        return new(closed, ordered, left, above);
     }
 
     /// <summary>Reviews <paramref name="repo"/>, with why it can't be told what is being worked when it can't.</summary>
@@ -69,7 +111,7 @@ public sealed class TicketReviewCommand : Command<TicketReviewCommand.Settings>
         ReviewGrade.Clear => "clear", ReviewGrade.Order => "order", ReviewGrade.Doubtful => "doubtful", _ => "proposed",
     };
 
-    private static object Json(ReviewReport report, string? unknown) => new
+    private static object Json(ReviewReport report, string? unknown, Applied? done) => new
     {
         repo = report.Repo,
         unknown,
@@ -78,9 +120,10 @@ public sealed class TicketReviewCommand : Command<TicketReviewCommand.Settings>
             id = f.TicketId, kind = f.Kind, grade = GradeName(f.Grade), evidence = f.Evidence, action = f.Action, by = f.By, priority = f.Priority, applies = f.Applies,
         }),
         worked = report.Worked.Select(w => new { id = w.Key, why = w.Value }),
+        applied = done is null ? null : new { closed = done.Closed, ordered = done.Ordered, left = done.Left, rolledUp = done.RolledUp },
     };
 
-    private static void Print(ReviewReport report, string? unknown)
+    private static void Print(ReviewReport report, string? unknown, Applied? done)
     {
         foreach (var group in report.Findings.GroupBy(f => f.Grade))
         {
@@ -90,5 +133,11 @@ public sealed class TicketReviewCommand : Command<TicketReviewCommand.Settings>
         }
         AnsiConsole.MarkupLine($"[grey]{report.Findings.Count} finding(s) in {Output.Esc(report.Repo)}; {report.Worked.Count} open ticket(s) left out because someone is on them.[/]");
         if (unknown is not null) AnsiConsole.MarkupLine($"[yellow]{Output.Esc(unknown)}: some of these may be being worked.[/]");
+        if (done is null) return;
+        AnsiConsole.MarkupLine(Output.Heading($"applied: {done.Closed.Count} closed, {done.Ordered.Count} given a priority, {done.Left.Count} left"));
+        foreach (var (id, how) in done.Closed) AnsiConsole.MarkupLine($"  {Output.Esc(id)} {Output.Esc(how)}");
+        foreach (var id in done.RolledUp) AnsiConsole.MarkupLine($"  {Output.Esc(id)} closed with its last part");
+        foreach (var (id, priority) in done.Ordered) AnsiConsole.MarkupLine($"  {Output.Esc(id)} priority {priority}");
+        foreach (var (id, why) in done.Left) AnsiConsole.MarkupLine($"  {Output.Esc(id)} left: {Output.Esc(why)}");
     }
 }

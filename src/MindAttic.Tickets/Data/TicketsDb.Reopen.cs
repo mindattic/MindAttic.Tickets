@@ -43,9 +43,11 @@ public sealed partial class TicketsDb
         return reopened;
     }
 
-    /// <summary>The ref <paramref name="t"/> had before a roll-up set it to <see cref="ChildrenDoneRef"/>; its own ref otherwise.</summary>
+    /// <summary>The ref <paramref name="t"/> had before a roll-up set it to <see cref="ChildrenDoneRef"/>, or before the review closed
+    /// it (M.TIX-T1058); its own ref otherwise.</summary>
     private string RefBeforeRollUp(Ticket t) =>
-        t.Ref == ChildrenDoneRef && LatestEvent(t.Id, "ref") is { New: ChildrenDoneRef, Old: { } old } ? old : t.Ref;
+        LatestEvent(t.Id, "ref") is { Old: { } old } last && last.New == t.Ref
+        && (t.Ref == ChildrenDoneRef || LatestEvent(t.Id, ClosedByEvent)?.New == ReviewAuthor) ? old : t.Ref;
 
     private Ticket ReopenOne(Ticket t, string reference, string? reason)
     {
