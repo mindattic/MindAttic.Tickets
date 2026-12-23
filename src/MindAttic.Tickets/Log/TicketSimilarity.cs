@@ -44,7 +44,7 @@ public static partial class TicketSimilarity
     /// <summary>The Dice coefficient of the two summaries' significant words: 1 for the same words, 0 for none shared.</summary>
     public static double Score(string a, string b) => Score(Words(a), Words(b));
 
-    private static double Score(IReadOnlySet<string> a, IReadOnlySet<string> b) =>
+    internal static double Score(IReadOnlySet<string> a, IReadOnlySet<string> b) =>
         a.Count + b.Count == 0 ? 0 : 2.0 * a.Count(b.Contains) / (a.Count + b.Count);
 
     /// <summary>The open tickets among <paramref name="candidates"/> whose summary is at least <paramref name="threshold"/> alike, most alike first.</summary>

@@ -164,13 +164,15 @@ public sealed record MeshFence(string Server, string Database, string Machine)
     /// <c>@ticket0</c>..<c>@ticketN</c>, read with an update lock held to the end of the transaction, so no re-grant lands
     /// between the check and the close (M.TIX-T738: every ticket a close closes, in one round trip); no rows when the mesh
     /// database or its table isn't there.</summary>
-    internal string CheckSql(int count)
+    /// <param name="count">How many tickets.</param>
+    /// <param name="hold">Whether the rows stay locked; false only to look (M.TIX-T1057).</param>
+    internal string CheckSql(int count, bool hold = true)
     {
         var table = $"[{Database.Replace("]", "]]")}].dbo.mesh_claims".Replace("'", "''");
         var range = Enumerable.Range(0, count).ToList();
         return $"""
             IF OBJECT_ID(N'{table}') IS NOT NULL
-                EXEC sp_executesql N'SELECT ticket, holder, cli, session FROM {table} WITH (UPDLOCK, HOLDLOCK) WHERE ticket IN ({string.Join(", ", range.Select(i => $"@t{i}"))});',
+                EXEC sp_executesql N'SELECT ticket, holder, cli, session FROM {table}{(hold ? " WITH (UPDLOCK, HOLDLOCK)" : "")} WHERE ticket IN ({string.Join(", ", range.Select(i => $"@t{i}"))});',
                     N'{string.Join(", ", range.Select(i => $"@t{i} NVARCHAR(64)"))}', {string.Join(", ", range.Select(i => $"@t{i} = @ticket{i}"))};
             """;
     }

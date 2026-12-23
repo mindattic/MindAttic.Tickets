@@ -58,6 +58,7 @@ app.Configure(config =>
         t.AddCommand<TicketOrphansCommand>("orphans").WithDescription("Open tickets (epics aside) with no epic above them in their own repo (--repo, --json).");
         t.AddCommand<TicketSplitCommand>("split").WithDescription("Split a ticket into tasks: split <ID> --task \"summary\" (repeatable) or --file PATH (\"name | summary\" lines); each a level-task child part-of it, its type, approval and priority; --sequential chains requires, --name-prefix names them.");
         t.AddCommand<TicketHygieneCommand>("hygiene").WithDescription("Closed tickets that may not be done: no Ref cited, or a later ticket says it came back.");
+        t.AddCommand<TicketReviewCommand>("review").WithDescription("What looks finished, replaced or out of order among a repo's open tickets, by rule and with its evidence; no model, nothing written (--repo, --quiet-hours, --stale-days, --json).");
         t.AddCommand<TicketStatsCommand>("stats").WithDescription("Ticket metrics from ticket_events: throughput and cycle time per period, and open tickets by repo and type over time (--by day|week|month, --periods N, --repo, --type, --json).");
         t.AddCommand<TicketIntakeCommand>("intake").WithDescription("File GitHub issues labelled orchestrator and CI failures on main as tickets (--dry-run to preview).");
     });
