@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using MindAttic.Tickets.Log;
 
 namespace MindAttic.Tickets.Data;
@@ -29,6 +30,18 @@ public sealed record ReviewTrail(IReadOnlyList<TrailEvent> Events, IReadOnlyList
     private static bool IsReviews(TrailEvent e) => e.Field == TicketsDb.ReviewEvent
         || (e.Field == "label" && TicketsDb.ProposalLabels.Contains(e.New ?? e.Old ?? ""));
 }
+
+/// <summary>What the review's model proposes to the owner (M.TIX-T1059): close <see cref="TicketId"/> as obsolete, or, with a
+/// <see cref="Rank"/>, give that feature and its tree another priority.</summary>
+/// <param name="TicketId">The ticket to close, or the feature to rank.</param>
+/// <param name="By">The ticket that replaces an obsolete one, when one does.</param>
+/// <param name="Rank">The feature's new priority; null for an obsolete ticket.</param>
+/// <param name="Reason">Why, in one line.</param>
+public sealed record ReviewProposal(string TicketId, string? By, long? Rank, string Reason);
+
+/// <summary>What accepting a proposal did: the tickets closed (what it rolled up last), those given the new rank, and the
+/// containers above left open, each with why.</summary>
+public sealed record AcceptedProposal(ReviewProposal Proposal, IReadOnlyList<Ticket> Closed, IReadOnlyList<string> Ranked, IReadOnlyList<TicketsDb.WithheldRollUp> Kept);
 
 /// <summary>What <c>tickets ticket review</c> reads and writes (M.TIX-T1057, docs: the Foreman's review).</summary>
 public sealed partial class TicketsDb
@@ -142,16 +155,113 @@ public sealed partial class TicketsDb
     private string? WhyLeft(ReviewFinding finding, ReviewReport report, MeshFence? fence)
     {
         var id = finding.TicketId;
+        if (WhyChanged(id, report.Trails.GetValueOrDefault(id) ?? ReviewTrail.None, fence) is { } why) return why;
+        if (OpenChildren(id).Count > 0) return "it has open parts";
+        if (finding.Kind == TicketReview.Done && OpenRequires(id) is { Count: > 0 } requires) return $"it requires {string.Join(", ", requires)}, open";
+        if (finding.Kind is TicketReview.Superseded or TicketReview.Duplicate && Ticket(finding.By!)?.Ticket.Status is null or TicketRules.WontDo) return $"{finding.By} doesn't stand in for it any more";
+        return null;
+    }
+
+    /// <summary>Why the review may not write to <paramref name="id"/>: closed, being worked, or with more history than
+    /// <paramref name="trail"/>, which it was looked at with; null when it may.</summary>
+    private string? WhyChanged(string id, ReviewTrail trail, MeshFence? fence)
+    {
         if (Ticket(id)?.Ticket.Status != TicketRules.Open) return "it isn't open any more";
         if (Work(id) is { IsWorking: true } w) return $"it is worked by {w.Identity}";
         if (MeshHeld([id], fence, hold: true) is not { } held) return "the mesh's claims can't be read here";
         if (held.TryGetValue(id, out var who)) return $"it is {who}";
         long Count(string table) => (long)Scalar($"SELECT COUNT(*) FROM {table} WHERE {IdIs("ticket_id", "$id")}", null, ("$id", id))!;
-        if ((Count("ticket_events"), Count("ticket_notes")) != (report.Trails.GetValueOrDefault(id) ?? ReviewTrail.None).Marker) return "it changed just now";
-        if (OpenChildren(id).Count > 0) return "it has open parts";
-        if (finding.Kind == TicketReview.Done && OpenRequires(id) is { Count: > 0 } requires) return $"it requires {string.Join(", ", requires)}, open";
-        if (finding.Kind is TicketReview.Superseded or TicketReview.Duplicate && Ticket(finding.By!)?.Ticket.Status is null or TicketRules.WontDo) return $"{finding.By} doesn't stand in for it any more";
-        return null;
+        return (Count("ticket_events"), Count("ticket_notes")) != trail.Marker ? "it changed just now" : null;
+    }
+
+    /// <summary>What a judgement is kept under in the history: the ticket as it last changed, and what was asked about it
+    /// (<see cref="RankQuestion"/>; nothing for whether it is still wanted).</summary>
+    public static string JudgedOn(ReviewTrail trail, string? question = null) =>
+        $"judged{(question is null ? "" : " " + question)} as of {(trail.LastChangeUtc is { } at ? at.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture) : "its start")}";
+
+    /// <summary>The question about a feature's rank, apart from whether the feature itself is still wanted.</summary>
+    public const string RankQuestion = "rank";
+
+    /// <summary>Whether <paramref name="judgedOn"/> is in its history, so the answer, a declined one too, still stands.</summary>
+    public static bool WasJudged(ReviewTrail trail, string judgedOn) => trail.Events.Any(e => e.Field == ReviewEvent && e.New == judgedOn);
+
+    [GeneratedRegex(@"^proposed (?:rank (?<rank>-?\d+)|obsolete(?:, replaced by (?<by>\S+))?): (?<reason>.+)$")]
+    private static partial Regex ProposalShape();
+
+    private static string ProposalLine(ReviewProposal p) =>
+        $"proposed {(p.Rank is { } rank ? $"rank {rank.ToString(CultureInfo.InvariantCulture)}" : "obsolete" + (p.By is null ? "" : $", replaced by {p.By}"))}: {p.Reason}";
+
+    /// <summary>
+    /// Keeps the model's answer about <paramref name="id"/> (M.TIX-T1059), in one write transaction that looks at the ticket again
+    /// first: that it was judged, and with a <paramref name="proposal"/> its label, and a note with the reason. Status and priority
+    /// stay. Answers why nothing was written, or null when it was.
+    /// </summary>
+    public string? RecordJudgement(string id, string judgedOn, ReviewProposal? proposal, ReviewTrail trail, MeshFence? fence)
+    {
+        string? left = null;
+        InWrite(() =>
+        {
+            left = WhyChanged(id, trail, fence) ?? (Labels(id).Any(ProposalLabels.Contains) ? "a proposal already waits for the owner" : null);
+            if (left is not null) return;
+            Event(id, ReviewEvent, null, judgedOn);
+            if (proposal is null) return;
+            var line = ProposalLine(proposal);
+            Event(id, ReviewEvent, null, line);
+            AddLabels(id, [proposal.Rank is null ? ProposedObsoleteLabel : ProposedRankLabel]);
+            AddNote(id, ReviewAuthor, $"{line}. Answer: tickets ticket review accept {id}, or decline {id}");
+        });
+        return left;
+    }
+
+    /// <summary>The proposal that waits on <paramref name="t"/> for the owner; throws when none does.</summary>
+    private ReviewProposal RequireProposal(Ticket t)
+    {
+        if (Labels(t.Id).Any(ProposalLabels.Contains)
+            && History(t.Id).Where(e => e.Field == ReviewEvent).Select(e => ProposalShape().Match(e.New ?? "")).LastOrDefault(m => m.Success) is { } m)
+            return new(t.Id, m.Groups["by"] is { Success: true } by ? by.Value : null,
+                m.Groups["rank"] is { Success: true } rank ? long.Parse(rank.Value, CultureInfo.InvariantCulture) : null, m.Groups["reason"].Value);
+        throw new InvalidOperationException($"Nothing is proposed for {t.Id}.");
+    }
+
+    /// <summary>
+    /// Does what the review proposed for <paramref name="id"/> (M.TIX-T1059), in one write transaction: closes it as wont-do with the
+    /// reason as its ref, or gives the feature and every open ticket under it the new rank. <paramref name="author"/> is who said yes.
+    /// </summary>
+    public AcceptedProposal AcceptProposal(string id, string author, MeshFence? fence)
+    {
+        AcceptedProposal done = null!;
+        InWrite(() =>
+        {
+            var t = RequireTicket(id);
+            var p = RequireProposal(t);
+            if (t.Status != TicketRules.Open) throw new InvalidOperationException($"{t.Id} is already {t.Status}; decline drops the proposal.");
+            if (p.Rank is null && Work(t.Id) is { IsWorking: true } w) throw new InvalidOperationException($"{t.Id} is worked by {w.Identity}; it can't be closed as obsolete meanwhile.");
+            RemoveLabels(t.Id, ProposalLabels);
+            Event(t.Id, ReviewEvent, null, "accepted");
+            AddNote(t.Id, author, $"accepted what the review {ProposalLine(p)}");
+            if (p.Rank is { } rank) done = new(p, [], SetPriority(t.Id, rank, cascade: true), []);
+            else
+            {
+                var (closed, withheld) = CloseTree(t.Id, TicketRules.WontDo, p.By is null ? $"obsolete: {p.Reason}" : $"{TicketReview.RefFor(TicketReview.Superseded, p.By)}: {p.Reason}", fence: fence);
+                done = new(p, closed, [], withheld);
+            }
+        });
+        return done;
+    }
+
+    /// <summary>Drops what the review proposed for <paramref name="id"/>; it was judged as it stands, so it isn't asked about again
+    /// until it changes.</summary>
+    public ReviewProposal DeclineProposal(string id)
+    {
+        ReviewProposal p = null!;
+        InWrite(() =>
+        {
+            var t = RequireTicket(id);
+            p = RequireProposal(t);
+            RemoveLabels(t.Id, ProposalLabels);
+            Event(t.Id, ReviewEvent, null, "declined");
+        });
+        return p;
     }
 
     /// <summary>A stored time as UTC; the earliest there is when it can't be read.</summary>

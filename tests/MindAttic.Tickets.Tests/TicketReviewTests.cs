@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using MindAttic.Tickets.Cli.Reasoning;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Log;
 using NUnit.Framework;
@@ -164,5 +165,54 @@ public sealed class TicketReviewTests
         db.ClearWorking("AL-T2");
         Assert.That(db.ApplyReviewed(Of(report, "AL-T2", TicketReview.Superseded)!, report, null).Left, Does.Contain("changed"));
         Assert.That(db.Ticket("AL-T2")!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open));
+    }
+
+    private ReviewQuestion Ask(ReviewReport report) => ReviewPrompts.Question(db.Graph(), db.AllLabels(), db.QueueStates(), report, 40);
+
+    private ReviewReport Old() => TicketReview.Find(db, "Alpha", [], new ReviewOptions(), Now.AddDays(400));
+
+    private static string? Record(TicketsDb db, ReviewQuestion q, string id, ReviewProposal? p)
+    {
+        var c = q.Candidates.Single(x => x.Id == id);
+        return db.RecordJudgement(id, c.JudgedOn, p, c.Trail, null);
+    }
+
+    [Test]
+    public void A_declined_proposal_is_not_asked_about_again_until_the_ticket_changes()
+    {
+        Assert.That(Record(db, Ask(Old()), "AL-T2", new("AL-T2", "AL-T3", null, "the door draws it")), Is.Null);
+        Assert.That(db.Labels("AL-T2"), Does.Contain(TicketsDb.ProposedObsoleteLabel));
+        Assert.That(db.Ticket("AL-T2")!.Value.Ticket.Status, Is.EqualTo(TicketRules.Open));
+        Assert.That(Of(Old(), "AL-T2", TicketReview.Proposal), Is.Not.Null);
+
+        Assert.That(db.DeclineProposal("AL-T2"), Is.EqualTo(new ReviewProposal("AL-T2", "AL-T3", null, "the door draws it")));
+        Assert.That(db.Labels("AL-T2"), Does.Not.Contain(TicketsDb.ProposedObsoleteLabel));
+        Assert.That(Ask(Old()).Candidates.Select(c => c.Id), Does.Not.Contain("AL-T2"));
+        Assert.That(() => db.AcceptProposal("AL-T2", "ryan", null), Throws.InvalidOperationException);
+    }
+
+    [Test]
+    public void Accepting_closes_an_obsolete_one_with_the_reason_and_ranks_a_feature_with_its_tree()
+    {
+        Record(db, Ask(Old()), "AL-T2", new("AL-T2", "AL-T3", null, "the door draws it"));
+        var closed = db.AcceptProposal("AL-T2", "ryan", null).Closed[0];
+        Assert.That(closed, Has.Property("Status").EqualTo(TicketRules.WontDo).And.Property("Ref").EqualTo("superseded by AL-T3: the door draws it"));
+
+        var trail = db.ReviewTrails("Alpha")["AL-T1"];
+        Assert.That(db.RecordJudgement("AL-T1", TicketsDb.JudgedOn(trail, TicketsDb.RankQuestion), new("AL-T1", null, 70, "doors matter"), trail, null), Is.Null);
+        Assert.That(db.QueueState("AL-T1").Priority, Is.Not.EqualTo(70));
+        Assert.That(db.AcceptProposal("AL-T1", "ryan", null).Ranked, Is.EquivalentTo(new[] { "AL-T1", "AL-T3" }));
+        Assert.That(db.QueueState("AL-T3").Priority, Is.EqualTo(70));
+    }
+
+    [Test]
+    public void An_answer_that_names_a_ticket_it_was_not_shown_is_dropped()
+    {
+        var q = Ask(Old());
+        var a = ReviewPrompts.Parse("""{"answers":[{"id":"AL-T2","answer":"obsolete","by":"AL-T99","reason":"x"},{"id":"AL-T3","answer":"rank","rank":70,"reason":"y"},{"id":"AL-T98","answer":"keep"}]}""", q);
+        Assert.That(a.Obsolete, Is.Empty);
+        Assert.That(a.Ranks.Single(), Is.EqualTo(new ReviewProposal("AL-T1", null, 70, "y")));
+        Assert.That(a.Answered, Is.EquivalentTo(new[] { "AL-T2", "AL-T3" }));
+        Assert.That(a.Dropped, Has.Count.EqualTo(2));
     }
 }

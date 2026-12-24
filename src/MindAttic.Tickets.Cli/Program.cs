@@ -58,7 +58,13 @@ app.Configure(config =>
         t.AddCommand<TicketOrphansCommand>("orphans").WithDescription("Open tickets (epics aside) with no epic above them in their own repo (--repo, --json).");
         t.AddCommand<TicketSplitCommand>("split").WithDescription("Split a ticket into tasks: split <ID> --task \"summary\" (repeatable) or --file PATH (\"name | summary\" lines); each a level-task child part-of it, its type, approval and priority; --sequential chains requires, --name-prefix names them.");
         t.AddCommand<TicketHygieneCommand>("hygiene").WithDescription("Closed tickets that may not be done: no Ref cited, or a later ticket says it came back.");
-        t.AddCommand<TicketReviewCommand>("review").WithDescription("What looks finished, replaced or out of order among a repo's open tickets, by rule and with its evidence; nothing written unless --apply, which closes the clear ones and fills missing priorities (--repo, --max-close, --quiet-hours, --stale-days, --json).");
+        t.AddBranch("review", r =>
+        {
+            r.SetDescription("What looks finished, replaced or out of order among a repo's open tickets, by rule and with its evidence; --apply closes the clear ones and fills missing priorities, --judge proposes the doubtful ones to the owner (accept, decline).");
+            r.AddCommand<TicketReviewCommand>(TicketReviewCommand.Name).WithDescription("The review itself, and what 'review' alone or with options runs (--repo, --apply, --max-close, --judge, --max-judge, --model, --dry-run, --quiet-hours, --stale-days, --json).");
+            r.AddCommand<TicketReviewAcceptCommand>("accept").WithDescription("Do what the review proposed for a ticket: close it as wont-do with the reason, or give the feature and its tree the new rank.");
+            r.AddCommand<TicketReviewDeclineCommand>("decline").WithDescription("Drop what the review proposed for a ticket; it isn't proposed again until the ticket changes.");
+        });
         t.AddCommand<TicketStatsCommand>("stats").WithDescription("Ticket metrics from ticket_events: throughput and cycle time per period, and open tickets by repo and type over time (--by day|week|month, --periods N, --repo, --type, --json).");
         t.AddCommand<TicketIntakeCommand>("intake").WithDescription("File GitHub issues labelled orchestrator and CI failures on main as tickets (--dry-run to preview).");
     });
@@ -163,7 +169,7 @@ var log = MindAttic.Tickets.Cli.TicketsLog.For("Command");
 var line = "tickets " + string.Join(' ', args);
 try
 {
-    var code = app.Run(TicketNoteCommand.RewriteStdinArgv(args));
+    var code = app.Run(TicketReviewCommand.RewriteArgv(TicketNoteCommand.RewriteStdinArgv(args)));
     log.Information("{Command:l} exited {Code}", line, code);
     MindAttic.Tickets.Data.TicketsTrace.Write($"exited {code}");
     return code;
