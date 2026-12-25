@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Tickets Desktop's model without WPF (M.TIX-T907): the ticket store, the message bus, the ticket handoff and the log. -->
+  <!-- Tickets Desktop's model without WPF (M.TIX-T907): the ticket store, the message bus, the ticket handoff, the log,
+       the UI seams (Ui/) and the view models (M.TIX-T909). -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <!-- The types kept their namespaces when they moved here from MindAttic.Tickets.Desktop (M.TIX-T908). -->
+    <!-- The types kept their namespaces when they moved here from MindAttic.Tickets.Desktop (M.TIX-T908, M.TIX-T909). -->
     <RootNamespace>MindAttic.Tickets.Desktop</RootNamespace>
     <AssemblyName>MindAttic.Tickets.Desktop.Core</AssemblyName>
     <IsPackable>false</IsPackable>

@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
 using MindAttic.Tickets.Desktop.Data;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Desktop.ViewModels;
 
 namespace MindAttic.Tickets.Desktop;
@@ -18,6 +19,7 @@ public partial class RoadmapWindow : Window
 {
     private readonly RoadmapViewModel model;
     private readonly Func<string, Task> openTicket;
+    private readonly IClipboard clipboard = new WpfClipboard();
 
     public RoadmapWindow(RoadmapViewModel model, Func<string, Task> openTicket)
     {
@@ -29,7 +31,8 @@ public partial class RoadmapWindow : Window
         Activated += (_, _) => model.Load();
         // Tickets change all the time (M.TIX-T615): follow the database as the main window does, reading the tree again once
         // the changes settle; a minimized window waits for Activated instead.
-        var watch = new DatabaseWatch(model.DbPath, model.RefreshDebounce, model.RefreshPoll, () => Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+        IUiDispatcher ui = new WpfDispatcher(Dispatcher);
+        var watch = new DatabaseWatch(model.DbPath, model.RefreshDebounce, model.RefreshPoll, () => ui.Post(() =>
         {
             if (IsVisible && WindowState != WindowState.Minimized) model.Load();
         }));
@@ -80,11 +83,7 @@ public partial class RoadmapWindow : Window
         open.Click += async (_, _) => await openTicket(node.Id);
         menu.Items.Add(open);
         var copy = Item("Copy id");
-        copy.Click += (_, _) =>
-        {
-            try { Clipboard.SetText(node.Id); }
-            catch (System.Runtime.InteropServices.ExternalException) { }
-        };
+        copy.Click += (_, _) => clipboard.SetText(node.Id);
         menu.Items.Add(copy);
         menu.IsOpen = true;
     }

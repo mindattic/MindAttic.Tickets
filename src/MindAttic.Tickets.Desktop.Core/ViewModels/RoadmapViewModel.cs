@@ -1,8 +1,6 @@
 using System.Text.RegularExpressions;
-using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Desktop.Data;
 using MindAttic.Tickets.Log;
@@ -34,7 +32,7 @@ public sealed class RoadmapRowViewModel : ObservableObject
             Count(repo.OpenTasks, "open task"),
             Count(repo.Epics.Count, "epic"),
         }.OfType<string>());
-        Fill = Brush(Fraction >= 1 ? "MaGood" : Fraction > 0 ? "MaAccent" : "MaMuted");
+        Fill = Fraction >= 1 ? "MaGood" : Fraction > 0 ? "MaAccent" : "MaMuted";
     }
 
     internal RoadmapRowViewModel(int depth, RoadmapNode node, int descriptionLines)
@@ -57,7 +55,7 @@ public sealed class RoadmapRowViewModel : ObservableObject
             WhoName = who;
             Initials = InitialsOf(who);
         }
-        Fill = Brush(Fraction >= 1 ? "MaGood" : node.WorkingLogin is not null || Fraction > 0 ? "MaAccent" : "MaMuted");
+        Fill = Fraction >= 1 ? "MaGood" : node.WorkingLogin is not null || Fraction > 0 ? "MaAccent" : "MaMuted";
     }
 
     /// <summary>Which column it's in: 0 the repos, then 1 for a repo's top-level tickets, and one more per level down.</summary>
@@ -77,8 +75,9 @@ public sealed class RoadmapRowViewModel : ObservableObject
     /// <summary>A repo's checks, open tasks and epics; empty for a ticket.</summary>
     public string Detail { get; } = "";
     public bool HasDetail => Detail.Length > 0;
-    /// <summary>Done (MaGood), being worked or partly done (MaAccent), or not started (MaMuted).</summary>
-    public Brush? Fill { get; }
+    /// <summary>The theme brush its bar is drawn in, by resource key: done (MaGood), being worked or partly done (MaAccent), or not
+    /// started (MaMuted).</summary>
+    public string Fill { get; }
     /// <summary>Whoever is working on the ticket, else whoever it's assigned to; null for nobody.</summary>
     public string? WhoName { get; }
     public string Initials { get; } = "";
@@ -91,8 +90,6 @@ public sealed class RoadmapRowViewModel : ObservableObject
     public bool IsSelected { get => isSelected; internal set => Set(ref isSelected, value); }
 
     private static string Count(int n, string one, string? many = null) => $"{n} {(n == 1 ? one : many ?? one + "s")}";
-
-    private static Brush? Brush(string key) => Application.Current?.TryFindResource(key) as Brush;
 
     /// <summary>Markdown as plain text, lightly: headings, quotes, list bullets, emphasis, code marks and link targets go, blank
     /// lines collapse.</summary>

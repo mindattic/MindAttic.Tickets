@@ -1,5 +1,5 @@
 using System.Collections.ObjectModel;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 
 namespace MindAttic.Tickets.Desktop.ViewModels;
 

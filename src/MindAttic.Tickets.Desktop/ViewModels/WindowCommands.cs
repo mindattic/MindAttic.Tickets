@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace MindAttic.Tickets.Desktop.ViewModels;
 
@@ -38,9 +39,12 @@ public static class Converters
     /// <summary>Visible for an int greater than zero (an epic's blocked-ticket count badge); Collapsed for zero or less.</summary>
     public static readonly IValueConverter PositiveToVisible = new Converter(v => v is int n && n > 0 ? Visibility.Visible : Visibility.Collapsed);
 
-    private sealed class Converter(Func<object?, object> convert) : IValueConverter
+    /// <summary>A theme brush by its resource key ("MaAccent"); null when the theme has none by that name.</summary>
+    public static readonly IValueConverter ThemeBrush = new Converter(v => v is string key ? Application.Current?.TryFindResource(key) as Brush : null);
+
+    private sealed class Converter(Func<object?, object?> convert) : IValueConverter
     {
-        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => convert(value);
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => convert(value);
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
     }
 }

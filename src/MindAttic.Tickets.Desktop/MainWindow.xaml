@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="clr-namespace:MindAttic.Components.Wpf.Controls;assembly=MindAttic.Components.Wpf"
         xmlns:vm="clr-namespace:MindAttic.Tickets.Desktop.ViewModels"
+        xmlns:core="clr-namespace:MindAttic.Tickets.Desktop.ViewModels;assembly=MindAttic.Tickets.Desktop.Core"
         mc:MaWindow.DarkTitleBar="True"
         Title="MindAttic Tickets" Width="1360" Height="880" MinWidth="720" MinHeight="480"
         WindowStartupLocation="CenterScreen" Icon="/logo.ico"
@@ -167,7 +168,7 @@
         </Style>
 
         <!-- One queue row. Its buttons are for the mouse; the keyboard uses the row's shortcuts and the action bar above. -->
-        <DataTemplate x:Key="QueueRowTemplate" DataType="{x:Type vm:TicketRowViewModel}">
+        <DataTemplate x:Key="QueueRowTemplate" DataType="{x:Type core:TicketRowViewModel}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="40" />
@@ -239,7 +240,7 @@
         </DataTemplate>
 
         <!-- One card on the Board (M.TIX-T77): the ticket in brief. Moves are by drag, or Alt+Left / Alt+Right. -->
-        <DataTemplate x:Key="BoardCardTemplate" DataType="{x:Type vm:TicketRowViewModel}">
+        <DataTemplate x:Key="BoardCardTemplate" DataType="{x:Type core:TicketRowViewModel}">
             <StackPanel>
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Right" Text="{Binding Type}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="6,0,0,0" />
@@ -738,7 +739,7 @@
                          AutomationProperties.Name="Milestone tree"
                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                     <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:TreeNodeViewModel}">
+                        <DataTemplate DataType="{x:Type core:TreeNodeViewModel}">
                             <WrapPanel Margin="0,3,0,3" AutomationProperties.Name="{Binding SpokenName}">
                                 <Border Width="{Binding IndentWidth}" />
                                 <Button Style="{StaticResource MaToolButton}" Width="22" Height="22" FontSize="11" Margin="0,0,4,0"
@@ -784,7 +785,7 @@
                          SelectedItem="{Binding SelectedMilestoneRow}" AutomationProperties.Name="Milestones, in order"
                          PreviewKeyDown="OnMilestonesKeyDown">
                     <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:MilestoneRowViewModel}">
+                        <DataTemplate DataType="{x:Type core:MilestoneRowViewModel}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" MinWidth="150" />
@@ -997,7 +998,7 @@
                                     AutomationProperties.Name="{Binding Id, StringFormat='Show who is working {0} in the Orchestrator'}" ToolTip="Show the person and CLI tab working it in the Orchestrator" />
                             <ItemsControl ItemsSource="{Binding OrchestratorTargets}" Focusable="False">
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:OrchestratorTarget}">
+                                    <DataTemplate DataType="{x:Type core:OrchestratorTarget}">
                                         <Button Style="{StaticResource LinkBtn}" Content="{Binding Text}" HorizontalAlignment="Left" Margin="0,2"
                                                 Command="{Binding DataContext.OpenInOrchestratorCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Target}"
                                                 AutomationProperties.Name="{Binding SpokenName}" ToolTip="Open the Orchestrator on it" />
@@ -1146,7 +1147,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Links}" Focusable="False">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:LinkLine}">
+                                <DataTemplate DataType="{x:Type core:LinkLine}">
                                     <DockPanel Margin="0,2">
                                         <Button DockPanel.Dock="Right" Style="{StaticResource MaToolButton}" Content="&#x2715;" Width="26" Height="26" FontSize="10"
                                                 Visibility="{Binding DataContext.IsCurrentVersion, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Visible}}"
@@ -1182,7 +1183,7 @@
                             <TextBlock Text="{Binding DependencySummary}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,6" />
                             <ItemsControl ItemsSource="{Binding GraphRows}" Focusable="False" AutomationProperties.Name="Dependency graph">
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:GraphRow}">
+                                    <DataTemplate DataType="{x:Type core:GraphRow}">
                                         <StackPanel>
                                             <DockPanel Margin="0,2">
                                                 <TextBlock Text="{Binding Label}" Style="{StaticResource Muted}" Width="110" VerticalAlignment="Center" />
@@ -1191,7 +1192,7 @@
                                                         <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
-                                                        <DataTemplate DataType="{x:Type vm:GraphChip}">
+                                                        <DataTemplate DataType="{x:Type core:GraphChip}">
                                                             <Button Content="{Binding Text}" Margin="0,0,6,4" Padding="8,2" MinHeight="26" FontSize="12"
                                                                     ToolTip="{Binding Summary}" AutomationProperties.Name="{Binding SpokenName}"
                                                                     Command="{Binding DataContext.GoToCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Id}">
@@ -1239,7 +1240,7 @@
                             <TextBlock Text="{Binding ExecutionOrderSummary}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,6" />
                             <ItemsControl ItemsSource="{Binding ExecutionOrderRows}" Focusable="False" AutomationProperties.Name="Execution order">
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:GraphRow}">
+                                    <DataTemplate DataType="{x:Type core:GraphRow}">
                                         <StackPanel>
                                             <DockPanel Margin="0,2">
                                                 <TextBlock Text="{Binding Label}" Style="{StaticResource Muted}" Width="110" VerticalAlignment="Center" />
@@ -1248,7 +1249,7 @@
                                                         <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
-                                                        <DataTemplate DataType="{x:Type vm:GraphChip}">
+                                                        <DataTemplate DataType="{x:Type core:GraphChip}">
                                                             <Button Content="{Binding Text}" Margin="0,0,6,4" Padding="8,2" MinHeight="26" FontSize="12"
                                                                     ToolTip="{Binding Summary}" AutomationProperties.Name="{Binding SpokenName}"
                                                                     Command="{Binding DataContext.GoToCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Id}">
@@ -1293,7 +1294,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Commits}" Focusable="False">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:CommitLine}">
+                                <DataTemplate DataType="{x:Type core:CommitLine}">
                                     <StackPanel Margin="0,0,0,8">
                                         <Button Style="{StaticResource LinkBtn}" Content="{Binding Hash}" HorizontalAlignment="Left"
                                                 Command="{Binding DataContext.OpenCommitCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
@@ -1316,7 +1317,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Notes}" Focusable="False">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:HistoryLine}">
+                                <DataTemplate DataType="{x:Type core:HistoryLine}">
                                     <StackPanel Margin="0,0,0,8">
                                         <TextBlock Text="{Binding When}" Style="{StaticResource Muted}" />
                                         <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
@@ -1328,7 +1329,7 @@
                         <TextBlock Text="HISTORY" Style="{StaticResource SectionLabel}" />
                         <ItemsControl ItemsSource="{Binding History}" Focusable="False">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:HistoryLine}">
+                                <DataTemplate DataType="{x:Type core:HistoryLine}">
                                     <StackPanel Margin="0,0,0,8">
                                         <TextBlock Text="{Binding When}" Style="{StaticResource Muted}" />
                                         <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
@@ -1403,7 +1404,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Implementers}" Focusable="False">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:ImplementerLine}">
+                                <DataTemplate DataType="{x:Type core:ImplementerLine}">
                                     <DockPanel Margin="0,2">
                                         <Button DockPanel.Dock="Right" Style="{StaticResource MaToolButton}" Content="&#x2715;" Width="26" Height="26" FontSize="10"
                                                 Command="{Binding DataContext.RemoveImplementerCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
@@ -1429,7 +1430,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Links}" Focusable="False">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:LinkLine}">
+                                <DataTemplate DataType="{x:Type core:LinkLine}">
                                     <DockPanel Margin="0,2">
                                         <TextBlock Text="{Binding Phrase}" Style="{StaticResource Muted}" Width="110" VerticalAlignment="Center" />
                                         <Button Style="{StaticResource LinkBtn}" Content="{Binding Other}" HorizontalAlignment="Left"
@@ -1499,7 +1500,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Checks}" Focusable="False" AutomationProperties.Name="Acceptance checks">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:MilestoneCheckLine}">
+                                <DataTemplate DataType="{x:Type core:MilestoneCheckLine}">
                                     <StackPanel Margin="0,0,0,10">
                                         <DockPanel>
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding ResultText}" Style="{StaticResource CheckResultText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0,0,0" />
@@ -1519,7 +1520,7 @@
                             <TextBlock Text="{Binding PendingHeader}" Style="{StaticResource SectionLabel}" />
                             <ItemsControl ItemsSource="{Binding Pending}" Focusable="False" AutomationProperties.Name="Pending additions">
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:MilestonePendingLine}">
+                                    <DataTemplate DataType="{x:Type core:MilestonePendingLine}">
                                         <StackPanel Margin="0,0,0,10">
                                             <DockPanel>
                                                 <Button Style="{StaticResource LinkBtn}" Content="{Binding Item.Id}" VerticalAlignment="Center" Width="100" HorizontalContentAlignment="Left"
@@ -1550,7 +1551,7 @@
                         </TextBlock>
                         <ItemsControl ItemsSource="{Binding Groups}" Focusable="False" AutomationProperties.Name="Epics and tickets under the milestone">
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:MilestoneGroupLine}">
+                                <DataTemplate DataType="{x:Type core:MilestoneGroupLine}">
                                     <StackPanel Margin="0,0,0,10">
                                         <DockPanel>
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding ProgressText}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="8,0,0,0" />
@@ -1558,7 +1559,7 @@
                                         </DockPanel>
                                         <ItemsControl ItemsSource="{Binding Members}" Focusable="False">
                                             <ItemsControl.ItemTemplate>
-                                                <DataTemplate DataType="{x:Type vm:MilestoneMemberLine}">
+                                                <DataTemplate DataType="{x:Type core:MilestoneMemberLine}">
                                                     <DockPanel Margin="0,2">
                                                         <Button Style="{StaticResource LinkBtn}" Content="{Binding Id}" VerticalAlignment="Center" Width="100" HorizontalContentAlignment="Left"
                                                                 Command="{Binding DataContext.GoToCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Id}"
@@ -1578,7 +1579,7 @@
                         <Expander Header="{Binding HistoryHeader}" Foreground="{DynamicResource MaText}" Margin="0,16,0,0" AutomationProperties.Name="{Binding HistoryHeader}">
                             <ItemsControl ItemsSource="{Binding History}" Focusable="False" Margin="0,6,0,0">
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type vm:HistoryLine}">
+                                    <DataTemplate DataType="{x:Type core:HistoryLine}">
                                         <StackPanel Margin="0,0,0,8">
                                             <TextBlock Text="{Binding When}" Style="{StaticResource Muted}" />
                                             <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />

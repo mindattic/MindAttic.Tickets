@@ -216,7 +216,7 @@ src/MindAttic.Tickets/            library (packed to C:\LocalNuGet)
   Git.cs, Workspace.cs
 src/MindAttic.Tickets.Cli/        the tickets exe (Spectre.Console.Cli)
 src/MindAttic.Tickets.Desktop/    Tickets Desktop, a WPF ticket app (net10.0-windows, MindAttic.Components.Wpf)
-src/MindAttic.Tickets.Desktop.Core/  what Tickets Desktop runs on without WPF (net10.0): ticket store, settings, message bus, handoff, log
+src/MindAttic.Tickets.Desktop.Core/  what Tickets Desktop runs on without WPF (net10.0): ticket store, settings, message bus, handoff, log, the dialog, clipboard and dispatcher seams, and the view models outside the MainViewModel files
 tests/MindAttic.Tickets.Tests/    NUnit 4
 tests/MindAttic.Tickets.Desktop.Tests/  NUnit 4: Tickets Desktop's view model and store against a temporary database
 tools/codex.ps1                    Codex doctor + digest

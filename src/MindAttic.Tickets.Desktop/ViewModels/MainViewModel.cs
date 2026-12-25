@@ -433,6 +433,7 @@ public sealed partial class MainViewModel : ObservableObject
     public bool StepVersion(int delta)
     {
         if (Detail is not { } d || !d.Step(delta)) return false;
+        CommandManager.InvalidateRequerySuggested();
         StatusMessage = $"{d.Id}: {d.VersionText}";
         Announcement = d.VersionAnnouncement;
         return true;

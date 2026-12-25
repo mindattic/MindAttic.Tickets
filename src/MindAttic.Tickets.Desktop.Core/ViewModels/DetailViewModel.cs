@@ -1,6 +1,5 @@
 using System.Globalization;
-using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Desktop.Data;
 using MindAttic.Tickets.Log;
@@ -158,7 +157,6 @@ public sealed class DetailViewModel : ObservableObject
         index = to;
         links = LinkLines(Shown?.Links ?? Source.Links);
         Raise(string.Empty); // every field reads from the version now shown
-        CommandManager.InvalidateRequerySuggested();
         return true;
     }
 

@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="clr-namespace:MindAttic.Components.Wpf.Controls;assembly=MindAttic.Components.Wpf"
         xmlns:vm="clr-namespace:MindAttic.Tickets.Desktop.ViewModels"
+        xmlns:core="clr-namespace:MindAttic.Tickets.Desktop.ViewModels;assembly=MindAttic.Tickets.Desktop.Core"
         xmlns:local="clr-namespace:MindAttic.Tickets.Desktop"
         mc:MaWindow.DarkTitleBar="True"
         Title="Roadmap · Tickets" Width="1600" Height="1000" MinWidth="560" MinHeight="360" Icon="/logo.ico"
@@ -21,7 +22,7 @@
         <Thickness x:Key="RoadmapCrumbTextPadding">9,5,9,5</Thickness>
         <!-- One list row: a repo, or a ticket in the column of its parent's children. Its name (wrapping), its id, level and what
              it holds muted, its description as plain text up to the setting's line count, a fill bar and percent, and who has it. -->
-        <DataTemplate x:Key="RoadmapRow" DataType="{x:Type vm:RoadmapRowViewModel}">
+        <DataTemplate x:Key="RoadmapRow" DataType="{x:Type core:RoadmapRowViewModel}">
             <Button Style="{StaticResource MaTileButton}" Height="Auto" Margin="0" Padding="{StaticResource SpaceS}"
                     HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top"
                     Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType={x:Type local:RoadmapWindow}}}"
@@ -35,12 +36,12 @@
                     </DockPanel>
                     <TextBlock Text="{Binding Meta}" Style="{StaticResource MaTileSubtitle}" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Description}" Margin="{StaticResource SpaceTS}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
-                               LineStackingStrategy="BlockLineHeight" LineHeight="{x:Static vm:RoadmapRowViewModel.DescriptionLineHeight}"
+                               LineStackingStrategy="BlockLineHeight" LineHeight="{x:Static core:RoadmapRowViewModel.DescriptionLineHeight}"
                                MaxHeight="{Binding DescriptionMaxHeight}" Visibility="{Binding HasDescription, Converter={StaticResource Visible}}" />
                     <DockPanel Margin="{StaticResource SpaceTS}">
                         <TextBlock DockPanel.Dock="Right" Text="{Binding PercentText}" Margin="{StaticResource SpaceLS}" VerticalAlignment="Center" />
                         <ProgressBar Style="{StaticResource MaProgressBar}" Height="4" VerticalAlignment="Center"
-                                     Value="{Binding Percent, Mode=OneWay}" Foreground="{Binding Fill}" />
+                                     Value="{Binding Percent, Mode=OneWay}" Foreground="{Binding Fill, Converter={x:Static vm:Converters.ThemeBrush}}" />
                     </DockPanel>
                     <TextBlock Text="{Binding Detail}" Style="{StaticResource MaTileSubtitle}" TextWrapping="Wrap"
                                Visibility="{Binding HasDetail, Converter={StaticResource Visible}}" />
@@ -72,7 +73,7 @@
             <ItemsControl.ItemTemplate>
                 <!-- A classic rail: a chevron between crumbs, outside them; every crumb but the last a button back there, the last
                      plain text padded as the button's padding plus its 1px transparent border, so both line up. -->
-                <DataTemplate DataType="{x:Type vm:RoadmapCrumb}">
+                <DataTemplate DataType="{x:Type core:RoadmapCrumb}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource MaMuted}"
                                    Margin="{StaticResource SpaceHSVXS}" VerticalAlignment="Center" AutomationProperties.Name="then"
@@ -116,7 +117,7 @@
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:RoadmapColumnViewModel}">
+                        <DataTemplate DataType="{x:Type core:RoadmapColumnViewModel}">
                             <Grid Margin="{StaticResource SpaceLM}"
                                   Width="{Binding DataContext.ColumnWidth, RelativeSource={RelativeSource AncestorType={x:Type local:RoadmapWindow}}}">
                                 <Grid.RowDefinitions>
