@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tickets Desktop's model without WPF (M.TIX-T907): the ticket store, the message bus, the ticket handoff and the log. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The types kept their namespaces when they moved here from MindAttic.Tickets.Desktop (M.TIX-T908). -->
+    <RootNamespace>MindAttic.Tickets.Desktop</RootNamespace>
+    <AssemblyName>MindAttic.Tickets.Desktop.Core</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <!-- HOUSE-LAW-1: whole-number versions only; bump the major. -->
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MindAttic.Log" Version="3.0.0" />
+    <PackageReference Include="MindAttic.Vault" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MindAttic.Tickets\MindAttic.Tickets.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MindAttic.Tickets.Desktop" />
+    <InternalsVisibleTo Include="MindAttic.Tickets.Desktop.Tests" />
+  </ItemGroup>
+
+</Project>

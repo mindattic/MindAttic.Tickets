@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MindAttic.Tickets\MindAttic.Tickets.csproj" />
+    <ProjectReference Include="..\MindAttic.Tickets.Desktop.Core\MindAttic.Tickets.Desktop.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

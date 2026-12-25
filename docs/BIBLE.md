@@ -69,6 +69,7 @@ repo under `D:\Projects\MindAttic`.
 - `src/MindAttic.Tickets` — the library (net10.0), packed to `C:\LocalNuGet`.
 - `src/MindAttic.Tickets.Cli` — the `tickets` exe.
 - `src/MindAttic.Tickets.Desktop` — Tickets Desktop, the WPF ticket app (net10.0-windows).
+- `src/MindAttic.Tickets.Desktop.Core` — what Tickets Desktop runs on without WPF (net10.0): ticket store, settings, message bus, handoff, log.
 - `tests/MindAttic.Tickets.Tests` — NUnit 4.
 - `tests/MindAttic.Tickets.Desktop.Tests` — NUnit 4: Tickets Desktop's view model and store.
 
