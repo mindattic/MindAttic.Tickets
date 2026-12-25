@@ -2,7 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Log;
 
 namespace MindAttic.Tickets.Desktop.ViewModels;

@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using MindAttic.Components.Wpf.Controls;
 using MindAttic.Tickets.Desktop.Bus;
 using MindAttic.Tickets.Desktop.Data;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Desktop.ViewModels;
 using MindAttic.Tickets.Log;
 
@@ -28,6 +29,9 @@ public partial class MainWindow : Window
     private DatabaseWatch? watch;
     private DispatcherTimer? busRefresh;
     private bool busConnected;
+
+    // Before InitializeComponent binds a button to a command.
+    static MainWindow() => CommandRequery.Current = new WpfCommandRequery();
 
     /// <param name="ticket">The ticket <c>--ticket</c> names, opened once the list has loaded; null for none.</param>
     public MainWindow(MainViewModel model, string? ticket = null)

@@ -1,8 +1,7 @@
 using System.Collections.ObjectModel;
-using System.Windows;
+using System.Globalization;
 using System.Windows.Input;
-using System.Windows.Media;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Desktop.Data;
 
@@ -25,25 +24,19 @@ public sealed class GraphNodeViewModel(LaidNode laid, bool isFocus, bool hasChil
     public bool IsCollapsed => isCollapsed;
     public string ToggleText => isCollapsed ? "+" : "−";
     public bool IsOpen => laid.Node.IsOpen;
-    public Brush RepoBrush { get; } = Frozen(GraphLayout.RepoColour(laid.Node.Repo));
-    public Thickness Outline => new(isFocus ? 4 : 2);
+    /// <summary>The repo's colour as #RRGGBB; the window's binding makes the brush.</summary>
+    public string RepoBrush { get; } = GraphLayout.RepoColour(laid.Node.Repo);
+    public double Outline => isFocus ? 4 : 2;
     public string Badge => (laid.Node.Status switch { "open" => "● ", "closed" => "✓ ", null => "? ", _ => "– " }) + (laid.Node.Type ?? "not a ticket")
                            + (laid.Weight > 0 ? $" · weight {laid.Weight}" : "");
     public string Tip => $"{Id} ({laid.Node.Repo ?? "not a ticket"}): {laid.Node.Summary}";
     public string SpokenName => $"{Caption}, {laid.Node.Status ?? "not a ticket"}" + (laid.Weight > 0 ? $", weight {laid.Weight}" : "") + (isFocus ? ", focused" : ": focus it and open its details");
-
-    private static SolidColorBrush Frozen(string hex)
-    {
-        var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
-        brush.Freeze();
-        return brush;
-    }
 }
 
 /// <summary>One link drawn on the Graph tab: requires a solid arrow, part-of a thick parent → child tree line, related dashed, the rest dotted.</summary>
 public sealed class GraphEdgeViewModel(LaidEdge laid)
 {
-    private static readonly DoubleCollection Solid = Freeze([]), Dashed = Freeze([6, 4]), Dotted = Freeze([1.5, 3]);
+    private const string Solid = "", Dashed = "6,4", Dotted = "1.5,3";
 
     // part-of is stored child → parent; it's drawn from the parent down to the child.
     private bool Tree => laid.Edge.Kind == TicketsDb.PartOf;
@@ -52,35 +45,24 @@ public sealed class GraphEdgeViewModel(LaidEdge laid)
     public double X2 => Tree ? laid.X1 : laid.X2;
     public double Y2 => Tree ? laid.Y1 : laid.Y2;
     public double Thickness => Tree ? 3.5 : 1.5;
-    public DoubleCollection Dash => laid.Edge.Kind switch { TicketsDb.RequiresKind or TicketsDb.PartOf => Solid, "related" => Dashed, _ => Dotted };
+    /// <summary>Dash and gap lengths in line widths, "6,4"; empty for a solid line.</summary>
+    public string Dash => laid.Edge.Kind switch { TicketsDb.RequiresKind or TicketsDb.PartOf => Solid, "related" => Dashed, _ => Dotted };
     public bool HasArrow => laid.Edge.Kind is not (TicketsDb.PartOf or "related");
     public string Tip => $"{laid.Edge.From} {laid.Edge.Kind} {laid.Edge.To}";
 
-    /// <summary>The arrowhead at the target end, a small triangle pulled back from the centre so it shows beside the box.</summary>
-    public PointCollection Arrow
+    /// <summary>The arrowhead at the target end, a small triangle pulled back from the centre so it shows beside the box:
+    /// its corners as "x,y x,y x,y".</summary>
+    public string Arrow
     {
         get
         {
             var (dx, dy) = (X2 - X1, Y2 - Y1);
             var len = Math.Max(1, Math.Sqrt(dx * dx + dy * dy));
             var (ux, uy) = (dx / len, dy / len);
-            var tip = new System.Windows.Point(X2 - ux * 34, Y2 - uy * 34);
-            var points = new PointCollection
-            {
-                tip,
-                new(tip.X - ux * 11 + uy * 5, tip.Y - uy * 11 - ux * 5),
-                new(tip.X - ux * 11 - uy * 5, tip.Y - uy * 11 + ux * 5),
-            };
-            points.Freeze();
-            return points;
+            var (x, y) = (X2 - ux * 34, Y2 - uy * 34);
+            return string.Create(CultureInfo.InvariantCulture,
+                $"{x},{y} {x - ux * 11 + uy * 5},{y - uy * 11 - ux * 5} {x - ux * 11 - uy * 5},{y - uy * 11 + ux * 5}");
         }
-    }
-
-    private static DoubleCollection Freeze(double[] values)
-    {
-        var c = new DoubleCollection(values);
-        c.Freeze();
-        return c;
     }
 }
 

@@ -572,7 +572,7 @@
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:BoardColumnViewModel}">
+                        <DataTemplate DataType="{x:Type core:BoardColumnViewModel}">
                             <Border Background="{DynamicResource MaPane}" CornerRadius="6" Padding="8" Margin="0,0,8,0" BorderThickness="2">
                                 <Border.Style>
                                     <Style TargetType="Border">
@@ -685,7 +685,7 @@
                          SelectedItem="{Binding SelectedActivityRow}" AutomationProperties.Name="Activity: ticket changes, newest first"
                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                     <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:ActivityRowViewModel}">
+                        <DataTemplate DataType="{x:Type core:ActivityRowViewModel}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="150" />

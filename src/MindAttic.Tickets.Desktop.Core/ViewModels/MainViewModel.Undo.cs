@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using MindAttic.Tickets.Data;
+using MindAttic.Tickets.Desktop.Ui;
 
 namespace MindAttic.Tickets.Desktop.ViewModels;
 
@@ -50,7 +51,7 @@ public sealed partial class MainViewModel
             Raise(nameof(IsUndoToastShown));
             UndoToasts.Clear();
             if (value.Length > 0) UndoToasts.Add(new UndoToastEntry(value));
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 
@@ -105,6 +106,6 @@ public sealed partial class MainViewModel
     {
         Raise(nameof(CanUndo));
         Raise(nameof(NextUndo));
-        CommandManager.InvalidateRequerySuggested();
+        CommandRequery.Suggest();
     }
 }

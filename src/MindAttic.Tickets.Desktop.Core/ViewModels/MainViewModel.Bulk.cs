@@ -1,5 +1,5 @@
 using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Desktop.Data;
 using MindAttic.Tickets.Log;
 
@@ -28,7 +28,7 @@ public sealed partial class MainViewModel
             Raise();
             Raise(nameof(IsMultiSelect));
             Raise(nameof(SelectionText));
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 

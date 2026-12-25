@@ -1,5 +1,5 @@
 using System.Collections.ObjectModel;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Input;
@@ -66,7 +66,7 @@ public sealed partial class MainViewModel
             Raise();
             Raise(nameof(IsStoryEditorOpen));
             Raise(nameof(ShowsStoryEditor));
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 
@@ -120,7 +120,7 @@ public sealed partial class MainViewModel
         if (e.PropertyName != nameof(StoryEditorViewModel.IsDirty) || sender is not StoryEditorViewModel ed) return;
         if (ed.IsDirty) drafts[ed.Key] = ed; else drafts.Remove(ed.Key);
         if (StoryRows.FirstOrDefault(r => r.Key == ed.Key) is { } row) row.IsEdited = ed.IsDirty;
-        CommandManager.InvalidateRequerySuggested();
+        CommandRequery.Suggest();
     }
 
     // ── The list ────────────────────────────────────────────────────────────

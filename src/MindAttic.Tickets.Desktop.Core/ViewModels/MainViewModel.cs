@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Desktop.Data;
 using MindAttic.Tickets.Log;
@@ -185,7 +185,7 @@ public sealed partial class MainViewModel : ObservableObject
             if (!Set(ref detail, value)) return;
             Raise(nameof(IsDetailOpen));
             Raise(nameof(ShowsDetailPane));
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
     public bool IsDetailOpen => Detail is not null;
@@ -268,7 +268,7 @@ public sealed partial class MainViewModel : ObservableObject
             await RefreshActivityAsync();
             if (StoryEditor is { } ed) await LoadStoryAsync(ed.Repo, ed.Id, quiet: true);
             LastRefresh = s.Read.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
             _ = RefreshGitAsync();
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or System.Data.Common.DbException)
@@ -301,7 +301,7 @@ public sealed partial class MainViewModel : ObservableObject
             if (Detail is { } d) await ShowDetailAsync(d.Id, quiet: true);
             await RefreshActivityAsync();
             LastRefresh = s.Read.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or System.Data.Common.DbException)
         {
@@ -433,7 +433,7 @@ public sealed partial class MainViewModel : ObservableObject
     public bool StepVersion(int delta)
     {
         if (Detail is not { } d || !d.Step(delta)) return false;
-        CommandManager.InvalidateRequerySuggested();
+        CommandRequery.Suggest();
         StatusMessage = $"{d.Id}: {d.VersionText}";
         Announcement = d.VersionAnnouncement;
         return true;
@@ -562,7 +562,7 @@ public sealed partial class MainViewModel : ObservableObject
         finally
         {
             Busy = false;
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 
@@ -735,7 +735,7 @@ public sealed partial class MainViewModel : ObservableObject
         finally
         {
             Busy = false;
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 

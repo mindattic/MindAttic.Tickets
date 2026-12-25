@@ -1,5 +1,5 @@
 using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Desktop.Data;
 
@@ -85,7 +85,7 @@ public sealed partial class MainViewModel
         Raise(nameof(EpicFilterText));
         Raise(nameof(ClearEpicFilterName));
         Raise(nameof(IsFiltered));
-        CommandManager.InvalidateRequerySuggested();
+        CommandRequery.Suggest();
     }
 
     /// <summary>Whether <paramref name="t"/> is the picked epic or part of it (always true with no epic picked).</summary>

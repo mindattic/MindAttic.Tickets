@@ -21,6 +21,28 @@ public static class CollectionSync
         while (target.Count > desired.Count) target.RemoveAt(target.Count - 1);
     }
 
+    /// <summary>Keyed sync: reuses rows whose key survives (passing each to <paramref name="update"/>), creates new ones
+    /// with <paramref name="create"/>, drops the rest, and orders them as <paramref name="source"/>. A key repeated in
+    /// <paramref name="source"/> keeps only its first item, so one row is never placed twice.</summary>
+    public static void SyncBy<TRow, TSource, TKey>(
+        this ObservableCollection<TRow> target, IEnumerable<TSource> source,
+        Func<TSource, TKey> sourceKey, Func<TRow, TKey> rowKey,
+        Func<TSource, TRow> create, Action<TRow, TSource> update) where TRow : class where TKey : notnull
+    {
+        var existing = new Dictionary<TKey, TRow>();
+        foreach (var r in target) existing.TryAdd(rowKey(r), r);
+        var seen = new HashSet<TKey>();
+        var desired = new List<TRow>();
+        foreach (var s in source)
+        {
+            if (!seen.Add(sourceKey(s))) continue;
+            if (existing.TryGetValue(sourceKey(s), out var row)) update(row, s);
+            else row = create(s);
+            desired.Add(row);
+        }
+        target.ReorderTo(desired);
+    }
+
     private static int IndexOf<T>(ObservableCollection<T> items, T item, int start) where T : class
     {
         for (var i = start; i < items.Count; i++)

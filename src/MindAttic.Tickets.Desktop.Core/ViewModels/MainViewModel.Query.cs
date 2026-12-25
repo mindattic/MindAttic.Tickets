@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Desktop.Data;
 using MindAttic.Tickets.Log;
 
@@ -55,7 +55,7 @@ public sealed partial class MainViewModel
                 Raise(nameof(SelectedSavedFilter));
             }
             ApplyFilters();
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 
@@ -75,7 +75,7 @@ public sealed partial class MainViewModel
                 Query = saved;
                 Announcement = $"Filter {selectedSavedFilter}: {saved}";
             }
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 
@@ -117,7 +117,7 @@ public sealed partial class MainViewModel
             var shown = SavedFilterChoices.FirstOrDefault(n => n.Equals(name, StringComparison.OrdinalIgnoreCase)) ?? name;
             selectedSavedFilter = shown;
             Raise(nameof(SelectedSavedFilter));
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
         }
     }
 

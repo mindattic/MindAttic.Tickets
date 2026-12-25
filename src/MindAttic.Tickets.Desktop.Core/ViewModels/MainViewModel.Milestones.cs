@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using MindAttic.Components.Wpf.Mvvm;
+using MindAttic.Tickets.Desktop.Ui;
 using MindAttic.Tickets.Data;
 using MindAttic.Tickets.Desktop.Data;
 
@@ -31,7 +31,7 @@ public sealed partial class MainViewModel
         {
             if (!Set(ref selectedMilestoneRow, value)) return;
             Raise(nameof(ShowsMilestonePane));
-            CommandManager.InvalidateRequerySuggested();
+            CommandRequery.Suggest();
             if (value is not null) StatusMessage = $"{value.Id}: {value.StateText}, {value.ProgressText}.";
         }
     }
