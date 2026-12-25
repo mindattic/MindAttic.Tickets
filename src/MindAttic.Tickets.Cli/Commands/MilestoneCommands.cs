@@ -7,7 +7,7 @@ using Spectre.Console.Cli;
 
 namespace MindAttic.Tickets.Cli.Commands;
 
-// Milestones (M.TIX-T335): `tickets milestone new|list|show|activate|accept|drop|edit|add|remove` and
+// Milestones (M.TIX-T335): `tickets milestone new|list|show|activate|plan|accept|drop|edit|add|remove` and
 // `tickets milestone check add|list|result|remove`. The store and its checks only; the Orchestrator runs the checks.
 // The scope lock (M.TIX-T347): `add` to an active milestone waits for `tickets milestone approve|decline`.
 
@@ -58,7 +58,7 @@ internal static class MilestoneOutput
         var members = db.MilestoneMembers(m.Id, graph);
         var (done, total) = TicketsDb.MilestoneProgress(members);
         var checks = db.MilestoneChecks(m.Id);
-        var pending = m.IsLocked ? db.MilestonePending(m.Id) : [];
+        var pending = db.MilestonePending(m.Id);
         var growth = db.MilestoneGrowth(m.Id, graph);
         return new
         {
@@ -236,6 +236,28 @@ public sealed class MilestoneActivateCommand : Command<MilestoneSettings>
     {
         using var db = Db.Open(settings);
         var m = db.ActivateMilestone(settings.Id);
+        Console.WriteLine($"{m.Id} {m.State}");
+        return 0;
+    }
+}
+
+/// <summary><c>tickets milestone plan &lt;ID&gt; --reason TEXT</c>: active → planned; its scope is no longer locked.</summary>
+public sealed class MilestonePlanCommand : Command<MilestonePlanCommand.Settings>
+{
+    public sealed class Settings : MilestoneSettings
+    {
+        [CommandOption("--reason <TEXT>")]
+        [Description("Why, kept in its history.")]
+        public string? Reason { get; init; }
+
+        public override ValidationResult Validate() =>
+            string.IsNullOrWhiteSpace(Reason) ? ValidationResult.Error("--reason is required: say why it goes back to planned") : ValidationResult.Success();
+    }
+
+    public override int Execute(CommandContext context, Settings settings)
+    {
+        using var db = Db.Open(settings);
+        var m = db.PlanMilestone(settings.Id, settings.Reason!);
         Console.WriteLine($"{m.Id} {m.State}");
         return 0;
     }

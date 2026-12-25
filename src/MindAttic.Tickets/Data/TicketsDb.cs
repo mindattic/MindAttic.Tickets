@@ -1324,6 +1324,9 @@ public sealed partial class TicketsDb : IDisposable
             MilestoneEvent(locked.Id, "approved", null, $"{from} by {OneLine(approvedBy)}");
             return true;
         }
+        // One that waited while the milestone was active and joins now it's planned again (PlanMilestone) stops waiting.
+        if (kind == PartOf && IsMilestoneId(to))
+            Exec("DELETE FROM milestone_pending WHERE milestone_id = $id AND item = $i", null, ("$id", to), ("$i", StoredId(from)));
         if (AddLinkCore(from, to, kind, note)) LinkEvent(from, to, kind, added: true);
         return true;
     }

@@ -76,6 +76,7 @@ app.Configure(config =>
         m.AddCommand<MilestoneListCommand>("list").WithDescription("Every milestone in order with its state, tickets done, growth since activation and checks passed (--state, --repo, --json).");
         m.AddCommand<MilestoneShowCommand>("show").WithDescription("One milestone: its goal, repos, member tickets with their status and a done/total count, its growth since activation, the additions waiting for approval, acceptance checks and history (--json).");
         m.AddCommand<MilestoneActivateCommand>("activate").WithDescription("Make a planned milestone active (or send one in acceptance back to active).");
+        m.AddCommand<MilestonePlanCommand>("plan").WithDescription("Send an active milestone back to planned (--reason TEXT, kept in its history): its scope is no longer locked; refused for one that's planned, accepting, reached or dropped.");
         m.AddCommand<MilestoneAcceptCommand>("accept").WithDescription("Move an active milestone into acceptance; --reached accepts it as reached (--by WHO), refused while a check is fail or unknown unless --force.");
         m.AddCommand<MilestoneDropCommand>("drop").WithDescription("Drop a milestone that won't be reached (--reason); it stays on record.");
         m.AddCommand<MilestoneEditCommand>("edit").WithDescription("Change a milestone's --name, --goal, --order or --repo list.");

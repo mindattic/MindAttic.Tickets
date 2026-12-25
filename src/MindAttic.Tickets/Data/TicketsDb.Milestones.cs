@@ -277,7 +277,7 @@ public sealed partial class TicketsDb
     // ── State ───────────────────────────────────────────────────────────────
 
     /// <summary>Moves a planned milestone to active (or sends one in acceptance back to active). <see cref="Milestone.Activated"/>
-    /// keeps the first time it became active, which is what its growth since activation is measured from.</summary>
+    /// keeps the time it became active from planned, which is what its growth since activation is measured from.</summary>
     public Milestone ActivateMilestone(string idOrName)
     {
         var id = "";
@@ -289,6 +289,30 @@ public sealed partial class TicketsDb
                 throw new InvalidOperationException($"{m.Id} is {m.State}; only a planned milestone (or one in acceptance) can be made active.");
             Exec($"UPDATE milestones SET state = 'active', activated = COALESCE(activated, {SqlNow}), updated = {SqlNow} WHERE id = $id", null, ("$id", m.Id));
             MilestoneEvent(m.Id, "state", m.State, MilestoneStates.Active);
+        });
+        return RequireMilestone(id);
+    }
+
+    /// <summary>
+    /// Sends an active milestone back to planned, with <paramref name="reason"/> in its history. Its scope is no longer locked
+    /// and <see cref="Milestone.Activated"/> is cleared, so its growth is measured from the next time it's made active. The
+    /// additions waiting for approval keep waiting: they're still there when it's active again, and its owner can approve or
+    /// decline them meanwhile.
+    /// </summary>
+    public Milestone PlanMilestone(string idOrName, string reason)
+    {
+        if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Say why the milestone goes back to planned.", nameof(reason));
+        var id = "";
+        InWrite(() =>
+        {
+            var m = RequireMilestone(idOrName);
+            id = m.Id;
+            if (m.State == MilestoneStates.Planned) throw new InvalidOperationException($"{m.Id} is already planned.");
+            if (m.State != MilestoneStates.Active)
+                throw new InvalidOperationException($"{m.Id} is {m.State}; only an active milestone goes back to planned.");
+            Exec($"UPDATE milestones SET state = 'planned', activated = NULL, updated = {SqlNow} WHERE id = $id", null, ("$id", m.Id));
+            MilestoneEvent(m.Id, "state", m.State, MilestoneStates.Planned);
+            MilestoneEvent(m.Id, "planned", null, OneLine(reason));
         });
         return RequireMilestone(id);
     }
@@ -442,11 +466,11 @@ public sealed partial class TicketsDb
     }
 
     /// <summary>
-    /// How much a milestone has grown since it was first activated; null for one never activated. Counted in member tickets
+    /// How much a milestone has grown since it was activated; null for one that's planned. Counted in member tickets
     /// of any status, as the links are now, from its history:
     /// <list type="bullet">
     /// <item>An item <i>joined since</i> when it's linked to the milestone itself now and its latest <c>member</c> entry
-    /// comes after the first <c>state → active</c> entry (on a locked milestone that's an approved addition). The other
+    /// comes after its latest <c>state planned → active</c> entry (on a locked milestone that's an approved addition). The other
     /// items linked to it itself were there at activation.</item>
     /// <item><see cref="MilestoneGrowth.Added"/>: the tickets on it only through items that joined since (each item when it's
     /// a ticket, and every ticket part of it at any depth), so an added epic counts the tickets it brings.</item>
@@ -469,7 +493,10 @@ public sealed partial class TicketsDb
     /// pending additions as read already.</summary>
     private MilestoneGrowth GrowthOf(Milestone m, TicketGraph graph, IReadOnlyList<MilestoneEvent> history, IReadOnlyList<MilestonePendingAddition> pending)
     {
-        var activation = history.TakeWhile(e => !(e.Field == "state" && e.New == MilestoneStates.Active)).Count();
+        // The latest planned → active entry: one sent back to planned (PlanMilestone) is measured from when it was made active again.
+        var activation = history.Select((e, i) => (e, i))
+            .LastOrDefault(x => x.e.Field == "state" && x.e.Old == MilestoneStates.Planned && x.e.New == MilestoneStates.Active, (null!, -1)).i;
+        if (activation < 0) activation = history.TakeWhile(e => !(e.Field == "state" && e.New == MilestoneStates.Active)).Count();
         // An item as it's known now: its history names it by the ID it had then.
         var renamed = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         string Current(string item) => graph.Contains(item) ? item : renamed.TryGetValue(item, out var now) ? now : renamed[item] = CurrentId(item);
