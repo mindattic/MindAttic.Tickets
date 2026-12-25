@@ -243,3 +243,84 @@ Open tickets filed after the last spec pass, listed under their parent until the
 | 2026-11-30 | MAT-T477 owner story for Relay adoption | MAT-T477 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 1 open tickets filed after the spec listed in section 4 | MAT-T478 |
 | 2026-12-01 | Change intake (Visionary request): feature T695 under T543 with stories T697-T700, membrane T706; pause/resume filed as M.ORCH-T2532; §5 "No LLM calls" corrected to name the Legion-routed reasoning commands | M.TIX-T695 |
+| 2026-12-25 | Electron app section added (§9, E12): the epic's features and stories with their ticket IDs | M.TIX-T916 |
+
+## 9. Electron app
+The owner's direction is that every WPF app is rewritten in Electron (MAT-T587, amended by MAT-T732, 2026-12-19). This
+section is the Tickets Desktop part of it: E12, `MindAttic.Tickets.Electron`, an Electron + React desktop app over a
+headless .NET `MindAttic.Tickets.UiHost`, at parity or better with Tickets Desktop. It is not on a milestone in §7.
+§2.2 still lists "A Blazor or web shell for Tickets Desktop" as never in the product; that line predates this direction
+and is left for the owner to amend.
+
+- **Shape:** the Electron app uses the shared `@mindattic/electron-*` kit and the UiHost uses
+  `MindAttic.Components.Electron.Host`, over an authenticated loopback connection. Services and view models stay in C#
+  (`MindAttic.Tickets.Desktop.Core`), shared with the WPF app. The port follows Agency's `docs/ELECTRON-STANDARD.md`.
+- **Parity only:** the Electron app has what Tickets Desktop has today. A control the kit lacks is added to the kit
+  first.
+- **WPF:** Tickets Desktop keeps building, deploying and running beside the Electron app until the owner signs off the
+  parity check, and is then deleted (F12.12). This replaces the epic's first plan, in which WPF stayed installed.
+
+### E12. Tickets Electron app — M.TIX-T905
+Features are listed in build order.
+
+#### F12.1 Callers and contract — M.TIX-T1053
+- No stories. Every caller of the WPF app is listed in `docs/ELECTRON-PORT.md` as kept, repointed or shimmed (task
+  M.TIX-T1054), and the Electron app's `contract.ts`, with its generated C#, declares every method and state path the
+  WPF UI uses.
+
+#### F12.2 Headless Desktop model and UiHost — M.TIX-T906
+- **S12.2.1 Desktop model runs without WPF** — M.TIX-T907 — built. The view models and data services live in
+  Tickets.Desktop.Core with no WPF reference, and the WPF app keeps working on top of it.
+- **S12.2.2 UiHost serves the Tickets model** — M.TIX-T912: the UiHost hosts Desktop.Core headless and serves its state
+  and commands over the local connection.
+- **S12.2.3 Tickets Electron app on paper** — M.TIX-T915: this section names the features and stories.
+
+#### F12.3 Electron app scaffold — M.TIX-T917
+- **S12.3.1 The Electron app starts and connects** — M.TIX-T918: it opens the kit shell with a page per view, and
+  starts or reuses the UiHost.
+
+#### F12.4 Ticket lists — M.TIX-T922
+- **S12.4.1 Header, view switcher and filters** — M.TIX-T923: the header, search box and filter bar, at parity.
+- **S12.4.2 Queue view** — M.TIX-T925: at parity.
+- **S12.4.3 Tickets view by repo** — M.TIX-T931: grouped by repo, at parity.
+- **S12.4.4 Bulk actions and undo** — M.TIX-T933: the multi-select action bar and undo toast, at parity.
+
+#### F12.5 Ticket detail and dialogs — M.TIX-T935
+- **S12.5.1 Ticket detail pane** — M.TIX-T936: at parity.
+- **S12.5.2 New ticket and prompt dialogs** — M.TIX-T939: at parity.
+
+#### F12.6 Board, Activity and Audit — M.TIX-T941
+- **S12.6.1 Board view** — M.TIX-T942: at parity.
+- **S12.6.2 Activity and agent toasts** — M.TIX-T944: at parity.
+- **S12.6.3 Audit and hygiene** — M.TIX-T946: at parity.
+
+#### F12.7 Planning views — M.TIX-T948
+- **S12.7.1 Stories tree and editor** — M.TIX-T949: the milestone > epic > feature > story > task tree and the story
+  editor, at parity.
+- **S12.7.2 Milestones view** — M.TIX-T952: the list and detail, at parity.
+- **S12.7.3 Graph view** — M.TIX-T954: the node graph around a focused ticket, at parity.
+- **S12.7.4 Roadmap window** — M.TIX-T956: at parity.
+
+#### F12.8 Stats, export and palette — M.TIX-T958
+- **S12.8.1 Stats view** — M.TIX-T959: ticket metrics as tables, at parity.
+- **S12.8.2 Command palette** — M.TIX-T961: at parity.
+- **S12.8.3 Export to file** — M.TIX-T963: at parity.
+
+#### F12.9 Desktop integration — M.TIX-T965
+- **S12.9.1 Single instance and ticket links** — M.TIX-T966: a second start hands `--ticket` or `--roadmap` to the
+  open window.
+- **S12.9.2 Keyboard map and zoom** — M.TIX-T968: every Tickets Desktop shortcut and zoom.
+- **S12.9.3 Orchestrator link** — M.TIX-T970: the app-bus link, both ways.
+
+#### F12.10 Build and release beside WPF — M.TIX-T972
+- **S12.10.1 Electron ships beside WPF** — M.TIX-T973: the Release build and deploy put the Electron app and the
+  UiHost beside `MindAttic.Tickets.Desktop.exe`.
+
+#### F12.11 Parity check and default switch — M.TIX-T975
+- **S12.11.1 Parity recorded** — M.TIX-T976: every view, dialog, shortcut and integration, with the owner's sign-off.
+- **S12.11.2 Electron is the default** — M.TIX-T978: after the parity record, the run menu and shortcut open the
+  Electron app.
+
+#### F12.12 Retire the WPF app — M.TIX-T1055
+- No stories. After the parity sign-off, the WPF app, its tests and its `MindAttic.Components.Wpf` reference are
+  deleted.
