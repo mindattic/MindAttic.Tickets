@@ -356,7 +356,7 @@ public sealed partial class MainViewModel : ObservableObject
             : IsBoardView ? $"Board: {string.Join(", ", BoardColumns.Select(c => $"{c.Rows.Count} {c.Title.ToLowerInvariant()}"))} shown."
             : IsActivityView ? ActivityStatus
             : IsStatsView ? $"Stats: {Metrics?.Periods.Count ?? 0} {StatsBy.ToLowerInvariant()}s, {Metrics?.Periods.Sum(p => p.Closed) ?? 0} closed, {Metrics?.Periods.LastOrDefault()?.OpenAtEnd ?? 0} open now."
-            : IsStoriesView ? $"Stories: {TreeRoots.Count} roots, {TreeRows.Count} rows shown."
+            : IsStoriesView ? $"Stories: {StoryRows.Count} of {s.Stories.Count} stories shown; tree: {TreeRoots.Count} roots, {TreeRows.Count} rows."
             : IsMilestonesView ? MilestonesStatus
             : IsGraphView ? $"Graph: {GraphNodes.Count} tickets, {GraphEdges.Count} links around {GraphFocus}."
             : IsAuditView ? $"Audit: {HygieneRows.Count} closed tickets to double-check, {DriftRows.Count} drifted, {MissingRows.Count} missing, {DuplicateRows.Count} duplicate groups shown."
