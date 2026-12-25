@@ -81,6 +81,7 @@ public sealed class ModelService(ModelThread thread, MainViewModel model, ModelS
         });
         bus.LoginsChanged += l => thread.Post(() => model.ApplyEngineLogins(l));
         bus.ClisChanged += c => thread.Post(() => model.ApplyEngineClis(c));
+        bus.AgentsChanged += a => thread.Post(() => model.ApplyEngineAgents(a));
         model.ShowWorkerOnBus = bus.TryShowWorker;
         bus.Start();
     }

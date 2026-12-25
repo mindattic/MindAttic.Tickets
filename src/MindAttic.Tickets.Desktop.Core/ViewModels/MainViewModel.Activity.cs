@@ -28,14 +28,14 @@ public sealed class ActivityRowViewModel(ActivityEvent e) : ObservableObject
     public string Change { get; } = e.IsClose && e.WorkerName is { } who ? $"{e.Text} by {who}" : e.Text;
 
     /// <summary>The CLI working the ticket now, as the engine's <c>logins</c> and <c>clis</c> say: its login, machine, window
-    /// and state ("CLI: Ryan on DESKTOP-1 · window shown · busy"). Null when nothing is known (no engine, or nobody works it).</summary>
+    /// and state ("CLI: Ryan on DESKTOP-1 · window shown · busy"), or that it isn't known. Null when nobody works it.</summary>
     public string? Cli
     {
         get => cli;
         set { if (Set(ref cli, value)) { Raise(nameof(Text)); Raise(nameof(SpokenName)); } }
     }
 
-    /// <summary>The change, with the CLI working the ticket on a second line when it's known.</summary>
+    /// <summary>The change, with the CLI working the ticket on a second line while it's worked.</summary>
     public string Text => Cli is { } c ? $"{Change}\n{c}" : Change;
 
     /// <summary>The whole line as a screen reader says it (the row style's automation name).</summary>
@@ -158,10 +158,12 @@ public sealed partial class MainViewModel
     // ── The engine's logins and CLIs (M.TIX-T1042) ──
     // The engine (the Orchestrator daemon) publishes every login (logins, M.ORCH-T4978) and every running CLI (clis,
     // M.ORCH-T4979) on the app bus; the Activity view names the CLI working each ticket from them rather than reading
-    // .claude-accounts or the TermHost registry itself. Without the engine nothing is shown and the feed works as before.
+    // .claude-accounts or the TermHost registry itself. A claim records the agent's session id and clis the hosted one, so the
+    // engine's figures, which name each agent session's process, join them. Without the engine the line says it isn't known.
 
     private readonly Dictionary<string, BusLogin> engineLogins = new(StringComparer.OrdinalIgnoreCase);
     private CliList? engineClis;
+    private Dictionary<string, int> engineCliPids = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Takes the engine's latest login list (it replaces the last).</summary>
     public void ApplyEngineLogins(LoginsPayload payload)
@@ -179,11 +181,23 @@ public sealed partial class MainViewModel
         ApplyCliLines();
     }
 
-    /// <summary>Forgets the engine's lists (its stream dropped): the rows stop naming CLIs until it's back.</summary>
+    /// <summary>Takes which CLI process runs each agent session (it replaces the last). It comes every few seconds, mostly the same.</summary>
+    public void ApplyEngineAgents(AgentSessions payload)
+    {
+        var pids = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var a in payload.Agents ?? [])
+            if (a is { SessionId.Length: > 0, CliPid: { } pid }) pids[a.SessionId] = pid;
+        if (pids.Count == engineCliPids.Count && pids.All(p => engineCliPids.TryGetValue(p.Key, out var had) && had == p.Value)) return;
+        engineCliPids = pids;
+        ApplyCliLines();
+    }
+
+    /// <summary>Forgets the engine's lists (its stream dropped): the rows say the CLI isn't known until it's back.</summary>
     public void ForgetEngineClis()
     {
         engineLogins.Clear();
         engineClis = null;
+        engineCliPids.Clear();
         ApplyCliLines();
     }
 
@@ -192,44 +206,45 @@ public sealed partial class MainViewModel
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in ActivityRows)
-            row.Cli = seen.Add(row.TicketId) && !row.IsClose ? CliLine(row.TicketId, row.Repo) : null;
+            row.Cli = seen.Add(row.TicketId) && !row.IsClose ? CliLine(row.TicketId) : null;
     }
 
-    /// <summary>"CLI: Ryan on DESKTOP-1 · window shown · busy" for the CLI the engine says works <paramref name="id"/>; null
-    /// when the engine isn't connected or nobody works the ticket now.</summary>
-    private string? CliLine(string id, string repo)
+    /// <summary>"CLI: Ryan on DESKTOP-1 · window shown · busy" for the CLI the engine says works <paramref name="id"/>; null when
+    /// nobody works the ticket now. What the engine doesn't say is called not known: a CLI is never picked by its login or repo,
+    /// since one login runs several and a CLI at the workspace root works other repos' tickets.</summary>
+    private string? CliLine(string id)
     {
-        if (engineClis is not { } list || WorkingNow(id) is not { } who) return null;
-        var clis = list.Clis ?? [];
-        var machine = list.Machine is { Length: > 0 } m ? m : "this machine";
-        var cli = (who.Session is { Length: > 0 } s ? clis.FirstOrDefault(c => s.Equals(c.Session, StringComparison.OrdinalIgnoreCase)) : null)
-                  ?? clis.Where(c => SameLogin(c.Login, who.Login) && repo.Equals(c.Repo, StringComparison.OrdinalIgnoreCase))
-                         .OrderBy(c => c.State == "busy" ? 0 : 1).FirstOrDefault();
-        var login = cli?.Login ?? who.Login;
-        var name = LoginName(login);
-        if (cli is null)
-            return login is { Length: > 0 } ? $"CLI: {name}, not running on {machine}" : null;
-        var parts = new List<string> { $"CLI: {name} on {machine}", cli.Window ? "window shown" : "window hidden" };
+        if (WorkingNow(id) is not { } who) return null;
+        if (engineClis is not { } list) return "CLI: not known, the engine isn't listing its CLIs";
+        var machine = list.Machine is { Length: > 0 } m ? m : "a machine it doesn't name";
+        if (CliOf(who.Session, list.Clis ?? []) is not { } cli)
+            return $"CLI: {(who.Login is { Length: > 0 } claimed ? LoginName(claimed) : "login not known")} · the engine on {machine} doesn't say which CLI";
+        var parts = new List<string> { $"CLI: {LoginName(cli.Login)} on {machine}", cli.Window ? "window shown" : "window hidden" };
         if (cli.State is { Length: > 0 } state) parts.Add(state);
-        if (login is { Length: > 0 } && engineLogins.TryGetValue(login, out var l) && l.Locked) parts.Add("login locked");
+        if (cli.Login is { Length: > 0 } login && engineLogins.TryGetValue(login, out var l) && l.Locked) parts.Add("login locked");
         return string.Join(" · ", parts);
     }
+
+    /// <summary>The CLI running <paramref name="session"/>: the one with that hosted session id, else the one whose process the
+    /// engine says runs that agent session. Null when it doesn't say.</summary>
+    private BusCli? CliOf(string? session, IReadOnlyList<BusCli> clis) =>
+        session is not { Length: > 0 } ? null
+        : clis.FirstOrDefault(c => session.Equals(c.Session, StringComparison.OrdinalIgnoreCase))
+          ?? (engineCliPids.TryGetValue(session, out var pid) ? clis.FirstOrDefault(c => c.Pid == pid) : null);
 
     /// <summary>The login's name as the engine shows it, else its email; the global login when there's none.</summary>
     private string LoginName(string? login) =>
         login is not { Length: > 0 } ? "the global login"
         : engineLogins.TryGetValue(login, out var l) && l.DisplayName is { Length: > 0 } d ? d : login;
 
-    private static bool SameLogin(string? a, string? b) =>
-        string.Equals(a ?? "", b ?? "", StringComparison.OrdinalIgnoreCase);
-
     /// <summary>Who works <paramref name="id"/> now: the Orchestrator's live worker, else the ticket's latest <c>working</c>
     /// change in the feed ("login (session)", a login, or a session); null when nobody does.</summary>
     private (string? Login, string? Session)? WorkingNow(string id)
     {
-        if (WorkerOf(id) is { Orphaned: false } w && (w.Login is not null || w.Session is not null)) return (w.Login, w.Session);
+        var worker = WorkerOf(id) is { Orphaned: false } w ? w : null;
+        if (worker is { Session.Length: > 0 }) return (worker.Login, worker.Session);
         var last = activity.FirstOrDefault(e => e.Field == "working" && e.TicketId.Equals(id, StringComparison.OrdinalIgnoreCase));
-        if (last?.New is not { Length: > 0 } n) return null;
+        if (last?.New is not { Length: > 0 } n) return worker is { Login.Length: > 0 } ? (worker.Login, null) : null;
         var i = n.IndexOf(" (", StringComparison.Ordinal);
         if (i > 0) return (n[..i], n[(i + 2)..].TrimEnd(')'));
         return n.Contains('@') ? (n, null) : (null, n);

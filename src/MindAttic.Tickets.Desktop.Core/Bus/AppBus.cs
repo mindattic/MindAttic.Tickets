@@ -23,6 +23,10 @@ public static class AppBus
     /// <summary>Every CLI running on the engine's machine, the whole list each time (M.ORCH-T4979, M.TIX-T1042).</summary>
     public const string Clis = "clis";
 
+    /// <summary>The engine's snapshot. Only its agents are read here: which CLI process runs each agent session, the link between a
+    /// ticket's claim (the agent's session id) and <see cref="Clis"/> (M.TIX-T1042).</summary>
+    public const string Figures = "figures";
+
     /// <summary>The version of each kind's payload this build reads and writes; a later version is skipped.</summary>
     public const int Version = 1;
 
@@ -151,6 +155,21 @@ public sealed record CliList
     [JsonPropertyName("machine")] public string? Machine { get; init; }
     [JsonPropertyName("atUtc")] public DateTime AtUtc { get; init; }
     [JsonPropertyName("clis")] public IReadOnlyList<BusCli> Clis { get; init; } = [];
+}
+
+/// <summary>The part of the <see cref="AppBus.Figures"/> payload read here: every agent session the engine knows. The latest
+/// replaces the last.</summary>
+public sealed record AgentSessions
+{
+    [JsonPropertyName("Agents")] public IReadOnlyList<AgentSession>? Agents { get; init; }
+}
+
+/// <summary>One agent session: its own id (what a ticket's claim records) and its CLI's process (<see cref="BusCli.Pid"/>), null
+/// while the engine doesn't know it.</summary>
+public sealed record AgentSession
+{
+    [JsonPropertyName("SessionId")] public string? SessionId { get; init; }
+    [JsonPropertyName("CliPid")] public int? CliPid { get; init; }
 }
 
 /// <summary>One CLI of a <see cref="CliList"/>: its TermHost session, login (null for the global login), repo and program, whether

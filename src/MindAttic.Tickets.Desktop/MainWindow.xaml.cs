@@ -171,6 +171,7 @@ public partial class MainWindow : Window
         // The engine's logins and CLIs (M.TIX-T1042): the Activity view names the CLI working each ticket from them.
         bus.LoginsChanged += l => Dispatcher.BeginInvoke(DispatcherPriority.Background, () => model.ApplyEngineLogins(l));
         bus.ClisChanged += c => Dispatcher.BeginInvoke(DispatcherPriority.Background, () => model.ApplyEngineClis(c));
+        bus.AgentsChanged += a => Dispatcher.BeginInvoke(DispatcherPriority.Background, () => model.ApplyEngineAgents(a));
         model.ShowWorkerOnBus = bus.TryShowWorker;
         Closed += (_, _) => { busRefresh.Stop(); bus.Dispose(); };
         bus.Start();

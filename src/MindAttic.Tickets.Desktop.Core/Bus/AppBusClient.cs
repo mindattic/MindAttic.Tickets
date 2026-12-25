@@ -51,6 +51,9 @@ public sealed partial class AppBusClient : IDisposable
     /// <summary>The engine's CLI list (a <c>clis</c> line, M.TIX-T1042).</summary>
     public event Action<CliList>? ClisChanged;
 
+    /// <summary>Which CLI process runs each agent session (from a <c>figures</c> line, M.TIX-T1042). It comes every few seconds.</summary>
+    public event Action<AgentSessions>? AgentsChanged;
+
     public bool IsConnected
     {
         get { lock (gate) return connected; }
@@ -144,6 +147,9 @@ public sealed partial class AppBusClient : IDisposable
             case AppBus.Clis when AppBus.PayloadAs<CliList>(e) is { } clis:
                 Raise(() => ClisChanged?.Invoke(clis));
                 break;
+            case AppBus.Figures when AppBus.PayloadAs<AgentSessions>(e) is { Agents: not null } agents:
+                Raise(() => AgentsChanged?.Invoke(agents));
+                break;
         }
     }
 
@@ -235,6 +241,7 @@ public sealed partial class AppBusClient : IDisposable
         OpenTicketRequested = null;
         LoginsChanged = null;
         ClisChanged = null;
+        AgentsChanged = null;
     }
 
     [DllImport("user32.dll")]
