@@ -24,6 +24,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="MindAttic.Tickets.Desktop" />
     <InternalsVisibleTo Include="MindAttic.Tickets.Desktop.Tests" />
+    <InternalsVisibleTo Include="MindAttic.Tickets.UiHost" />
   </ItemGroup>
 
 </Project>

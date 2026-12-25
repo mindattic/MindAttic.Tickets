@@ -68,6 +68,22 @@ public sealed class DesktopSettings
     [SettingRange(10, 3600)]
     public int RoadmapRefreshPollSeconds { get; set; } = 120;
 
+    [Setting("Database settle (ms)", Group = "UI host", Order = 1, Help = "How long the Electron app's host waits after the ticket database file stops changing before it reads the changes.")]
+    [SettingRange(100, 60000)]
+    public int UiHostWatchSettleMs { get; set; } = 1000;
+
+    [Setting("Poll (s)", Group = "UI host", Order = 2, Help = "How often the Electron app's host looks for ticket changes anyway, in case one went unnoticed.")]
+    [SettingRange(5, 3600)]
+    public int UiHostPollSeconds { get; set; } = 30;
+
+    [Setting("Bus settle (ms)", Group = "UI host", Order = 3, Help = "How long the Electron app's host waits after the Orchestrator's last ticket event before it reads the changes.")]
+    [SettingRange(50, 60000)]
+    public int UiHostBusSettleMs { get; set; } = 400;
+
+    [Setting("Bus longest wait (ms)", Group = "UI host", Order = 4, Help = "The longest a steady stream of ticket events can put that off.")]
+    [SettingRange(100, 60000)]
+    public int UiHostBusMaxWaitMs { get; set; } = 3000;
+
     /// <summary>Where the Roadmap was left: the repo, then the opened ticket of each level under it.</summary>
     [SettingIgnore]
     public List<string> RoadmapSelection { get; set; } = [];

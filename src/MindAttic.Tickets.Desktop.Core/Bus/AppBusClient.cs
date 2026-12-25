@@ -20,14 +20,18 @@ public sealed partial class AppBusClient : IDisposable
     private static readonly TimeSpan FirstBackoff = TimeSpan.FromSeconds(1), MaxBackoff = TimeSpan.FromSeconds(10);
 
     private readonly string streamPipe, inboxPipe;
+    private readonly bool announce;
     private readonly CancellationTokenSource stop = new();
     private readonly Lock gate = new();
     private readonly Dictionary<string, AppPresence> presences = new(StringComparer.OrdinalIgnoreCase);
     private Task? run;
     private bool connected;
 
-    public AppBusClient(string? streamPipe = null, string? inboxPipe = null)
+    /// <param name="announce">Whether to say Tickets.Desktop is present on each connect; false for a process that only listens and
+    /// can't open a ticket itself (M.TIX-T913), so the dashboard doesn't send it one.</param>
+    public AppBusClient(string? streamPipe = null, string? inboxPipe = null, bool announce = true)
     {
+        this.announce = announce;
         this.streamPipe = streamPipe ?? AppBus.StreamPipeName;
         this.inboxPipe = inboxPipe ?? AppBus.InboxPipeName;
     }
@@ -71,7 +75,7 @@ public sealed partial class AppBusClient : IDisposable
                 backoff = FirstBackoff;
                 SetConnected(true);
                 log.Information("Connected to the Orchestrator's app bus");
-                for (var attempt = 1; attempt <= 3 && !SendPresence(); attempt++) // the daemon's inbox may be busy for a moment
+                for (var attempt = 1; announce && attempt <= 3 && !SendPresence(); attempt++) // the daemon's inbox may be busy for a moment
                     if (attempt < 3) await Task.Delay(250, ct);
                 using var reader = new StreamReader(pipe, Utf8);
                 while (true)

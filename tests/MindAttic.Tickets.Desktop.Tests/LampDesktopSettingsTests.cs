@@ -174,6 +174,54 @@ public class LampDesktopSettingsTests
     }
 
     [Test]
+    public void Setting_UiHostWatchSettleMs_ImportsAndRoundTrips()
+    {
+        Assert.That(new DesktopSettings().UiHostWatchSettleMs, Is.EqualTo(1000));
+        WriteToday("""{ "UiHostWatchSettleMs": 2000 }""");
+        Assert.That(DesktopSettings.Load().UiHostWatchSettleMs, Is.EqualTo(2000));
+        var s = Reload();
+        s.UiHostWatchSettleMs = 3000;
+        s.Save();
+        Assert.That(Reload().UiHostWatchSettleMs, Is.EqualTo(3000));
+    }
+
+    [Test]
+    public void Setting_UiHostPollSeconds_ImportsAndRoundTrips()
+    {
+        Assert.That(new DesktopSettings().UiHostPollSeconds, Is.EqualTo(30));
+        WriteToday("""{ "UiHostPollSeconds": 60 }""");
+        Assert.That(DesktopSettings.Load().UiHostPollSeconds, Is.EqualTo(60));
+        var s = Reload();
+        s.UiHostPollSeconds = 90;
+        s.Save();
+        Assert.That(Reload().UiHostPollSeconds, Is.EqualTo(90));
+    }
+
+    [Test]
+    public void Setting_UiHostBusSettleMs_ImportsAndRoundTrips()
+    {
+        Assert.That(new DesktopSettings().UiHostBusSettleMs, Is.EqualTo(400));
+        WriteToday("""{ "UiHostBusSettleMs": 800 }""");
+        Assert.That(DesktopSettings.Load().UiHostBusSettleMs, Is.EqualTo(800));
+        var s = Reload();
+        s.UiHostBusSettleMs = 1200;
+        s.Save();
+        Assert.That(Reload().UiHostBusSettleMs, Is.EqualTo(1200));
+    }
+
+    [Test]
+    public void Setting_UiHostBusMaxWaitMs_ImportsAndRoundTrips()
+    {
+        Assert.That(new DesktopSettings().UiHostBusMaxWaitMs, Is.EqualTo(3000));
+        WriteToday("""{ "UiHostBusMaxWaitMs": 6000 }""");
+        Assert.That(DesktopSettings.Load().UiHostBusMaxWaitMs, Is.EqualTo(6000));
+        var s = Reload();
+        s.UiHostBusMaxWaitMs = 9000;
+        s.Save();
+        Assert.That(Reload().UiHostBusMaxWaitMs, Is.EqualTo(9000));
+    }
+
+    [Test]
     public void EverySettingHasItsOwnTest()
     {
         var tested = GetType().GetMethods().Select(m => m.Name).Where(n => n.StartsWith("Setting_")).ToList();

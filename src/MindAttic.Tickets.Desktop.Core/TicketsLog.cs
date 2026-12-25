@@ -8,7 +8,7 @@ namespace MindAttic.Tickets.Desktop;
 
 /// <summary>
 /// MindAttic.Log, the workspace's one logging schema: every Tickets process writes to the standalone
-/// <c>MindAttic.Log.db</c> Vault assigns MindAttic.Tickets, tagged with its <c>Component</c> (Cli, Desktop).
+/// <c>MindAttic.Log.db</c> Vault assigns MindAttic.Tickets, tagged with its <c>Component</c> (Cli, Desktop, UiHost).
 /// Browse it with MindAttic.Log.Reader.
 /// </summary>
 internal static class TicketsLog

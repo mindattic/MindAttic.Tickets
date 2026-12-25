@@ -217,6 +217,7 @@ src/MindAttic.Tickets/            library (packed to C:\LocalNuGet)
 src/MindAttic.Tickets.Cli/        the tickets exe (Spectre.Console.Cli)
 src/MindAttic.Tickets.Desktop/    Tickets Desktop, a WPF ticket app (net10.0-windows, MindAttic.Components.Wpf)
 src/MindAttic.Tickets.Desktop.Core/  what Tickets Desktop runs on without WPF (net10.0): ticket store, settings, message bus, handoff, log, the dialog, clipboard, dispatcher and command-requery seams, and the view models, MainViewModel among them
+src/MindAttic.Tickets.UiHost/     Tickets Desktop's model without a window, for the Electron app (net10.0, MindAttic.Components.Electron.Host): publishes the queue summary, view, filters, selected ticket, status and zoom as state over a loopback socket found through %LOCALAPPDATA%\MindAttic\Tickets\uihost.json
 tests/MindAttic.Tickets.Tests/    NUnit 4
 tests/MindAttic.Tickets.Desktop.Tests/  NUnit 4: Tickets Desktop's view model and store against a temporary database
 tools/codex.ps1                    Codex doctor + digest
